@@ -63,6 +63,14 @@ def test_offline():
                 assert camera.get_by_text('Это фотоаппарат.', exact=True).is_visible()
                 assert camera.get_by_role('button', name='Прослушать пример').is_visible()
                 camera.locator('summary').click()
+                writing = page.locator('#unit-writing')
+                writing.locator('select').select_option(label='カメラ · фотоаппарат · катакана')
+                assert writing.get_by_role('button', name='Прослушать слово').get_attribute('data-sound') == 'かめら'
+                assert writing.get_by_role('button', name='Прослушать знак', exact=True).get_attribute('data-sound') == 'か'
+                assert 'Черт в знаке カ' in writing.locator('.n5-writing-info').inner_text()
+                writing.get_by_role('button', name='Писать по памяти').click()
+                assert writing.locator('.n5-writing-info').inner_text() == ''
+                writing.get_by_role('button', name='Показать образец').click()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('#practice .menu button').first.click()
                 page.locator('#unit-writing select').select_option(index=2)

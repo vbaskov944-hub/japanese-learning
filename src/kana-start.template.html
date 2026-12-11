@@ -3147,6 +3147,34 @@ function openWriting(n){
  const select=panel.querySelector('select'), pad=panel.querySelector('svg');
  const guide=pad.children[0],ink=pad.children[1],bar=panel.querySelector('.row'),message=panel.querySelector('[role=status]'),prompt=panel.querySelector('.write-prompt');
  const pronunciation=document.createElement('button');
+ const symbolSound=document.createElement('button');
+ const info=document.createElement('div');
+ info.className='n5-writing-info';
+ prompt.after(info);
+ const topic=n5Topics[n-1];
+ const smallInContext={'っ':'きって','ゃ':'きゃ','ゅ':'きゅう','ょ':'きょう','ー':'こーひー'};
+ function configureSound(control,key,label){
+   control.hidden=!audioPayload(key);
+   control.dataset.sound=key;
+   control.textContent='▶ '+label;
+   control.setAttribute('aria-label',label);
+   control.setAttribute('aria-pressed','false');
+ }
+ function showExample(text){
+   const example=writingExample(n,text);
+   if(!example)return;
+   const [word,reading,meaning]=example;
+   const key=normalizeKana(reading);
+   const term=topic.words.find(([w,r])=>w===word||normalizeKana(r)===key);
+   const entry=term&&n5Content.wordExamples[n][term[0]];
+   const sound=audioPayload(key)?listenButton(key,'Прослушать слово примера'):'';
+   const details=entry?'<p lang="ja">'+n5Text(n5KanaText(entry[0]))+'</p>'+
+      transcriptionLine(entry[0],true)+'<p>'+n5Text(entry[1])+'</p>':'';
+   message.insertAdjacentHTML('beforeend','<div class="n5-writing-example"><span>'+
+      (word===text?'Значение: ':'Пример: ')+'</span><b lang="ja">'+n5Text(word)+'</b>'+
+      (word===reading?'':' <span lang="ja">('+n5Text(reading)+')</span>')+' — '+n5Text(meaning)+
+      transcriptionLine(reading)+sound+details+'</div>');
+ }
  const toggle=button('',()=>{memory=!memory;reset()});
  const undo=button('Отменить черту',()=>{lines.pop();ink.lastElementChild?.remove();message.textContent='';controls()});
  const erase=button('Стереть всё',()=>reset());
@@ -3155,18 +3183,14 @@ function openWriting(n){
    const result=evaluateStrokes(writeModels[glyph],lines,'っゃゅょッャュョ'.includes(glyph));
    if(result){message.textContent=result.text;return}
    passed=true;
-   if(position+1===tasks[index].text.length){
-     recordCourseValue('written:'+n+':'+tasks[index].text,true);
-     message.textContent='Получилось: '+tasks[index].text+'.';
-     const example=writingExample(n,tasks[index].text);
-     if(example){
-       const [word,reading,meaning]=example;
-       const label=document.createElement('span');label.lang='ja';label.textContent=word;
-       message.append(word===tasks[index].text?' Значение: ':' Пример: ',label,(word===reading?'':' ('+reading+')')+' — '+meaning+'.');
-       const audioKey=reading.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
-       if(clips[audioKey])message.insertAdjacentHTML('beforeend',' '+listenButton(audioKey));
-     }
-   }else message.textContent='Знак написан верно.';
+   const finished=position+1===tasks[index].text.length;
+   if(finished)recordCourseValue('written:'+n+':'+tasks[index].text,true);
+   const label=document.createElement('span');
+   label.lang='ja';
+   label.textContent=finished?tasks[index].text:glyph;
+   message.textContent=finished?'Получилось: ':'Знак написан верно: ';
+   message.append(label,'.');
+   showExample(finished?tasks[index].text:glyph);
    controls();
  },'primary');
  const next=button('',()=>{
@@ -3174,26 +3198,39 @@ function openWriting(n){
    else{index=(index+1)%tasks.length;position=0}
    reset();
  });
- bar.append(toggle,pronunciation,undo,erase,verify,next);
+ bar.append(toggle,pronunciation,symbolSound,undo,erase,verify,next);
  function controls(){
    undo.disabled=erase.disabled=passed||!!active||!lines.length;
    verify.disabled=passed||!!active||!lines.length;next.hidden=!passed;
    next.textContent=position+1===tasks[index].text.length?'Следующее задание':'Следующий знак';
  }
  function reset(){
+   if(playing?.control===pronunciation||playing?.control===symbolSound)stopSound();
    active=null;passed=false;lines=[];ink.replaceChildren();guide.replaceChildren();message.textContent='';
    tasks.forEach((task,i)=>{
      if(!select.options[i])select.add(new Option());
      select.options[i].textContent=(courseState.written?.[n]?.includes(task.text)?'✓ ':'')+(memory?'':task.text+' · ')+task.hint;
    });
    select.selectedIndex=index;const task=tasks[index];
-   const entry=(n5Topics[n-1].readings||[]).find(([w])=>w===task.text);
-   const kana=entry?entry[1]:task.text.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
-   const soundInWord={'っ':'きって','ゃ':'きゃ','ゅ':'きゅう','ょ':'きょう','ー':'こーひー'}[kana];
-   const reading=soundInWord||kana;
-   pronunciation.hidden=!clips[reading];pronunciation.dataset.sound=reading;
-   pronunciation.textContent=soundInWord?'▶ В слове · '+soundInWord:isMoraAudio(reading)?'▶ По морам':'▶ Послушать';
+   const entry=(topic.readings||[]).find(([word])=>word===task.text);
+   const kana=entry?normalizeKana(entry[1]):normalizeKana(task.text);
+   const glyph=task.text[position], glyphKana=normalizeKana(glyph);
+   const contextual=/\p{Script=Han}/u.test(glyph)?writingExample(n,glyph):null;
+   const symbolKey=smallInContext[glyphKana]||(contextual?normalizeKana(contextual[1]):glyphKana);
+   configureSound(pronunciation,kana,task.text.length>1?'Прослушать слово':'Прослушать чтение');
+   if(task.text.length===1 && kana===glyphKana)pronunciation.hidden=true;
+   configureSound(symbolSound,symbolKey,smallInContext[glyphKana]||contextual?'Прослушать знак в сочетании':'Прослушать знак');
+   if(contextual&&symbolKey===kana)symbolSound.hidden=true;
    prompt.textContent=(memory?'По памяти':'По образцу')+' · '+task.hint+' · знак '+(position+1)+' из '+task.text.length;
+   info.replaceChildren();
+   if(!memory){
+     const count=writeModels[glyph].length;
+     info.innerHTML='<b lang="ja">'+n5Text(task.text)+'</b>'+
+       (entry?'<span lang="ja"> · '+n5Text(entry[1])+'</span>':'')+
+       (smallInContext[kana]?'<small>В сочетании <span lang="ja">'+smallInContext[kana]+'</span></small>':'')+
+       transcriptionLine(smallInContext[kana]||kana)+
+       '<small>Черт в знаке <span lang="ja">'+n5Text(glyph)+'</span>: '+count+'. Цифры указывают порядок и начало черт.</small>';
+   }
    toggle.textContent=memory?'Показать образец':'Писать по памяти';
    if(!memory)writeModels[task.text[position]].forEach((d,i)=>{
      const path=svg('path',{d,stroke:'#b8c5b7','stroke-width':3});guide.append(path);
@@ -3326,7 +3363,7 @@ function courseLesson(n){
  const parts='n5-parts-'+n;
  const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
  return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
- '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
+ '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><div role="status"></div><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
 function checkpointQuestions(n){
