@@ -1,0 +1,89 @@
+"""Run with python tests/test_offline.py (Playwright for Python and system Chromium)."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from tempfile import TemporaryDirectory
+import os
+import shutil
+
+from playwright.sync_api import sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass
+
+
+def test_offline():
+    root = Path(__file__).resolve().parents[1]
+    with TemporaryDirectory() as site, sync_playwright() as pw:
+        for name in ('kana-start.html', 'kana-icon.png', 'kana.webmanifest', 'kana-sw.js'):
+            shutil.copyfile(root / name, Path(site) / name)
+        handler = partial(QuietHandler, directory=site)
+        with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            url = f'http://127.0.0.1:{server.server_port}/kana-start.html'
+            browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium'))
+            context = browser.new_context(**pw.devices['iPhone 13'])
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            try:
+                page.goto(url)
+                page.wait_for_function('!!navigator.serviceWorker.controller')
+                assert page.get_by_text('Курс сохранён для занятий без сети.').is_visible()
+                page.goto(url + '#n5-topic-6')
+                page.locator('#practice button').first.wait_for()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('#practice .menu button').first.click()
+                page.locator('#unit-writing select').select_option(index=2)
+                page.locator('a[href="#katakana"]').click()
+                page.get_by_role('link', name='‹ К уроку').click()
+                page.wait_for_url(url + '#n5-topic-6')
+                assert page.locator('#practice .menu button').first.is_disabled()
+                assert page.locator('#unit-writing select').evaluate('(el) => el.selectedIndex') == 2
+                page.get_by_role('link', name='‹ Все темы N5').first.click()
+                page.wait_for_url(url + '#N5')
+                page.wait_for_function("document.activeElement.hash === '#n5-topic-6'")
+                page.goto(url + '#n5-lexicon')
+                page.locator('#lex-theme').select_option('Покупки и еда')
+                page.locator('#n5-lex input').fill('сдача')
+                assert page.locator('#n5-lex tbody tr').count() == 1
+                assert 'お釣り' in page.locator('#n5-lex tbody').inner_text()
+                context.set_offline(True)
+                server.shutdown()
+                page.close()
+                page = context.new_page()
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                page.goto(url + '#n5-topic-6')
+                page.locator('#unit-writing select').wait_for()
+                assert page.evaluate("n5Topics.every((t,i)=>lessonQuestions(i+1).every(q=>clips[q[4]]||clips[q[5]]))")
+                assert page.evaluate("n5Topics.every(t=>[...t.words,...(t.readings||[])].every(w=>clips[w[1]]))")
+                assert page.evaluate('n5Topics.every((t,i)=>writingTasks(i+1).every(w=>writingExample(i+1,w.text)))')
+                assert page.evaluate("n5Topics.every((t,i)=>lessonQuestions(i+1).every(([q,options,a])=>options[a] && new Set(options).size===options.length))")
+                for key in ('かめら', 'example-6'):
+                    page.locator(f'button[data-sound="{key}"]').first.click()
+                    page.wait_for_function('playing && playing.audio.currentTime > 0')
+                    assert page.evaluate('playing.audio.playbackRate') == 0.8
+                    page.evaluate('stopSound()')
+                page.locator('#catalog [data-speed]').select_option('1')
+                page.locator('button[data-sound="example-6"]').click()
+                page.wait_for_function('playing && playing.audio.currentTime > 0')
+                assert page.evaluate('playing.audio.playbackRate') == 1
+                page.evaluate('stopSound()')
+                page.goto(url + '#n5-final')
+                page.get_by_text('Начать без таймера').click()
+                page.locator('#n5-exam .menu button').first.click()
+                page.wait_for_function('courseState.exam?.answers.length === 1')
+                page.reload()
+                assert page.evaluate('courseState.exam.answers.length') == 1
+                assert not errors, errors
+            finally:
+                context.close()
+                browser.close()
+
+
+if __name__ == '__main__':
+    test_offline()
+    print('PASS lesson return and state, contextual writing examples, dictionary filters, offline audio and exam resume')

@@ -1,0 +1,10 @@
+{
+  "name": "Японский с нуля",
+  "short_name": "Кана",
+  "lang": "ru",
+  "start_url": "./kana-start.html",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#234d40",
+  "icons": [{"src":"./kana-icon.png","sizes":"512x512","type":"image/png"}]
+}
