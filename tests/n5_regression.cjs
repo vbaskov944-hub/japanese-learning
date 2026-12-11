@@ -272,6 +272,14 @@ async function main() {
     await page.getByText('Нужно повторить · 0 из 32',{exact:true}).waitFor();
     await page.evaluate(([legacy,prefix])=>{
       localStorage.removeItem(prefix+'exam');
+      localStorage.setItem(legacy,JSON.stringify({exam:{deadline:null,finished:false,answers:[examBank[0].answer]}}));
+    },[legacy,prefix]);
+    await page.reload();
+    const oldQuestion=await page.evaluate(()=>examBank[1]);
+    assert.equal(await page.locator('#n5-exam h2').innerText(),oldQuestion.prompt);
+    assert.deepEqual(await page.locator('#n5-exam .menu button').allTextContents(),oldQuestion.options);
+    await page.evaluate(([legacy,prefix])=>{
+      localStorage.removeItem(prefix+'exam');
       localStorage.setItem(legacy,JSON.stringify({done:[3],exam:{finished:false}}));
     },[legacy,prefix]);
     await page.reload();

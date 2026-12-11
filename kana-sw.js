@@ -1,6 +1,6 @@
 // Bump the version whenever a bundled resource changes.
 const prefix = 'kana-offline:' + self.registration.scope + ':';
-const cacheName = prefix + '2026-12-11.11';
+const cacheName = prefix + '2026-12-11.12';
 const resources = ['kana-start.html', 'kana.webmanifest', 'kana-icon.png']
   .map(name => new URL(name, self.registration.scope).href);
 
@@ -8,7 +8,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     try {
-      await cache.addAll(resources.map(url => new Request(url, {cache:'reload'})));
+      await cache.addAll(resources.map(url => new Request(url, {cache:'no-cache'})));
     } catch (error) {
       await caches.delete(cacheName);
       throw error;
