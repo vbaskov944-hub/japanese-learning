@@ -108,6 +108,19 @@ def test_offline():
                 page.wait_for_function('playing && playing.audio.currentTime > 0')
                 assert page.evaluate('playing.audio.playbackRate') == 1
                 page.evaluate('stopSound()')
+                page.goto(url + '#n5-topic-24')
+                listening = page.locator('#n5-grammar details').nth(1)
+                listening.locator('summary').click()
+                task = listening.locator('[data-grammar-quiz]')
+                assert task.locator('.n5-transcription').count() == 0
+                task.get_by_role('button', name='Прослушать задание').click()
+                page.wait_for_function("playing?.reading==='n5-listen-24' && playing.audio.currentTime>0")
+                task.get_by_role('button', name='Чай', exact=True).click()
+                assert task.get_by_role('status').inner_text().startswith('Попробуй ещё раз.')
+                assert task.locator('.n5-transcription').count() == 0
+                task.get_by_role('button', name='Молоко', exact=True).click()
+                assert task.get_by_role('status').inner_text().startswith('Верно.')
+                assert task.locator('.n5-transcription').is_visible()
                 page.goto(url + '#n5-topic-23')
                 player = page.locator('#n5-player')
                 page.locator('button[data-sound="example-23"]').click()

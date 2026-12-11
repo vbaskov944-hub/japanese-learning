@@ -60,8 +60,9 @@ def main():
     generated = 0
     for key, text in manifest.items():
         checksum = hashlib.sha256(json.dumps([hashes, text], ensure_ascii=False).encode()).hexdigest()
+        text_hash = hashlib.sha256(json.dumps(text, ensure_ascii=False).encode()).hexdigest()
         if saved.get(key, {}).get("source") == checksum:
-            result[key] = saved[key]
+            result[key] = {**saved[key], "text_sha256": text_hash}
             continue
         chunks = [text] if isinstance(text, str) else text
         pieces = []
@@ -76,7 +77,7 @@ def main():
              "-b:a", "48k", "-f", "mp3", "pipe:1"],
             input=audio.tobytes(), capture_output=True, check=True,
         ).stdout
-        result[key] = {"source": checksum, "mp3": base64.b64encode(encoded).decode()}
+        result[key] = {"source": checksum, "text_sha256": text_hash, "mp3": base64.b64encode(encoded).decode()}
         generated += 1
     bank.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(f"{generated} generated, {len(result)} total N5 clips")

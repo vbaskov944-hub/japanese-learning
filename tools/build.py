@@ -1,5 +1,6 @@
 """Build the standalone HTML and deterministic HTTPS/PWA archive."""
 import argparse
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -31,6 +32,10 @@ def make_html():
     bank = json.loads((ROOT / "src/n5-audio.json").read_text(encoding="utf-8"))
     if bank.keys() != manifest.keys():
         raise ValueError("N5 speech bank and editorial manifest differ")
+    for key, text in manifest.items():
+        expected = hashlib.sha256(json.dumps(text, ensure_ascii=False).encode()).hexdigest()
+        if bank[key].get("text_sha256") != expected:
+            raise ValueError(f"N5 speech asset is out of date: {key}")
     speech = json.dumps({key: record["mp3"] for key, record in bank.items()},
                         ensure_ascii=False, separators=(",", ":")).encode()
     course_token = b"/*__N5_CONTENT__*/"

@@ -80,7 +80,7 @@ const n5Player=document.createElement('section');
 n5Player.id='n5-player';
 n5Player.hidden=true;
 n5Player.setAttribute('aria-label','Управление записью');
-n5Player.innerHTML='<div class="row"><button type="button" data-media="toggle">Пауза</button><button type="button" data-media="restart">С начала</button><button type="button" data-media="stop">Стоп</button></div><div class="n5-timeline" hidden><input type="range" min="0" max="0" step="0.05" value="0" aria-label="Позиция в записи"><output></output></div>';
+n5Player.innerHTML='<div class="row"><button type="button" data-media="toggle">Пауза</button><button type="button" data-media="restart">С начала</button><button type="button" data-media="stop">Стоп</button><select data-speed aria-label="Скорость записи"><option value="0.8">0,8×</option><option value="1">1×</option></select></div><div class="n5-timeline" hidden><input type="range" min="0" max="0" step="0.05" value="0" aria-label="Позиция в записи"><output></output></div>';
 document.querySelector('main').append(n5Player);
 const playerToggle=n5Player.querySelector('[data-media="toggle"]');
 const playerSeek=n5Player.querySelector('input');
@@ -94,7 +94,7 @@ function updatePlayer(audio){
  const active=!audio.paused&&!audio.ended;
  playing.control?.setAttribute('aria-pressed',String(active));
  if(n5Player.hidden)return;
- playerToggle.textContent=active?'Пауза':'Продолжить';
+ playerToggle.textContent=active?'Пауза':audio.ended?'Воспроизвести':'Продолжить';
  const duration=audio.duration;
  playerSeek.parentElement.hidden=!Number.isFinite(duration)||duration<2.5;
  if(!playerSeek.parentElement.hidden){
@@ -148,6 +148,7 @@ function speak(reading,control){
  playing={audio,control,reading};
  if(withPlayer){
    n5Player.hidden=false;
+   n5Player.querySelector('[data-speed]').value=String(n5PlaybackRate);
    for(const event of ['play','pause','ended','loadedmetadata','durationchange','timeupdate','seeked']){
      audio.addEventListener(event,()=>updatePlayer(audio));
    }
@@ -3300,11 +3301,23 @@ function openGrammarPractice(n){
    const feedback=document.createElement('p');
    feedback.setAttribute('role','status');
    panel.append(title,task,options,feedback);
+   if(quiz.kind==='listen'){
+     const play=document.createElement('div');
+     play.className='row';
+     play.innerHTML=listenButton(quiz.sound,'Прослушать задание');
+     panel.insertBefore(play,options);
+   }
    function explain(correct){
-     formatJapanese(feedback,(correct?'Верно. ':'Попробуй ещё раз. ')+quiz.reason);
+     const listening=quiz.kind==='listen';
+     const reason=!correct&&listening?quiz.retry:quiz.reason;
+     formatJapanese(feedback,(correct?'Верно. ':'Попробуй ещё раз. ')+reason);
+     if(correct&&listening){
+       const [japanese,reading,meaning]=quiz.transcript;
+       feedback.insertAdjacentHTML('beforeend',' <span lang="ja">'+n5Text(japanese)+'</span> · '+n5Text(meaning)+transcriptionLine(reading,true));
+     }
    }
    const order=optionOrder(quiz.choices);
-   if(quiz.kind==='choice'){
+   if(quiz.kind!=='order'){
      for(const i of order){
        const choice=button('',()=>{
          explain(i===0);

@@ -106,7 +106,11 @@ async function main() {
         all[i].forEach(([q,opts])=>early.push(...han(q+opts.join('')).filter(c=>!known.has(c))));
       });
       const keys = examBank.map(q => q.options[q.answer]);
+      const audioKeys=new Set(checks.flatMap(q=>[q[4],q[5]]).concat(examBank.map(q=>q.sound),
+        n5Topics.flatMap(topic=>topic.words.map(w=>w[1]))).filter(Boolean));
       return {topics:all.length, count:checks.length, early,
+        primaryAudio:[...audioKeys].every(key=>audioPayload(key)&&!isMoraAudio(key)),
+        grammarBlocks:Object.values(n5Content.grammar).flat().length,
         coverage:checks.every(([,opts,i,reason,sound,review])=>opts[i]&&reason&&new Set(opts).size===opts.length&&(clips[sound]||clips[review])),
         exam:keys, examKanji:examBank.every(q=>han(q.prompt+q.options.join('')).every(c=>known.has(c))),
         writing:n5Topics.every((_,i)=>writingTasks(i+1).every(w=>[...w.text].every(c=>writeModels[c])&&writingExample(i+1,w.text))),
@@ -116,7 +120,8 @@ async function main() {
     assert.equal(facts.topics,24);
     assert.equal(facts.count,331);
     assert.deepEqual(facts.early,[]);
-    assert(facts.coverage && facts.examKanji && facts.writing);
+    assert(facts.coverage && facts.examKanji && facts.writing && facts.primaryAudio);
+    assert.equal(facts.grammarBlocks,52);
     const orders = await page.evaluate(() => Array.from({length: 24}, (_,i) =>
       optionOrder(['a','b','c'], 'trial-'+i)));
     assert(orders.every(order=>new Set(order).size===3));
@@ -339,6 +344,10 @@ async function main() {
       for(const hash of [...Array.from({length:24},(_,i)=>'n5-topic-'+(i+1)),'N5','n5-lexicon','n5-final','hiragana','katakana','lesson1']){
         await go(p,hash);
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),name+' '+width+' '+hash);
+        if(hash.startsWith('n5-topic-')){
+          assert(await p.locator('#n5-grammar .n5-grammar-card').count()>0,hash);
+          assert(await p.locator('#n5-words .n5-word details').count()>0,hash);
+        }
       }
       await mobile.close();
     }

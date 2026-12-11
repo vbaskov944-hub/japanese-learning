@@ -35,6 +35,9 @@ def main():
             assert quiz["prompt"] and quiz["reason"] and len(quiz["choices"]) >= 3, n
             if quiz["kind"] != "order":
                 assert len(set(quiz["choices"])) == len(quiz["choices"]), n
+            if quiz["kind"] == "listen":
+                assert quiz["retry"] and all(quiz["transcript"]), n
+                assert manifest[quiz["sound"]] == quiz["transcript"][0], n
             cards += 1
     print(f"{len(topics)} lessons, {cards} grammar/pronunciation blocks, {examples} spoken examples, {words} word cards")
 
