@@ -46,6 +46,13 @@ def test_offline():
                 assert page.locator('#practice .n5-transcription').count() == 0
                 page.goto(url + '#n5-topic-6')
                 page.locator('#practice button').first.wait_for()
+                words = page.locator('#n5-words .n5-word')
+                assert words.count() == 8
+                camera = words.filter(has_text='カメラ')
+                camera.locator('summary').click()
+                assert camera.get_by_text('Это фотоаппарат.', exact=True).is_visible()
+                assert camera.get_by_role('button', name='Прослушать пример').is_visible()
+                camera.locator('summary').click()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('#practice .menu button').first.click()
                 page.locator('#unit-writing select').select_option(index=2)
@@ -79,7 +86,7 @@ def test_offline():
                     assert page.evaluate('playing.audio.playbackRate') == 0.8
                     page.evaluate('stopSound()')
                 page.locator('#catalog [data-speed]').select_option('1')
-                page.locator('button[data-sound="example-6"]').click()
+                page.locator('button[data-sound="example-6"]:visible').click()
                 page.wait_for_function('playing && playing.audio.currentTime > 0')
                 assert page.evaluate('playing.audio.playbackRate') == 1
                 page.evaluate('stopSound()')

@@ -10,7 +10,12 @@
 #n5-player{position:fixed;z-index:5;inset:auto 10px max(8px,env(safe-area-inset-bottom));max-width:548px;margin:auto;padding:8px 10px;background:#fffdf8;border:1px solid #aeb9af;border-radius:12px;box-shadow:0 2px 10px #202e2933}
 #n5-player .row{margin:0;gap:6px;align-items:center}#n5-player button{padding:5px 8px}#n5-player .n5-timeline:not([hidden]){display:flex;align-items:center;gap:8px;margin-top:3px}
 #n5-player input{min-width:0;flex:1;accent-color:#234d40;min-height:32px}#n5-player output{font-variant-numeric:tabular-nums;white-space:nowrap}main:has(#n5-player:not([hidden])){padding-bottom:150px}
-.n5-transcription{display:block;color:#55685d;font-size:.88rem}.hide-n5-transcription .n5-transcription{display:none}</style>
+.n5-transcription{display:block;color:#55685d;font-size:.88rem}.hide-n5-transcription .n5-transcription{display:none}
+.n5-word+.n5-word{border-top:1px solid #d5d9cd}.n5-word .word-entry{border:0}.n5-word .word-entry small{display:block}
+.n5-word .word-entry>span{min-width:0;overflow-wrap:anywhere}.n5-word .word-entry b{font-size:1.15rem}
+.n5-word details{padding:7px 10px;margin:0 0 8px;border-radius:9px}.n5-word details[open]{padding-bottom:10px}
+.hide-n5-transcription .n5-word .n5-transcription{display:none}
+</style>
 <main><header><a href="#home">かな · Главная</a><span id="place"></span></header><div id="catalog"><p>Если курс не появился, откройте его веб-адрес в Safari. Предпросмотр файла в приложении «Файлы» может не запускать упражнения.</p></div><section id="lesson" hidden><a id="legacy-back" href="#n5-topic-1">‹ К уроку</a><h1>Первые гласные</h1>
 <div id="status"></div><progress id="progress" max="5" value="0"></progress>
 <nav aria-label="Режим занятия"></nav><article id="card"></article>
@@ -40,6 +45,7 @@ function tabs(){const n=$('lesson').querySelector('nav');n.replaceChildren(...mo
 function next(){state.index=(state.index+1)%5;save();render()}
 const clips=/*__AUDIO_CLIPS__*/;
 const n5Speech=/*__N5_AUDIO__*/;
+const n5Content=/*__N5_CONTENT__*/;
 function wholeAudio(reading){
  return reading.startsWith('example-')?'n5-full-'+reading.slice(8):'n5-word-'+reading;
 }
@@ -358,7 +364,7 @@ function soundLabel(reading){
  return isMoraAudio(reading)?'▶ По морам':'▶';
 }
 function listenButton(reading,description){
- const text=soundLabel(reading);
+ const text=description?'▶ '+description:soundLabel(reading);
  const label=description||(text==='▶'?'Послушать '+reading:
    isMoraAudio(reading)&&text==='▶ По морам'?'Послушать '+reading+' по морам':text.slice(2));
  return '<button class="audio-key listen" data-sound="'+reading+'" aria-pressed="false" aria-label="'+label+'">'+text+'</button>';
@@ -3203,9 +3209,27 @@ function openWriting(n){
  reset();
 }
 
+function n5Text(text){
+ return text.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+}
+function n5KanaText(reading){return reading.replace(/\[([はへを])\]/g,'$1')}
+function n5Words(n){
+ const topic=n5Topics[n-1];
+ const examples=n5Content.wordExamples[n];
+ return topic.words.map(([word,reading,meaning])=>{
+   const [example,translation,note,audio]=examples[word];
+   const kana=/\p{Script=Han}/u.test(word)?'<small lang="ja">'+n5Text(reading)+'</small>':'';
+   const listen=audioPayload(reading)?listenButton(reading):'';
+   return '<div class="n5-word"><div class="word-entry"><span><b lang="ja">'+n5Text(word)+'</b>'+kana+
+     transcriptionLine(reading)+'<span>'+n5Text(meaning)+'</span></span>'+listen+'</div>'+
+     '<details><summary>Пример <span lang="ja">'+n5Text(word)+'</span></summary><p lang="ja">'+n5Text(n5KanaText(example))+'</p>'+
+     transcriptionLine(example,true)+'<p>'+n5Text(translation)+'</p>'+(note?'<p class="note">'+n5Text(note)+'</p>':'')+
+     (audio?listenButton(audio,'Прослушать пример'):'')+'</details></div>';
+ }).join('');
+}
 function courseLesson(n){
  const topic=n5Topics[n-1];
- const rows=topic.words.map(([word,reading,meaning])=>'<tr><td lang="ja">'+(/[一-龯]/.test(word)?reading:word)+transcriptionLine(reading)+'</td><td>'+meaning+'</td><td>'+(clips[reading]?listenButton(reading):'')+'</td></tr>').join('');
+
  const links=n<=6?menu(n===1?[['lesson1','Письмо пальцем · первые гласные'],['hiragana','Таблица хираганы']]:[[n===6?'katakana':'hiragana','Послушать знаки в таблице']]):'';
  const firstExchange=n===1||n===2?'<article><h2>На слух · '+(n===1?'поздоровайся':'поблагодари')+'</h2><p>'+(n===1?'Ты входишь днём в класс. Послушай приветствие и ответь тем же.':'Тебе передали карандаш. Послушай и поблагодари собеседника.')+'</p>'+listenButton(n===1?'こんにちは':'ありがとう')+'</article>':'';
  const expressions=n===5||n===24?'<article><h2>Послушай и повтори</h2>'+greetings.slice(n===5?0:3,n===5?3:6).map(([reading,meaning])=>'<p lang="ja">'+listenButton(reading)+' '+reading+' <small lang="ru">'+meaning+'</small></p>').join('')+'</article>':'';
@@ -3214,7 +3238,7 @@ function courseLesson(n){
  const parts='n5-parts-'+n;
  const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
  return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+'<article><p data-n5-prose>'+topic.rule+'</p><p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
- '<article><h2>Слова темы</h2><table><thead><tr><th>Слово</th><th>Значение</th><th>Звук</th></tr></thead><tbody>'+rows+'</tbody></table></article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
+ '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
 function checkpointQuestions(n){

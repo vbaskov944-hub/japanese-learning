@@ -80,7 +80,7 @@ async function main() {
     await page.locator('#unit-writing select').waitFor();
     for (const [select,rate] of [['0.8',.8],['1',1]]) {
       await page.locator('#catalog [data-speed]').selectOption(select);
-      await page.locator('button[data-sound="example-6"]').click();
+      await page.locator('button[data-sound="example-6"]:visible').click();
       await page.waitForFunction(()=>playing?.audio.currentTime>0);
       assert.equal(await page.evaluate(()=>playing.audio.playbackRate),rate);
       await page.evaluate(()=>stopSound());
@@ -95,7 +95,7 @@ async function main() {
       const local = await standalone.newPage();
       const file = pathToFileURL(path.join(root,'kana-start.html')).href;
       await local.goto(file+'#n5-topic-6');
-      await local.locator('button[data-sound="example-6"]').click();
+      await local.locator('button[data-sound="example-6"]:visible').click();
       await local.waitForFunction(()=>playing?.audio.currentTime>0);
       await local.goto(file+'#n5-final');
       await local.getByText('Начать без таймера').click();

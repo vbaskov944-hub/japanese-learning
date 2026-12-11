@@ -33,7 +33,12 @@ def make_html():
         raise ValueError("N5 speech bank and editorial manifest differ")
     speech = json.dumps({key: record["mp3"] for key, record in bank.items()},
                         ensure_ascii=False, separators=(",", ":")).encode()
-    return template.replace(TOKEN, embedded).replace(speech_token, speech)
+    course_token = b"/*__N5_CONTENT__*/"
+    if template.count(course_token) != 1:
+        raise ValueError("Expected exactly one N5 content placeholder")
+    course = json.loads((ROOT / "src/n5-content.json").read_text(encoding="utf-8"))
+    course_data = json.dumps(course, ensure_ascii=False, separators=(",", ":")).encode()
+    return template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
 
 
 def make_zip(html):
