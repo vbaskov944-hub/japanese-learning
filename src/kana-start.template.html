@@ -15,6 +15,11 @@
 .n5-word .word-entry>span{min-width:0;overflow-wrap:anywhere}.n5-word .word-entry b{font-size:1.15rem}
 .n5-word details{padding:7px 10px;margin:0 0 8px;border-radius:9px}.n5-word details[open]{padding-bottom:10px}
 .hide-n5-transcription .n5-word .n5-transcription{display:none}
+
+.n5-grammar-card>summary{font-size:1.04rem}.n5-grammar-card dt{font-weight:600;margin-top:8px}.n5-grammar-card dd{margin:2px 0 0}
+.n5-grammar-card h3{margin:14px 0 4px;font-size:1.02rem}.n5-grammar-example{padding:4px 0 8px;border-top:1px solid #d5d9cd}
+.n5-grammar-example .jp-example{margin:4px 0}.n5-grammar-quiz .row button{max-width:100%;overflow-wrap:anywhere}
+.n5-assembled{min-height:2.5em;padding:8px;border:1px solid #aeb9af;border-radius:8px}
 </style>
 <main><header><a href="#home">かな · Главная</a><span id="place"></span></header><div id="catalog"><p>Если курс не появился, откройте его веб-адрес в Safari. Предпросмотр файла в приложении «Файлы» может не запускать упражнения.</p></div><section id="lesson" hidden><a id="legacy-back" href="#n5-topic-1">‹ К уроку</a><h1>Первые гласные</h1>
 <div id="status"></div><progress id="progress" max="5" value="0"></progress>
@@ -3227,6 +3232,87 @@ function n5Words(n){
      (audio?listenButton(audio,'Прослушать пример'):'')+'</details></div>';
  }).join('');
 }
+function n5Grammar(n){
+ const cards=n5Content.grammar?.[n];
+ if(!cards)return '';
+ const label=n<=4?'Чтение и произношение':'Грамматика';
+ return '<section id="n5-grammar"><h2>'+label+'</h2>'+cards.map((card,index)=>{
+   const examples=card.examples.map(([written,reading,meaning,note,audio])=>
+     '<div class="n5-grammar-example"><p class="jp-example" lang="ja">'+n5Text(written)+'</p>'+
+     (n5KanaText(reading).replace(/\s/g,'')===written.replace(/\s/g,'')?'':'<p class="note" lang="ja">'+n5Text(n5KanaText(reading))+'</p>')+
+     transcriptionLine(reading,true)+'<p>'+n5Text(meaning)+'</p><p class="note" data-n5-prose>'+n5Text(note)+'</p>'+
+     (n5Speech[audio]?listenButton(audio,'Прослушать пример'):'')+'</div>').join('');
+   const block=(title,text)=>'<dt>'+title+'</dt><dd data-n5-prose>'+n5Text(text)+'</dd>';
+   return '<details class="n5-grammar-card"'+(index===0?' open':'')+'><summary>'+n5Text(card.title)+'</summary>'+
+     '<dl>'+block('Когда используется',card.use)+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
+     (card.forms?block('Формы',card.forms):'')+block('Типичная ошибка',card.mistake)+'</dl>'+
+     '<h3>Примеры</h3>'+examples+'<div class="n5-grammar-quiz" data-grammar-quiz="'+index+'"></div></details>';
+ }).join('')+'</section>';
+}
+function openGrammarPractice(n){
+ const cards=n5Content.grammar?.[n];
+ if(!cards)return;
+ for(const panel of $('n5-grammar').querySelectorAll('[data-grammar-quiz]')){
+   const quiz=cards[Number(panel.dataset.grammarQuiz)].quiz;
+   const title=document.createElement('h3');
+   title.textContent='Практика';
+   const task=document.createElement('p');
+   formatJapanese(task,quiz.prompt);
+   const options=document.createElement('div');
+   options.className='row';
+   const feedback=document.createElement('p');
+   feedback.setAttribute('role','status');
+   panel.append(title,task,options,feedback);
+   function explain(correct){
+     formatJapanese(feedback,(correct?'Верно. ':'Попробуй ещё раз. ')+quiz.reason);
+   }
+   const order=optionOrder(quiz.choices);
+   if(quiz.kind==='choice'){
+     for(const i of order){
+       const choice=button('',()=>{
+         explain(i===0);
+         if(i===0){
+           for(const child of options.children)child.disabled=true;
+           feedback.tabIndex=-1;feedback.focus({preventScroll:true});
+         }
+       });
+       formatJapanese(choice,quiz.choices[i]);
+       options.append(choice);
+     }
+     continue;
+   }
+   const assembled=[];
+   const answer=document.createElement('p');
+   answer.setAttribute('aria-live','polite');
+   answer.className='n5-assembled';
+   const controls=document.createElement('div');
+   controls.className='row';
+   const undo=button('Убрать последнее',()=>{
+     assembled.pop();update();
+   });
+   const check=button('Проверить порядок',()=>{
+     const correct=assembled.every((value,index)=>quiz.choices[value]===quiz.choices[index]);
+     explain(correct);
+   });
+   controls.append(undo,check);
+   panel.insertBefore(answer,options);
+   panel.insertBefore(controls,feedback);
+   const buttons=new Map(order.map(i=>{
+     const choice=button('',()=>{assembled.push(i);update()});
+     formatJapanese(choice,quiz.choices[i]);
+     options.append(choice);
+     return [i,choice];
+   }));
+   function update(){
+     for(const [i,choice] of buttons)choice.disabled=assembled.includes(i);
+     undo.disabled=!assembled.length;
+     check.disabled=assembled.length!==quiz.choices.length;
+     formatJapanese(answer,assembled.map(i=>quiz.choices[i]).join(' ')||'Выбранные слова появятся здесь.');
+     feedback.replaceChildren();
+   }
+   update();
+ }
+}
 function courseLesson(n){
  const topic=n5Topics[n-1];
 
@@ -3235,9 +3321,11 @@ function courseLesson(n){
  const expressions=n===5||n===24?'<article><h2>Послушай и повтори</h2>'+greetings.slice(n===5?0:3,n===5?3:6).map(([reading,meaning])=>'<p lang="ja">'+listenButton(reading)+' '+reading+' <small lang="ru">'+meaning+'</small></p>').join('')+'</article>':'';
  const example=topic.example;
  const hasKanji=/[一-龯]/.test(example[0]);
+ const grammar=n5Grammar(n);
+ const rule=grammar?'<details><summary>Краткая памятка</summary><p data-n5-prose>'+topic.rule+'</p></details>':'<p data-n5-prose>'+topic.rule+'</p>';
  const parts='n5-parts-'+n;
  const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
- return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+'<article><p data-n5-prose>'+topic.rule+'</p><p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
+ return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
  '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
@@ -3463,6 +3551,7 @@ SOFTWARE.
  if(isUnit){
    openWriting(unit);
    catalog.querySelectorAll('[data-n5-prose]').forEach(text=>formatJapanese(text,text.textContent));
+   openGrammarPractice(unit);
    catalog.querySelectorAll('[data-jump]').forEach(control=>control.onclick=()=>{
      const section=$(control.dataset.jump);
      const target=control.dataset.jump==='unit-study'?section:(section.querySelector('h2')||section);

@@ -26,7 +26,7 @@
 | Д2 | Цельная озвучка | DONE | [Источники звука](docs/N5_SOURCES.md#новая-цельная-озвучка-n5) |
 | Д3 | Транскрипция | DONE | `tests/test_offline.py` |
 | Д4 | Слова темы | DONE | `tests/test_offline.py` |
-| Д5 | Шаблон грамматики | TODO | |
+| Д5 | Шаблон грамматики | DONE | `tests/test_offline.py` |
 | Д6 | Уроки 1–24 | TODO | |
 | Д7 | Практикум письма | TODO | |
 | Д8 | Упражнения | TODO | |

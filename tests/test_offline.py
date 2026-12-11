@@ -44,6 +44,16 @@ def test_offline():
                 transcription.check()
                 assert page.locator('#unit-study .n5-transcription').first.is_visible()
                 assert page.locator('#practice .n5-transcription').count() == 0
+                grammar = page.locator('#n5-grammar')
+                assert grammar.locator('details').count() == 5
+                topic = grammar.locator('details').first
+                assert topic.get_by_text('Разбор по частям', exact=True).is_visible()
+                assert topic.get_by_role('button', name='Прослушать пример').count() == 2
+                quiz = topic.locator('[data-grammar-quiz]')
+                for piece in ('わたし', 'は', 'がくせい', 'です'):
+                    quiz.get_by_role('button', name=piece, exact=True).click()
+                quiz.get_by_role('button', name='Проверить порядок').click()
+                assert quiz.get_by_role('status').inner_text().startswith('Верно.')
                 page.goto(url + '#n5-topic-6')
                 page.locator('#practice button').first.wait_for()
                 words = page.locator('#n5-words .n5-word')
