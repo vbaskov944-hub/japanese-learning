@@ -324,14 +324,15 @@ async function main() {
     await go(page,'n5-topic-6');
     const audio = await page.evaluate(async()=>{
       const context = new AudioContext(), bad=[];
-      for(const [key,b64] of Object.entries({...clips,...n5Speech})) {
+      const bank=Object.entries({...clips,...n5Speech});
+      for(const [key,b64] of bank) {
         try {const sound=await context.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer);
           if(!sound.getChannelData(0).some(sample=>Math.abs(sample)>.001))bad.push(key);
         } catch {bad.push(key)}
       }
-      await context.close();return [Object.keys(clips).length,bad];
+      await context.close();return [bank.length,bad];
     });
-    assert(audio[0]>=401);
+    assert.equal(audio[0],507);
     assert.deepEqual(audio[1],[]);
     await play(page,'example-6',.8);
     await page.locator('#catalog [data-speed]').selectOption('1');

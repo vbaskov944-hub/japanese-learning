@@ -1,6 +1,6 @@
 // Bump the version whenever a bundled resource changes.
 const prefix = 'kana-offline:' + self.registration.scope + ':';
-const cacheName = prefix + '2026-12-11.22';
+const cacheName = prefix + '2026-12-11.23';
 const resources = ['kana-start.html', 'kana.webmanifest', 'kana-icon.png']
   .map(name => new URL(name, self.registration.scope).href);
 
@@ -8,7 +8,19 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     try {
-      await cache.addAll(resources.map(url => new Request(url, {cache:'no-cache'})));
+      const [documentUrl, ...assets] = resources;
+      for (const url of [...assets, documentUrl]) {
+        const response = await fetch(url, {cache:'no-cache'});
+        if (!response.ok) throw new Error('Offline resource unavailable: ' + url);
+        if (url === documentUrl) {
+          // Persistent Chromium may fail to cache a large network-backed Blob.
+          const body = await response.arrayBuffer();
+          const contentType = response.headers.get('Content-Type') || 'text/html; charset=utf-8';
+          await cache.put(url, new Response(body, {headers:{'Content-Type':contentType}}));
+        } else {
+          await cache.put(url, response);
+        }
+      }
     } catch (error) {
       await caches.delete(cacheName);
       throw error;

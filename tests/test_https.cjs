@@ -63,10 +63,9 @@ async function main() {
     await page.waitForFunction(()=>isSecureContext && !!navigator.serviceWorker.controller);
     assert(await page.getByText('Курс сохранён для занятий без сети.').isVisible());
     const htmlRequests = events.filter(event=>event.name==='kana-start.html');
-    assert(htmlRequests.some(event=>event.status===200));
-    if (!useWebKit) {
-      assert.deepEqual(htmlRequests.map(event=>event.status),[200,304]);
-    }
+    assert.equal(htmlRequests[0]?.status,200);
+    const cached = await page.evaluate(async()=>(await caches.match(new URL('kana-start.html',location.href)))?.ok);
+    assert(cached, 'The service worker must have cached the complete HTML after installation');
     const navigationMs = await page.evaluate(()=>performance.getEntriesByType('navigation')[0].duration);
     if (useWebKit) {
       // Terminate the real server to keep the service worker's own network path observable.
