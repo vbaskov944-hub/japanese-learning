@@ -6,7 +6,11 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#202e29;font:16px/1.5 "Segoe UI",Roboto,sans-serif}main{max-width:580px;margin:auto;padding:22px 16px 40px}header{display:flex;justify-content:space-between;color:#53645c;font-size:.86rem}h1{font:500 clamp(31px,8vw,48px)/1.1 Georgia,serif;margin:26px 0 16px}nav,.row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button,select{font:inherit;color:inherit;background:#fffdf8;border:1px solid #aeb9af;border-radius:12px;padding:9px 13px;min-height:44px;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #a35436}button.active,.primary{background:#234d40;color:white;border-color:#234d40}button:disabled{opacity:.52}article,details{background:#fffdf8;padding:18px;border-radius:18px;border:1px solid #d5d9cd;margin:12px 0}h2{font-size:1.24rem;margin:0 0 6px}p{margin:8px 0}.sheet{display:block;background-color:#f6f5eb;background-image:linear-gradient(90deg,transparent 49.8%,#c9cfbf 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#c9cfbf 50%,transparent 50.2%);width:min(100%,290px);aspect-ratio:1;margin:14px auto;border:1px solid #d5d9cd;border-radius:16px;touch-action:none}.sheet path{fill:none;stroke-linecap:round;stroke-linejoin:round}.choices button{font-size:1.35rem;flex:1}.note{font-size:.9rem;color:#55685d}summary{cursor:pointer;font-weight:600}.strip{display:flex;justify-content:space-around;text-align:center;margin:12px 0}.strip b{font-size:1.7rem}footer{min-height:24px;color:#863c24}#msg{font-weight:550}svg text{font-size:5px;fill:#935037}progress{width:100%;height:7px;accent-color:#426950}
 .menu{display:grid;gap:10px}.menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;background:#fffdf8;border:1px solid #cdd4c9;border-radius:14px;color:#234d40;text-decoration:none;font-weight:600}.menu a:after{content:'›';font-size:23px}.menu a:first-child{border-color:#789787}.menu a:focus-visible,a:focus-visible{outline:3px solid #a35436}a{color:#234d40}header{align-items:center}header a,.links a{padding:9px 0;display:inline-block}.links{display:flex;gap:20px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin:12px 0;background:#fffdf8}td,th{padding:7px 4px;border-bottom:1px solid #d5d9cd;text-align:center}td small{display:block;color:#54655b}td[lang=ja]{font-size:1.35rem}
 .kana-key{background:transparent;border:0;width:100%;padding:5px 0;font:inherit}.kana-key small{font:13px/1.4 Roboto,sans-serif}.audio-key{color:#234d40}.audio-key[aria-pressed=true]{background:#dcebdd;color:#173b2f}.word-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #d5d9cd}.word-entry:last-child{border:0}.listen{min-width:44px}
-.jp-example{font-size:1.35rem;margin-top:1em}.next-topic{display:block;padding:12px 0;font-weight:600}#n5-exam>button{margin:5px 6px 5px 0}#n5-exam summary{overflow-wrap:anywhere}#n5-lex input{font:inherit;width:100%;padding:10px;border:1px solid #aeb9af;border-radius:8px}#n5-lex td{width:50%;overflow-wrap:anywhere}#n5-lex input:focus-visible,#catalog:has(#n5-lex) summary:focus-visible,#n5-exam summary:focus-visible{outline:3px solid #a35436}#unit-writing .row button,#catalog:has(#unit-writing) #practice .menu button,#n5-exam .menu button{overflow-wrap:anywhere}</style>
+.jp-example{font-size:1.35rem;margin-top:1em}.next-topic{display:block;padding:12px 0;font-weight:600}#n5-exam>button{margin:5px 6px 5px 0}#n5-exam summary{overflow-wrap:anywhere}#n5-lex input{font:inherit;width:100%;padding:10px;border:1px solid #aeb9af;border-radius:8px}#n5-lex td{width:50%;overflow-wrap:anywhere}#n5-lex input:focus-visible,#catalog:has(#n5-lex) summary:focus-visible,#n5-exam summary:focus-visible{outline:3px solid #a35436}#unit-writing .row button,#catalog:has(#unit-writing) #practice .menu button,#n5-exam .menu button{overflow-wrap:anywhere}
+#n5-player{position:fixed;z-index:5;inset:auto 10px max(8px,env(safe-area-inset-bottom));max-width:548px;margin:auto;padding:8px 10px;background:#fffdf8;border:1px solid #aeb9af;border-radius:12px;box-shadow:0 2px 10px #202e2933}
+#n5-player .row{margin:0;gap:6px;align-items:center}#n5-player button{padding:5px 8px}#n5-player .n5-timeline:not([hidden]){display:flex;align-items:center;gap:8px;margin-top:3px}
+#n5-player input{min-width:0;flex:1;accent-color:#234d40;min-height:32px}#n5-player output{font-variant-numeric:tabular-nums;white-space:nowrap}main:has(#n5-player:not([hidden])){padding-bottom:150px}
+</style>
 <main><header><a href="#home">かな · Главная</a><span id="place"></span></header><div id="catalog"><p>Если курс не появился, откройте его веб-адрес в Safari. Предпросмотр файла в приложении «Файлы» может не запускать упражнения.</p></div><section id="lesson" hidden><a id="legacy-back" href="#n5-topic-1">‹ К уроку</a><h1>Первые гласные</h1>
 <div id="status"></div><progress id="progress" max="5" value="0"></progress>
 <nav aria-label="Режим занятия"></nav><article id="card"></article>
@@ -51,19 +55,86 @@ document.querySelector('main').addEventListener('change',event=>{
  if(playing)playing.audio.playbackRate=n5PlaybackRate;
  document.querySelectorAll('[data-speed]').forEach(control=>control.value=String(n5PlaybackRate));
 });
+const n5Player=document.createElement('section');
+n5Player.id='n5-player';
+n5Player.hidden=true;
+n5Player.setAttribute('aria-label','Управление записью');
+n5Player.innerHTML='<div class="row"><button type="button" data-media="toggle">Пауза</button><button type="button" data-media="restart">С начала</button><button type="button" data-media="stop">Стоп</button></div><div class="n5-timeline" hidden><input type="range" min="0" max="0" step="0.05" value="0" aria-label="Позиция в записи"><output></output></div>';
+document.querySelector('main').append(n5Player);
+const playerToggle=n5Player.querySelector('[data-media="toggle"]');
+const playerSeek=n5Player.querySelector('input');
+const playerTime=n5Player.querySelector('output');
+function mediaTime(seconds){
+ const whole=Math.floor(seconds);
+ return Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0');
+}
+function updatePlayer(audio){
+ if(playing?.audio!==audio)return;
+ const active=!audio.paused&&!audio.ended;
+ playing.control?.setAttribute('aria-pressed',String(active));
+ if(n5Player.hidden)return;
+ playerToggle.textContent=active?'Пауза':'Продолжить';
+ const duration=audio.duration;
+ playerSeek.parentElement.hidden=!Number.isFinite(duration)||duration<2.5;
+ if(!playerSeek.parentElement.hidden){
+   playerSeek.max=duration;
+   playerSeek.value=audio.currentTime;
+   playerSeek.setAttribute('aria-valuetext',mediaTime(audio.currentTime)+' из '+mediaTime(duration));
+   playerTime.value=mediaTime(audio.currentTime)+' / '+mediaTime(duration);
+ }
+}
 function stopSound(){
  if(!playing)return;
- playing.audio.pause();playing.control?.setAttribute('aria-pressed','false');playing=null;
+ const {audio,control}=playing;
+ playing=null;n5Player.hidden=true;
+ audio.pause();audio.removeAttribute('src');audio.load();
+ control?.setAttribute('aria-pressed','false');
 }
+function playSound(audio){
+ audio.play().catch(error=>{
+   if(playing?.audio!==audio||error.name==='AbortError')return;
+   stopSound();$('warn').textContent='Не удалось воспроизвести звук. Попробуй нажать ещё раз.';
+ });
+}
+n5Player.addEventListener('click',event=>{
+ const action=event.target.dataset.media;
+ if(!playing||!action)return;
+ const {audio,control}=playing;
+ if(action==='stop'){stopSound();if(control?.isConnected)control.focus();return}
+ if(action==='restart'){audio.currentTime=0;playSound(audio);return}
+ if(audio.paused||audio.ended)playSound(audio);else audio.pause();
+});
+playerSeek.addEventListener('input',()=>{
+ if(playing && Number.isFinite(playing.audio.duration)){
+   playing.audio.currentTime=Number(playerSeek.value);
+   updatePlayer(playing.audio);
+ }
+});
 function speak(reading,control){
+ const withPlayer=usesN5Audio();
+ if(withPlayer && control && playing?.reading===reading && playing.control===control){
+   const {audio}=playing;
+   if(audio.paused||audio.ended)playSound(audio);else audio.pause();
+   return;
+ }
  stopSound();
+ if(!clips[reading])return;
  const audio=new Audio('data:audio/mpeg;base64,'+clips[reading]);
- const rate=usesN5Audio()?n5PlaybackRate:0.8;
+ const rate=withPlayer?n5PlaybackRate:0.8;
  audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.defaultPlaybackRate=rate;
  audio.playbackRate=rate;
- playing={audio,control};control?.setAttribute('aria-pressed','true');
- audio.onended=()=>{if(playing?.audio===audio)stopSound()};
- audio.play().catch(()=>{if(playing?.audio===audio){stopSound();$('warn').textContent='Не удалось воспроизвести звук. Попробуй нажать ещё раз.'}});
+ playing={audio,control,reading};
+ if(withPlayer){
+   n5Player.hidden=false;
+   for(const event of ['play','pause','ended','loadedmetadata','durationchange','timeupdate','seeked']){
+     audio.addEventListener(event,()=>updatePlayer(audio));
+   }
+   updatePlayer(audio);
+ }else{
+   control?.setAttribute('aria-pressed','true');
+   audio.onended=()=>{if(playing?.audio===audio)stopSound()};
+ }
+ playSound(audio);
 }
 function say(i){speak(signs[i][0])}
 function render(){
