@@ -33,6 +33,17 @@ def test_offline():
                 page.goto(url)
                 page.wait_for_function('!!navigator.serviceWorker.controller')
                 assert page.get_by_text('Курс сохранён для занятий без сети.').is_visible()
+                page.goto(url + '#n5-topic-5')
+                assert page.evaluate("transcribeKana(n5ExampleReadings[4])").startswith('ватаси ва гакусэй дэс')
+                assert page.evaluate("transcribeKana('がっこう きょう こーひー きって')") == 'гакко: кё: ко:хи: киттэ'
+                transcription = page.get_by_role('checkbox', name='Русская транскрипция')
+                transcription.uncheck()
+                page.reload()
+                assert not transcription.is_checked()
+                assert page.locator('#unit-study .n5-transcription').first.is_hidden()
+                transcription.check()
+                assert page.locator('#unit-study .n5-transcription').first.is_visible()
+                assert page.locator('#practice .n5-transcription').count() == 0
                 page.goto(url + '#n5-topic-6')
                 page.locator('#practice button').first.wait_for()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
