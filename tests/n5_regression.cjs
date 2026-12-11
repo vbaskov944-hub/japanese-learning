@@ -43,7 +43,7 @@ async function lesson(page, n, allWrong = false) {
     return panel.querySelector('h2').textContent;
   }, allWrong);
 }
-async function stroke(page, context, reverse = false) {
+async function stroke(page, context, mouse = false) {
   const pad = page.locator('#unit-writing svg');
   await pad.scrollIntoViewIfNeeded();
   const rows = await pad.evaluate(svg => Array.from(svg.children[0].querySelectorAll('path'), guide =>
@@ -51,9 +51,18 @@ async function stroke(page, context, reverse = false) {
       const pt = guide.getPointAtLength(guide.getTotalLength() * i / 15).matrixTransform(svg.getScreenCTM());
       return {x:pt.x, y:pt.y};
     })));
+  if (mouse) {
+    for (const [first, ...rest] of rows) {
+      await page.mouse.move(first.x, first.y);
+      await page.mouse.down();
+      for (const point of rest) await page.mouse.move(point.x, point.y);
+      await page.mouse.up();
+    }
+    return;
+  }
   const session = await context.newCDPSession(page);
   try {
-    for (const row of reverse ? rows.reverse() : rows) {
+    for (const row of rows) {
       await session.send('Input.dispatchTouchEvent', {type:'touchStart', touchPoints:[row[0]]});
       for (const pt of row.slice(1)) await session.send('Input.dispatchTouchEvent', {type:'touchMove', touchPoints:[pt]});
       await session.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
@@ -184,6 +193,24 @@ async function main() {
         [...small].filter((ch,i)=>!evaluateStrokes(writeModels[ch],points(large[i]),true))];
     });
     assert.deepEqual(modelResults,[[],[]]);
+    const wrongWriting = await page.evaluate(() => {
+      const points = ch => writeModels[ch].map(d=>sample(d).map(p=>[p.x,p.y]));
+      const check = (ch, drawn) => evaluateStrokes(writeModels[ch],drawn)?.text;
+      return [
+        check('一', points('一').map(row=>row.reverse())),
+        check('二', points('二').reverse()),
+        check('二', points('一')),
+        check('シ', points('ツ')),
+        check('ン', points('ソ')),
+        check('か', points('か').map(row=>row.map(([x,y])=>[.65*x+8,.65*y+10]))),
+      ];
+    });
+    assert.match(wrongWriting[0], /обратную сторону/);
+    assert.match(wrongWriting[1], /Порядок черт/);
+    assert.match(wrongWriting[2], /черт/);
+    assert(wrongWriting[3], 'ツ must be rejected when tracing シ');
+    assert(wrongWriting[4], 'ソ must be rejected when tracing ン');
+    assert.equal(wrongWriting[5], undefined, 'Scaled か should be accepted');
     for(const [n,text] of [[2,'か'],[6,'カ'],[7,'一']]) {
       await go(page,'n5-topic-'+n);
       const select=page.locator('#unit-writing select');
@@ -196,13 +223,13 @@ async function main() {
       if(await erase.isEnabled())await erase.click();
       await select.selectOption({index:index===0?1:0});
       await select.selectOption({index});
-      await stroke(page,context);
+      await stroke(page,context,n===7);
       await page.locator('#unit-writing').getByText('Проверить',{exact:true}).click();
       assert.match(await page.locator('#unit-writing [role=status]').innerText(),new RegExp('Получилось: '+text));
       await page.reload();
       assert(await page.evaluate(([n,text])=>courseState.written[n].includes(text),[n,text]));
     }
-    console.log('PASS 207 writing models, eight small-kana rejections, touch and reload');
+    console.log('PASS 207 writing models, mistakes, small kana, scaling, mouse, touch and reload');
 
     await go(page,'n5-final');
     const examKeys=await page.evaluate(()=>examBank.map(q=>q.answer));
