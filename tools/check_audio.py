@@ -32,6 +32,9 @@ def measure(entry):
 
 def main():
     clips = json.loads((ROOT / "src/audio-clips.json").read_text(encoding="utf-8"))
+    bank = ROOT / "src/n5-audio.json"
+    if bank.exists():
+        clips.update({key: record["mp3"] for key, record in json.loads(bank.read_text()).items()})
     with ThreadPoolExecutor(max_workers=4) as executor:
         results = list(executor.map(measure, clips.items()))
     shortest = min(results, key=lambda row: row[1])

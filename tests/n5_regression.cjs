@@ -196,7 +196,10 @@ async function main() {
     }
     await go(page,'n5-topic-22');
     assert.match(await page.locator('#catalog').textContent(),/Перед より стоит ориентир/);
-    assert.equal(await page.locator('[data-sound="example-22"]').getAttribute('aria-label'),'Послушать пример по частям');
+    assert.equal(await page.locator('[data-sound="example-22"]').getAttribute('aria-label'),'Прослушать предложение');
+    assert.equal(await page.locator('[data-sound="n5-parts-22"]').getAttribute('aria-label'),'Прослушать по частям');
+    assert(await page.evaluate(()=>audioPayload('example-22')===n5Speech['n5-full-22']));
+    assert(await page.evaluate(()=>audioPayload('かめら')===n5Speech['n5-word-かめら']));
     console.log('PASS dictionary filtering and accessible pronunciation labels');
 
     const modelResults = await page.evaluate(() => {
@@ -316,18 +319,19 @@ async function main() {
     await go(page,'n5-topic-6');
     const audio = await page.evaluate(async()=>{
       const context = new AudioContext(), bad=[];
-      for(const [key,b64] of Object.entries(clips)) {
+      for(const [key,b64] of Object.entries({...clips,...n5Speech})) {
         try {const sound=await context.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer);
           if(!sound.getChannelData(0).some(sample=>Math.abs(sample)>.001))bad.push(key);
         } catch {bad.push(key)}
       }
       await context.close();return [Object.keys(clips).length,bad];
     });
-    assert.deepEqual(audio,[325,[]]);
+    assert(audio[0]>=401);
+    assert.deepEqual(audio[1],[]);
     await play(page,'example-6',.8);
     await page.locator('#catalog [data-speed]').selectOption('1');
     await play(page,'example-6',1);
-    console.log('PASS 325 audio decodes and 0.8× / 1× playback');
+    console.log('PASS '+audio[0]+' audio decodes and 0.8× / 1× playback');
     for(const [name,width] of [['iPhone 13',390],['Pixel 7',412],['Pixel 7',320]]){
       const mobile=await browser.newContext({...devices[name],viewport:{width,height:844}});
       await mobile.route('**/kana-sw.js',route=>route.abort());

@@ -24,7 +24,16 @@ def make_html():
         raise ValueError("Expected exactly one audio placeholder")
     clips = json.loads((ROOT / "src/audio-clips.json").read_text(encoding="utf-8"))
     embedded = json.dumps(clips, ensure_ascii=False, separators=(",", ":")).encode()
-    return template.replace(TOKEN, embedded)
+    speech_token = b"/*__N5_AUDIO__*/"
+    if template.count(speech_token) != 1:
+        raise ValueError("Expected exactly one N5 audio placeholder")
+    manifest = json.loads((ROOT / "src/n5-audio-text.json").read_text(encoding="utf-8"))
+    bank = json.loads((ROOT / "src/n5-audio.json").read_text(encoding="utf-8"))
+    if bank.keys() != manifest.keys():
+        raise ValueError("N5 speech bank and editorial manifest differ")
+    speech = json.dumps({key: record["mp3"] for key, record in bank.items()},
+                        ensure_ascii=False, separators=(",", ":")).encode()
+    return template.replace(TOKEN, embedded).replace(speech_token, speech)
 
 
 def make_zip(html):

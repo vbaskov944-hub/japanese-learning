@@ -1,0 +1,86 @@
+"""Generate offline MP3 assets from the editorial N5 speech manifest.
+
+Requires local Kokoro-82M-v1.0-ONNX model, jf_alpha voice, tokenizer.json,
+FFmpeg, numpy, onnxruntime, and Misaki with its Japanese frontend.
+"""
+import argparse
+import base64
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+from misaki.ja import JAG2P
+import numpy as np
+import onnxruntime as ort
+
+ROOT = Path(__file__).resolve().parents[1]
+RATE = 24000
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model_directory", type=Path)
+    args = parser.parse_args()
+    directory = args.model_directory
+    bank = ROOT / "src/n5-audio.json"
+    manifest = json.loads((ROOT / "src/n5-audio-text.json").read_text())
+    saved = json.loads(bank.read_text()) if bank.exists() else {}
+    hashes = {
+        file: hashlib.sha256((directory / file).read_bytes()).hexdigest()
+        for file in ("model.onnx", "voice.bin", "tokenizer.json")
+    }
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 2
+    options.inter_op_num_threads = 1
+    model = ort.InferenceSession(str(directory / "model.onnx"), options, providers=["CPUExecutionProvider"])
+    voice = np.fromfile(directory / "voice.bin", dtype="<f4").reshape(-1, 256)
+    vocab = json.loads((directory / "tokenizer.json").read_text())["model"]["vocab"]
+    g2p = JAG2P()
+    ort.disable_telemetry_events()
+
+    def speech(text):
+        phonemes, _ = g2p(text)
+        unknown = set(phonemes) - vocab.keys()
+        if unknown or not phonemes:
+            raise ValueError(f"{text}: unsupported phonemes {unknown}")
+        ids = [vocab[char] for char in phonemes]
+        if len(ids) >= len(voice):
+            raise ValueError(f"Utterance too long: {text}")
+        wave = model.run(None, {
+            "input_ids": np.array([[0, *ids, 0]], dtype=np.int64),
+            "style": voice[len(ids):len(ids)+1],
+            "speed": np.array([1], dtype=np.float32),
+        })[0].reshape(-1)
+        if not np.all(np.isfinite(wave)) or np.max(np.abs(wave)) < .001:
+            raise ValueError(f"No valid signal for {text}")
+        return wave
+
+    result = {}
+    generated = 0
+    for key, text in manifest.items():
+        checksum = hashlib.sha256(json.dumps([hashes, text], ensure_ascii=False).encode()).hexdigest()
+        if saved.get(key, {}).get("source") == checksum:
+            result[key] = saved[key]
+            continue
+        chunks = [text] if isinstance(text, str) else text
+        pieces = []
+        for chunk in chunks:
+            if pieces:
+                pieces.append(np.zeros(int(.65 * RATE), dtype=np.float32))
+            pieces.append(speech(chunk))
+        audio = np.concatenate(pieces).astype("<f4")
+        encoded = subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
+             "-i", "pipe:0", "-map_metadata", "-1", "-codec:a", "libmp3lame",
+             "-b:a", "48k", "-f", "mp3", "pipe:1"],
+            input=audio.tobytes(), capture_output=True, check=True,
+        ).stdout
+        result[key] = {"source": checksum, "mp3": base64.b64encode(encoded).decode()}
+        generated += 1
+    bank.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    print(f"{generated} generated, {len(result)} total N5 clips")
+
+
+if __name__ == "__main__":
+    main()

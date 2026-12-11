@@ -39,6 +39,16 @@ function button(name,action,style=''){const b=document.createElement('button');b
 function tabs(){const n=$('lesson').querySelector('nav');n.replaceChildren(...modes.map((name,i)=>button(name,()=>{mode=i;render()},mode===i?'active':'')))}
 function next(){state.index=(state.index+1)%5;save();render()}
 const clips=/*__AUDIO_CLIPS__*/;
+const n5Speech=/*__N5_AUDIO__*/;
+function wholeAudio(reading){
+ return reading.startsWith('example-')?'n5-full-'+reading.slice(8):'n5-word-'+reading;
+}
+function isMoraAudio(reading){
+ return segmented.has(reading)&&(!usesN5Audio()||!n5Speech[wholeAudio(reading)]);
+}
+function audioPayload(reading){
+ return (usesN5Audio()&&(n5Speech[reading]||n5Speech[wholeAudio(reading)]))||clips[reading];
+}
 const segmented=new Set(["example-10", "example-11", "example-12", "example-13", "example-14", "example-15", "example-16", "example-17", "example-18", "example-19", "example-2", "example-20", "example-21", "example-22", "example-23", "example-24", "example-3", "example-4", "example-5", "example-6", "example-7", "example-8", "example-9", "いい", "いっしょに", "います", "えきのまえ", "えんき", "かっておきました", "かめら", "かりて", "かわない", "くじはん", "このほん", "これはいえですか", "こーひー", "さんまい", "しめきり", "する", "そこ", "たくしー", "たべた", "たべたい", "たべます", "たべませんか", "ついたら", "てれび", "のみませんでした", "のりかえます", "のーと", "はいってはいけません", "ばす", "ぱん", "ふろ", "ほてる", "まいしゅう", "もういちど", "もどします", "ゆうがた", "ように", "よなか", "よんで", "よんでいます"]);
 let playing=null;
 let n5PlaybackRate=0.8;
@@ -118,8 +128,9 @@ function speak(reading,control){
    return;
  }
  stopSound();
- if(!clips[reading])return;
- const audio=new Audio('data:audio/mpeg;base64,'+clips[reading]);
+ const payload=audioPayload(reading);
+ if(!payload)return;
+ const audio=new Audio('data:audio/mpeg;base64,'+payload);
  const rate=withPlayer?n5PlaybackRate:0.8;
  audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.defaultPlaybackRate=rate;
  audio.playbackRate=rate;
@@ -263,13 +274,18 @@ function kanaTable(katakana){
 }
 const transcription={いえ:'и-э',うえ:'у-э',あお:'а-о',かお:'ка-о',こえ:'ко-э',いけ:'и-кэ',みず:'ми-дзу',やま:'я-ма',ひと:'хи-то'};
 function soundLabel(reading){
- if(reading.startsWith('example-'))return segmented.has(reading)?'▶ Пример по частям':'▶ Послушать пример';
- return segmented.has(reading)?'▶ По морам':'▶';
+ if(reading.startsWith('n5-parts-'))return '▶ Прослушать по частям';
+ if(reading.startsWith('example-')){
+   if(usesN5Audio()&&n5Speech[wholeAudio(reading)])return '▶ Прослушать предложение';
+   return isMoraAudio(reading)?'▶ Пример по частям':'▶ Послушать пример';
+ }
+ return isMoraAudio(reading)?'▶ По морам':'▶';
 }
-function listenButton(reading){
- const label=reading.startsWith('example-')?(segmented.has(reading)?'Послушать пример по частям':'Послушать пример'):
-   'Послушать '+reading+(segmented.has(reading)?' по морам':'');
- return '<button class="audio-key listen" data-sound="'+reading+'" aria-pressed="false" aria-label="'+label+'">'+soundLabel(reading)+'</button>';
+function listenButton(reading,description){
+ const text=soundLabel(reading);
+ const label=description||(text==='▶'?'Послушать '+reading:
+   isMoraAudio(reading)&&text==='▶ По морам'?'Послушать '+reading+' по морам':text.slice(2));
+ return '<button class="audio-key listen" data-sound="'+reading+'" aria-pressed="false" aria-label="'+label+'">'+text+'</button>';
 }
 $('catalog').addEventListener('click',event=>{const key=event.target.closest('button[data-sound]');if(key)speak(key.dataset.sound,key)});
 const practiceSets={
@@ -520,7 +536,7 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
  add('p',section+' · '+(questionIndex+1)+' из '+questions.length);
  const heading=add('h2',prompt);
  if(isN5Route(lastPage))formatJapanese(heading,prompt);
- if(sound){const replay=add('button',segmented.has(sound)?'▶ По морам':'▶ Послушать');replay.dataset.sound=sound}
+ if(sound){const replay=add('button',isMoraAudio(sound)?'▶ По морам':'▶ Послушать');replay.dataset.sound=sound}
  const choices=add('div','');choices.className='menu';
  const feedback=add('p','');feedback.setAttribute('aria-live','polite');
  function reveal(index,moveFocus){
@@ -529,7 +545,7 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
       const message=(index===answer?'Верно. ':'Верный ответ: '+options[answer]+'. ')+reason;
       if(isN5Route(lastPage))formatJapanese(feedback,message);else feedback.textContent=message;
      if(reviewSound && !sound){
-       const replay=add('button',(segmented.has(reviewSound)?'▶ По морам · ':'▶ Послушать · ')+reviewSound);replay.dataset.sound=reviewSound;
+       const replay=add('button',(isMoraAudio(reviewSound)?'▶ По морам · ':'▶ Послушать · ')+reviewSound);replay.dataset.sound=reviewSound;
      }
       const next=add('button',questionIndex+1===questions.length?'Результат':'Дальше');
       next.onclick=()=>{
@@ -3088,7 +3104,7 @@ function openWriting(n){
    const soundInWord={'っ':'きって','ゃ':'きゃ','ゅ':'きゅう','ょ':'きょう','ー':'こーひー'}[kana];
    const reading=soundInWord||kana;
    pronunciation.hidden=!clips[reading];pronunciation.dataset.sound=reading;
-   pronunciation.textContent=soundInWord?'▶ В слове · '+soundInWord:segmented.has(reading)?'▶ По морам':'▶ Послушать';
+   pronunciation.textContent=soundInWord?'▶ В слове · '+soundInWord:isMoraAudio(reading)?'▶ По морам':'▶ Послушать';
    prompt.textContent=(memory?'По памяти':'По образцу')+' · '+task.hint+' · знак '+(position+1)+' из '+task.text.length;
    toggle.textContent=memory?'Показать образец':'Писать по памяти';
    if(!memory)writeModels[task.text[position]].forEach((d,i)=>{
@@ -3118,7 +3134,9 @@ function courseLesson(n){
  const expressions=n===5||n===24?'<article><h2>Послушай и повтори</h2>'+greetings.slice(n===5?0:3,n===5?3:6).map(([reading,meaning])=>'<p lang="ja">'+listenButton(reading)+' '+reading+' <small lang="ru">'+meaning+'</small></p>').join('')+'</article>':'';
  const example=topic.example;
  const hasKanji=/[一-龯]/.test(example[0]);
- return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+'<article><p data-n5-prose>'+topic.rule+'</p><p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+listenButton('example-'+n)+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
+ const parts='n5-parts-'+n;
+ const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
+ return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+'<article><p data-n5-prose>'+topic.rule+'</p><p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
  '<article><h2>Слова темы</h2><table><thead><tr><th>Слово</th><th>Значение</th><th>Звук</th></tr></thead><tbody>'+rows+'</tbody></table></article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
