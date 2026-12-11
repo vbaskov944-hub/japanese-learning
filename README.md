@@ -15,6 +15,6 @@
 
 ## Сборка
 
-Редактируемый источник — `src/kana-start.template.html`. Звуковой банк хранится в `src/audio-clips.json`. Запустите `python tools/build.py` из корня исходного Git-проекта, чтобы получить автономный HTML и `kana-n5-web.zip`. Проверка актуальности артефактов — `python tools/build.py --check`. Для установки PWA опубликуйте четыре файла `kana-start.html`, `kana-sw.js`, `kana.webmanifest`, `kana-icon.png`. При изменении любого из них обновите версию кэша в `kana-sw.js`.
+Редактируемый HTML — `src/kana-start.template.html`. Карточки слов, грамматика и упражнения находятся в `src/n5-content.json`. Исходный звук хранится в `src/audio-clips.json`, новые записи N5 — в `src/n5-audio.json`. Для обновления текста записи используется `src/n5-audio-text.json` и генератор `tools/synthesize_n5.py`. [Источники звука](docs/N5_SOURCES.md) Запустите `python tools/build.py` из корня исходного Git-проекта, чтобы получить автономный HTML и `kana-n5-web.zip`. Проверка актуальности артефактов — `python tools/build.py --check`. Для установки PWA опубликуйте четыре файла `kana-start.html`, `kana-sw.js`, `kana.webmanifest`, `kana-icon.png`. При изменении любого из них обновите версию кэша в `kana-sw.js`.
 
 Архив содержит готовые файлы PWA, тесты и отчёты. Статус выпуска и незавершённые проверки описаны в [N5_FINAL_AUDIT.md](N5_FINAL_AUDIT.md).
