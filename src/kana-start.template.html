@@ -2783,7 +2783,8 @@ function readCourse(){
  const saved=entries.has('exam')?entries.get('exam'):legacy?.exam;
  damagedExam=saved!=null && !(Array.isArray(saved.answers) && saved.answers.length<=examBank.length &&
    saved.answers.every((index,i)=>Number.isInteger(index)&&index>=0&&index<examBank[i].options.length) &&
-   (saved.deadline===null||Number.isFinite(saved.deadline)) && typeof saved.finished==='boolean');
+   (saved.deadline===null||Number.isFinite(saved.deadline)) && typeof saved.finished==='boolean' &&
+   (saved.order===undefined||(saved.order===1&&typeof saved.id==='string'&&saved.id.length>0)));
  if(saved && !damagedExam)fresh.exam=saved;
  return fresh;
 }
@@ -2818,18 +2819,42 @@ function saveLessonProgress(unit,attempt,restart=false){
  if(restart||extendsCurrent)recordCourseValue(key,value);
  else $('warn').textContent='В другой вкладке сохранена другая попытка этого урока. Текущую можно закончить здесь.';
 }
+function withExamStorageLock(save){
+ if(navigator.locks){
+   navigator.locks.request(progressPrefix+'exam',save).catch(showExamStorageWarning);
+   return;
+ }
+ // Read/write transactions on this store run one at a time across same-origin tabs.
+ function unavailable(){
+   save();
+   $('warn').textContent='Блокировка хранилища недоступна. Продолжайте экзамен в одной вкладке.';
+ }
+ try{
+   const request=indexedDB.open('kana-n5-exam-lock',1);
+   request.onupgradeneeded=()=>request.result.createObjectStore('lock');
+   request.onerror=unavailable;
+   request.onsuccess=()=>{
+     const db=request.result,transaction=db.transaction('lock','readwrite');
+     const turn=transaction.objectStore('lock').get(0);
+     turn.onsuccess=save;
+     transaction.oncomplete=()=>db.close();
+     transaction.onabort=()=>{db.close();if(turn.error)unavailable();else showExamStorageWarning()};
+   };
+ }catch{unavailable()}
+}
 function changeExam(expected,next){
- function save(){
+ withExamStorageLock(()=>{
    courseState=readCourse();
-   if(JSON.stringify(courseState.exam)===JSON.stringify(expected))recordCourseValue('exam',next);
+   if(JSON.stringify(courseState.exam)===JSON.stringify(expected)){
+     const expired=expected?.deadline && Date.now()>=expected.deadline;
+     recordCourseValue('exam',expired&&!expected.finished?{...expected,finished:true}:next);
+   }
    else $('warn').textContent='Попытка обновилась в другой вкладке. Показано последнее сохранённое состояние.';
    if(location.hash==='#n5-final'){
      examView();
      focusHeading($('n5-exam'));
    }
- }
- if(navigator.locks)navigator.locks.request(progressPrefix+'exam',save).catch(showExamStorageWarning);
- else save();
+ });
 }
 function showExamStorageWarning(){
  $('warn').textContent='Не удалось сохранить ответ. Попробуйте ещё раз.';
@@ -3075,10 +3100,17 @@ function lessonQuestions(n){
  }
  return cards;
 }
+function examQuestions(exam){
+ if(exam?.order!==1)return examBank;
+ return examSections.flatMap((_,section)=>{
+   const questions=examBank.slice(section*8,section*8+8);
+   return optionOrder(questions,exam.id+':section:'+section).map(index=>questions[index]);
+ });
+}
 let examInterval;
 function examView(){
  clearInterval(examInterval);
- const panel=$('n5-exam'), exam=courseState.exam;
+ const panel=$('n5-exam'), exam=courseState.exam, questions=examQuestions(exam);
  panel.replaceChildren();
  function add(tag,value,parent=panel){
    const el=document.createElement(tag);formatJapanese(el,value);parent.append(el);return el;
@@ -3086,9 +3118,10 @@ function examView(){
  function action(label,fn){const el=add('button',label);el.onclick=fn;return el}
  function intro(){
    if(damagedExam)add('p','Прежнюю попытку не удалось восстановить. Можно начать новую.');
+   add('p','Тренировочный экзамен N5. Результат показывает успех в этой тренировке.');
    add('p','32 задания: по 8 на лексику, грамматику, чтение и понимание слов и реплик на слух. Ответы и объяснения откроются после сдачи.');
    add('p','Учебный зачёт: минимум 24 из 32 и хотя бы 5 из 8 в каждом разделе. Без таймера можно выйти и вернуться. В режиме на время идут 35 минут с начала попытки, даже если закрыть страницу.');
-   function start(timed){changeExam(null,{id:newAttemptId(),answers:[],deadline:timed?Date.now()+35*60000:null,finished:false})}
+   function start(timed){changeExam(null,{id:newAttemptId(),order:1,answers:[],deadline:timed?Date.now()+35*60000:null,finished:false})}
    action('Начать без таймера',()=>start(false));
    action('Начать на 35 минут',()=>start(true));
  }
@@ -3097,11 +3130,11 @@ function examView(){
    stopSound();changeExam(exam,{...exam,finished:true});return;
  }
  if(exam.finished){
-   const scores=examSections.map((_,section)=>examBank.slice(section*8,section*8+8).filter((q,i)=>exam.answers[section*8+i]===q.answer).length);
+   const scores=examSections.map((_,section)=>questions.slice(section*8,section*8+8).filter((q,i)=>exam.answers[section*8+i]===q.answer).length);
    const sum=scores.reduce((a,b)=>a+b,0);
    add('h2',(sum>=24 && scores.every(v=>v>=5)?'Зачёт':'Нужно повторить')+' · '+sum+' из 32');
    scores.forEach((v,i)=>add('p',examSections[i]+' — '+v+' из 8'));
-   examBank.forEach((q,i)=>{
+   questions.forEach((q,i)=>{
      const entry=add('details',''), chosen=exam.answers[i];
      add('summary',(chosen===q.answer?'✓ ':'✗ ')+(i+1)+'. '+q.prompt,entry);
      if(q.sound){const replay=add('button','▶ Послушать',entry);replay.dataset.sound=q.sound}
@@ -3112,7 +3145,7 @@ function examView(){
    action('Новая попытка',()=>changeExam(exam,null));
    return;
  }
- const i=exam.answers.length,q=examBank[i];
+ const i=exam.answers.length,q=questions[i];
  add('p',examSections[Math.floor(i/8)]+' · '+(i+1)+' / 32');
  if(exam.deadline){
    const clock=add('p','');
@@ -3126,8 +3159,9 @@ function examView(){
  add('h2',q.prompt);
  if(q.sound){const b=add('button','▶ Послушать',panel);b.dataset.sound=q.sound}
  const choices=add('div','');choices.className='menu';
- q.options.forEach((label,index)=>{
-   const btn=add('button',label,choices);
+ const order=exam.order===1?optionOrder(q.options,exam.id+':question:'+i):q.options.map((_,index)=>index);
+ order.forEach(index=>{
+   const btn=add('button',q.options[index],choices);
    btn.onclick=()=>{
      if(exam.deadline && Date.now()>=exam.deadline){examView();return}
      for(const option of choices.children)option.disabled=true;

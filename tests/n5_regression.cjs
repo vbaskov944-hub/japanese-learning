@@ -71,7 +71,8 @@ async function stroke(page, context, mouse = false) {
   } finally { await session.detach(); }
 }
 async function examChoice(page, index, count) {
-  await page.locator('#n5-exam .menu button').nth(index).click();
+  const text=await page.evaluate(index=>examQuestions(courseState.exam)[courseState.exam.answers.length].options[index],index);
+  await page.locator('#n5-exam .menu').getByRole('button',{name:text,exact:true}).click();
   await page.waitForFunction(count => courseState.exam.answers.length === count, count);
 }
 async function play(page, key, rate) {
@@ -239,14 +240,20 @@ async function main() {
     console.log('PASS 207 writing models, mistakes, small kana, scaling, mouse, touch and reload');
 
     await go(page,'n5-final');
-    const examKeys=await page.evaluate(()=>examBank.map(q=>q.answer));
     for(const [scores,want] of [[[8,8,8,8],'Зачёт · 32 из 32'],[[6,6,6,6],'Зачёт · 24 из 32'],
       [[8,7,5,4],'Нужно повторить · 24 из 32'],[[6,6,6,5],'Нужно повторить · 23 из 32']]) {
       if(await page.getByText('Новая попытка',{exact:true}).count()) await page.getByText('Новая попытка',{exact:true}).click();
       await page.getByText('Начать без таймера',{exact:true}).click();
+      await page.waitForFunction(()=>courseState.exam?.order===1);
+      const examKeys=await page.evaluate(()=>examQuestions(courseState.exam).map(q=>q.answer));
       for(let i=0;i<32;i++) {
         await examChoice(page,(examKeys[i]+(i%8<scores[i>>3]?0:1))%4,i+1);
-        if(i===0) {await page.reload();assert.equal(await page.evaluate(()=>courseState.exam.answers.length),1)}
+        if(i===0) {
+          const shown=await page.locator('#n5-exam .menu button').allTextContents();
+          await page.reload();
+          assert.equal(await page.evaluate(()=>courseState.exam.answers.length),1);
+          assert.deepEqual(await page.locator('#n5-exam .menu button').allTextContents(),shown);
+        }
       }
       await page.locator('#n5-exam details').first().waitFor({state:'attached'});
       assert.equal(await page.locator('#n5-exam details').count(),32);
@@ -275,7 +282,23 @@ async function main() {
     await examTab.waitForFunction(()=>courseState.exam.answers.length===1);
     assert.deepEqual(await page.evaluate(()=>courseState.exam),await examTab.evaluate(()=>courseState.exam));
     await examTab.close();
-    console.log('PASS exam scoring, timeout, resume, corrupt storage and two-tab contention');
+
+    const withoutLocks=await browser.newContext();
+    await withoutLocks.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined}));
+    const fallbackA=await withoutLocks.newPage(),fallbackB=await withoutLocks.newPage();
+    await Promise.all([go(fallbackA,'n5-final'),go(fallbackB,'n5-final')]);
+    await Promise.all([fallbackA, fallbackB].map(tab=>tab.getByText('Начать без таймера',{exact:true}).evaluate(button=>button.click())));
+    await Promise.all([fallbackA, fallbackB].map(tab=>tab.waitForFunction(()=>courseState.exam?.order===1)));
+    assert.deepEqual(await fallbackA.evaluate(()=>courseState.exam),await fallbackB.evaluate(()=>courseState.exam));
+    assert.deepEqual(await fallbackA.locator('#n5-exam .menu button').allTextContents(),
+      await fallbackB.locator('#n5-exam .menu button').allTextContents());
+    await Promise.all([fallbackA.locator('#n5-exam .menu button').first().evaluate(button=>button.click()),
+      fallbackB.locator('#n5-exam .menu button').last().evaluate(button=>button.click())]);
+    await Promise.all([fallbackA, fallbackB].map(tab=>tab.waitForFunction(()=>courseState.exam.answers.length===1)));
+    assert.deepEqual(await fallbackA.evaluate(()=>courseState.exam),await fallbackB.evaluate(()=>courseState.exam));
+    assert((await fallbackA.evaluate(()=>indexedDB.databases())).some(db=>db.name==='kana-n5-exam-lock'));
+    await withoutLocks.close();
+    console.log('PASS exam order, scoring, timeout, resume and contention with Web Locks and IndexedDB');
 
     await go(page,'n5-topic-6');
     const audio = await page.evaluate(async()=>{
