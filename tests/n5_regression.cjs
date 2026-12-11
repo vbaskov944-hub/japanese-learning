@@ -134,6 +134,10 @@ async function main() {
     await page.waitForURL(url+'#n5-topic-1');
     assert.deepEqual(await page.locator('#catalog nav button').allTextContents(), ['Материал','Письмо','Задания']);
     await go(page,'n5-topic-6');
+    assert(await page.locator('[data-n5-prose] span[lang=ja]').count()>0);
+    await page.getByRole('button',{name:'Задания',exact:true}).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(()=>document.activeElement.closest('article').id),'practice');
     const savedOrder=await page.locator('#practice .menu button').allTextContents();
     await page.locator('#practice .menu button').first().click();
     await page.locator('#unit-writing select').selectOption({index:2});
@@ -141,6 +145,7 @@ async function main() {
     await page.getByRole('link',{name:'‹ К уроку'}).click();
     assert(await page.locator('#practice .menu button').first().isDisabled());
     assert.deepEqual(await page.locator('#practice .menu button').allTextContents(),savedOrder);
+    assert.equal(await page.evaluate(()=>document.activeElement.hash),'#katakana');
     assert.equal(await page.locator('#unit-writing select').evaluate(el=>el.selectedIndex),2);
     await page.getByText('Дальше',{exact:true}).click();
     await page.reload();

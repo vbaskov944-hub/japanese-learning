@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#202e29;font:16px/1.5 "Segoe UI",Roboto,sans-serif}main{max-width:580px;margin:auto;padding:22px 16px 40px}header{display:flex;justify-content:space-between;color:#53645c;font-size:.86rem}h1{font:500 clamp(31px,8vw,48px)/1.1 Georgia,serif;margin:26px 0 16px}nav,.row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button,select{font:inherit;color:inherit;background:#fffdf8;border:1px solid #aeb9af;border-radius:12px;padding:9px 13px;min-height:44px;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #a35436}button.active,.primary{background:#234d40;color:white;border-color:#234d40}button:disabled{opacity:.52}article,details{background:#fffdf8;padding:18px;border-radius:18px;border:1px solid #d5d9cd;margin:12px 0}h2{font-size:1.24rem;margin:0 0 6px}p{margin:8px 0}.sheet{display:block;background-color:#f6f5eb;background-image:linear-gradient(90deg,transparent 49.8%,#c9cfbf 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#c9cfbf 50%,transparent 50.2%);width:min(100%,290px);aspect-ratio:1;margin:14px auto;border:1px solid #d5d9cd;border-radius:16px;touch-action:none}.sheet path{fill:none;stroke-linecap:round;stroke-linejoin:round}.choices button{font-size:1.35rem;flex:1}.note{font-size:.9rem;color:#55685d}summary{cursor:pointer;font-weight:600}.strip{display:flex;justify-content:space-around;text-align:center;margin:12px 0}.strip b{font-size:1.7rem}footer{min-height:24px;color:#863c24}#msg{font-weight:550}svg text{font-size:5px;fill:#935037}progress{width:100%;height:7px;accent-color:#426950}
 .menu{display:grid;gap:10px}.menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;background:#fffdf8;border:1px solid #cdd4c9;border-radius:14px;color:#234d40;text-decoration:none;font-weight:600}.menu a:after{content:'›';font-size:23px}.menu a:first-child{border-color:#789787}.menu a:focus-visible,a:focus-visible{outline:3px solid #a35436}a{color:#234d40}header{align-items:center}header a,.links a{padding:9px 0;display:inline-block}.links{display:flex;gap:20px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin:12px 0;background:#fffdf8}td,th{padding:7px 4px;border-bottom:1px solid #d5d9cd;text-align:center}td small{display:block;color:#54655b}td[lang=ja]{font-size:1.35rem}
 .kana-key{background:transparent;border:0;width:100%;padding:5px 0;font:inherit}.kana-key small{font:13px/1.4 Roboto,sans-serif}.audio-key{color:#234d40}.audio-key[aria-pressed=true]{background:#dcebdd;color:#173b2f}.word-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #d5d9cd}.word-entry:last-child{border:0}.listen{min-width:44px}
-.jp-example{font-size:1.35rem;margin-top:1em}.next-topic{display:block;padding:12px 0;font-weight:600}#n5-exam>button{margin:5px 6px 5px 0}#n5-exam summary{overflow-wrap:anywhere}#n5-lex input{font:inherit;width:100%;padding:10px;border:1px solid #aeb9af;border-radius:8px}#n5-lex td{width:50%}</style>
+.jp-example{font-size:1.35rem;margin-top:1em}.next-topic{display:block;padding:12px 0;font-weight:600}#n5-exam>button{margin:5px 6px 5px 0}#n5-exam summary{overflow-wrap:anywhere}#n5-lex input{font:inherit;width:100%;padding:10px;border:1px solid #aeb9af;border-radius:8px}#n5-lex td{width:50%;overflow-wrap:anywhere}#n5-lex input:focus-visible,#catalog:has(#n5-lex) summary:focus-visible,#n5-exam summary:focus-visible{outline:3px solid #a35436}#unit-writing .row button,#catalog:has(#unit-writing) #practice .menu button,#n5-exam .menu button{overflow-wrap:anywhere}</style>
 <main><header><a href="#home">かな · Главная</a><span id="place"></span></header><div id="catalog"><p>Если курс не появился, откройте его веб-адрес в Safari. Предпросмотр файла в приложении «Файлы» может не запускать упражнения.</p></div><section id="lesson" hidden><a id="legacy-back" href="#n5-topic-1">‹ К уроку</a><h1>Первые гласные</h1>
 <div id="status"></div><progress id="progress" max="5" value="0"></progress>
 <nav aria-label="Режим занятия"></nav><article id="card"></article>
@@ -3047,8 +3047,8 @@ function courseLesson(n){
  const expressions=n===5||n===24?'<article><h2>Послушай и повтори</h2>'+greetings.slice(n===5?0:3,n===5?3:6).map(([reading,meaning])=>'<p lang="ja">'+listenButton(reading)+' '+reading+' <small lang="ru">'+meaning+'</small></p>').join('')+'</article>':'';
  const example=topic.example;
  const hasKanji=/[一-龯]/.test(example[0]);
- return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><div id="unit-study"></div>'+kanaStrip(n)+firstExchange+'<article><p>'+topic.rule+'</p><p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+listenButton('example-'+n)+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p>'+topic.extra+'</p></article>'+expressions+links+
- '<article><h2>Слова темы</h2><table><thead><tr><th>Слово</th><th>Значение</th><th>Звук</th></tr></thead><tbody>'+rows+'</tbody></table></article>'+readingPanel(topic.readings)+'<article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
+ return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+'<article><p data-n5-prose>'+topic.rule+'</p><p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+listenButton('example-'+n)+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
+ '<article><h2>Слова темы</h2><table><thead><tr><th>Слово</th><th>Значение</th><th>Звук</th></tr></thead><tbody>'+rows+'</tbody></table></article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><p role="status"></p><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
 function checkpointQuestions(n){
@@ -3212,7 +3212,7 @@ function route(){
    for(const [id,test] of Object.entries(shortTests)){
      if(test.level===page)links.push([id,test.title+' · 3 вопроса']);
    }
-   body=page==='N5'?courseMenu()+'<h2>Дополнительная практика</h2>'+menu(checkpoints.map(n=>['n5-review-'+n,'Повторение · темы '+(n-5)+'–'+n]))+menu(links.concat([['n5-lexicon','Словарь и кандзи N5']]))+menu([['n5-final','Итоговый экзамен N5']]):menu(links);
+   body=page==='N5'?courseMenu()+'<h2>Дополнительная практика</h2>'+menu(checkpoints.map(n=>['n5-review-'+n,'Повторение · темы '+(n-5)+'–'+n]))+menu(links.concat([['n5-lexicon','Словарь и кандзи N5']]))+menu([['n5-final','Тренировочный экзамен N5']]):menu(links);
  }else if(checkpoints.includes(checkpoint)){
    parent='N5';back='Курс N5';title='Повторение · темы '+(checkpoint-5)+'–'+checkpoint;body='<article id="practice"></article>';
  }else if(isUnit){
@@ -3242,7 +3242,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </small></details>`;
  }else if(page==='n5-final'){
-   title='Итоговый экзамен N5';parent='N5';back='Курс N5';body='<article id="n5-exam"></article>';
+   title='Тренировочный экзамен N5';parent='N5';back='Курс N5';body='<article id="n5-exam"></article>';
  }else if(shortTest){
    parent=shortTest.level;back='Уроки '+parent;title=shortTest.title;body='<article id="practice"></article>';
  }else if(page.startsWith('practice-') && levels.includes(page.slice(9))){
@@ -3260,6 +3260,8 @@ SOFTWARE.
    catalog.replaceChildren(...openUnit.nodes);
     catalog.querySelector('[data-speed]').value=String(n5PlaybackRate);
    document.title=title+' · Кана';scrollTo(0,openUnit.scroll);
+   const fromTable=['hiragana','katakana','lesson1'].includes(previousPage);
+   if(fromTable)catalog.querySelector('a[href="#'+previousPage+'"]')?.focus({preventScroll:true});
    return;
  }
  if(isUnit)openUnit={id:unit,nodes:null,scroll:0};
@@ -3269,8 +3271,14 @@ SOFTWARE.
  }
  if(isUnit){
    openWriting(unit);
-   catalog.querySelectorAll('[data-jump]').forEach(control=>control.onclick=()=>$(
-     control.dataset.jump).scrollIntoView({block:'start'}));
+   catalog.querySelectorAll('[data-n5-prose]').forEach(text=>formatJapanese(text,text.textContent));
+   catalog.querySelectorAll('[data-jump]').forEach(control=>control.onclick=()=>{
+     const section=$(control.dataset.jump);
+     const target=control.dataset.jump==='unit-study'?section:(section.querySelector('h2')||section);
+     target.tabIndex=-1;
+     target.focus({preventScroll:true});
+     section.scrollIntoView({block:'start'});
+   });
  }
  if(isUnit){
    const links=catalog.querySelectorAll('a[href="#hiragana"],a[href="#katakana"],a[href="#lesson1"]');
@@ -3295,7 +3303,14 @@ SOFTWARE.
  }
  const previousLesson=page==='N5'&&/^n5-topic-\d+$/.test(previousPage)?catalog.querySelector('a[href="#'+previousPage+'"]'):null;
  if(previousLesson){previousLesson.scrollIntoView({block:'center'});previousLesson.focus({preventScroll:true})}
- else window.scrollTo(0,0);
+ else{
+   window.scrollTo(0,0);
+   if(previousPage && (isN5Route(page)||page==='N5')){
+     const heading=catalog.querySelector('h1');
+     heading.tabIndex=-1;
+     heading.focus({preventScroll:true});
+   }
+ }
 }
 if(location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname)){
  const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='./kana.webmanifest';document.head.append(manifest);
