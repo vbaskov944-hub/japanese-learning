@@ -36,8 +36,9 @@ async function lesson(page, n, allWrong = false) {
     const n = Number(location.hash.split('-').at(-1));
     const panel = document.querySelector('#practice');
     for (const [i, q] of lessonQuestions(n).entries()) {
-      const opts = panel.querySelectorAll('.menu button');
-      opts[(q[2] + (allWrong || i === 0 ? 1 : 0)) % opts.length].click();
+      const opts = [...panel.querySelectorAll('.menu button')];
+      const answer = q[1][(q[2] + (allWrong || i === 0 ? 1 : 0)) % opts.length];
+      opts.find(option=>option.textContent===answer).click();
       panel.querySelector(':scope > button:last-child').click();
     }
     return panel.querySelector('h2').textContent;
@@ -112,9 +113,13 @@ async function main() {
         glossary:courseLexicon.filter(r=>['誰','誰か','あの','四時','四時間'].includes(r[0]))};
     });
     assert.equal(facts.topics,24);
-    assert.equal(facts.count,329);
+    assert.equal(facts.count,331);
     assert.deepEqual(facts.early,[]);
     assert(facts.coverage && facts.examKanji && facts.writing);
+    const orders = await page.evaluate(() => Array.from({length: 24}, (_,i) =>
+      optionOrder(['a','b','c'], 'trial-'+i)));
+    assert(orders.every(order=>new Set(order).size===3));
+    assert(new Set(orders.map(order=>order.join(','))).size>1);
     assert.equal(facts.words,facts.uniq);
     assert(facts.glossary.some(r=>r[0]==='誰か'&&r[1]==='だれか'&&r[2].startsWith('кто-то')));
     assert(facts.glossary.some(r=>r[0]==='誰'&&r[1]==='だれ'&&r[2]==='кто'));
@@ -128,11 +133,13 @@ async function main() {
     await page.waitForURL(url+'#n5-topic-1');
     assert.deepEqual(await page.locator('#catalog nav button').allTextContents(), ['Материал','Письмо','Задания']);
     await go(page,'n5-topic-6');
+    const savedOrder=await page.locator('#practice .menu button').allTextContents();
     await page.locator('#practice .menu button').first().click();
     await page.locator('#unit-writing select').selectOption({index:2});
     await page.locator('a[href="#katakana"]').click();
     await page.getByRole('link',{name:'‹ К уроку'}).click();
     assert(await page.locator('#practice .menu button').first().isDisabled());
+    assert.deepEqual(await page.locator('#practice .menu button').allTextContents(),savedOrder);
     assert.equal(await page.locator('#unit-writing select').evaluate(el=>el.selectedIndex),2);
     await page.getByText('Дальше',{exact:true}).click();
     await page.reload();
