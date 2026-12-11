@@ -11,7 +11,10 @@ WEB_FILES = ("kana-start.html", "kana-sw.js", "kana.webmanifest", "kana-icon.png
 SUPPORT_FILES = (
     "README.md", "AGENTS.md", "N5_MASTER_PROMPT.md", "PROJECT_STATUS.md",
     "ROADMAP_N5.md", "CHANGELOG.md", "AUDIT_AFTER_FIXES.md", "N5_FINAL_AUDIT.md",
-    "tests/n5_regression.cjs", "tests/test_offline.py",
+    "tests/n5_regression.cjs", "tests/test_offline.py", "tests/test_https.cjs",
+    "docs/N5_COVERAGE.md", "docs/N5_LESSONS.md", "docs/N5_DICTIONARY.md",
+    "docs/N5_WRITING.md", "docs/N5_SOURCES.md", "docs/N5_EXAM.md",
+    "docs/N5_VALIDATION.md",
 )
 
 
@@ -29,8 +32,6 @@ def make_zip(html):
     with ZipFile(output, "w") as archive:
         for name in (*WEB_FILES, *SUPPORT_FILES):
             path = ROOT / name
-            if name == "N5_FINAL_AUDIT.md" and not path.exists():
-                continue
             info = ZipInfo(name, date_time=(2026, 12, 11, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
