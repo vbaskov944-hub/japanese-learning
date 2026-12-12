@@ -35,6 +35,13 @@ def main():
     bank = ROOT / "src/n5-audio.json"
     if bank.exists():
         clips.update({key: record["mp3"] for key, record in json.loads(bank.read_text()).items()})
+    supplemental = ROOT / "src/n5-support-audio.json"
+    if supplemental.exists():
+        manifest = json.loads((ROOT / "src/n5-support-text.json").read_text(encoding="utf-8"))
+        bank = json.loads(supplemental.read_text(encoding="utf-8"))
+        if manifest.keys() - bank.keys():
+            raise ValueError("Offline study bank is incomplete")
+        clips.update({key: bank[key]["mp3"] for key in manifest})
     with ThreadPoolExecutor(max_workers=4) as executor:
         results = list(executor.map(measure, clips.items()))
     shortest = min(results, key=lambda row: row[1])

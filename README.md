@@ -13,8 +13,10 @@
 - `node tests/test_https.cjs` проверяет установку и автономную работу по HTTPS. Требуются Node.js, OpenSSL и Playwright. Для дополнительной проверки на установленном Playwright WebKit задайте `KANA_BROWSER=webkit`.
 
 
+- `node tests/n5_study.cjs` проверяет 829 словарных статей, ромадзи, грамматический практикум и оба пути воспроизведения.
+
 ## Сборка
 
 Редактируемый HTML — `src/kana-start.template.html`. Карточки слов, грамматика и упражнения находятся в `src/n5-content.json`. Исходный звук хранится в `src/audio-clips.json`, новые записи N5 — в `src/n5-audio.json`. Для обновления текста записи используется `src/n5-audio-text.json` и генератор `tools/synthesize_n5.py`. [Источники звука](docs/N5_SOURCES.md) Запустите `python tools/build.py` из корня исходного Git-проекта, чтобы получить автономный HTML и `kana-n5-web.zip`. Проверка актуальности артефактов — `python tools/build.py --check`. Для установки PWA опубликуйте четыре файла `kana-start.html`, `kana-sw.js`, `kana.webmanifest`, `kana-icon.png`. При изменении любого из них обновите версию кэша в `kana-sw.js`.
 
-Архив содержит готовые файлы PWA, тесты и отчёты. Статус выпуска и незавершённые проверки описаны в [N5_FINAL_AUDIT.md](N5_FINAL_AUDIT.md).
+Архив содержит готовые файлы PWA, тесты и отчёты. В исходном проекте данные практикума находятся в `src/n5-practice-lines.txt` и `src/n5-particle-lines.txt`. Команды подготовки дополнительного звука описаны в [источниках](docs/N5_SOURCES.md). Статус выпуска и незавершённые проверки описаны в [N5_FINAL_AUDIT.md](N5_FINAL_AUDIT.md).

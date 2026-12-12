@@ -200,7 +200,12 @@ async function main() {
       assert.equal(await page.locator('#n5-lex tbody button[data-sound="かめら"]').count(),1);
     }
     await go(page,'n5-topic-22');
-    assert.match(await page.locator('#catalog').textContent(),/Перед より стоит ориентир/);
+    const comparisonExplanation=await page.locator('#unit-study').evaluate(section=>{
+      const copy=section.cloneNode(true);
+      for(const helper of copy.querySelectorAll('.n5-romaji,.n5-hint button'))helper.remove();
+      return /Перед より стоит ориентир/.test(copy.textContent);
+    });
+    assert(comparisonExplanation,'The explanation must identify the comparison reference after より');
     assert.equal(await page.locator('[data-sound="example-22"]').getAttribute('aria-label'),'Прослушать предложение');
     assert.equal(await page.locator('[data-sound="n5-parts-22"]').getAttribute('aria-label'),'Прослушать по частям');
     assert(await page.evaluate(()=>audioPayload('example-22')===n5Speech['n5-full-22']));

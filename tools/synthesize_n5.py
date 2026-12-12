@@ -18,14 +18,22 @@ ROOT = Path(__file__).resolve().parents[1]
 RATE = 24000
 
 
+def save_bank(path, records):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_directory", type=Path)
+    parser.add_argument("--support", action="store_true", help="Generate the additional offline bank")
     args = parser.parse_args()
     directory = args.model_directory
-    bank = ROOT / "src/n5-audio.json"
-    manifest = json.loads((ROOT / "src/n5-audio-text.json").read_text())
-    saved = json.loads(bank.read_text()) if bank.exists() else {}
+    stem = "n5-support" if args.support else "n5-audio"
+    bank = ROOT / f"src/{stem}{'-audio' if args.support else ''}.json"
+    manifest = json.loads((ROOT / f"src/{stem}-text.json").read_text(encoding="utf-8"))
+    saved = json.loads(bank.read_text(encoding="utf-8")) if bank.exists() else {}
     hashes = {
         file: hashlib.sha256((directory / file).read_bytes()).hexdigest()
         for file in ("model.onnx", "voice.bin", "tokenizer.json")
@@ -40,7 +48,11 @@ def main():
     ort.disable_telemetry_events()
 
     def speech(text):
+        if args.support and text == "ャ":
+            text = "キャ"
         phonemes, _ = g2p(text)
+        if args.support:
+            phonemes = phonemes.translate(str.maketrans({"«": " ", "»": " "})).strip()
         unknown = set(phonemes) - vocab.keys()
         if unknown or not phonemes:
             raise ValueError(f"{text}: unsupported phonemes {unknown}")
@@ -66,20 +78,29 @@ def main():
             continue
         chunks = [text] if isinstance(text, str) else text
         pieces = []
-        for chunk in chunks:
-            if pieces:
-                pieces.append(np.zeros(int(.65 * RATE), dtype=np.float32))
-            pieces.append(speech(chunk))
+        try:
+            for chunk in chunks:
+                if pieces:
+                    pieces.append(np.zeros(int(.65 * RATE), dtype=np.float32))
+                pieces.append(speech(chunk))
+        except ValueError as error:
+            if not args.support:
+                raise
+            print(f"{key}: {error}", flush=True)
+            continue
         audio = np.concatenate(pieces).astype("<f4")
         encoded = subprocess.run(
             ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
              "-i", "pipe:0", "-map_metadata", "-1", "-codec:a", "libmp3lame",
-             "-b:a", "48k", "-f", "mp3", "pipe:1"],
+             "-b:a", "32k" if args.support else "48k", "-f", "mp3", "pipe:1"],
             input=audio.tobytes(), capture_output=True, check=True,
         ).stdout
         result[key] = {"source": checksum, "text_sha256": text_hash, "mp3": base64.b64encode(encoded).decode()}
         generated += 1
-    bank.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+        if args.support and generated % 50 == 0:
+            save_bank(bank, {**saved, **result})
+            print(f"{generated} additional clips generated", flush=True)
+    save_bank(bank, result)
     print(f"{generated} generated, {len(result)} total N5 clips")
 
 

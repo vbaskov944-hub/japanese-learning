@@ -1,6 +1,6 @@
 // Bump the version whenever a bundled resource changes.
 const prefix = 'kana-offline:' + self.registration.scope + ':';
-const cacheName = prefix + '2026-12-11.23';
+const cacheName = prefix + '2026-12-12.2';
 const resources = ['kana-start.html', 'kana.webmanifest', 'kana-icon.png']
   .map(name => new URL(name, self.registration.scope).href);
 

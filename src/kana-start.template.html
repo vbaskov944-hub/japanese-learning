@@ -20,6 +20,17 @@
 .n5-grammar-card h3{margin:14px 0 4px;font-size:1.02rem}.n5-grammar-example{padding:4px 0 8px;border-top:1px solid #d5d9cd}
 .n5-grammar-example .jp-example{margin:4px 0}.n5-grammar-quiz .row button{max-width:100%;overflow-wrap:anywhere}
 .n5-assembled{min-height:2.5em;padding:8px;border:1px solid #aeb9af;border-radius:8px}
+
+.n5-romaji{display:block;color:#55685d;font-size:.81rem;font-weight:400;line-height:1.35}
+.hide-n5-romaji .n5-romaji{display:none!important}.n5-hint{display:inline-block;vertical-align:baseline;max-width:100%;overflow-wrap:anywhere}
+.n5-hint .listen,.n5-speaking-cell .listen{margin-inline:3px;min-height:44px}
+
+.n5-analysis-line{font-size:1.25rem}.n5-role-legend{padding-left:20px}.n5-role-legend li{margin:5px 0}
+[class*="n5-role-"]:not(.n5-role-legend){border-radius:4px;padding:1px 3px;color:#202e29}
+.n5-role-t,.n5-role-h{background:#dcebdd}.n5-role-s{background:#d8e8f4}.n5-role-n,.n5-role-c,.n5-role-v,.n5-role-j{background:#ebe1f2}
+.n5-role-o{background:#fbe2d5}.n5-role-d{background:#ffeebc}.n5-role-a{background:#dbeee9}.n5-role-p{background:#e8e4de}
+.n5-syntax-filters label{display:grid;min-width:0;max-width:100%;gap:3px}.n5-syntax-filters select{min-width:0;width:min(252px,100%)}.n5-syntax-filters label:has(input){display:flex;align-items:center;gap:6px}
+#n5-syntax-practice input[type=text]{font:inherit;min-height:44px;width:100%;max-width:100%}#n5-syntax-practice select,#n5-syntax-practice button{max-width:100%;overflow-wrap:anywhere}
 </style>
 <main><header><a href="#home">かな · Главная</a><span id="place"></span></header><div id="catalog"><p>Если курс не появился, откройте его веб-адрес в Safari. Предпросмотр файла в приложении «Файлы» может не запускать упражнения.</p></div><section id="lesson" hidden><a id="legacy-back" href="#n5-topic-1">‹ К уроку</a><h1>Первые гласные</h1>
 <div id="status"></div><progress id="progress" max="5" value="0"></progress>
@@ -51,6 +62,9 @@ function next(){state.index=(state.index+1)%5;save();render()}
 const clips=/*__AUDIO_CLIPS__*/;
 const n5Speech=/*__N5_AUDIO__*/;
 const n5Content=/*__N5_CONTENT__*/;
+const n5Support=/*__N5_SUPPORT__*/;
+const n5SupportAudio=/*__N5_SUPPORT_AUDIO__*/;
+const n5Practice=/*__N5_PRACTICE__*/;
 function wholeAudio(reading){
  return reading.startsWith('example-')?'n5-full-'+reading.slice(8):'n5-word-'+reading;
 }
@@ -58,7 +72,7 @@ function isMoraAudio(reading){
  return segmented.has(reading)&&(!usesN5Audio()||!n5Speech[wholeAudio(reading)]);
 }
 function audioPayload(reading){
- return (usesN5Audio()&&(n5Speech[reading]||n5Speech[wholeAudio(reading)]))||clips[reading];
+ return (usesN5Audio()&&(n5Speech[reading]||n5Speech[wholeAudio(reading)]||n5SupportAudio[reading]))||clips[reading];
 }
 const segmented=new Set(["example-10", "example-11", "example-12", "example-13", "example-14", "example-15", "example-16", "example-17", "example-18", "example-19", "example-2", "example-20", "example-21", "example-22", "example-23", "example-24", "example-3", "example-4", "example-5", "example-6", "example-7", "example-8", "example-9", "いい", "いっしょに", "います", "えきのまえ", "えんき", "かっておきました", "かめら", "かりて", "かわない", "くじはん", "このほん", "これはいえですか", "こーひー", "さんまい", "しめきり", "する", "そこ", "たくしー", "たべた", "たべたい", "たべます", "たべませんか", "ついたら", "てれび", "のみませんでした", "のりかえます", "のーと", "はいってはいけません", "ばす", "ぱん", "ふろ", "ほてる", "まいしゅう", "もういちど", "もどします", "ゆうがた", "ように", "よなか", "よんで", "よんでいます"]);
 let playing=null;
@@ -73,7 +87,8 @@ function audioSpeedControl(){
 document.querySelector('main').addEventListener('change',event=>{
  if(!event.target.matches('[data-speed]'))return;
  n5PlaybackRate=Number(event.target.value);
- if(playing)playing.audio.playbackRate=n5PlaybackRate;
+ if(playing?.audio)playing.audio.playbackRate=n5PlaybackRate;
+ if(playing?.system)startSystemPlayback(playing);
  document.querySelectorAll('[data-speed]').forEach(control=>control.value=String(n5PlaybackRate));
 });
 const n5Player=document.createElement('section');
@@ -108,13 +123,19 @@ function stopSound(){
  if(!playing)return;
  const {audio,control}=playing;
  playing=null;n5Player.hidden=true;
- audio.pause();audio.removeAttribute('src');audio.load();
+ if(audio){audio.pause();audio.removeAttribute('src');audio.load()}
+ else window.speechSynthesis?.cancel();
  control?.setAttribute('aria-pressed','false');
+}
+function recoverSound(audio){
+ if(playing?.audio!==audio)return;
+ const {reading,control}=playing;
+ stopSound();
+ if(!usesN5Audio()||!speakSystem(reading,control))$('warn').textContent='Не удалось воспроизвести звук. Попробуй нажать ещё раз.';
 }
 function playSound(audio){
  audio.play().catch(error=>{
-   if(playing?.audio!==audio||error.name==='AbortError')return;
-   stopSound();$('warn').textContent='Не удалось воспроизвести звук. Попробуй нажать ещё раз.';
+   if(error.name!=='AbortError')recoverSound(audio);
  });
 }
 n5Player.addEventListener('click',event=>{
@@ -122,11 +143,16 @@ n5Player.addEventListener('click',event=>{
  if(!playing||!action)return;
  const {audio,control}=playing;
  if(action==='stop'){stopSound();if(control?.isConnected)control.focus();return}
+ if(playing.system){
+   if(action==='restart')startSystemPlayback(playing);
+   else toggleSystemPlayback(playing);
+   return;
+ }
  if(action==='restart'){audio.currentTime=0;playSound(audio);return}
  if(audio.paused||audio.ended)playSound(audio);else audio.pause();
 });
 playerSeek.addEventListener('input',()=>{
- if(playing && Number.isFinite(playing.audio.duration)){
+ if(playing?.audio && Number.isFinite(playing.audio.duration)){
    playing.audio.currentTime=Number(playerSeek.value);
    updatePlayer(playing.audio);
  }
@@ -134,13 +160,17 @@ playerSeek.addEventListener('input',()=>{
 function speak(reading,control){
  const withPlayer=usesN5Audio();
  if(withPlayer && control && playing?.reading===reading && playing.control===control){
+   if(playing.system){toggleSystemPlayback(playing);return}
    const {audio}=playing;
    if(audio.paused||audio.ended)playSound(audio);else audio.pause();
    return;
  }
  stopSound();
  const payload=audioPayload(reading);
- if(!payload)return;
+ if(!payload){
+   if(withPlayer&&!speakSystem(reading,control))$('warn').textContent='Японская озвучка для этого фрагмента недоступна.';
+   return;
+ }
  const audio=new Audio('data:audio/mpeg;base64,'+payload);
  const rate=withPlayer?n5PlaybackRate:0.8;
  audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.defaultPlaybackRate=rate;
@@ -152,6 +182,7 @@ function speak(reading,control){
    for(const event of ['play','pause','ended','loadedmetadata','durationchange','timeupdate','seeked']){
      audio.addEventListener(event,()=>updatePlayer(audio));
    }
+   audio.addEventListener('error',()=>recoverSound(audio),{once:true});
    updatePlayer(audio);
  }else{
    control?.setAttribute('aria-pressed','true');
@@ -369,13 +400,13 @@ function soundLabel(reading){
  }
  return isMoraAudio(reading)?'▶ По морам':'▶';
 }
-function listenButton(reading,description){
+function listenButton(reading,description,spokenLabel){
  const text=description?'▶ '+description:soundLabel(reading);
- const label=description||(text==='▶'?'Послушать '+reading:
+ const label=spokenLabel||description||(text==='▶'?'Послушать '+reading:
    isMoraAudio(reading)&&text==='▶ По морам'?'Послушать '+reading+' по морам':text.slice(2));
- return '<button class="audio-key listen" data-sound="'+reading+'" aria-pressed="false" aria-label="'+label+'">'+text+'</button>';
+ return '<button class="audio-key listen" data-sound="'+reading+'" aria-pressed="false" aria-label="'+n5Text(label)+'">'+text+'</button>';
 }
-$('catalog').addEventListener('click',event=>{const key=event.target.closest('button[data-sound]');if(key)speak(key.dataset.sound,key)});
+document.querySelector('main').addEventListener('click',event=>{const key=event.target.closest('button[data-sound]');if(key&&!key.closest('#lesson button:not(.audio-key)'))speak(key.dataset.sound,key)});
 const practiceSets={
  "N5": [
   [
@@ -627,11 +658,15 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
  if(sound){const replay=add('button',isMoraAudio(sound)?'▶ По морам':'▶ Послушать');replay.dataset.sound=sound}
  const choices=add('div','');choices.className='menu';
  const feedback=add('p','');feedback.setAttribute('aria-live','polite');
+ if(isN5Route(lastPage))feedback.dataset.n5Reveal='';
  function reveal(index,moveFocus){
      for(const option of choices.children)option.disabled=true;
      if(index===answer)correctCount++;else mistakes.push(questions[questionIndex]);
       const message=(index===answer?'Верно. ':'Верный ответ: '+options[answer]+'. ')+reason;
-      if(isN5Route(lastPage))formatJapanese(feedback,message);else feedback.textContent=message;
+      if(isN5Route(lastPage)){
+        formatJapanese(feedback,message);
+        addRevealedOptions(feedback,options);
+      }else feedback.textContent=message;
      if(reviewSound && !sound){
        const replay=add('button',(isMoraAudio(reviewSound)?'▶ По морам · ':'▶ Послушать · ')+reviewSound);replay.dataset.sound=reviewSound;
      }
@@ -2887,7 +2922,10 @@ const lessonVocabulary=n5Topics.flatMap(topic=>[...topic.words,...(topic.reading
 addedVocabulary['Лексика уроков']=[...new Map(lessonVocabulary.map(row=>[lexiconKey(row),row])).values()];
 const themeWords=Object.fromEntries(Object.entries(addedVocabulary).map(([theme,rows])=>[theme,new Set(rows.map(lexiconKey))]));
 const courseLexicon=[...new Map([...Object.values(addedVocabulary).flat(),...n5Lexicon].map(row=>[lexiconKey(row),row])).values()];
-const lessonAudioWords=themeWords['Лексика уроков'];
+const examplesByHeadword=new Map();
+for(const [n,lesson] of n5Topics.entries()){
+ for(const [word,reading] of lesson.words)examplesByHeadword.set(lexiconKey([word,reading]),n5Content.wordExamples[n+1][word]);
+}
 function openLexicon(){
  const panel=$('n5-lex'), search=panel.querySelector('input'), list=panel.querySelector('tbody');
  const count=panel.querySelector('output'), more=$('lex-more'), theme=$('lex-theme');
@@ -2896,12 +2934,19 @@ function openLexicon(){
  function append(){
    for(const [word,reading,meaning] of matches.slice(offset,offset+30)){
      const row=list.insertRow();
-     const jp=row.insertCell();jp.lang='ja';jp.textContent=word;
-     const small=document.createElement('small');small.textContent=reading;jp.append(small);
-     jp.insertAdjacentHTML('beforeend',transcriptionLine(reading));
-     const cell=row.insertCell();cell.textContent=meaning;
-      const key=normalizeKana(reading);
-      if(lessonAudioWords.has(lexiconKey([word,reading]))&&clips[key])cell.insertAdjacentHTML('beforeend',' '+listenButton(key));
+     const jp=row.insertCell();jp.dataset.n5Own='';
+     jp.innerHTML='<b lang="ja">'+n5Text(word)+'</b><small lang="ja">'+n5Text(reading)+'</small>'+
+       hepburnLine(reading)+transcriptionLine(reading);
+     const cell=row.insertCell();cell.className='n5-speaking-cell';cell.textContent=meaning;
+     const wordKey=lexiconKey([word,reading]);
+     const key=n5Support.words[wordKey];
+     cell.insertAdjacentHTML('beforeend',studyPlay(key,word));
+     const example=examplesByHeadword.get(wordKey);
+     if(example){
+       const [kana,translation,,existing]=example,text=n5KanaText(kana);
+       cell.insertAdjacentHTML('beforeend','<details data-n5-own><summary>Пример</summary><p lang="ja">'+n5Text(text)+'</p>'+
+         hepburnLine(kana)+'<p>'+n5Text(translation)+'</p>'+studyPlay(existing||studyEntry(text)?.[1],text)+'</details>');
+     }
    }
    offset+=30;more.hidden=offset>=matches.length;
  }
@@ -3090,7 +3135,8 @@ function kanaStrip(n){
 function readingPanel(cards){
  if(!cards)return '';
  return '<article><h2>Учимся читать кандзи</h2><p>Прочитай слово с подсказкой. Закрой чтение рукой и попробуй ещё раз.</p>'+
- cards.map(([w,r,m])=>'<p><b lang="ja">'+w+'</b> · <span lang="ja">'+r+'</span> · '+m+' '+(clips[r]?listenButton(r):'')+transcriptionLine(r)+'</p>').join('')+'</article>';
+ cards.map(([w,r,m])=>'<p data-n5-own><b lang="ja">'+w+'</b> · <span lang="ja">'+r+'</span> · '+m+' '+
+   (clips[r]?listenButton(r):'')+hepburnLine(r)+transcriptionLine(r)+'</p>').join('')+'</article>';
 }
 
 function courseMenu(){
@@ -3174,7 +3220,7 @@ function openWriting(n){
    message.insertAdjacentHTML('beforeend','<div class="n5-writing-example"><span>'+
       (word===text?'Значение: ':'Пример: ')+'</span><b lang="ja">'+n5Text(word)+'</b>'+
       (word===reading?'':' <span lang="ja">('+n5Text(reading)+')</span>')+' — '+n5Text(meaning)+
-      transcriptionLine(reading)+sound+details+'</div>');
+      hepburnLine(reading)+transcriptionLine(reading)+sound+details+'</div>');
  }
  const toggle=button('',()=>{memory=!memory;reset()});
  const undo=button('Отменить черту',()=>{lines.pop();ink.lastElementChild?.remove();message.textContent='';controls()});
@@ -3229,7 +3275,7 @@ function openWriting(n){
      info.innerHTML='<b lang="ja">'+n5Text(task.text)+'</b>'+
        (entry?'<span lang="ja"> · '+n5Text(entry[1])+'</span>':'')+
        (smallInContext[kana]?'<small>В сочетании <span lang="ja">'+smallInContext[kana]+'</span></small>':'')+
-       transcriptionLine(smallInContext[kana]||kana)+
+       hepburnLine(smallInContext[kana]||kana)+transcriptionLine(smallInContext[kana]||kana)+
        '<small>Черт в знаке <span lang="ja">'+n5Text(glyph)+'</span>: '+count+'. Цифры указывают порядок и начало черт.</small>';
    }
    toggle.textContent=memory?'Показать образец':'Писать по памяти';
@@ -3263,11 +3309,13 @@ function n5Words(n){
    const [example,translation,note,audio]=examples[word];
    const kana=/\p{Script=Han}/u.test(word)?'<small lang="ja">'+n5Text(reading)+'</small>':'';
    const listen=audioPayload(reading)?listenButton(reading):'';
-   return '<div class="n5-word"><div class="word-entry"><span><b lang="ja">'+n5Text(word)+'</b>'+kana+
-     transcriptionLine(reading)+'<span>'+n5Text(meaning)+'</span></span>'+listen+'</div>'+
-     '<details><summary>Пример <span lang="ja">'+n5Text(word)+'</span></summary><p lang="ja">'+n5Text(n5KanaText(example))+'</p>'+
-     transcriptionLine(example,true)+'<p>'+n5Text(translation)+'</p>'+(note?'<p class="note">'+n5Text(note)+'</p>':'')+
-     (audio?listenButton(audio,'Прослушать пример'):'')+'</details></div>';
+   const text=n5KanaText(example);
+   const exampleKey=audio||studyEntry(text)?.[1];
+   return '<div class="n5-word"><div class="word-entry" data-n5-own><span><b lang="ja">'+n5Text(word)+'</b>'+kana+
+     hepburnLine(reading)+transcriptionLine(reading)+'<span>'+n5Text(meaning)+'</span></span>'+listen+'</div>'+
+     '<details><summary data-n5-own>Пример <span lang="ja">'+n5Text(word)+'</span></summary><p data-n5-own lang="ja">'+n5Text(text)+'</p>'+
+     hepburnLine(example)+transcriptionLine(example,true)+'<p>'+n5Text(translation)+'</p>'+(note?'<p class="note">'+n5Text(note)+'</p>':'')+
+     (exampleKey&&audioPayload(exampleKey)?listenButton(exampleKey,'Прослушать пример'):'')+'</details></div>';
  }).join('');
 }
 function n5Grammar(n){
@@ -3276,16 +3324,16 @@ function n5Grammar(n){
  const label=n<=4?'Чтение и произношение':'Грамматика';
  return '<section id="n5-grammar"><h2>'+label+'</h2>'+cards.map((card,index)=>{
    const examples=card.examples.map(([written,reading,meaning,note,audio])=>
-     '<div class="n5-grammar-example"><p class="jp-example" lang="ja">'+n5Text(written)+'</p>'+
-     (n5KanaText(reading).replace(/\s/g,'')===written.replace(/\s/g,'')?'':'<p class="note" lang="ja">'+n5Text(n5KanaText(reading))+'</p>')+
-     transcriptionLine(reading,true)+'<p>'+n5Text(meaning)+'</p><p class="note" data-n5-prose>'+n5Text(note)+'</p>'+
+     '<div class="n5-grammar-example"><p class="jp-example" data-n5-own lang="ja">'+n5Text(written)+'</p>'+
+     (n5KanaText(reading).replace(/\s/g,'')===written.replace(/\s/g,'')?'':'<p class="note" data-n5-own lang="ja">'+n5Text(n5KanaText(reading))+'</p>')+
+     hepburnLine(reading)+transcriptionLine(reading,true)+'<p>'+n5Text(meaning)+'</p><p class="note" data-n5-prose>'+n5Text(note)+'</p>'+
      (n5Speech[audio]?listenButton(audio,'Прослушать пример'):'')+'</div>').join('');
    const block=(title,text)=>'<dt>'+title+'</dt><dd data-n5-prose>'+n5Text(text)+'</dd>';
    return '<details class="n5-grammar-card"'+(index===0?' open':'')+'><summary>'+n5Text(card.title)+'</summary>'+
      '<dl>'+block('Когда используется',card.use)+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
      (card.forms?block('Формы',card.forms):'')+block('Типичная ошибка',card.mistake)+'</dl>'+
      '<h3>Примеры</h3>'+examples+'<div class="n5-grammar-quiz" data-grammar-quiz="'+index+'"></div></details>';
- }).join('')+'</section>';
+ }).join('')+(n>=5?'<p><a href="#n5-syntax-'+n+'">Ещё задания по грамматике этой темы</a></p>':'')+'</section>';
 }
 function openGrammarPractice(n){
  const cards=n5Content.grammar?.[n];
@@ -3310,6 +3358,7 @@ function openGrammarPractice(n){
    function explain(correct){
      const listening=quiz.kind==='listen';
      const reason=!correct&&listening?quiz.retry:quiz.reason;
+     if(correct)feedback.dataset.n5Reveal='';
      formatJapanese(feedback,(correct?'Верно. ':'Попробуй ещё раз. ')+reason);
      if(correct&&listening){
        const [japanese,reading,meaning]=quiz.transcript;
@@ -3375,7 +3424,7 @@ function courseLesson(n){
  const rule=grammar?'<details><summary>Краткая памятка</summary><p data-n5-prose>'+topic.rule+'</p></details>':'<p data-n5-prose>'+topic.rule+'</p>';
  const parts='n5-parts-'+n;
  const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
- return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example">'+(hasKanji?example[1]:example[0])+'</p>'+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja">'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
+ return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example" data-n5-own>'+(hasKanji?example[1]:example[0])+'</p>'+hepburnLine(n5ExampleReadings[n-1])+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja" data-n5-own>'+example[0]+'</p>'+hepburnLine(n5ExampleReadings[n-1]):'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
  '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><div role="status"></div><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
@@ -3468,6 +3517,7 @@ function examView(){
      if(q.sound){const replay=add('button','▶ Послушать',entry);replay.dataset.sound=q.sound}
      add('p','Ваш ответ: '+(q.options[chosen]??'пропущен'),entry);
      add('p','Верный ответ: '+q.options[q.answer]+'. '+q.reason,entry);
+     addRevealedOptions(entry,q.options);
      const link=add('a','Повторить тему '+q.unit,entry);link.href='#'+unitId(q.unit);
    });
    action('Новая попытка',()=>changeExam(exam,null));
@@ -3540,9 +3590,14 @@ function route(){
    for(const [id,test] of Object.entries(shortTests)){
      if(test.level===page)links.push([id,test.title+' · 3 вопроса']);
    }
-   body=page==='N5'?courseMenu()+'<h2>Дополнительная практика</h2>'+menu(checkpoints.map(n=>['n5-review-'+n,'Повторение · темы '+(n-5)+'–'+n]))+menu(links.concat([['n5-lexicon','Словарь и кандзи N5']]))+menu([['n5-final','Тренировочный экзамен N5']]):menu(links);
+   body=page==='N5'?courseMenu()+'<h2>Дополнительная практика</h2>'+menu([['n5-syntax','Грамматический практикум']])+
+   '<p class="note" id="n5-syntax-progress">'+syntaxProgressText()+'</p>'+menu(checkpoints.map(n=>['n5-review-'+n,'Повторение · темы '+(n-5)+'–'+n]))+menu(links.concat([['n5-lexicon','Словарь и кандзи N5']]))+menu([['n5-final','Тренировочный экзамен N5']]):menu(links);
  }else if(checkpoints.includes(checkpoint)){
    parent='N5';back='Курс N5';title='Повторение · темы '+(checkpoint-5)+'–'+checkpoint;body='<article id="practice"></article>';
+ }else if(/^n5-syntax(?:-(?:[1-9]|1\d|2[0-4]))?$/.test(page)){
+   const lesson=Number(page.slice('n5-syntax-'.length))||null;
+   parent=lesson?unitId(lesson):'N5';back=lesson?'К уроку':'Курс N5';title='Грамматический практикум N5';
+   body=(lesson?'<p><a href="#n5-syntax">Все задания практикума</a></p>':'')+'<article id="n5-syntax-practice" data-unit="'+(lesson||'')+'"></article>';
  }else if(isUnit){
    title=unit+'. '+n5Topics[unit-1].title;parent='N5';back='Все темы N5';body=courseLesson(unit);
  }else if(page==='n5-lexicon'){
@@ -3588,6 +3643,7 @@ SOFTWARE.
    catalog.replaceChildren(...openUnit.nodes);
     catalog.querySelector('[data-speed]').value=String(n5PlaybackRate);
    catalog.querySelector('[data-transcription-toggle]').checked=!document.documentElement.classList.contains('hide-n5-transcription');
+   catalog.querySelector('[data-romaji-toggle]').checked=romajiVisible();
    document.title=title+' · Кана';scrollTo(0,openUnit.scroll);
    const fromTable=['hiragana','katakana','lesson1'].includes(previousPage);
    if(fromTable)catalog.querySelector('a[href="#'+previousPage+'"]')?.focus({preventScroll:true});
@@ -3621,7 +3677,9 @@ SOFTWARE.
    const host=inside?$('legacy-back'):$('catalog').querySelector('h1');
    if(!host.nextElementSibling?.matches('[data-audio-speed]'))
      host.insertAdjacentHTML('afterend','<div class="row" data-audio-speed>'+audioSpeedControl()+
+       '<label class="note"><input type="checkbox" data-romaji-toggle> Ромадзи</label>'+
        (inside||page==='N5'||isN5Route(page)?'<label class="note"><input type="checkbox" data-transcription-toggle> Русская транскрипция</label>':'')+'</div>');
+   host.nextElementSibling.querySelector('[data-romaji-toggle]').checked=romajiVisible();
    const toggleTranscription=host.nextElementSibling.querySelector('[data-transcription-toggle]');
    if(toggleTranscription)toggleTranscription.checked=!document.documentElement.classList.contains('hide-n5-transcription');
    host.nextElementSibling.querySelector('[data-speed]').value=String(n5PlaybackRate);
@@ -3629,6 +3687,7 @@ SOFTWARE.
  if(isUnit)startLessonPractice(unit,lessonQuestions(unit));
  else if(!inside && $('practice')){questionIndex=0;correctCount=0;showQuestion(checkpoint?checkpointQuestions(checkpoint):(shortTest?.questions ?? practiceSets[page.slice(9)]),Boolean(shortTest))}
  if(page==='n5-lexicon')openLexicon();
+ if($('n5-syntax-practice'))openSyntaxPractice(Number($('n5-syntax-practice').dataset.unit));
  if(page==='n5-final')examView();
  document.title=(inside?'Первые гласные':catalog.querySelector('h1').textContent)+' · Кана';
  if(['words','kanji','hiragana','katakana'].includes(page)){
@@ -3671,6 +3730,7 @@ window.addEventListener('storage',event=>{
  }
  if(location.hash==='#N5'){
    $('course-completed').textContent=courseState.done.length;
+   $('n5-syntax-progress').textContent=syntaxProgressText();
    const next=n5Topics.findIndex((_,i)=>!courseState.done.includes(i+1));
    const resume=$('course-resume').querySelector('a');
    resume.href='#'+(next<0?'n5-final':unitId(next+1));
@@ -3681,5 +3741,6 @@ window.addEventListener('storage',event=>{
    });
  }
 });
+/*__N5_STUDY_JS__*/
 route();
 </script></html>

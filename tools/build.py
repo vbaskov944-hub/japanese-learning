@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from n5_practice_data import load_practice
+
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = b"/*__AUDIO_CLIPS__*/"
 WEB_FILES = ("kana-start.html", "kana-sw.js", "kana.webmanifest", "kana-icon.png")
@@ -13,13 +15,14 @@ SUPPORT_FILES = (
     "README.md", "AGENTS.md", "N5_MASTER_PROMPT.md", "PROJECT_STATUS.md",
     "ROADMAP_N5.md", "CHANGELOG.md", "AUDIT_AFTER_FIXES.md", "N5_FINAL_AUDIT.md",
     "tests/n5_regression.cjs", "tests/test_offline.py", "tests/test_https.cjs",
+    "tests/n5_study.cjs", "TASK_PROGRESS.md",
     "docs/N5_COVERAGE.md", "docs/N5_LESSONS.md", "docs/N5_DICTIONARY.md",
     "docs/N5_WRITING.md", "docs/N5_SOURCES.md", "docs/N5_EXAM.md",
     "docs/N5_VALIDATION.md",
 )
 
 
-def make_html():
+def make_html(require_complete=False):
     template = (ROOT / "src/kana-start.template.html").read_bytes()
     if template.count(TOKEN) != 1:
         raise ValueError("Expected exactly one audio placeholder")
@@ -43,7 +46,29 @@ def make_html():
         raise ValueError("Expected exactly one N5 content placeholder")
     course = json.loads((ROOT / "src/n5-content.json").read_text(encoding="utf-8"))
     course_data = json.dumps(course, ensure_ascii=False, separators=(",", ":")).encode()
-    return template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
+    support = json.loads((ROOT / "src/n5-support.json").read_text(encoding="utf-8"))
+    support_manifest = json.loads((ROOT / "src/n5-support-text.json").read_text(encoding="utf-8"))
+    support_bank = json.loads((ROOT / "src/n5-support-audio.json").read_text(encoding="utf-8"))
+    if require_complete:
+        missing = support_manifest.keys() - support_bank.keys()
+        if missing:
+            raise ValueError(f"{len(missing)} offline study recordings are missing")
+        for key, text in support_manifest.items():
+            checksum = hashlib.sha256(json.dumps(text, ensure_ascii=False).encode()).hexdigest()
+            if support_bank[key]["text_sha256"] != checksum:
+                raise ValueError(f"Offline study recording out of date: {key}")
+    support["audioText"] = {key: ("、".join(value) if isinstance(value, list) else value)
+                            for key, value in (manifest | support_manifest).items()}
+    for key, value in support["readings"].items():
+        support["audioText"].setdefault(value[1], key)
+    packed_support = {key: item["mp3"] for key, item in support_bank.items() if key in support_manifest}
+    def packed(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").encode()
+    return (template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
+            .replace(b"/*__N5_SUPPORT__*/", packed(support))
+            .replace(b"/*__N5_SUPPORT_AUDIO__*/", packed(packed_support))
+            .replace(b"/*__N5_PRACTICE__*/", packed(load_practice()))
+            .replace(b"/*__N5_STUDY_JS__*/", (ROOT / "src/n5-study.js").read_bytes()+b"\n"+(ROOT / "src/n5-practice.js").read_bytes()))
 
 
 def make_zip(html):
@@ -63,7 +88,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify existing output")
     args = parser.parse_args()
-    html = make_html()
+    html = make_html(require_complete=args.check)
     for name, data in ((WEB_FILES[0], html), ("kana-n5-web.zip", make_zip(html))):
         path = ROOT / name
         if args.check:
