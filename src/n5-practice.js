@@ -129,11 +129,11 @@ function n5SyntaxTask(kind,i){
  if(kind==='gap')return correct('Дополни сказуемое. '+translation+' '+syntaxText(prefix)+'（　）。',
    [pred,base.negative[0],base.time[0]],pred,'Форма сказуемого должна совпадать по времени и утверждению с переводом.');
  if(kind==='question'){
-   const question=plain?text+'？':text+'か？';
+   const question=plain?text+'？':text+'か。';
    const options=[question,text+'ね。',text+'よ。'];
    return correct('Преврати утверждение в '+(plain?'обычный вопрос интонацией. ':'нейтральный вежливый вопрос. ')+text+'。',
      options,question,plain?'В обычной речи вопрос можно выразить восходящей интонацией.':'К концу вежливой фразы добавляют か.',
-     {text:question,kana:kana+(plain?'？':' か？'),translation:null,parts:plain?parts:[...parts,['p','か','か']]});
+     {text:question,kana:kana+(plain?'？':' か。'),translation:null,parts:plain?parts:[...parts,['p','か','か']]});
  }
  const field=kind;
  const [answer,reading]=base[field];
@@ -221,6 +221,7 @@ function openSyntaxPractice(unit){
        const mark=document.createElement('span');mark.className='n5-role-p';mark.textContent=task.particle;
        line.append(task.text.slice(0,offset),mark,task.text.slice(offset+task.particle.length));
      }
+     if(task.parts&&/[。？]$/.test(task.text))line.lastChild.replaceWith(task.text.at(-1));
      feedback.append(line);
      if(task.parts){
        const legend=document.createElement('ul');legend.className='n5-role-legend';legend.dataset.n5Own='';
@@ -231,7 +232,7 @@ function openSyntaxPractice(unit){
        }
        feedback.append(legend);
      }
-     feedback.insertAdjacentHTML('beforeend',hepburnLine(task.kana)+studyPlay(studyEntry(task.text)?.[1],task.text));
+     feedback.insertAdjacentHTML('beforeend','<div class="n5-cues">'+hepburnLine(task.kana)+studyPlay(studyEntry(task.text)?.[1],task.text)+'</div>');
      if(task.translation){const meaning=document.createElement('p');meaning.textContent=task.translation;feedback.append(meaning)}
      for(const control of fields.querySelectorAll('button,select,input'))control.disabled=true;
      const next=button('Дальше',()=>{

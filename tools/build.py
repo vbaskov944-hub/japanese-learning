@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from mock_audio import load_mock
 from n5_practice_data import load_practice
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ SUPPORT_FILES = (
     "README.md", "AGENTS.md", "N5_MASTER_PROMPT.md", "PROJECT_STATUS.md",
     "ROADMAP_N5.md", "CHANGELOG.md", "AUDIT_AFTER_FIXES.md", "N5_FINAL_AUDIT.md",
     "tests/n5_regression.cjs", "tests/test_offline.py", "tests/test_https.cjs",
-    "tests/n5_study.cjs", "TASK_PROGRESS.md",
+    "tests/n5_study.cjs", "tests/n5_mock.cjs", "TASK_PROGRESS.md",
     "docs/N5_COVERAGE.md", "docs/N5_LESSONS.md", "docs/N5_DICTIONARY.md",
     "docs/N5_WRITING.md", "docs/N5_SOURCES.md", "docs/N5_EXAM.md",
     "docs/N5_VALIDATION.md",
@@ -39,7 +40,8 @@ def make_html(require_complete=False):
         expected = hashlib.sha256(json.dumps(text, ensure_ascii=False).encode()).hexdigest()
         if bank[key].get("text_sha256") != expected:
             raise ValueError(f"N5 speech asset is out of date: {key}")
-    speech = json.dumps({key: record["mp3"] for key, record in bank.items()},
+    forms, audio = load_mock()
+    speech = json.dumps({key: record["mp3"] for key, record in bank.items()} | audio,
                         ensure_ascii=False, separators=(",", ":")).encode()
     course_token = b"/*__N5_CONTENT__*/"
     if template.count(course_token) != 1:
@@ -67,6 +69,7 @@ def make_html(require_complete=False):
     return (template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
             .replace(b"/*__N5_SUPPORT__*/", packed(support))
             .replace(b"/*__N5_SUPPORT_AUDIO__*/", packed(packed_support))
+            .replace(b"/*__N5_MOCK__*/", (ROOT / "src/n5-exam.js").read_bytes().replace(b"/*__N5_FORMS__*/", packed(forms)))
             .replace(b"/*__N5_PRACTICE__*/", packed(load_practice()))
             .replace(b"/*__N5_STUDY_JS__*/", (ROOT / "src/n5-study.js").read_bytes()+b"\n"+(ROOT / "src/n5-practice.js").read_bytes()))
 

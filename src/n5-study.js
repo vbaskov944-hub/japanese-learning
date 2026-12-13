@@ -100,6 +100,8 @@ function addStudyHints(root){
  while(walker.nextNode())nodes.push(walker.currentNode);
  for(const node of nodes){
    const fragment=document.createDocumentFragment(),value=node.nodeValue;
+   const prose=node.parentElement.closest('p,li,summary,dd,td,h2,h3,label')||node.parentElement;
+   const mixed=/[а-яё]/i.test(prose.textContent)&&!prose.closest('[lang="ja-Latn"]');
    let offset=0;
    for(const match of value.matchAll(n5Japanese)){
      const text=match[0];
@@ -112,7 +114,22 @@ function addStudyHints(root){
      const ja=document.createElement('span');
      ja.lang='ja';ja.textContent=text;wrapper.append(ja);
      wrapper.insertAdjacentHTML('beforeend',hepburnLine(reading)+studyPlay(key,text));
-     fragment.append(value.slice(offset,match.index),wrapper);
+     let inline=wrapper;
+     if(mixed){
+       inline=ja.cloneNode(true);
+       inline.dataset.n5Own='';
+       const host=prose.tagName==='SUMMARY'?prose.parentElement:prose;
+       const after=host.tagName==='P';
+       let cues=after?host.nextElementSibling:host.querySelector(':scope > .n5-cues');
+       if(!cues?.hasAttribute('data-prose-cues'))cues=null;
+       if(!cues){
+         cues=document.createElement('span');cues.className='n5-cues';cues.dataset.n5Own='';
+         cues.dataset.proseCues='';
+         if(after)host.after(cues);else host.append(cues);
+       }
+       if(![...cues.children].some(el=>el.firstChild.textContent===text))cues.append(wrapper);
+     }
+     fragment.append(value.slice(offset,match.index),inline);
      offset=match.index+text.length;
    }
    if(offset){fragment.append(value.slice(offset));node.replaceWith(fragment)}

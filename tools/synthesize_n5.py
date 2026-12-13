@@ -27,10 +27,14 @@ def save_bank(path, records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_directory", type=Path)
-    parser.add_argument("--support", action="store_true", help="Generate the additional offline bank")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mock", action="store_true", help="Generate the N5 exam bank with jf_alpha and jm_kumo")
+    mode.add_argument("--support", action="store_true", help="Generate the additional offline bank")
     args = parser.parse_args()
     directory = args.model_directory
     stem = "n5-support" if args.support else "n5-audio"
+    if args.mock:
+        stem = "n5-mock"
     bank = ROOT / f"src/{stem}{'-audio' if args.support else ''}.json"
     manifest = json.loads((ROOT / f"src/{stem}-text.json").read_text(encoding="utf-8"))
     saved = json.loads(bank.read_text(encoding="utf-8")) if bank.exists() else {}
@@ -38,6 +42,9 @@ def main():
         file: hashlib.sha256((directory / file).read_bytes()).hexdigest()
         for file in ("model.onnx", "voice.bin", "tokenizer.json")
     }
+    if args.mock:
+        hashes["kumo.bin"] = hashlib.sha256((directory / "kumo.bin").read_bytes()).hexdigest()
+        second = np.fromfile(directory / "kumo.bin", dtype="<f4").reshape(-1, 256)
     options = ort.SessionOptions()
     options.intra_op_num_threads = 2
     options.inter_op_num_threads = 1
@@ -47,7 +54,7 @@ def main():
     g2p = JAG2P()
     ort.disable_telemetry_events()
 
-    def speech(text):
+    def speech(text, voice=voice):
         if args.support and text == "ャ":
             text = "キャ"
         phonemes, _ = g2p(text)
@@ -62,7 +69,7 @@ def main():
         wave = model.run(None, {
             "input_ids": np.array([[0, *ids, 0]], dtype=np.int64),
             "style": voice[len(ids):len(ids)+1],
-            "speed": np.array([1], dtype=np.float32),
+            "speed": np.array([.89 if args.mock else 1], dtype=np.float32),
         })[0].reshape(-1)
         if not np.all(np.isfinite(wave)) or np.max(np.abs(wave)) < .001:
             raise ValueError(f"No valid signal for {text}")
@@ -79,10 +86,15 @@ def main():
         chunks = [text] if isinstance(text, str) else text
         pieces = []
         try:
-            for chunk in chunks:
+            for i, chunk in enumerate(chunks):
                 if pieces:
                     pieces.append(np.zeros(int(.65 * RATE), dtype=np.float32))
-                pieces.append(speech(chunk))
+                alternate = False
+                if args.mock:
+                    # In dialogs, alternate speakers between the two narrations.
+                    # In oral multiple choice, the second speaker reads all options.
+                    alternate = (0 < i < len(chunks)-1 and i % 2) if int(key[5:]) < 39 else i > 0
+                pieces.append(speech(chunk, second if alternate else voice))
         except ValueError as error:
             if not args.support:
                 raise
@@ -97,7 +109,7 @@ def main():
         ).stdout
         result[key] = {"source": checksum, "text_sha256": text_hash, "mp3": base64.b64encode(encoded).decode()}
         generated += 1
-        if args.support and generated % 50 == 0:
+        if (args.support or args.mock) and generated % (10 if args.mock else 50) == 0:
             save_bank(bank, {**saved, **result})
             print(f"{generated} additional clips generated", flush=True)
     save_bank(bank, result)

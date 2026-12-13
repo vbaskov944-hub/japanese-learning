@@ -41,7 +41,8 @@ def spoken_sentences(practice):
         reading = " ".join(reading_parts)
         yield written + "。", reading + "。"
         suffix = "" if item["plain"] else "か"
-        yield written + suffix + "？", reading + (" か" if suffix else "") + "？"
+        end = "。" if suffix else "？"
+        yield written + suffix + end, reading + (" か" if suffix else "") + end
         prefix = parts[:-2] if parts[-2][0] == "n" else parts[:-1]
         prefix_kana = reading_parts[:len(prefix)]
         for field in ("negative", "time"):
