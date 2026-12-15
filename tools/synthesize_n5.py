@@ -28,13 +28,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_directory", type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--lab", action="store_true")
     mode.add_argument("--mock", action="store_true", help="Generate the N5 exam bank with jf_alpha and jm_kumo")
     mode.add_argument("--support", action="store_true", help="Generate the additional offline bank")
     args = parser.parse_args()
     directory = args.model_directory
     stem = "n5-support" if args.support else "n5-audio"
-    if args.mock:
+    if args.mock or args.lab:
         stem = "n5-mock"
+    if args.lab:
+        stem = "n5-lab"
     bank = ROOT / f"src/{stem}{'-audio' if args.support else ''}.json"
     manifest = json.loads((ROOT / f"src/{stem}-text.json").read_text(encoding="utf-8"))
     saved = json.loads(bank.read_text(encoding="utf-8")) if bank.exists() else {}
@@ -42,7 +45,7 @@ def main():
         file: hashlib.sha256((directory / file).read_bytes()).hexdigest()
         for file in ("model.onnx", "voice.bin", "tokenizer.json")
     }
-    if args.mock:
+    if args.mock or args.lab:
         hashes["kumo.bin"] = hashlib.sha256((directory / "kumo.bin").read_bytes()).hexdigest()
         second = np.fromfile(directory / "kumo.bin", dtype="<f4").reshape(-1, 256)
     options = ort.SessionOptions()
@@ -89,7 +92,7 @@ def main():
             for i, chunk in enumerate(chunks):
                 if pieces:
                     pieces.append(np.zeros(int(.65 * RATE), dtype=np.float32))
-                alternate = False
+                alternate = args.lab and key.startswith("line-") and int(key[-1]) % 2
                 if args.mock:
                     # In dialogs, alternate speakers between the two narrations.
                     # In oral multiple choice, the second speaker reads all options.
@@ -104,12 +107,12 @@ def main():
         encoded = subprocess.run(
             ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
              "-i", "pipe:0", "-map_metadata", "-1", "-codec:a", "libmp3lame",
-             "-b:a", "32k" if args.support else "48k", "-f", "mp3", "pipe:1"],
+             "-b:a", "32k" if args.support or args.lab else "48k", "-f", "mp3", "pipe:1"],
             input=audio.tobytes(), capture_output=True, check=True,
         ).stdout
         result[key] = {"source": checksum, "text_sha256": text_hash, "mp3": base64.b64encode(encoded).decode()}
         generated += 1
-        if (args.support or args.mock) and generated % (10 if args.mock else 50) == 0:
+        if (args.support or args.mock or args.lab) and generated % (10 if args.mock else 50) == 0:
             save_bank(bank, {**saved, **result})
             print(f"{generated} additional clips generated", flush=True)
     save_bank(bank, result)

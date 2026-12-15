@@ -65,7 +65,11 @@ function mockView(panel,e){
    add('p','Лексика — 21 задание, 20 минут.\nГрамматика и чтение — 22 задания, 40 минут.\nАудирование — 24 задания, 30 минут.');
    add('p','Каждый раздел запускается отдельно. Время идёт и при закрытой вкладке. В письменных разделах можно менять ответы. Запись звучит один раз. Разбор откроется после сдачи.');
    add('p','Оценка приблизительная. Нужно набрать от 80 из 180, включая от 38 из 120 за письменную часть и от 19 из 60 за аудирование.').className='note';
-   mockForms.forEach((form,i)=>button('Вариант '+(i+1),()=>changeExam(null,{order:2,id:newAttemptId(),form:i,section:0,cursor:0,answers:form.map(()=>null),deadline:null,heard:false,finished:false})));
+   const opt=add('label',''),strict=add('input','',opt);strict.type='checkbox';
+   opt.append(' Строгая тренировка аудирования');
+   add('p','Обычный режим позволяет заново запустить прерванную реплику. В строгом режиме треки идут по очереди, после каждого 12 секунд на ответ. Прерванный трек не повторяется. Записи занимают 6–7 минут, лимит раздела 30 минут. Паузы учебные, длительность очного экзамена не воспроизводится.').className='note';
+   jump(panel,'n5-history','История экзаменов');
+   mockForms.forEach((form,i)=>button('Вариант '+(i+1),()=>changeExam(null,{order:2,id:newAttemptId(),strict:strict.checked,form:i,section:0,cursor:0,answers:form.map(()=>null),deadline:null,heard:false,finished:false})));
    return;
  }
  const form=mockForms[e.form],s=e.section,i=e.cursor,q=form[i],end=mockRanges[s+1];
@@ -96,7 +100,10 @@ function mockView(panel,e){
  if(!e.deadline){
    add('p',mockMinutes[s]+'分　'+(end-mockRanges[s])+'もん');
    if(s===2)add('p','おとは いちどだけ ながれます。');
-   button('はじめる',()=>changeExam(e,{...e,deadline:Date.now()+mockMinutes[s]*60000}));
+   button('はじめる',()=>{
+     if(s===2&&e.strict)strictLaunch=e.id+'-'+i;
+     changeExam(e,{...e,deadline:Date.now()+mockMinutes[s]*60000,started:s===2&&e.strict})
+   });
    if(!s)button('もどる',()=>changeExam(e,null));
    return;
  }
@@ -113,8 +120,16 @@ function mockView(panel,e){
  if(q.passage)mockText(add('p',''),q.passage);
  if(s!==2)mockText(add('h3',''),q.prompt);
  if(q.scene)add('div',q.scene).className='mock-scene';
+ const strict=s===2&&e.strict;
+ const startKey=e.id+'-'+i;
+ if(strict&&e.started&&!e.heard&&strictLaunch!==startKey){
+   add('p','おとが とまりました。もういちど きくことは できません。');
+   changeExam(e,{...e,heard:true,interrupted:true,until:Date.now()+12000});return
+ }
+ let play,submit;
  if(s===2&&!e.heard){
-   const play=button('▶ きく',()=>{
+   play=button('▶ きく',()=>{
+     if(strict&&!e.started){strictLaunch=startKey;changeExam(e,{...e,started:true});return}
      stopSound();play.disabled=true;submit.disabled=true;play.textContent='♪';
      const audio=new Audio('data:audio/mpeg;base64,'+audioPayload(q.sound));
      playing={audio,control:play,reading:q.sound};
@@ -125,7 +140,7 @@ function mockView(panel,e){
      audio.onerror=retry;
      audio.onended=()=>{
        if(playing?.audio!==audio)return;
-       stopSound();changeExam(e,{...e,heard:true});
+       stopSound();changeExam(e,{...e,heard:true,until:strict?Date.now()+12000:null});
      };
      audio.play().catch(retry);
    });
@@ -141,6 +156,26 @@ function mockView(panel,e){
    b.setAttribute('aria-pressed',String(e.answers[i]===j));
  });
  if(s!==2&&i>mockRanges[s])button('まえへ',()=>changeExam(e,{...e,cursor:i-1}));
+ if(strict){
+   submit=play;
+   if(e.interrupted)add('p','おとが とまりました。こたえを えらんで ください。');
+   if(play&&strictLaunch===startKey){strictLaunch='';play.click()}
+   if(e.heard){
+    const advance=()=>{
+      if(i+1===end){changeExam(e,mockAdvance(e));return}
+      strictLaunch=e.id+'-'+(i+1);
+      changeExam(e,{...e,cursor:i+1,heard:false,started:true,interrupted:false,until:null})
+    };
+    const countdown=add('p','');
+    function run(){
+      const ms=e.until-Date.now();if(ms<=0){advance();return}
+      countdown.textContent='あと '+Math.ceil(ms/1000)+' びょう';
+      strictTimer=setTimeout(run,Math.min(ms,500))
+    }
+    run()
+   }
+   return
+ }
  if(i+1<end)button('つぎへ',()=>changeExam(e,{...e,cursor:i+1,heard:false})).disabled=s===2&&!e.heard;
  function confirmSection(){
      stopSound();
@@ -150,6 +185,90 @@ function mockView(panel,e){
      button('はい',()=>changeExam(e,mockAdvance(e))).focus();
      button('いいえ',examView);
  }
- const submit=button(i+1===end?'おわる':'ここで おわる',confirmSection);
+ submit=button(i+1===end?'おわる':'ここで おわる',confirmSection);
  if(i+1<end)submit.className='mock-submit';
+}
+
+let strictLaunch='',strictTimer;
+function pastResults(){
+ const list=localValue(historyKey,[]);
+ return recordOK(historyKey,list)?list:[]
+}
+function keepResult(e){
+ const list=pastResults();
+ if(list.some(x=>x.id===e.id))return;
+ persist(historyKey,[{...e,saved:Date.now()},...list].slice(0,60))
+}
+function examDestination(e,j){
+ if(e.order!==2)return [unitId(examQuestions(e)[j].unit),'Тема '+examQuestions(e)[j].unit];
+ const item=mockForms[e.form][j];
+ if(item.kind===9)return [unitId(12),'Тема 12 · '+topicsById(12)];
+ if(item.kind>=10)return ['n5-lab','Практика аудирования'];
+ const special={'1:27':0,'2:23':2,'2:27':4,'2:36':6}[e.form+':'+j];
+ if(special!==undefined)return ['n5-bridge',lab.bridge[special][4],special];
+ if(item.kind<=3)return ['n5-guide','Словарь и грамматика'];
+ const grammar=[[9,10,14,16,18,15,13,22,10],[10,11,5,14,20,17,17,14,9],[11,7,21,19,14,13,20,19,14]];
+ const n=item.kind===4?grammar[e.form][j-21]:[20,20,11,15,11,20,16,20,5,19,19,11][e.form*4+j-30]||[20,23,12][item.kind-6]||23;
+ return [unitId(n),'Тема '+n+' · '+topicsById(n)]
+}
+function examJump(host,e,j){
+ const [page,label,index]=examDestination(e,j);
+ const a=jump(host,page,label);
+ a.onclick=()=>{if(index!==undefined)setPref('bridge',index);if(page==='n5-guide')setPref('guide','')};
+}
+function filterResults(panel,e){
+ const entries=[...panel.querySelectorAll(':scope > details')];
+ if(!entries.length)return;
+ const questions=e.order===2?mockForms[e.form]:examQuestions(e);
+ const toggle=button('Показать все ответы',()=>{only=!only;update()});
+ let only=true;
+ function update(){
+   entries.forEach((entry,i)=>entry.hidden=only&&questions[i].answer===e.answers[i]);
+   toggle.textContent=only?'Показать все ответы':'Только ошибки и пропуски'
+ }
+ entries[0].before(toggle);
+ entries.forEach((entry,j)=>{if(e.order===2)examJump(entry,e,j)});
+ only=questions.some((q,i)=>e.answers[i]!==q.answer);update();
+ jump(panel,'n5-history','История и повторение')
+}
+function historyPanel(panel){
+ const list=pastResults();
+ if(!list.length)el(panel,'p','Завершённые попытки появятся после сдачи экзамена.');
+ jump(panel,'n5-final','К экзамену');
+ for(const e of list){
+  const long=e.order===2,questions=long?mockForms[e.form]:examQuestions(e);
+  const errors=questions.flatMap((q,i)=>q.answer!==e.answers[i]?[i]:[]);
+  const score=long?mockScores(e):null,details=el(panel,'details');
+  el(details,'summary',new Date(e.saved).toLocaleString('ru-RU')+' · '+(long?'Вариант '+(e.form+1)+' · ≈ '+(score.written+score.audio)+'/180':'Короткий · '+(32-errors.length)+'/32'));
+  if(long)el(details,'p','Письменная часть '+score.written+'/120 · аудирование '+score.audio+'/60 · приблизительно');
+  el(details,'p','Ошибки и пропуски · '+errors.length);
+  const topics=new Set(errors.map(j=>long?mockTopics[questions[j].kind]:examSections[Math.floor(j/8)]));
+  if(topics.size)el(details,'p',[...topics].join(' · '));
+  for(const j of errors){
+    const q=questions[j],d=el(details,'details');
+    el(d,'summary',(j+1)+'. '+(long?mockTopics[q.kind]:q.prompt));
+    if(q.passage)el(d,'p',q.passage);
+    el(d,'p',q.prompt.replaceAll('_',''));
+    if(q.sound)d.insertAdjacentHTML('beforeend',listenButton(q.sound,'Прослушать'));
+    el(d,'p','Ваш ответ · '+(q.options[e.answers[j]]||'пропуск')+' · верно '+q.options[q.answer]);
+    el(d,'p',q.reason);examJump(d,e,j)
+  }
+  if(errors.length)act(details,'Повторить ошибки',()=>{
+   const area=el(details,'section');let pos=0;
+   function show(){
+    area.replaceChildren();if(pos===errors.length){el(area,'p','Повтор завершён.');return}
+    const j=errors[pos],q=questions[j];el(area,'h3','Повтор · '+(pos+1)+' из '+errors.length).focus();
+    if(q.passage)el(area,'p',q.passage);
+    if(q.sound)area.insertAdjacentHTML('beforeend',listenButton(q.sound,'Прослушать'));
+    if(!long||!q.sound)el(area,'p',q.prompt.replaceAll('_',''));
+    if(q.scene)el(area,'p',q.scene);
+    optionsIn(area,q.kind>=12?['1','2','3']:q.options,q.answer,ok=>{
+     el(area,'p',(ok?'Верно. ':'Ответ · '+q.options[q.answer]+'. ')+q.reason);
+     examJump(area,e,j);act(area,'Дальше',()=>{pos++;show()}).focus()
+    });
+    area.scrollIntoView()
+   }
+   show()
+  })
+ }
 }

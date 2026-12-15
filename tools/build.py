@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from mock_audio import load_mock
+from n5_lab import lab, script
 from n5_practice_data import load_practice
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,8 +65,17 @@ def make_html(require_complete=False):
     for key, value in support["readings"].items():
         support["audioText"].setdefault(value[1], key)
     packed_support = {key: item["mp3"] for key, item in support_bank.items() if key in support_manifest}
+    bank = json.loads((ROOT / "src/n5-lab.json").read_text())
+    for key, text in script().items():
+        if bank[key]['text_sha256'] != hashlib.sha256(json.dumps(text, ensure_ascii=False).encode()).hexdigest():
+            raise ValueError(f'Lab audio out of date: {key}')
+        packed_support[key] = bank[key]['mp3']
+        support['audioText'][key] = text
     def packed(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").encode()
+    modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage'))
+    template = template.replace(b"/*__DAILY__*/", modules.replace(b"/*__LAB__*/",packed(lab())))
+    template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes())
     return (template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
             .replace(b"/*__N5_SUPPORT__*/", packed(support))
             .replace(b"/*__N5_SUPPORT_AUDIO__*/", packed(packed_support))

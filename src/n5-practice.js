@@ -99,8 +99,8 @@ function n5SyntaxTask(kind,i){
      alternate.push([...groups[1],...groups[0],...groups[2]]);
    }
    if(kind==='translation'&&text.startsWith('私は'))alternate.push(parts.slice(2));
-   const equivalents=[text,kana.replace(/[\[\]]/g,''),...alternate.flatMap(item=>[
-     syntaxText(item),syntaxKana(item).replace(/[\[\]]/g,'')])];
+   const equivalents=[parts,...alternate].flatMap(item=>item.reduce((prefixes,[,w,k])=>
+     prefixes.flatMap(p=>[...new Set([w,k])].map(v=>p+v)),['']));
    const wordOrder=kind==='words',blockOrder=kind==='blocks';
    const choices=wordOrder?parts.map(part=>part[1]):blockOrder?groups.map(syntaxText):null;
    const prompt=kind==='translation'?'Переведи на японский. Используй лексику темы. '+translation:
@@ -198,7 +198,7 @@ function openSyntaxPractice(unit){
      return;
    }
    index=Math.min(index,available.length-1);
-   const task=available[index];
+   const task=available[index];setPref('syntax',{unit,kind:selector.value,index,level:levels.value,errors:errors.checked});
    const title=document.createElement('h2');title.textContent='Задание '+(index+1)+' из '+available.length;
    const prompt=document.createElement('p');formatJapanese(prompt,task.prompt);
    const fields=document.createElement('div');fields.className='row';
@@ -206,7 +206,7 @@ function openSyntaxPractice(unit){
    card.append(title,prompt,fields,feedback);
    function verify(value){
      const valid=(task.equivalents||[task.answer]).some(answer=>syntaxNormalize(answer)===syntaxNormalize(value));
-     recordCourseValue('syntax:'+task.id,{correct:valid});
+     recordCourseValue('syntax:'+task.id,{correct:valid});schedule('syntax:'+task.id,task.unit,valid);
      status.textContent='Решено: '+pool.filter(item=>readSyntaxAttempt(item.id)?.correct).length+' из '+pool.length;
      feedback.replaceChildren();
      const header=document.createElement('p');header.dataset.n5Reveal='';
@@ -284,6 +284,9 @@ function openSyntaxPractice(unit){
        fields.append(choice);
      }
    }
+ }
+ if(resumeNow&&prefs.syntax?.unit===unit){
+  const pos=prefs.syntax;selector.value=pos.kind;levels.value=pos.level;errors.checked=pos.errors;index=pos.index
  }
  for(const control of [selector,levels,errors])control.onchange=()=>{index=0;render()};
  render();

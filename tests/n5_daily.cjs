@@ -6,9 +6,53 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  await p.route(url,r=>r.fulfill({path:path.resolve(__dirname,'../kana-start.html'),contentType:'text/html; charset=utf-8'}));
  await p.addInitScript(()=>Object.defineProperty(speechSynthesis,'getVoices',{value:()=>[]}));
  const errors=[];p.on('pageerror',err=>{errors.push(err.message);console.error(err.message)});
- p.setDefaultTimeout(5000);
- const go=async k=>{await p.goto(url+'#'+k);await p.waitForFunction(k=>lastPage===k,k)};
+ p.setDefaultTimeout(5000);p.setDefaultNavigationTimeout(30000);
+ const go=async k=>{await p.evaluate(k=>location.hash=k,k);await p.waitForFunction(k=>lastPage===k,k)};
  const press=name=>p.getByRole('button',{name,exact:true}).first().click();
+ await p.goto(url+'#home');
+ const hero=p.locator('[data-continue]');
+ assert.equal(await hero.innerText(),'Начать с нуля — N5');
+ for(const m of [5,30,60,15]){
+   await press(m+' мин');assert.match(await p.locator('.plan').evaluate(e=>e.previousElementSibling.innerText),new RegExp(m+' минут'))
+ }
+ await hero.click();await p.waitForURL(/topic-1$/);
+ await p.locator('#practice .menu button').first().click();await p.locator('#practice>button').last().click();
+ await p.locator('#unit-writing select').selectOption({index:2});
+ await p.evaluate(()=>{scrollTo(0,510);rememberPoint()});
+ await go('home');await hero.click();await p.waitForURL(/topic-1$/);
+ assert.match(await p.locator('#practice').innerText(),/2 из 4/);
+ assert.equal(await p.locator('#unit-writing select').evaluate(s=>s.selectedIndex),2);
+ assert(await p.evaluate(()=>Math.abs(scrollY-510)<10));
+ await p.evaluate(()=>{localStorage.clear()});await p.reload();
+ console.log('PASS start, duration and direct resume');
+ const srs=await p.evaluate(()=>{
+  const real=Date.now;let time=real();Date.now=()=>time;
+  try{
+   for(let n=1;n<=24;n++){
+    const bank=lessonQuestions(n);
+    courseState.lessons[n]={id:'test'+n,index:bank.length,answers:bank.map(q=>(q[2]+1)%q[1].length),completed:time};
+    courseState.done.push(n);
+    const id='transfer:'+n;schedule(id,n,null);daily[id].due=time+day;
+    if(!validCard(id,daily[id])||describeCard(id).prompt!==lab.transfer[n-1][2])throw Error(id);
+   }
+   const wrong=n5Topics.every((t,i)=>lessonStatus(i+1)===3);
+   const bank=lessonQuestions(2);courseState.lessons[2].answers=bank.map(q=>q[2]);
+   const states=[lessonStatus(2)];
+   time+=day+1;states.push(lessonStatus(2));schedule('transfer:2',2,true);states.push(lessonStatus(2));
+   time+=day+1;states.push(lessonStatus(2));schedule('transfer:2',2,true,true);states.push(lessonStatus(2));
+   schedule('transfer:2',2,false);
+   const held=daily['transfer:2'].due===time+day&&!dueItems().some(([k])=>k==='transfer:2');
+   return [wrong,states,held,today().includes('Сегодня без нового материала')]
+  }finally{Date.now=real}
+ });
+ assert.deepEqual(srs,[true,[2,5,4,5,3],true,true]);
+ await p.evaluate(()=>localStorage.removeItem(dailyKey));
+ await p.reload();
+ await p.evaluate(()=>{recordCourseValue('lesson:2',{id:'correct',index:1,answers:[(lessonQuestions(2)[0][2]+1)%lessonQuestions(2)[0][1].length]});schedule('lesson:2:0',2,false)});
+ await go('n5-errors');
+ await press(await p.evaluate(()=>{const q=lessonQuestions(2)[0];return q[1][q[2]]}));
+ assert.equal(await p.evaluate(()=>pendingErrors(courseState.lessons[2],lessonQuestions(2)).length),0);
+ console.log('PASS 24 wrong attempts, SRS dates, mastery, hints, load limit and corrections');
  await go('n5-topic-5');
  for(const [unit,k,r] of [[5,'わ','wa'],[11,'え','e']]){
   await go('n5-topic-'+unit);
@@ -32,6 +76,67 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  await go('n5-review-6');await p.locator('#practice .menu button').first().click();await p.locator('#practice>button').last().click();await p.reload();
  assert.match(await p.locator('#practice').innerText(),/2 из 6/);
  console.log('PASS particles, tense, retries, checkpoints');
+ await go('n5-lexicon');
+ const search=p.getByRole('searchbox');
+ for(const q of ['学校','がっこう','ガッコウ','школа','gakkō','gakkou']){
+  await search.fill(q);assert.equal(await p.locator('#n5-lex tbody tr').filter({hasText:'школа'}).count(),1,q)
+ }
+ await p.locator('#catalog [data-speed]').selectOption('1');await p.reload();
+ assert.equal(await search.inputValue(),'gakkou');assert.equal(await p.locator('#catalog [data-speed]').inputValue(),'1');
+ await p.getByText('☆ На повторение',{exact:true}).first().click();
+ assert.deepEqual(await p.evaluate(()=>[verbForms('する')[1],verbForms('行く')[2],verbForms('来る')[3],verbForms('読む')[4]]),['します','行って','来ない（こない）','読んだ']);
+ await go('n5-guide');assert.equal(await p.locator('#daily-content section>details').count(),52);
+ await go('n5-syntax');
+ const syntax=p.locator('#n5-syntax-practice');await syntax.getByLabel('Формат',{exact:true}).selectOption('translation');
+ for(const [text,ok] of [['私を学生です',false],['私はがくせいです。',true]]){
+  await syntax.getByRole('textbox').fill(text);await syntax.getByRole('button',{name:'Проверить',exact:true}).click();
+  assert.equal((await syntax.locator('[data-n5-reveal]').first().innerText()).startsWith('Верно'),ok)
+  if(!ok)await syntax.getByRole('checkbox',{name:'Только ошибки'}).check();
+ }
+ console.log('PASS dictionary, grammar index, spelling and settings');
+ await go('n5-lab');await press('▶ Диалог');
+ await p.waitForFunction(()=>playing?.reading==='line-0-1'&&playing.audio.currentTime>0);
+ await press('ロシア');await press('Только пропуск');
+ await p.locator('#daily-content input').fill('ロシア');await press('Проверить');
+ assert(await p.getByText('Записано верно.').isVisible());await press('Ответить за Б');await press('Сравнить с образцом');await press('Ответил сам');await press('Изменить ситуацию');
+ assert.match(await p.locator('#daily-content h2').innerText(),/2 из 2/);
+ await go('n5-bridge');await press('行く');await p.locator('#daily-content input').fill('ねる');await press('Проверить');assert.equal(await p.evaluate(()=>daily['bridge:1'].step),1);
+ assert.deepEqual(await p.evaluate(async()=>{
+  const keys=Object.keys(lab).flatMap(type=>type==='scenes'?lab.scenes.flatMap((s,i)=>s.lines.map((l,j)=>'line-'+i+'-'+j)):lab[type].map((r,i)=>type+'-'+i));
+  const ctx=new AudioContext(),bad=[];
+  for(const key of keys){
+   try{const b=await ctx.decodeAudioData(Uint8Array.from(atob(audioPayload(key)),c=>c.charCodeAt(0)).buffer);if(!b.getChannelData(0).some(v=>Math.abs(v)>.01))bad.push(key)}catch{bad.push(key)}
+  }
+  await ctx.close();return [keys.length,bad]
+ }),[134,[]]);
+ console.log('PASS dialog, cloze dictation, shadowing, transfer and 134 non-silent recordings');
+ await p.evaluate(()=>{
+  const e={id:'strict',order:2,strict:true,section:2,form:0,cursor:43,answers:mockForms[0].map(()=>null),deadline:null,heard:false,finished:false};
+  recordCourseValue('exam',e)
+ });
+ await go('n5-final');await press('はじめる');await p.waitForFunction(()=>playing?.audio.currentTime>0);
+ await p.reload();await p.waitForFunction(()=>courseState.exam.interrupted&&courseState.exam.heard);
+ assert.equal(await p.locator('#n5-exam [data-sound],#n5-exam .n5-romaji,#n5-exam .n5-transcription').count(),0);
+ await p.locator('#n5-exam .menu button').first().click();
+ await p.waitForFunction(()=>courseState.exam.cursor===44&&playing?.audio.currentTime>0,null,{timeout:16000});
+ await p.evaluate(()=>{stopSound();recordCourseValue('exam',{...mockAdvance(courseState.exam),answers:mockForms[0].map((q,i)=>i===1?null:q.answer)});examView()});
+ assert.equal(await p.locator('#n5-exam details:visible').count(),1);await press('Показать все ответы');
+ assert.equal(await p.locator('#n5-exam details:visible').count(),67);await go('n5-history');
+ await p.locator('#daily-content summary').first().click();await press('Повторить ошибки');assert.match(await p.locator('#daily-content section').innerText(),/1 из 1/);
+ console.log('PASS strict interruption, automatic playback and history');
+ await go('n5-backup');
+ const bad=await p.evaluate(()=>Object.entries(snapshot().records).filter(([k,v])=>!recordOK(k,v)).map(([k])=>k));
+ assert.deepEqual(bad,[]);
+ const download=p.waitForEvent('download');await press('Скачать копию JSON');const file=await (await download).path();
+ const upload=p.locator('#daily-content input[type=file]');
+ await upload.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"version":2}')});
+ assert.match(await p.locator('#daily-content [role=status]').innerText(),/повреждённый/);
+ await p.evaluate(()=>{localStorage.removeItem(historyKey);localStorage.setItem('untouched','1')});
+ await upload.setInputFiles({name:'good.json',mimeType:'application/json',buffer:require('fs').readFileSync(file)});
+ await p.waitForSelector('#daily-content button:text("Подтвердить замену")');assert.equal(await p.evaluate(()=>pastResults().length),0);
+ await Promise.all([p.waitForEvent('load'),press('Подтвердить замену')]);
+ assert.deepEqual(await p.evaluate(()=>[pastResults().length,localStorage.getItem('untouched'),prefs.query]),[1,'1','gakkou']);
+ console.log('PASS validated export, damaged file rejection and confirmed restore');
  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

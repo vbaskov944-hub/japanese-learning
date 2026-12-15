@@ -40,9 +40,9 @@ def test_offline():
                 transcription.uncheck()
                 page.reload()
                 assert not transcription.is_checked()
-                assert page.locator('#unit-study .n5-transcription').first.is_hidden()
+                assert page.locator('#n5-grammar details[open] .n5-grammar-example .n5-transcription').first.is_hidden()
                 transcription.check()
-                assert page.locator('#unit-study .n5-transcription').first.is_visible()
+                assert page.locator('#n5-grammar details[open] .n5-grammar-example .n5-transcription').first.is_visible()
                 assert page.locator('#practice .n5-transcription').count() == 0
                 grammar = page.locator('#n5-grammar')
                 assert grammar.locator('details').count() == 5
@@ -99,7 +99,7 @@ def test_offline():
                 assert page.evaluate('n5Topics.every((t,i)=>writingTasks(i+1).every(w=>writingExample(i+1,w.text)))')
                 assert page.evaluate("n5Topics.every((t,i)=>lessonQuestions(i+1).every(([q,options,a])=>options[a] && new Set(options).size===options.length))")
                 for key in ('かめら', 'example-6'):
-                    page.locator(f'button[data-sound="{key}"]').first.click()
+                    page.locator(f'button[data-sound="{key}"]:visible').first.click()
                     page.wait_for_function('playing && playing.audio.currentTime > 0')
                     assert page.evaluate('playing.audio.playbackRate') == 0.8
                     page.evaluate('stopSound()')

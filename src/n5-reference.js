@@ -1,0 +1,94 @@
+const vocabGroups=new Map(),aliasRows=new Map();
+for(const row of courseLexicon){
+ const group=normalizeKana(row[1])+'|'+row[2];
+ if(!vocabGroups.has(group))vocabGroups.set(group,[]);
+ const rows=vocabGroups.get(group);rows.push(row);aliasRows.set(row,rows)
+}
+const visibleWords=[...vocabGroups.values()].map(rows=>rows.sort((a,b)=>Number(/[一-龯]/.test(b[0]))-Number(/[一-龯]/.test(a[0])))[0]);
+function wordsIn(s){
+ return visibleWords.filter(([w])=>w.length>1&&s.includes(w)).sort((a,b)=>b[0].length-a[0].length).slice(0,10)
+}
+const contextual=new Map();
+function indexExample(example,k,words=[]){
+ for(const w of words)contextual.set(w,[example,k]);
+ for(const [w,r] of visibleWords)if(w.length>1&&example[0].includes(w)&&normalizeKana(n5KanaText(example[1]).replaceAll(' ','')).includes(normalizeKana(r))&&!contextual.has(w))contextual.set(w,[example,k])
+}
+for(const cards of Object.values(n5Content.grammar))for(const c of cards)for(const e of c.examples)indexExample(e,e[4]);
+for(const name of ['bridge','stories','transfer','context'])lab[name].forEach((row,i)=>indexExample(name==='transfer'?[row[0],row[1],row[6]]:row,name+'-'+i,name==='context'?row[3].split(' '):[]));
+lab.scenes.forEach((s,i)=>s.lines.forEach((e,j)=>indexExample(e,'line-'+i+'-'+j)));
+function contextFor(entry){
+ for(const row of aliasRows.get(entry)||[entry]){
+   const old=examplesByHeadword.get(lexiconKey(row));
+   if(old)return [[n5KanaText(old[0]),old[0],old[1]],old[3]||studyEntry(n5KanaText(old[0]))?.[1]]
+ }
+ return contextual.get(entry[0])
+}
+function romanKey(s){
+ return s.toLowerCase().replace(/ō|ou|oo/g,'o').replace(/ū|uu/g,'u').replace(/[\s'’.-]/g,'').replace(/ā/g,'a').replace(/ī/g,'i').replace(/ē/g,'e')
+}
+function matchWord(row,query,theme){
+ const aliases=aliasRows.get(row);
+ if(theme&&!aliases.some(r=>themeWords[theme]?.has(lexiconKey(r))))return false;
+ if(!query)return true;
+ if(/[a-zāīōūē]/i.test(query))return romanKey(romanizeN5(row[1])).includes(romanKey(query));
+ return aliases.some(r=>normalizeKana(r.join(' ')).includes(query))||row[2].toLowerCase().includes(({школу:'школа',школы:'школа',воды:'вода',книгу:'книга'})[query]||'\0')
+}
+const ichidan=new Set('片付ける 出かける 起きる 食べる 寝る 見る 開ける 出る 答える 上げる あびる 生まれる 教える 覚える 降りる かける 借りる 消える 着る 閉める 締める 疲れる つける 勤める できる 並べる 晴れる 見せる 忘れる 入れる 居る'.split(' '));
+const godan=new Set('飲む 行く 帰る 読む 書く 聞く 待つ 話す 出す 持つ 貸す 撮る 入る 買う 会う 泳ぐ 遊ぶ 作る 走る 降る 言う 分かる 開く ある 歩く 歌う 売る 押す 終わる 返す かかる 切る 曇る 消す 困る 咲く 差す 死ぬ 閉まる 知る 吸う 住む 座る 立つ 頼む 違う 使う 着く 飛ぶ 止まる 取る 鳴く 無くす 習う 並ぶ なる 脱ぐ 登る 乗る はく 始まる 働く 貼る 引く 弾く 吹く 曲がる 磨く 休む やる 呼ぶ 渡す 渡る 洗う 要る 置く'.split(' '));
+function verbForms(word){
+ let base=word.slice(0,-1),forms;
+ if(word==='来る')forms=['III · особый','来ます（きます）','来て（きて）','来ない（こない）','来た（きた）'];
+ else if(word.endsWith('する')){base=word.slice(0,-2)+'し';forms=['III · особый',base+'ます',base+'て',base+'ない',base+'た']}
+ else if(ichidan.has(word))forms=['II · одноосновный',base+'ます',base+'て',base+'ない',base+'た'];
+ else if(godan.has(word)){
+   const j='うくぐすつぬぶむる'.indexOf(word.at(-1)),te=word==='行く'?'って':['って','いて','いで','して','って','んで','んで','んで','って'][j];
+   forms=['I · пятиосновный',base+'いきぎしちにびみり'[j]+'ます',base+te,word==='ある'?'ない':base+'わかがさたなばまら'[j]+'ない',base+te.replace('て','た').replace('で','だ')]
+ }
+ return forms
+}
+function lexExtras(cell,row){
+ const id='word:'+courseLexicon.indexOf(row),unit=n5Topics.findIndex(t=>t.words.some(([w,r])=>aliasRows.get(row).some(x=>x[0]===w&&x[1]===r)))+1;
+ const form=verbForms(row[0]),extra=contextFor(row);
+ if(extra&&!examplesByHeadword.has(lexiconKey(row))){
+  const d=el(cell,'details');d.dataset.n5Own='';el(d,'summary','Пример');exampleLine(d,...extra)
+ }
+ if(form){
+  const d=el(cell,'details');d.dataset.n5Own='';el(d,'summary','Формы глагола');
+  el(d,'p',form[0]);el(d,'p',[row[0],...form.slice(1)].join(' · ')).lang='ja';
+  jump(d,unitId(16),'Как образовать форму て')
+ }
+ if(unit)jump(cell,unitId(unit),'Тема '+unit);
+ const b=act(cell,daily[id]?.star?'★ В коллекции':'☆ На повторение',()=>{
+  if(!daily[id])schedule(id,unit,null);
+  daily[id].star=!daily[id].star;saveDaily();b.textContent=daily[id].star?'★ В коллекции':'☆ На повторение'
+ },'inline-word');
+}
+function guide(panel){
+ const search=el(panel,'input');search.type='search';search.placeholder='Слово, перевод, форма или смысл';search.setAttribute('aria-label','Поиск по курсу');search.value=prefs.guide||'';
+ const results=el(panel,'section');
+ function render(){
+  const q=normalizeKana(search.value.trim());setPref('guide',search.value);results.replaceChildren();
+  const matches=visibleWords.filter(r=>matchWord(r,q,''));
+  const all=jump(results,'n5-lexicon','Открыть словарь · '+matches.length);
+  all.onclick=()=>{setPref('query',q);setPref('theme','')};
+  if(q)for(const r of matches.slice(0,5)){
+   const b=act(results,r.join(' · '),()=>{setPref('query',r[0]);setPref('theme','');location.hash='n5-lexicon'},'inline-word');b.lang='ru'
+  }
+  el(results,'h2','Грамматика и произношение');
+  let found=0;
+  for(const [u,cards] of Object.entries(n5Content.grammar))cards.forEach((card,i)=>{
+   if(q&&!normalizeKana([card.title,card.formula,card.analysis,card.use,card.forms,card.mistake,topicsById(+u)].join(' ')).includes(q))return;
+   const d=el(results,'details');found++;el(d,'summary',u+' · '+card.title);el(d,'p',card.use);el(d,'p',card.formula);
+   exampleLine(d,card.examples[0],card.examples[0][4]);
+   jump(d,unitId(+u),'К правилу и упражнению').onclick=()=>{openCard=[+u,i]}
+  });
+  lab.bridge.forEach((r,i)=>{
+   if(i%2||q&&!normalizeKana(r.join(' ')).includes(q))return;
+   const a=jump(el(results,'p'),'n5-bridge',r[4]);a.onclick=()=>setPref('bridge',i);found++
+  });
+  if(!found)el(results,'p','Попробуйте часть слова или название темы.');
+  const more=el(results,'div','','links');jump(more,'tables','Таблицы');jump(more,'words','Первые слова');jump(more,'kanji','Первые кандзи')
+ }
+ search.oninput=render;render()
+}
+let openCard=null;

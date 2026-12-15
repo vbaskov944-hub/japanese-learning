@@ -6,7 +6,7 @@ const path=require('node:path');
  const browser=await engine.launch({executablePath:process.env.CHROMIUM||undefined});
  try{
   const page=await browser.newPage({viewport:{width:340,height:780},offline:process.env.ENGINE!=='webkit'});
-  page.setDefaultTimeout(6000);
+  page.setDefaultTimeout(6000);page.setDefaultNavigationTimeout(30000);
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   if(process.env.ENGINE==='webkit')await page.route(/^https?:/,route=>route.abort('internetdisconnected'));

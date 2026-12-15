@@ -49,14 +49,14 @@ async function main(){
     const search=page.getByRole('searchbox');
     await search.fill('お釣り');
     const card=page.locator('#n5-lex tbody tr');
-    assert(await card.locator('.n5-romaji').isVisible());
+    assert(await card.locator('.n5-romaji').filter({hasText:/^otsuri$/}).isVisible());
     const toggle=page.getByRole('checkbox',{name:'Ромадзи',exact:true});
     await toggle.uncheck();
     await page.reload();
     assert(!(await toggle.isChecked()));
     await toggle.check();
     await search.fill('お釣り');
-    const audio=card.getByRole('button',{name:'Прослушать: お釣り'});
+    const audio=card.getByRole('button',{name:'Прослушать: お釣り',exact:true});
     await context.setOffline(true);
     await audio.click();
     await page.waitForFunction(()=>playing?.audio?.currentTime>0);
@@ -106,7 +106,7 @@ async function main(){
     const withFallback=await system.newPage();
     await withFallback.goto(rootUrl+'#n5-lexicon');
     await withFallback.getByRole('searchbox').fill('お釣り');
-    await withFallback.getByRole('button',{name:'Прослушать: お釣り'}).click();
+    await withFallback.getByRole('button',{name:'Прослушать: お釣り',exact:true}).click();
     await withFallback.waitForFunction(()=>playing?.system===true);
     const chosen=await withFallback.evaluate(()=>window.selectedSpeech);
     assert.deepEqual(chosen.slice(0,3),['ja-JP','ja-JP',.8]);

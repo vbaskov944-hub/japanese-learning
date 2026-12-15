@@ -393,7 +393,7 @@ async function main() {
     } finally {await restarted.close()}
     const stopped=new Promise(resolve=>server.close(resolve));server.closeAllConnections();await stopped;
     await context.setOffline(true);
-    const offline=await context.newPage();await go(offline,'n5-topic-6');await play(offline,'example-6',.8);
+    const offline=await context.newPage();await go(offline,'n5-topic-6');await play(offline,'example-6',1);
     assert.deepEqual(errors,[]);
     console.log('PASS PWA update, failed-update cleanup, browser restart and server-off audio');
   } finally {

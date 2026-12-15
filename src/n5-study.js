@@ -100,7 +100,7 @@ function addStudyHints(root){
  while(walker.nextNode())nodes.push(walker.currentNode);
  for(const node of nodes){
    const fragment=document.createDocumentFragment(),value=node.nodeValue;
-   const prose=node.parentElement.closest('p,li,summary,dd,td,h2,h3,label')||node.parentElement;
+   const prose=node.parentElement.closest('p,li,summary,dd,td,h1,h2,h3,label')||node.parentElement;
    const mixed=/[а-яё]/i.test(prose.textContent)&&!prose.closest('[lang="ja-Latn"]');
    let offset=0;
    for(const match of value.matchAll(n5Japanese)){
@@ -110,7 +110,7 @@ function addStudyHints(root){
        /частиц[аыеу]\s*«?\s*$/iu.test(prose.textContent.slice(0,prose.textContent.indexOf(text)))
      )&&!/букв[ау]|знак (?:каны|хираганы)/iu.test(prose.textContent);
      const entry=particle?['['+text+']',({は:'わ',へ:'え',を:'お'})[text]]:studyEntry(text);
-     if(!entry)continue;
+     if(!entry||mixed&&prose.matches('h1,h2,h3'))continue;
      const [reading,key]=entry;
      const wrapper=document.createElement('span');
      wrapper.className='n5-hint';
@@ -129,6 +129,11 @@ function addStudyHints(root){
          cues=document.createElement('span');cues.className='n5-cues';cues.dataset.n5Own='';
          cues.dataset.proseCues='';
          if(after)host.after(cues);else host.append(cues);
+         if(!host.closest('[data-n5-reveal]')&&host.tagName!=='DETAILS'){
+           cues.hidden=true;
+           const reveal=button('Разобрать',()=>{cues.hidden=!cues.hidden;reveal.setAttribute('aria-expanded',String(!cues.hidden));reveal.textContent=cues.hidden?'Разобрать':'Скрыть разбор'},'prose-toggle');
+           reveal.setAttribute('aria-expanded','false');cues.after(reveal)
+         }
        }
        if(![...cues.children].some(el=>el.firstChild.textContent===text))cues.append(wrapper);
      }

@@ -1,0 +1,101 @@
+const historyKey='kana-n5-results-v2';
+const appKeys=[key,courseKey,romajiKey,n5TranscriptionKey,prefsKey,dailyKey,historyKey];
+function backupKeys(){return [...new Set([...Object.keys(localStorage),...Array.from(sessionProgress.keys(),k=>progressPrefix+k)])].filter(k=>appKeys.includes(k)||k.startsWith(progressPrefix))}
+function snapshot(){
+ const records={};
+ for(const k of backupKeys())records[k]=k.startsWith(progressPrefix)&&sessionProgress.has(k.slice(progressPrefix.length))?sessionProgress.get(k.slice(progressPrefix.length)):JSON.parse(localStorage.getItem(k));
+ return {app:'kana-n5',version:2,saved:Date.now(),records}
+}
+function validExamRecord(x){
+ if(x===null)return true;
+ if(!x||!Array.isArray(x.answers)||typeof x.finished!=='boolean'||!(x.deadline===null||Number.isFinite(x.deadline)))return false;
+ if(x.order===2)return validMock(x)&&[undefined,true,false].includes(x.strict)&&[undefined,true,false].includes(x.started);
+ return (x.order===undefined||x.order===1&&typeof x.id==='string')&&x.answers.length<=examBank.length&&x.answers.every((v,i)=>Number.isInteger(v)&&v>=0&&v<examBank[i].options.length)
+}
+function validCard(id,a){
+ if(!a||!Number.isInteger(a.n)||a.n<0||a.n>24||!Number.isFinite(a.due)||!Number.isInteger(a.step)||a.step<0||a.step>intervals.length||
+    !Array.isArray(a.h)||!a.h.every(r=>Array.isArray(r)&&r.length===3&&Number.isFinite(r[0])&&typeof r[1]==='boolean'&&typeof r[2]==='boolean')||
+    (a.fail!==undefined&&(!Number.isInteger(a.fail)||a.fail<0))||(a.star!==undefined&&typeof a.star!=='boolean'))return false;
+ const [type,x,y,z]=id.split(':');if(z||!x)return false;
+ const n=Number(x),i=Number(y);
+ if(type==='syntax')return !y&&n5SyntaxTasks.some(t=>t.id===x);
+ if(!Number.isInteger(n)||String(n)!==x)return false;
+ if(['lesson','grammar','write','scene'].includes(type)){
+  if(!Number.isInteger(i)||i<0)return false;
+  if(type==='scene')return !!lab.scenes[n]&&i<2;
+  if(type==='lesson'&&checkpoints.includes(-n))return !!practiceBank(n)[i];
+  if(n<1||n>24)return false;
+  return !!(type==='write'?writingTasks(n):type==='grammar'?n5Content.grammar[n]:practiceBank(n))[i]
+ }
+ return y===undefined&&(type==='word'?!!courseLexicon[n]:type==='transfer'?n===a.n&&n>=1&&n<=24:['bridge','stories'].includes(type)&&!!lab[type][n])
+}
+function validPrefs(v){
+ if(!v||typeof v!=='object'||Array.isArray(v))return false;
+ const page=v.last?.page;
+ return (!v.last||typeof page==='string'&&/^(lesson1|n5-(?:topic-(?:[1-9]|1\d|2[0-4])|review-(?:6|12|18|24)|lab|bridge|syntax(?:-\d{1,2})?))$/.test(page)&&
+  (!v.last.open||Array.isArray(v.last.open)&&v.last.open.every(Number.isInteger))&&(!v.last.y||Number.isFinite(v.last.y)))&&
+ [undefined,100,125,150,200].includes(v.size)&&[undefined,1,.8].includes(v.speed)&&[undefined,...sessions].includes(v.minutes)&&
+ [v.query,v.guide,v.theme].every(x=>x===undefined||typeof x==='string')&&(!v.syntax||Object.hasOwn(syntaxKinds,v.syntax.kind)&&Number.isInteger(v.syntax.index)&&v.syntax.index>=0&&['0','1','2','3'].includes(v.syntax.level))&&
+ (v.scene===undefined||Number.isInteger(v.scene)&&v.scene>=0&&v.scene<lab.scenes.length+lab.stories.length)&&[undefined,0,1].includes(v.part)&&
+ (v.bridge===undefined||Number.isInteger(v.bridge)&&v.bridge%2===0&&!!lab.bridge[v.bridge])
+}
+function recordOK(k,v){
+ if(k===prefsKey)return validPrefs(v);
+ if(k===dailyKey)return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,a])=>validCard(id,a));
+ if(k===historyKey)return Array.isArray(v)&&v.every(e=>e&&e.finished&&validExamRecord(e)&&Number.isFinite(e.saved));
+ if(k===key)return !!v&&Number.isInteger(v.index)&&!!signs[v.index]&&Array.isArray(v.seen)&&v.seen.every(n=>Number.isInteger(n)&&signs[n])&&v.due&&Object.entries(v.due).every(([i,t])=>/^\d$/.test(i)&&!!signs[i]&&Number.isFinite(t));
+ if(k===courseKey)return !!v&&typeof v==='object'&&!Array.isArray(v)&&(!v.done||Array.isArray(v.done)&&v.done.every(n=>Number.isInteger(n)&&n>=1&&n<=24))&&validExamRecord(v.exam??null)&&(!v.written||Object.values(v.written).every(r=>Array.isArray(r)&&r.every(s=>typeof s==='string')));
+ if([romajiKey,n5TranscriptionKey].includes(k))return typeof v==='boolean';
+ if(!k.startsWith(progressPrefix))return false;
+ const sub=k.slice(progressPrefix.length),[type,x]=sub.split(':'),n=Number(x);
+ if(sub==='exam')return validExamRecord(v);
+ if(type==='syntax')return n5SyntaxTasks.some(t=>t.id===x)&&typeof v?.correct==='boolean';
+ if(!(Number.isInteger(n)&&n>=1&&n<=24||checkpoints.includes(-n)))return false;
+ if(type==='lesson'||type==='past')return validLesson(v,practiceBank(n))&&typeof v.id==='string'&&(v.completed===undefined||Number.isFinite(v.completed));
+ return ['written','done'].includes(type)&&v===true
+}
+function validateBackup(data){
+ if(data?.app!=='kana-n5'||data.version!==2||!Number.isFinite(data.saved)||!data.records||typeof data.records!=='object'||Array.isArray(data.records)||!Object.keys(data.records).length||
+   !Object.entries(data.records).every(([k,v])=>recordOK(k,v)))throw Error('Файл неполный, повреждён или имеет другую версию. Изменений нет.');
+ return data.records
+}
+function restoreBackup(data){
+ const incoming=validateBackup(data),old=new Map(backupKeys().map(k=>[k,localStorage.getItem(k)]));
+ try{
+  for(const [k,v] of Object.entries(incoming))localStorage.setItem(k,JSON.stringify(v));
+  for(const k of old.keys())if(!Object.hasOwn(incoming,k))localStorage.removeItem(k)
+ }catch(err){
+  for(const k of Object.keys(incoming))if(!old.has(k))localStorage.removeItem(k);
+  for(const [k,v] of old)if(v!==null)localStorage.setItem(k,v);
+  throw err
+ }
+}
+function backupPanel(panel){
+ el(panel,'p','Версия 2 · данные хранятся в этом браузере. Перед переносом сохраните копию. Закройте другие вкладки курса.');
+ const status=el(panel,'p');status.setAttribute('role','status');
+ act(panel,'Скачать копию JSON',()=>{
+  try{
+   const data=snapshot();validateBackup(data);
+   const a=document.createElement('a');a.download='n5-'+Date.now()+'.json';
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }catch{status.textContent='Не удалось проверить сохранённые данные. Импортируйте последнюю исправную копию.'}
+ });
+ const label=el(panel,'label','Восстановить из копии '),input=el(label,'input');input.type='file';input.accept='.json,application/json';
+ const preview=el(panel,'div');let revision=0;
+ input.onchange=async()=>{
+  const id=++revision;preview.replaceChildren();status.textContent='';
+  try{
+   const file=input.files[0];if(!file||file.size>6*1024*1024)throw Error();
+   const data=JSON.parse(await file.text());if(id!==revision)return;
+   const records=validateBackup(data);
+   el(preview,'p','Копия от '+new Date(data.saved).toLocaleString('ru-RU')+' · записей '+Object.keys(records).length+' · карточек '+Object.keys(records[dailyKey]||{}).length+' · экзаменов '+(records[historyKey]||[]).length+'. Текущие данные курса будут заменены.');
+   act(preview,'Подтвердить замену',()=>{try{restoreBackup(data);location.reload()}catch{status.textContent='Запись не удалась. Проверьте свободное место.'}});
+   act(preview,'Отмена',()=>{preview.replaceChildren();input.value=''})
+  }catch{status.textContent='Неподходящий или повреждённый файл. Прогресс не изменён.'}
+ }
+}
+function checkLocal(){
+ if(!validPrefs(prefs)){localProblem();for(const k of Object.keys(prefs))delete prefs[k]}
+ for(const [id,a] of Object.entries(daily))if(!validCard(id,a)){localProblem();delete daily[id]}
+}
+checkLocal();
