@@ -48,3 +48,6 @@
 - [x] P2 · разговорная практика, словарь и итоговая приёмка N5.
 
 - [x] N5 v1.0 · стабильная автономная сборка.
+
+- [x] Prepare N5 project-site artifact and workflow.
+- [ ] Verify the production Pages URL after deployment.

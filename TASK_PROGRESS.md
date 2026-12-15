@@ -35,3 +35,7 @@
 ### N5 v1.0 · стабильная автономная сборка
 
 Все 791 карточка обеспечены контекстом, переводом, обеими транскрипциями и офлайн-звуком. Добавлены 262 контекста и записи. Уточнены грамматика, диалоги, поиск, переходы и интервалы. Прошли штатные тесты, проверка 791 раскрытой карточки и перенос состояния с debeaf9. По прежней шкале 84/100. Подробности и ограничения в [отчёте о выпуске](FINAL_RELEASE_REPORT.md).
+
+### Public N5 build
+
+Prepared an anonymised source history and replaced the unverified legacy bank. The subpath test passed offline reload, audio, lesson state and import from the previous portable HTML. All 325 replacement slots decoded with signal. Pending GitHub repository creation, Pages enablement and public URL verification.

@@ -1,24 +1,14 @@
-# Источники и лицензии N5
+# Public build · asset provenance
 
-Учебные материалы для сравнения перечислены в [матрице покрытия](N5_COVERAGE.md). Сверочные JMdict и KANJIDIC2 использованы локально. Их базы отсутствуют в составе выпуска.
+The original N5 study texts, translations, practice questions and mock exam scripts are supplied project materials. Publication was requested by the person supplying the project. Original authorship and ownership have not been independently established. No official JLPT paper, commercial textbook, JMdict or KANJIDIC2 database is bundled. The references in the course documentation were used for comparison.
 
-| Материал | Атрибуция и состояние |
-|---|---|
-| Образцы письма | KanjiVG, © Ulrich Apel и участники, CC BY-SA 3.0. Модели встроены в HTML. [KanjiVG](https://github.com/KanjiVG/kanjivg/blob/master/COPYING) |
-| Записи слов | Tofugu и WaniKani, CC BY-SA 4.0 согласно лицензии репозитория. [Лицензия](https://github.com/tofugu/japanese-vocabulary-pronunciation-audio/blob/master/LICENSE) |
-| 青 | marsian передал запись в общественное достояние. В приложении конвертирована в MP3. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ja-ao-blue.ogg) |
-| Кана | FUN Japanese Learning, CC BY 4.0 согласно карточке Kana Sounds. [Kana Sounds](https://huggingface.co/datasets/arsalan-anwari/kana-sounds) |
-| Некоторые сочетания каны | В исходном приложении указан Kana Keiko. Репозиторий содержит GPL-3.0, но история материалов внутри полученного ZIP отсутствует. Требуется подтвердить происхождение, идентификаторы и условия распространения каждого заимствованного файла и включающих его сборок. [Kana Keiko](https://github.com/riosnav/kana-keiko) |
+**Stroke paths.** © Ulrich Apel and KanjiVG contributors. [KanjiVG](https://kanjivg.tagaini.net/) paths were extracted and adapted for interactive tracing. These adapted paths remain available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Source and terms](https://github.com/KanjiVG/kanjivg/blob/master/COPYING).
 
-## Проверка аудио
-
-`python tools/check_audio.py` декодировал FFmpeg 325 встроенных MP3. Все содержат ненулевой сигнал. Длительности от 0,341 с (ふる) до 11,592 с (example-23). RMS после моно-преобразования от −35,3 дБFS (ちち) до −18,3 дБFS (ぎゅうにゅう). Выходных пиков на пределе шкалы нет. Замер RMS выявляет разброс, но не оценивает разборчивость и комфорт громкости.
-
-Браузерный набор подтвердил 325 декодирований, фактическое воспроизведение 1×/0,8×, сохранение высоты тона и воспроизведение после отключения сети. Все учебные вопросы имеют существующий ключ записи или разбора. Семантическое совпадение сигнала с текстом, долгота, акцент, склейки и громкость требуют слуховой проверки. Сначала проверить самые тихие файлы, похожие омонимы, пары с долгими гласными и составные примеры 10–24. Для замены спорных файлов нужны записи с подтверждёнными правами и произношением.
+**Speech.** The public artifact uses offline synthesis, including the 325 legacy playback slots. 272 were rendered locally for this release and 53 reuse project-generated audio. The earlier third-party recording bank is omitted throughout public history because individual provenance was incomplete. [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) is distributed under Apache 2.0. The ONNX model and voice weights are not shipped. The voices used are jf_alpha and jm_kumo. Generated pronunciation has not been independently reviewed by a native speaker.
 
 ## Новая цельная озвучка N5
 
-Для записей с префиксом `n5-` использован японский голос `jf_alpha` модели Kokoro v1.0 под Apache 2.0. Синтез выполняется при подготовке сборки на локальном ONNX Runtime. В браузере используются готовые встроенные MP3, включая учебный режим с отдельными смысловыми блоками. Старые аудиофайлы сохраняются для прежних сценариев и других уровней. Субъективное качество интонации и высотного акцента требует прослушивания. [Карточка модели и лицензия](https://huggingface.co/hexgrad/Kokoro-82M) · [Модели ONNX и голос](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) · [Сведения о голосах](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
+Для записей с префиксом `n5-` использован японский голос `jf_alpha` модели Kokoro v1.0 под Apache 2.0. Синтез выполняется при подготовке сборки на локальном ONNX Runtime. В браузере используются готовые встроенные MP3, включая учебный режим с отдельными смысловыми блоками. Идентификаторы прежних записей сохранены. Субъективное качество интонации и высотного акцента требует прослушивания. [Карточка модели и лицензия](https://huggingface.co/hexgrad/Kokoro-82M) · [Модели ONNX и голос](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) · [Сведения о голосах](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
 
 Редакторские тексты и деление на смысловые части хранятся в `src/n5-audio-text.json`. Для пересинтеза используется `tools/synthesize_n5.py`. Сборка приложения работает с уже подготовленным банком и обходится без модели и внешних сетевых запросов.
 

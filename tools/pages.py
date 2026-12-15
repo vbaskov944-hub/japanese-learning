@@ -1,0 +1,25 @@
+"""Generate the public project-site artifact without publishing repository files."""
+from build import ROOT, make_html
+import hashlib
+import json
+import shutil
+
+site = ROOT / '_site'
+site.mkdir(exist_ok=True)
+html = make_html(require_complete=True)
+(site / 'index.html').write_bytes(html)
+manifest = json.loads((ROOT / 'kana.webmanifest').read_text())
+manifest['start_url'] = './'
+(site / 'kana.webmanifest').write_text(json.dumps(manifest, ensure_ascii=False))
+for icon in manifest['icons']:
+    shutil.copyfile(ROOT / icon['src'], site / icon['src'])
+worker = (ROOT / 'kana-sw.js').read_text().replace("'kana-start.html'", "'index.html'").replace(
+    "'kana-icon.png']", "'kana-icon.png', 'kana-icon-192.png']")
+worker = worker.replace("url.hash = '';", "url.hash = ''; url.search = '';")
+digest = hashlib.sha256(worker.encode())
+for asset in ('index.html','kana.webmanifest','kana-icon.png','kana-icon-192.png'):
+    digest.update((site / asset).read_bytes())
+worker = worker.replace('n5-v1.0-1', 'pages-' + digest.hexdigest()[:16])
+assert 'pages-' in worker and "'index.html'" in worker and 'kana-icon-192.png' in worker
+(site / 'kana-sw.js').write_text(worker)
+assert len(list(site.iterdir())) == 5

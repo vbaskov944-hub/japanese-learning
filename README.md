@@ -1,34 +1,56 @@
-# Японский с нуля · N5 v1.0
+# Japanese Learning · JLPT N5
 
-Для локального запуска откройте `kana-start.html` в браузере.
+A Russian-language, offline-first web app for beginners learning Japanese. A learner can start with the five vowels, practise handwriting, hear words in context and work towards a timed JLPT N5 mock exam. There is no account, analytics service or paid speech API.
 
-Для Safari на iPhone разместите `kana-start.html`, `kana-sw.js`, `kana.webmanifest` и `kana-icon.png` в одном каталоге HTTPS-сайта. Откройте веб-адрес файла `kana-start.html`, дождитесь сообщения «Курс сохранён для занятий без сети» и выберите «Поделиться» → «На экран Домой». При первом открытии с экрана «Домой» оставьте сеть включённой до появления того же сообщения. Прогресс хранится в браузере для адреса сайта. Прогресс из отдельного локального HTML остаётся в том браузере, где он был сохранён.
+| Daily plan | Grammar lesson | Dictionary |
+|:---:|:---:|:---:|
+| ![Daily plan with session length controls](docs/screenshots/home.png) | ![Particles and sentence patterns in lesson five](docs/screenshots/n5-topic-5.png) | ![An alarm clock in a spoken example](docs/screenshots/n5-lexicon.png) |
 
-Для локальной проверки веб-версии запустите `python -m http.server 3000` в каталоге проекта и откройте `http://localhost:3000/kana-start.html`. Для размещения на сайте включите HTTP-сжатие HTML: звук встроен в файл, и сжатие уменьшает объём первой загрузки. На телефоне дождитесь сообщения о готовности офлайн-копии перед отключением сети.
+## Learning experience
 
-## Ежедневное занятие
+- Choose a 5, 15, 30 or 60 minute session. The review queue prioritises overdue cards and recent mistakes.
+- Study 24 lessons and 52 grammar and pronunciation blocks. Practise writing with stroke guides and test recall with 390 grammar exercises.
+- Search 791 dictionary cards by Japanese spelling, kana, romanisation or Russian meaning. Each card includes a translated, spoken example.
+- Listen at normal or reduced speed, transcribe a reply and practise both roles in everyday conversations.
+- Take one of three 67-question practice papers or a 32-question short test. Scores are estimates. The listening tracks are shorter than the official test.
 
-На странице «Сегодня» выберите время. При накоплении карточек план отдаёт приоритет повторению. «Продолжить обучение» возвращает к последнему занятию, а ссылка в плане ведёт к очередной теме. Завершение урока и освоение учитываются отдельно.
+## Engineering
 
-В «Практике» доступны коллекция, ошибки, разговоры с диктантом, контрольные и экзамены. В «Справочнике» можно ввести слово, ромадзи либо смысл правила. Если поиску соответствует одна карточка, пример откроется сразу. В словаре звёздочка добавляет слово в очередь. Повторное нажатие снимает звёздочку, сохраняя историю ответов.
+| Layer | Implementation |
+|---|---|
+| Client | Vanilla JavaScript, semantic HTML, responsive CSS, SVG stroke models and Pointer Events |
+| Learning state | Local storage, versioned JSON backups, dated review intervals and separate first-attempt and correction records |
+| Audio | Embedded MP3, HTML media playback and Web Speech fallback. Speech is generated ahead of time. |
+| Offline delivery | Web app manifest, scope-specific Cache Storage and a service worker with a content-derived cache version |
+| Build and release | Python standard library, GitHub Actions and GitHub Pages |
+| Verification | Playwright browser tests, content assertions and FFmpeg audio checks |
 
-Перед заменой файла, сменой браузера или переносом на телефон сохраните JSON через «Сегодня → Прогресс и копия». Повторите это на целевом устройстве, если там уже есть занятия. При импорте проверьте дату и количество записей. Подтверждение заменит данные курса в этом браузере. Слияния двух копий нет. Закройте другие вкладки приложения до восстановления.
+The first visit downloads roughly 39 MB before HTTP compression. Embedding the recordings keeps a saved lesson usable without a separate media server. The worker caches the application shell on installation and cleans up older versions only after the new cache is ready.
 
-## Проверки N5
+## Run locally
 
-- `node tests/n5_regression.cjs` запускает браузерные регрессии при установленных Playwright для Node.js и Chromium. Если используется системный Chrome, передайте путь к нему в `CHROMIUM`. Переменная `KANA_TEST_TEMP` позволяет выбрать каталог для временного профиля.
-- `python tests/test_offline.py` запускает исходный офлайн-тест при установленных Playwright для Python и Chromium.
-- `node tests/test_https.cjs` проверяет установку и автономную работу по HTTPS. Требуются Node.js, OpenSSL и Playwright. Для дополнительной проверки на установленном Playwright WebKit задайте `KANA_BROWSER=webkit`.
+Use Python 3.11 or later. No package install is needed to build the app.
 
+```sh
+python3 tools/check_content.py
+python3 tools/pages.py
+python3 -m http.server 8000 --directory _site
+```
 
-- `node tests/n5_daily.cjs` проверяет план, освоение, интервалы, диктант, строгий режим, историю, копии, письмо и адаптивность.
-- `node tests/n5_mock.cjs` проверяет варианты, таймеры, аудирование и результаты.
-- `node tests/n5_study.cjs` проверяет 829 словарных статей, ромадзи, грамматический практикум и оба пути воспроизведения.
+Open [localhost:8000](http://localhost:8000/) and wait for offline readiness before disconnecting. For a portable file, run `python3 tools/build.py` and open `kana-start.html`. Run `python3 tools/build.py --check` to verify the generated files.
 
-## Сборка
+## Install and move progress
 
-Редактируемый HTML — `src/kana-start.template.html`. Карточки слов, грамматика и упражнения находятся в `src/n5-content.json`. Исходный звук хранится в `src/audio-clips.json`, новые записи N5 — в `src/n5-audio.json`. Для обновления текста записи используется `src/n5-audio-text.json` и генератор `tools/synthesize_n5.py`. [Источники звука](docs/N5_SOURCES.md) Запустите `python tools/build.py` из корня исходного Git-проекта, чтобы получить автономный HTML и `kana-n5-web.zip`. Проверка актуальности артефактов — `python tools/build.py --check`. Для установки PWA опубликуйте четыре файла `kana-start.html`, `kana-sw.js`, `kana.webmanifest`, `kana-icon.png`. При изменении любого из них обновите версию кэша в `kana-sw.js`.
+Open the deployed site over HTTPS. On Windows, choose **Install app** in Edge or Chrome. On Android, choose **Install app** or **Add to Home screen** in Chrome. On iPhone or iPad, use Safari → Share → Add to Home Screen, then open the installed app while online once.
 
-Архив содержит готовые файлы PWA, тесты и отчёты. В исходном проекте данные практикума находятся в `src/n5-practice-lines.txt` и `src/n5-particle-lines.txt`. Команды подготовки дополнительного звука описаны в [источниках](docs/N5_SOURCES.md). Статус выпуска и незавершённые проверки описаны в [N5_FINAL_AUDIT.md](N5_FINAL_AUDIT.md).
+The browser isolates local HTML files from HTTPS sites. In the previous app, select **Сегодня → Прогресс и копия → Скачать копию JSON**. On the new device or in the installed app, select **Перенести прогресс из HTML**, choose the JSON, review its date and confirm. Back up the destination first. Import replaces its course records. No progress is uploaded.
 
-Материалы разговорной практики, примеры словаря, тексты и задания для закрепления хранятся в `src/n5-{lab,context,stories,bridge,transfer}.txt`. После правок обновите манифест через `python tools/n5_lab.py`. Для генерации новых записей в подготовленном окружении Kokoro используйте `python tools/synthesize_n5.py /путь/к/модели --lab`, затем `python tools/n5_headroom.py` и сборку. Последняя утилита проверяет уровни двух банков MP3 и при необходимости уменьшает усиление кадров без повторного сжатия. Для обычной сборки модель и синтезатор не нужны.
+## Tests and deployment
+
+With Playwright for Node.js and Chromium available, run `node tests/pages.cjs` after building the Pages artifact. This tests the repository subpath, manifest icons, offline reload, audio, lesson persistence and import. Set `CHROMIUM` to a system browser path if needed. The course suites are `n5_daily.cjs`, `n5_study.cjs`, `n5_mock.cjs` and `n5_regression.cjs` under `tests/`. They use the portable build.
+
+In **Settings → Pages**, choose **GitHub Actions**. The [deployment workflow](.github/workflows/pages.yml) publishes only the five files in `_site/` on pushes to `main` or manual dispatch. Relative assets and scope support a project site under `/japanese-learning/`.
+
+## Credits and scope
+
+This independent study tool has no affiliation with the JLPT organisers. See [asset provenance and licensing](docs/N5_SOURCES.md) for KanjiVG attribution, speech generation and reference materials. The public history retains the development sequence and source edits with anonymised authors. Generated HTML, the legacy recording bank and private development instructions were excluded. Historical reports describe their original builds.

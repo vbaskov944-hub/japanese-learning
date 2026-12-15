@@ -1,10 +1,23 @@
 {
   "name": "Японский с нуля",
-  "short_name": "Кана",
+  "short_name": "Японский N5",
   "lang": "ru",
   "start_url": "./kana-start.html",
   "display": "standalone",
   "background_color": "#f4f1e9",
   "theme_color": "#234d40",
-  "icons": [{"src":"./kana-icon.png","sizes":"512x512","type":"image/png"}]
+  "icons": [
+    {
+      "src": "./kana-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./kana-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "scope": "./",
+  "id": "./"
 }
