@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 
 from misaki.ja import JAG2P
+from n5_headroom import adjust
 import numpy as np
 import onnxruntime as ort
 
@@ -99,7 +100,7 @@ def main():
             for i, chunk in enumerate(chunks):
                 if pieces:
                     pieces.append(np.zeros(int(.65 * RATE), dtype=np.float32))
-                alternate = args.lab and key.startswith("line-") and int(key[-1]) % 2
+                alternate = args.lab and key.startswith(("line-", "followup-")) and int(key[-1]) % 2
                 if args.mock:
                     # In dialogs, alternate speakers between the two narrations.
                     # In oral multiple choice, the second speaker reads all options.
@@ -115,6 +116,7 @@ def main():
             input=audio.tobytes(), capture_output=True, check=True,
         ).stdout
         result[key] = {"source": checksum, "text_sha256": text_hash, "mp3": base64.b64encode(encoded).decode()}
+        adjust(result[key])
         generated += 1
         if (args.support or args.mock or args.lab) and generated % (10 if args.mock else 50) == 0:
             save_bank(bank, {**saved, **result})

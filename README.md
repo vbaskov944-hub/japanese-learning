@@ -1,5 +1,7 @@
 # Japanese Learning · JLPT N5
 
+[Open the app](https://vbaskov944-hub.github.io/japanese-learning/)
+
 A Russian-language, offline-first web app for beginners learning Japanese. A learner can start with the five vowels, practise handwriting, hear words in context and work towards a timed JLPT N5 mock exam. There is no account, analytics service or paid speech API.
 
 | Daily plan | Grammar lesson | Dictionary |
@@ -11,7 +13,7 @@ A Russian-language, offline-first web app for beginners learning Japanese. A lea
 - Choose a 5, 15, 30 or 60 minute session. The review queue prioritises overdue cards and recent mistakes.
 - Study 24 lessons and 52 grammar and pronunciation blocks. Practise writing with stroke guides and test recall with 390 grammar exercises.
 - Search 791 dictionary cards by Japanese spelling, kana, romanisation or Russian meaning. Each card includes a translated, spoken example.
-- Listen at normal or reduced speed, transcribe a reply and practise both roles in everyday conversations.
+- Listen at normal or reduced speed, transcribe a reply and practise both roles in everyday conversations. Three situations also offer a six-line conversation. Each of the 24 lessons has an extra listening question for spaced review.
 - Take one of three 67-question practice papers or a 32-question short test. Scores are estimates. The listening tracks are shorter than the official test.
 
 ## Engineering
@@ -46,6 +48,8 @@ Open the deployed site over HTTPS. On Windows, choose **Install app** in Edge or
 The browser isolates local HTML files from HTTPS sites. In the previous app, select **Сегодня → Прогресс и копия → Скачать копию JSON**. On the new device or in the installed app, select **Перенести прогресс из HTML**, choose the JSON, review its date and confirm. Back up the destination first. Import replaces its course records. No progress is uploaded.
 
 ## Tests and deployment
+
+Run `python3 tools/audio_registry.py` to validate the MP3 hashes and playback keys. See the [audio audit](AUDIO_AUDIT.md) for signal tests and the limits of automated pronunciation checks.
 
 With Playwright for Node.js and Chromium available, run `node tests/pages.cjs` after building the Pages artifact. This tests the repository subpath, manifest icons, offline reload, audio, lesson persistence and import. Set `CHROMIUM` to a system browser path if needed. The course suites are `n5_daily.cjs`, `n5_study.cjs`, `n5_mock.cjs` and `n5_regression.cjs` under `tests/`. They use the portable build.
 

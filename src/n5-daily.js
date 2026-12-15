@@ -190,6 +190,33 @@ function replyBox(host,answers,done){
  form.onsubmit=event=>{event.preventDefault();if(!input.value.trim()||b.disabled)return;
   b.disabled=input.disabled=true;done(answers.some(s=>syntaxNormalize(s)===syntaxNormalize(input.value)))}
 }
+// The second question uses the other spoken example from the lesson's first rule.
+const listeningChecks=[
+ ['Какой звук идёт после あ?','お','い','え'],
+ ['Какой знак завершает слово?','さ','し','そ'],
+ ['Какой знак занимает вторую мору?','ん','む','の'],
+ ['Как записать услышанное слово?','きょう','きよう','きょ'],
+ ['Кем работает Танака?','Учителем','Врачом','Продавцом'],
+ ['Как записать название транспорта?','タクシー','タクシ','タクス'],
+ ['Который час?','09:05','09:50','21:05'],
+ ['Что продают в магазине?','Хлеб','Обувь','Книги'],
+ ['Где стоит стул?','На кухне','В комнате','В саду'],
+ ['Что сказано про хлеб?','Утром не едят','Едят утром','Утром покупают'],
+ ['С кем идут на станцию?','С мамой','С отцом','С другом'],
+ ['Когда библиотека закрыта?','В воскресенье','В субботу','В пятницу'],
+ ['Что сказано о фильме?','Не смотрели','Будут смотреть','Уже посмотрели'],
+ ['Что сказано о цене в отеле?','Недорого','Дорого','Бесплатно'],
+ ['Что хочет получить говорящий?','Новый фотоаппарат','Новая машина','Новая книга'],
+ ['О чём просят?','Прочитать книгу','Купить книгу','Написать имя'],
+ ['Что делают перед сном?','Домашнее задание','Завтракают','Идут в школу'],
+ ['Что разрешили?','Открыть окно','Закрыть дверь','Войти'],
+ ['Как отреагировали на предложение?','Согласились','Отказались','Переспросили'],
+ ['Что решили насчёт книги?','Не покупать','Уже купили','Прочитать'],
+ ['Почему остаются дома?','Идёт дождь','Холодно','Выпал снег'],
+ ['Какая дорога длиннее?','Эта','Та','Одинаковые'],
+ ['Где просят подождать?','У северного выхода','У южного выхода','В поезде'],
+ ['Как просят говорить?','Медленно','Громко','Тихо']
+];
 function describeCard(id){
  const [type,x,y]=id.split(':'),n=Number(x),i=Number(y);
  if(type==='word'){
@@ -217,6 +244,10 @@ function describeCard(id){
  }
  if(type==='scene'){
   const sc=lab.scenes[n];return {prompt:'Ответь вслух · '+sc.lines[i*2+1][2],sound:'line-'+n+'-'+(i*2),answer:sc.lines[i*2+1][0],reason:sc.rule,audio:'line-'+n+'-'+(i*2+1)}
+ }
+ if(type==='transfer' && daily[id]?.step%2===1){
+  const [prompt,...choices]=listeningChecks[n-1],row=n5Content.grammar[n][0].examples[1];
+  return {prompt:'На слух · '+prompt,choices,c:0,answer:choices[0],sound:row[4],reason:row[3],example:[row,row[4]]}
  }
  const transfer=type==='transfer',story=type==='stories',ix=transfer?n-1:n,row=lab[type][ix];
  return {prompt:transfer?row[2]:story?row[0]+' '+row[5]:row[0].replace(row[6],'（　）')+' '+row[2],choices:row.slice(transfer?3:6,transfer?6:9),c:0,answer:row[transfer?3:6],reason:row[story?9:transfer?6:5],example:[transfer?[row[0],row[1],row[6]]:row,type+'-'+ix]}
@@ -324,9 +355,42 @@ function bridgePanel(panel,initial){
  display(+pick.value)
 }
 const bridgeReadings={'病院':'びょういん','寝る':'ねる','来ませんでした':'きませんでした','歌ったり':'うたったり','撮って':'とって','お母さん':'おかあさん','来ます':'きます','来て':'きて'};
+function playLines(keys,control){
+ if(playing?.control===control&&!playing.audio?.ended){stopSound();return}
+ function next(i){
+  if(!control.isConnected||i>=keys.length)return;
+  speak(keys[i],control);
+  const clip=playing?.audio;
+  clip?.addEventListener('ended',()=>{if(playing?.audio===clip)next(i+1)},{once:true});
+ }
+ next(0)
+}
+function longerConversation(host,scene,index){
+ const extra=lab.followup.flatMap((row,i)=>+row[3]===index?[[row,'followup-'+i]]:[]);
+ if(!extra.length)return;
+ const pairs=[...scene.lines.slice(0,2).map((row,i)=>[row,'line-'+index+'-'+i]),...extra];
+ const section=el(host,'details');
+ el(section,'summary','Длинный диалог · 6 реплик');
+ const questions={
+  2:['Что заказали к воде?','Только карри','Карри и салат','Только салат'],
+  4:['Где проходит завтрак?','На первом этаже','На втором этаже','В номере'],
+  6:['Сколько идти пешком?','Около пяти минут','Около десяти минут','Полчаса']
+ };
+ const [prompt,...options]=questions[index];
+ el(section,'p',prompt);
+ const play=act(section,'▶ Слушать целиком',()=>playLines(pairs.map(p=>p[1]),play));
+ section.ontoggle=()=>{if(!section.open&&section.contains(playing?.control))stopSound()};
+ optionsIn(section,options,0,ok=>{
+  el(section,'p',ok?'Верно.':'Ответ · '+options[0]);
+  for(const [i,[row,key]] of pairs.entries()){
+   el(section,'strong',i%2?'Б':'А');
+   exampleLine(section,row,key)
+  }
+ })
+}
 function labPanel(panel){
  const data=lab.scenes;
- const pick=choose(panel,[...data.map((s,i)=>[i,'Диалог · '+s.title]),...lab.stories.map((r,i)=>[i+data.length,'Текст · '+r[4]])],()=>open(0),prefs.scene||0);
+ const pick=choose(panel,[...data.map((s,i)=>[i,'Диалог · '+s.title+(lab.followup.some(row=>+row[3]===i)?' · 6 реплик':'')]),...lab.stories.map((r,i)=>[i+data.length,'Текст · '+r[4]])],()=>open(0),prefs.scene||0);
  pick.setAttribute('aria-label','Ситуация');
  const box=el(panel,'section');
  function open(part){
@@ -343,10 +407,7 @@ function labPanel(panel){
   const sc=data[ix],start=part*2,lines=sc.lines.slice(start,start+2),base='line-'+ix+'-',id='scene:'+ix+':'+part;
   el(box,'h2',sc.title+' · '+(part+1)+' из 2');
   el(box,'p','Сначала послушай обе реплики без текста.');
-  const play=act(box,'▶ Диалог',()=>{
-    speak(base+start,play);
-    if(playing?.audio)playing.audio.addEventListener('ended',()=>{if(play.isConnected)speak(base+(start+1),play)},{once:true})
-  });
+  const play=act(box,'▶ Диалог',()=>playLines([base+start,base+(start+1)],play));
   box.insertAdjacentHTML('beforeend',listenButton(base+start,'А')+listenButton(base+(start+1),'Б'));
   el(box,'p',sc.question);
   optionsIn(box,sc.options,sc.options.indexOf(sc.answers[part]),ok=>{
@@ -385,6 +446,7 @@ function labPanel(panel){
     }
     ask()
   })
+  longerConversation(box,sc,ix)
  }
  open(resumeNow?prefs.part||0:0)
 }

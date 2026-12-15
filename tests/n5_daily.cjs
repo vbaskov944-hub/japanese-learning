@@ -33,6 +33,10 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
     courseState.lessons[n]={id:'test'+n,index:bank.length,answers:bank.map(q=>(q[2]+1)%q[1].length),completed:time};
     courseState.done.push(n);
     const id='transfer:'+n;schedule(id,n,null);daily[id].due=time+day;
+    daily[id].step=1;
+    const variant=describeCard(id);
+    if(!audioPayload(variant.sound)||variant.example[1]!==variant.sound||variant.choices.length!==3||variant.choices[variant.c]!==variant.answer)throw Error('listening '+id);
+    daily[id].step=0;
     if(!validCard(id,daily[id])||describeCard(id).prompt!==lab.transfer[n-1][2])throw Error(id);
    }
    const wrong=n5Topics.every((t,i)=>lessonStatus(i+1)===3);
@@ -106,6 +110,17 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  await p.locator('#daily-content input').fill('ロシア');await press('Проверить');
  assert(await p.getByText('Записано верно.').isVisible());assert.equal(await p.evaluate(()=>daily['dictation:0:0'].step),1);await press('Ответить за Б');await press('Сравнить с образцом');await press('Ответил сам');await press('Изменить ситуацию');
  assert.match(await p.locator('#daily-content h2').innerText(),/2 из 2/);
+ for(const [scene,answer] of [[2,'Только карри'],[4,'На первом этаже'],[6,'Около пяти минут']]){
+  await p.getByLabel('Ситуация',{exact:true}).selectOption(String(scene));
+  await p.getByText('Длинный диалог · 6 реплик',{exact:true}).click();
+  if(scene===2){
+   await press('▶ Слушать целиком');
+   await p.waitForFunction(()=>playing?.reading==='followup-3'&&playing.audio.currentTime>0,null,{timeout:35000});
+  }
+  await press(answer);
+  assert.equal(await p.locator('#daily-content .lab-example').count(),6);
+  assert(await p.locator('#daily-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1))
+ }
  await go('n5-bridge');await press('行く');await p.locator('#daily-content input').fill('ねる');await press('Проверить');assert.equal(await p.evaluate(()=>daily['bridge:1'].step),1);
  assert.deepEqual(await p.evaluate(async()=>{
   const keys=Object.keys(lab).flatMap(type=>type==='scenes'?lab.scenes.flatMap((s,i)=>s.lines.map((l,j)=>'line-'+i+'-'+j)):lab[type].map((r,i)=>type+'-'+i));
@@ -114,8 +129,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
    try{const b=await ctx.decodeAudioData(Uint8Array.from(atob(audioPayload(key)),c=>c.charCodeAt(0)).buffer);if(!b.getChannelData(0).some(v=>Math.abs(v)>.01))bad.push(key)}catch{bad.push(key)}
   }
   await ctx.close();return [keys.length,bad]
- }),[443,[]]);
- console.log('PASS dialog, cloze dictation, shadowing, transfer and 443 non-silent recordings');
+ }),[455,[]]);
+ console.log('PASS dialog, cloze dictation, shadowing, transfer and 455 non-silent recordings');
  await p.evaluate(()=>{
   const e={id:'strict',order:2,strict:true,section:2,form:0,cursor:43,answers:mockForms[0].map(()=>null),deadline:null,heard:false,finished:false};
   recordCourseValue('exam',e)

@@ -18,7 +18,7 @@ def lab():
     assert all(len(s['lines'])==4 and set(s['answers'])<=set(s['options']) for s in scenes)
     result=dict(scenes=scenes,transfer=list(rows('transfer')))
     assert len(result['transfer'])==24
-    for name in ('bridge','stories','context'):
+    for name in ('bridge','stories','context','followup'):
         if (SRC/f'n5-{name}.txt').exists():
             result[name]=list(rows(name))
     return result
@@ -27,7 +27,7 @@ def clips(data):
     for i,scene in enumerate(data['scenes']):
         for j,row in enumerate(scene['lines']):
             yield f'line-{i}-{j}',row[1]
-    for name in ('transfer','bridge','stories','context'):
+    for name in ('transfer','bridge','stories','context','followup'):
         for i,row in enumerate(data.get(name,[])):
             yield f'{name}-{i}',row[1]
 def script():
