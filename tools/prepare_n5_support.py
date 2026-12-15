@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 
+from spoken_n5 import spoken, READINGS, EXAMPLES
 from check_dictionary import ROOT, kana, source_data
 from n5_practice_data import load_practice, spoken_sentences
 
@@ -56,6 +57,7 @@ def main():
         return identifier
 
     def index(text, reading, audio):
+        reading = READINGS.get(clean(text), reading)
         lookup[clean(text)] = [reading, audio]
         known.setdefault(clean(text), reading)
 
@@ -67,7 +69,9 @@ def main():
         tagger, g2p = Tagger(), JAG2P()
 
     def literal_reading(word, reading):
-        fallback = katakana(reading)
+        fallback = spoken(reading)
+        if word in READINGS:
+            return spoken(READINGS[word])
         if dictionary_only:
             return fallback
         dictionary_reading = "".join(token.feature.kana or token.surface for token in tagger(word))
@@ -116,8 +120,13 @@ def main():
             return
         if reading is None:
             reading = contextual_reading(text)
+        reading = READINGS.get(spelling,reading)
+        if '（' in spelling and '）' not in spelling:
+            reading = spelling.split('（')[-1]
         if audio is None:
-            if re.fullmatch(r"[ぁ-ゖァ-ヶー]+", spelling):
+            if '[' in reading or spelling in READINGS or '（' in spelling or katakana(spelling) in EXAMPLES:
+                fallback = spoken(reading)
+            elif re.fullmatch(r"[ぁ-ゖァ-ヶー]+", spelling):
                 fallback = katakana(spelling)
             else:
                 fallback = re.sub(r"\s+", "", reading.translate(str.maketrans({"[": "", "]": ""})))

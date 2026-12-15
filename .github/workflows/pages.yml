@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: python3 tools/check_content.py && python3 tools/pages.py
+      - run: python3 tools/audio_registry.py && python3 tools/check_content.py && python3 tools/pages.py
       - id: digest
         run: echo "checksums=$(cd _site && sha256sum * | base64 -w0)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5

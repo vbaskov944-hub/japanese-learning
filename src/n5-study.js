@@ -73,11 +73,13 @@ function studyEntry(text){
  return audioPayload(key)?[text,key]:undefined;
 }
 function studyPlay(key,text){
- const label=/^[っゃゅょッャュョー]$/u.test(text)?'Прослушать знак в сочетании: ':'Прослушать: ';
- return key&&audioPayload(key)?listenButton(key,'',label+text):'';
+ const sample=({'っ':'きって','ゃ':'きゃ','ゅ':'きゅう','ょ':'きょう','ー':'コーヒー','って':'きって'})[normalizeKana(text)];
+ return key&&audioPayload(key)?listenButton(key,sample,sample?'В сочетании '+sample:'Прослушать: '+text):'';
 }
 function studyAudioText(key){
- return n5Support.audioText[key]||(/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(key)?key:null);
+ if(/^[ぁ-ゖ]$/.test(key))return key==='を'?'オ':String.fromCharCode(key.charCodeAt(0)+96);
+ if(key==='example-1')return 'ア、オ';
+ return n5Support.audioText[wholeAudio(key)]||n5Support.audioText[key]||(/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(key)?key:null);
 }
 function japaneseSystemVoice(){
  const candidates=(window.speechSynthesis?.getVoices()||[]).filter(voice=>/^ja(?:-|$)/i.test(voice.lang));

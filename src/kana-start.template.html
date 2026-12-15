@@ -732,7 +732,7 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
 const n5Topics=[
  {
   "title": "Первые гласные",
-  "rule": "Хирагана передаёт ритмические единицы — моры. Произнеси あ・い・う・え・お по одному удару. Затем соедини два знака, сохраняя оба удара. В таблицах нажимай на знак, чтобы услышать его.",
+  "rule": "Хирагана передаёт ритмические единицы — моры. Произнеси あ・い・う・え・お по одному удару. Для う не вытягивай губы трубочкой, как для русского «у». Произноси え как чистый гласный, без начального «й». Затем соедини два знака, сохраняя оба удара. В таблицах нажимай на знак, чтобы услышать его.",
   "extra": "Найди в образце い и え, обведи их пальцем по одному. Затем закрой образец и запиши いえ («дом») по памяти. Здесь используются только пять гласных.",
   "words": [
    [
@@ -3798,7 +3798,7 @@ SOFTWARE.
  }
  document.title=(inside?'Первые гласные':catalog.querySelector('h1').textContent)+' · Кана';
  if(['words','kanji','hiragana','katakana'].includes(page)){
-    catalog.insertAdjacentHTML('beforeend','<details><summary>О произношении</summary><p>Учебный словарь N5 объединяет базовый список, лексику уроков и тематические дополнения. Кнопка «По морам» разбирает слово на отдельно записанные звуки. «Пример по частям» соединяет записи слов и мор с паузами для повторения. В публичной версии используются учебные записи, подготовленные локально с помощью <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (jf_alpha и jm_kumo). По умолчанию записи звучат в темпе 0,8×. Обычная скорость — 1×.</p></details>');
+    catalog.insertAdjacentHTML('beforeend','<details><summary>О произношении</summary><p>Учебный словарь N5 объединяет базовый список, лексику уроков и тематические дополнения. Кнопка «По морам» разбирает слово на отдельно записанные звуки. «Пример по частям» соединяет записи слов и мор с паузами для повторения. В публичной версии используются учебные записи, подготовленные локально с помощью <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (jf_alpha и jm_kumo) и Open JTalk с голосом Mei (© 2009–2013 Nagoya Institute of Technology, MMDAgent Project Team, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, синтез и обработка звука). По умолчанию записи звучат в темпе 0,8×. Обычная скорость — 1×.</p></details>');
  }
  const previousLesson=page==='N5'&&/^n5-topic-\d+$/.test(previousPage)?catalog.querySelector('a[href="#'+previousPage+'"]'):null;
  if(previousLesson){previousLesson.scrollIntoView({block:'center'});previousLesson.focus({preventScroll:true})}

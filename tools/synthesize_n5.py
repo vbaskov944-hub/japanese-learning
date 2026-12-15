@@ -58,8 +58,8 @@ def main():
     ort.disable_telemetry_events()
 
     def speech(text, voice=voice):
-        if args.support and text == "ャ":
-            text = "キャ"
+        if args.support and (len(text)==1 and "ァ" <= text <= "ヶ" or text=="ー"):
+            raise ValueError(f"{text}: use the reviewed mora or context recording")
         phonemes, _ = g2p(text)
         if args.support:
             phonemes = phonemes.translate(str.maketrans({"«": " ", "»": " "})).strip()
@@ -83,7 +83,14 @@ def main():
     for key, text in manifest.items():
         checksum = hashlib.sha256(json.dumps([hashes, text], ensure_ascii=False).encode()).hexdigest()
         text_hash = hashlib.sha256(json.dumps(text, ensure_ascii=False).encode()).hexdigest()
-        if saved.get(key, {}).get("source") == checksum:
+        old = saved.get(key, {})
+        if old.get('source','').startswith('audited:'):
+            digest = hashlib.sha256(base64.b64decode(old['mp3'],validate=True)).hexdigest()
+            if old['source'] != 'audited:'+digest or old['text_sha256'] != text_hash:
+                raise ValueError(f'{key}: review changed speech before replacing audited clip')
+            result[key] = old
+            continue
+        if old.get("source") == checksum:
             result[key] = {**saved[key], "text_sha256": text_hash}
             continue
         chunks = [text] if isinstance(text, str) else text
@@ -99,10 +106,7 @@ def main():
                     alternate = (0 < i < len(chunks)-1 and i % 2) if int(key[5:]) < 39 else i > 0
                 pieces.append(speech(chunk, second if alternate else voice))
         except ValueError as error:
-            if not args.support:
-                raise
-            print(f"{key}: {error}", flush=True)
-            continue
+            raise ValueError(f"{key}: {error}") from error
         audio = np.concatenate(pieces).astype("<f4")
         encoded = subprocess.run(
             ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",

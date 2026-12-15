@@ -51,3 +51,6 @@
 
 - [x] Prepare N5 project-site artifact and workflow.
 - [ ] Verify the production Pages URL after deployment.
+
+- [x] Сверить банк, закрепить чтения, хеши и тест интерфейса для гласных.
+- [ ] Проверить расхождения распознавания и акцент с носителем.

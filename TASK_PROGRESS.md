@@ -39,3 +39,7 @@
 ### Public N5 build
 
 Prepared an anonymised source history and replaced the unverified legacy bank. The subpath test passed offline reload, audio, lesson state and import from the previous portable HTML. All 325 replacement slots decoded with signal. Pending GitHub repository creation, Pages enablement and public URL verification.
+
+### N5 · звук после 117e8f7
+
+Завершена автоматизированная проверка существующего банка. Исправлено 473 привязки. Затронуты src/*audio*, n5-support*, n5-lab.json, n5-mock.json, шаблон, n5-study.js, инструменты сборки, SW, workflow, tests/n5_audio.cjs и docs/N5_AUDIO.jsonl. Проверены 2 764 привязки, 2 571 уникальный MP3 и 29 воспроизведений Chromium. check_content прошёл. Подробности и ограничения ASR в AUDIO_AUDIT.md. Требуется независимая оценка носителем. Следующий шаг — расширить отложенные проверки и разговорную практику на базе имеющихся упражнений, собрать релиз и проверить кеш и перенос.

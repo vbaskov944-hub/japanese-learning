@@ -87,3 +87,5 @@
 - N5 v1.0 · стабильная автономная сборка. Сборка готова. Для дальнейшей оценки нужны носители, реальные устройства и длительные занятия. Сборники JLPT недоступны. См. [журнал](TASK_PROGRESS.md).
 
 - Public N5 build passed local Pages checks. Deployment requires repository administration. See TASK_PROGRESS.md.
+
+N5 · Исправления звука и автоматизированные проверки описаны в AUDIO_AUDIT.md. Фонетическая проверка человеком остаётся открытой.

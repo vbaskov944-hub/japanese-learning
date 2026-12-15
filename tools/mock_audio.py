@@ -26,7 +26,7 @@ def spoken(text):
     return text
 
 
-def papers():
+def papers(verbatim=False):
     forms = [[], [], []]
     speech = {}
     groups = []
@@ -70,7 +70,7 @@ def papers():
                     chunks = [prompt]+[n+"。"+options[j] for n, j in zip("一二三", order)]
                     if kind == 12:
                         q["scene"] = SCENES[i]
-                speech[key] = [spoken(t) for t in chunks]
+                speech[key] = chunks if verbatim else [spoken(t) for t in chunks]
                 q.update(sound=key, prompt="\n".join(chunks[:-1] if kind < 12 else chunks[:1]))
             forms[form].append(q)
     return forms, speech
