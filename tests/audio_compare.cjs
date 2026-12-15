@@ -7,30 +7,74 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const url=process.env.COMPARE_URL||'https://n5.test/audio-check.html';
   if(!process.env.COMPARE_URL)await page.route(url,r=>r.fulfill({path:path.resolve('_site/audio-check.html'),contentType:'text/html; charset=utf-8'}));
   await page.goto(url);await page.context().setOffline(true);
-  for(const [index,count] of [10,15,37,17,15,5].entries()){
-   await page.selectOption('#filter',{index});assert.equal(await page.locator('article').count(),count);
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  const [size,total,live]=await page.evaluate(()=>[rows.length,all.length,all.filter(o=>o.url).length]);
+  assert.equal(size,35);assert.equal(live,27);assert.equal(total,88);
+  assert.equal(await page.evaluate(()=>new Set(all.map(o=>o.id)).size),total);
+  assert.deepEqual(await page.evaluate(()=>rows.slice(0,5).map(r=>r.jp)),['く','む','め','も','あお']);
+  const filter=i=>page.selectOption('#filter',{index:i});
+  for(const [index,count] of [size,size,0,15,17,13,5,26].entries()){
+   await filter(index);assert.equal(await page.locator('#item option').count(),count);
   }
-  await page.selectOption('#filter',{index:2});
-  const total=await page.evaluate(async()=>{
-    const ctx=new AudioContext(),buttons=[...document.querySelectorAll('article button')];
-    for(const b of buttons){
-     const prev=active?.audio;b.click();
-     if(prev&&!prev.paused)throw Error('overlap');
-     const d=await ctx.decodeAudioData(Uint8Array.from(atob(active.audio.src.split(',')[1]),c=>c.charCodeAt(0)).buffer);
-     if(!d.getChannelData(0).some(x=>Math.abs(x)>.01))throw Error('silence')
+  await filter(0);
+  await page.evaluate(()=>{
+   window.active=new Set();window.overlap=false;
+   const start=HTMLMediaElement.prototype.play;
+   HTMLMediaElement.prototype.play=function(){
+    for(const a of active)if(a!==this&&!a.paused&&!a.ended)overlap=true;
+    active.add(this);return start.call(this);
+   };
+  });
+  let played=0;
+  for(let i=0;i<size;i++){
+   await page.selectOption('#item',{index:i});
+   await page.waitForFunction(()=>[...document.querySelectorAll('article span')].every(s=>s.textContent.endsWith(' с')),null,{timeout:4000});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const cards=page.locator('article');
+   for(const rate of ['1','0.8']){
+    await page.selectOption('#speed',rate);
+    for(let n=0;n<await cards.count();n++){
+     const card=cards.nth(n);
+     await card.locator('.play').click();
+     await page.waitForFunction(([speed,k])=>player?.currentTime>0&&player.playbackRate===+speed&&player.preservesPitch&&
+      player.src.split(',')[1]===current.options[k].audio,[rate,n],{timeout:3500});
+     if(i===0&&n===0)await page.waitForFunction(()=>!player,null,{timeout:3500});
+     played++;
     }
-    await ctx.close();halt();return buttons.length
-  });assert.equal(total,111);
-  await page.selectOption('#filter',{index:0});
-  for(const rate of ['1','0.8']){
-   await page.selectOption('#speed',rate);
-   for(const i of [0,1,2,3,4,5,6,7,8,9]){
-    await page.locator('article .new').nth(i).click();
-    await page.waitForFunction(speed=>active?.audio.currentTime>0&&active.audio.playbackRate===+speed,rate,{timeout:3500});
    }
   }
-  await page.click('#stop');assert(await page.evaluate(()=>!active));assert.deepEqual(errors,[]);
-  console.log('PASS 111 buttons, two speeds, no overlap, 320px and offline playback')
+  assert.equal(played,total*2);
+  await page.click('#stop');assert(await page.evaluate(()=>!player&&!overlap));
+  await page.setViewportSize({width:1100,height:850});
+  await page.selectOption('#item','く');
+  const first=page.locator('article').first();
+  await first.locator('.rates button').nth(1).click();
+  await first.locator('.best').click();await page.locator('.best').nth(1).click();
+  await first.locator('input').fill('チェック <img>');
+  assert.equal(await page.locator('.best[aria-pressed=true]').count(),1);
+  assert.equal(await page.locator('#progress').evaluate(p=>p.value),1);
+  await page.click('#next');assert.equal(await page.innerText('#title'),'む');
+  await filter(2);assert.equal(await page.innerText('#title'),'く');
+  await page.context().setOffline(false);
+  await page.reload();await page.context().setOffline(true);
+  assert.equal(await first.locator('input').inputValue(),'チェック <img>');
+  const download=page.waitForEvent('download');await page.click('#export');
+  const file=await download;assert.equal(file.suggestedFilename(),'AUDIO_FEEDBACK.json');
+  const feedback=JSON.parse(require('node:fs').readFileSync(await file.path()));
+  assert.equal(feedback.records.length,total);assert(!feedback.records.some(o=>o.audio));
+  assert.equal(feedback.records[0].grade,'Неестественно');assert(feedback.records[1].best);
+  await first.locator('.rates button').first().click();
+  await page.setInputFiles('#key',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('не подходит'));
+  assert.equal(await first.locator('.rates [aria-pressed=true]').textContent(),'Хорошо');
+  page.once('dialog',d=>d.accept());await page.setInputFiles('#key',await file.path());
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('импортированы'));
+  assert.equal(await first.locator('.rates [aria-pressed=true]').textContent(),'Неестественно');
+  assert.equal(await page.locator('article img').count(),0);
+  await filter(1);
+  for(const b of await page.locator('.rates button:first-child').all())await b.click();
+  await page.click('#next');assert.equal(await page.innerText('#title'),'む');
+  assert.equal(await page.locator('#item option').count(),size-1);
+  assert.deepEqual(errors,[]);
+  console.log('PASS',{size,total,live,played},'offline playback, ratings, persistence, filters, import/export');
  }finally{await browser.close()}
-})().catch(e=>{console.error(e.message.slice(0,350));process.exitCode=1})
+})().catch(e=>{console.error(e.stack.slice(0,600));process.exitCode=1})

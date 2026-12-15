@@ -37,6 +37,10 @@
 | 下 | [LL-Q5287 (jpn)-Fukujinzuke-下.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%B8%8B.wav) | `26f8f1b5ab71ce680f82a2b1d01a610ebde054a0` | -3.25 |
 | 部屋 | [LL-Q5287 (jpn)-Fukujinzuke-部屋.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%83%A8%E5%B1%8B.wav) | `1a7fd19bd964ab944480376babd33b6fc3bc2e29` | -0.19 |
 
+## あお · 青
+
+[Ja-ao-blue.ogg](https://commons.wikimedia.org/wiki/File:Ja-ao-blue.ogg) на Wikimedia Commons. Автор Marsian, общественное достояние (Public domain). По описанию говорит носитель японского, имя диктора не указано. SHA-1 оригинала `6f8dcb073ef180f86c873c89a84ec885d8c0c2d1`. Ogg Vorbis декодирован в моно WAV PCM 16 бит, усиление -5.54 дБ. Временная структура сохранена.
+
 ## Синтезированные варианты
 
 - Open JTalk, голос Mei из [MMDAgent Example](https://www.mmdagent.jp/), © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, MMDAgent Project Team. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). В проекте использованы синтез, коррекция уровня и длительности, кодирование в MP3.
