@@ -25,6 +25,7 @@ function schedule(id,n,ok,help=false){
  a.fail=good?0:(a.fail||0)+1;
  a.step=good?Math.min(intervals.length,a.step+1):0;
  a.due=now+(good?intervals[a.step-1]*day:a.fail>=2?day:0);
+ if(/^write:1:[0-4]$/.test(id)){state.due[id.slice(-1)]=a.due;save()}
  if(a.fail===2&&n>0&&!id.startsWith('transfer:')){
    // The separate transfer question cannot promote a lesson before the next day.
    const other='transfer:'+n;
@@ -43,7 +44,7 @@ function lessonStatus(n){
  const verified=transfer?.h.some(([t,ok,help])=>t>=(a.completed||Infinity)+day&&ok&&!help);
  if(items.some(x=>x.due<=Date.now()))return 5;
  const initial=a.answers.filter((v,i)=>v===bank[i][2]).length/bank.length;
- const later=items.filter(x=>x.h.some(([t])=>t>=(a.completed||Infinity)+day));
+ const later=bank.map((_,i)=>daily['lesson:'+n+':'+i]).filter(x=>x?.h.some(([t])=>t>=(a.completed||Infinity)+day));
  return verified&&(initial>=.8||later.length>=Math.ceil(.8*bank.length)&&later.every(x=>x.step))?4:2;
 }
 function migrateDaily(){
@@ -58,7 +59,7 @@ function migrateDaily(){
  if(saveMigration())setPref('version',2)
 }
 function saveMigration(){return persist(dailyKey,daily)}
-const reviewLabels={word:'Слова',write:'Письмо',grammar:'Грамматика',lesson:'Урок',syntax:'Практикум',transfer:'Новый пример',bridge:'Конструкция',stories:'Чтение',scene:'Диалоги'};
+const reviewLabels={word:'Слова',write:'Письмо',grammar:'Грамматика',lesson:'Урок',syntax:'Практикум',transfer:'Новый пример',bridge:'Конструкция',stories:'Чтение',dictation:'Диктант',scene:'Диалоги'};
 const dueItems=()=>Object.entries(daily).filter(([,a])=>a.due<=Date.now()).sort(([,a],[,b])=>Number(!!b.fail)-Number(!!a.fail)||a.due-b.due);
 function lessonStats(n){
  const a=courseState.lessons[n];if(!a)return '';
@@ -84,8 +85,8 @@ function today(){
  const learn=Math.max(0,mins-repeat);
  const ready=n5Topics.filter((_,i)=>lessonStatus(i+1)===4).length;
  const soon=Math.min(...Object.values(daily).map(x=>x.due).filter(d=>d>Date.now()));
- const number=Number(current.split('topic-')[1]),a=courseState.lessons[number],r=a?.retries?.at(-1)||a;
- const point=number?'Тема '+number+' · '+topicsById(number)+(r?' · '+(r.index===(r.indices||lessonQuestions(number)).length?'результат':'задание '+(r.index+1)):''):routeName(current);
+ const number=Number(current.split('topic-')[1]),check=Number(current.split('review-')[1]),a=courseState.lessons[number||-check],r=a?.retries?.at(-1)||a;
+ const point=(number?'Тема '+number+' · '+topicsById(number):routeName(current))+(r?' · '+(r.index===(r.indices||practiceBank(number||-check)).length?'результат':'задание '+(r.index+1)):'');
  return '<section data-n5-own><article><h2>Сегодня · N5</h2><p>'+n5Text(target==='n5-final'?'Незавершённый экзамен':point)+'</p><a class="daily-start" data-continue href="#'+target+'">'+action+'</a>'+
  '<div class="row durations">'+sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')+'</div>'+
  '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+repeat+' мин</a> ('+due.length+' на сегодня)</li>':'')+
@@ -157,7 +158,7 @@ function exampleLine(host,row,key){
  if(row[0]!==n5KanaText(row[1]))el(line,'div',n5KanaText(row[1])).lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
  el(line,'p',row[2]);
- const words=wordsIn(row[0]);
+ const words=wordsIn(row[0],row[1]);
  if(words.length){
   const d=el(line,'details');el(d,'summary','Слова в контексте');
   words.forEach(entry=>{const [w,k,m]=entry;const b=act(d,w+' · '+k+' — '+m,()=>speak(n5Support.words[lexiconKey(entry)],b));b.className='inline-word'})
@@ -197,6 +198,10 @@ function describeCard(id){
  if(type==='syntax'){
   const t=n5SyntaxTasks.find(t=>t.id===x);
   return {prompt:t.mode==='slots'?'Переведи · '+t.translation:t.prompt,answer:t.mode?t.text:t.answer,reason:t.reason,choices:t.mode?null:t.choices,c:t.choices?.indexOf(t.answer),audio:studyEntry(t.text)?.[1]}
+ }
+ if(type==='dictation'){
+  const row=lab.scenes[n].lines[i*2+1];
+  return {prompt:'Запиши на слух и сверь с образцом.',sound:'line-'+n+'-'+(i*2+1),answer:row[0],reason:row[2],example:[row,'line-'+n+'-'+(i*2+1)]}
  }
  if(type==='scene'){
   const sc=lab.scenes[n];return {prompt:'Ответь вслух · '+sc.lines[i*2+1][2],sound:'line-'+n+'-'+(i*2),answer:sc.lines[i*2+1][0],reason:sc.rule,audio:'line-'+n+'-'+(i*2+1)}
@@ -243,18 +248,24 @@ function reviewQueue(panel,errors){
    el(box,'p',card.reason);
    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));
    if(card.example)exampleLine(box,...card.example);
+   if(a.fail>=2&&!a.n){
+    el(box,'p','Закрой слово и назови его по смыслу. Сверь чтение вслух. Попробуй завтра без опоры.');
+    jump(box,'n5-guide','Поиск в справочнике').onclick=()=>setPref('guide',courseLexicon[+x][0])
+   }
    if(a.fail>=2&&a.n){
     const block=n5Content.grammar[a.n][0];
     el(box,'h3','Разбор · '+topicsById(a.n));
     el(box,'p',card.rule||card.reason);
     if(id.startsWith('transfer:'))exampleLine(box,block.examples[0],block.examples[0][4]);
-    else exampleLine(box,lab.transfer[a.n-1],'transfer-'+(a.n-1));
+    else exampleLine(box,...describeCard('transfer:'+a.n).example);
    }
    el(box,'p','Следующая проверка · '+new Date(a.due).toLocaleString('ru-RU'),'note');
    act(box,'Дальше',()=>{index++;render()},'primary').focus();
    if(a.n)jump(box,unitId(a.n),' К теме '+a.n);
   }
-  if(card.choices?.length&&card.c>=0){
+  if(id.startsWith('dictation:')){
+   replyBox(box,[card.answer,n5KanaText(card.example[0][1])],result)
+  }else if(card.choices?.length&&card.c>=0){
    optionsIn(box,card.choices,card.c,result);
    act(box,'Нужна подсказка',ev=>{assisted=true;ev.target.disabled=true;el(box,'p',card.reason)})
   }else act(box,'Сверить ответ',()=>{
@@ -276,9 +287,12 @@ function bridgePanel(panel,initial){
  function display(i){
   setPref('bridge',i);stopSound();place.replaceChildren();
   const a=rows[i],b=rows[i+1];
-  el(place,'h2',a[4]);el(place,'p',a[5]);exampleLine(place,a,'bridge-'+i);
+  el(place,'h2',a[4]);el(place,'p',a[5]);
+  const lesson=el(place,'details');lesson.open=true;el(lesson,'summary','Образец');
+  exampleLine(lesson,a,'bridge-'+i);
+  act(lesson,'Скрыть и попробовать',()=>{lesson.open=false;place.querySelector('.row button')?.focus()});
   el(place,'h3','Выбери форму');
-  el(place,'p',a[0].replace(a[6],'（　）'));
+  el(place,'p',a[2]+' '+a[0].replace(a[6],'（　）'));
   optionsIn(place,a.slice(6),0,ok=>{
    schedule('bridge:'+i,+a[3],ok);
    el(place,'p',(ok?'Верно. ':'Правильно · '+a[6]+'. ')+a[5]);
@@ -294,7 +308,7 @@ function bridgePanel(panel,initial){
  }
  display(+pick.value)
 }
-const bridgeReadings={'寝る':'ねる','来ませんでした':'きませんでした','歌ったり':'うたったり','撮って':'とって','お母さん':'おかあさん','来ます':'きます','来て':'きて'};
+const bridgeReadings={'病院':'びょういん','寝る':'ねる','来ませんでした':'きませんでした','歌ったり':'うたったり','撮って':'とって','お母さん':'おかあさん','来ます':'きます','来て':'きて'};
 function labPanel(panel){
  const data=lab.scenes;
  const pick=choose(panel,[...data.map((s,i)=>[i,'Диалог · '+s.title]),...lab.stories.map((r,i)=>[i+data.length,'Текст · '+r[4]])],()=>open(0),prefs.scene||0);
@@ -334,6 +348,7 @@ function labPanel(panel){
     }
     function reveal(ok){
       area.replaceChildren();
+      if(ok!==null)schedule('dictation:'+ix+':'+part,sc.unit,ok);
       if(ok!==null)el(area,'p',ok?'Записано верно.':'Сравни с образцом ниже.');
       el(area,'h3','Повторяй сразу за диктором');
       for(const [j,line] of lines.entries())exampleLine(area,line,base+(start+j));

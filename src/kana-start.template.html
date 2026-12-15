@@ -63,8 +63,12 @@ try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Number.isInteger
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('warn').textContent='Браузер блокирует сохранение. Прогресс доступен в этом сеансе.'}}
 function queue(){return Object.keys(state.due).map(Number).filter(i=>signs[i]&&state.due[i]<=Date.now()).sort((a,b)=>state.due[a]-state.due[b])}
 function status(){const n=state.seen.length;$('status').textContent='Изучено '+n+' из 5 · К повторению '+queue().length;$('progress').value=n}
-function mark(i){if(!state.seen.includes(i))state.seen.push(i);if(!(i in state.due))state.due[i]=Date.now()+day;save();status()}
-function rate(i,ok){schedule("write:1:"+i,1,ok);state.due[i]=ok?Date.now()+day:Date.now()-1;save();status()}
+function mark(i){if(!state.seen.includes(i))state.seen.push(i);if(!(i in state.due)){
+ const id='write:1:'+i;
+ daily[id]??={n:1,h:[],step:0,due:Date.now()+day};
+ state.due[i]=daily[id].due;saveDaily()
+}save();status()}
+function rate(i,ok){schedule("write:1:"+i,1,ok);status()}
 function button(name,action,style=''){const b=document.createElement('button');b.textContent=name;b.className=style;b.onclick=action;return b}
 function tabs(){const n=$('lesson').querySelector('nav');n.replaceChildren(...modes.map((name,i)=>button(name,()=>{mode=i;render()},mode===i?'active':'')))}
 function next(){state.index=(state.index+1)%5;save();render()}
@@ -3014,7 +3018,7 @@ function readCourse(){
  const entries=new Map();
  let legacy;
  try{
-   try{legacy=JSON.parse(localStorage.getItem(courseKey))}catch{}
+   try{legacy=JSON.parse(localStorage.getItem(courseKey))}catch{localProblem()}
    for(let i=0;i<localStorage.length;i++){
      const key=localStorage.key(i);
      if(!key?.startsWith(progressPrefix))continue;
@@ -3709,6 +3713,7 @@ SOFTWARE.
  catalog.style.fontSize=enlarged?prefs.size+'%':'';
  catalog.classList.toggle('n5-size',!!enlarged);
  if(cached){
+   finishRoute(page,unit,checkpoint);
    catalog.replaceChildren(...openUnit.nodes);
     catalog.querySelector('[data-speed]').value=String(n5PlaybackRate);
    catalog.querySelector('[data-transcription-toggle]').checked=!document.documentElement.classList.contains('hide-n5-transcription');
@@ -3726,11 +3731,12 @@ SOFTWARE.
  if(isUnit){
    openWriting(unit);
    const nav=catalog.querySelector('nav');nav.classList.add('n5-unit-nav');
-   for(const [id,label] of [['n5-grammar','Теория'],['n5-words','Слова темы'],['unit-writing','Письмо'],['practice','Задания']]){
+   for(const [id,label] of [['n5-grammar','Грамматика'],['n5-words','Слова темы']]){
      const link=jump(nav,page,label);link.onclick=ev=>{ev.preventDefault();$(id)?.scrollIntoView()}
    }
-   const lessonExtra=lab.bridge.findIndex(r=>+r[3]===unit);
-   if(lessonExtra>=0)jump(el($('n5-grammar'),'p'),'n5-bridge','Закрепить · '+lab.bridge[lessonExtra][4]).onclick=()=>setPref('bridge',lessonExtra);
+   lab.bridge.forEach((row,i)=>{
+     if(i%2===0&&+row[3]===unit)jump(el($('n5-grammar'),'p'),'n5-bridge','Закрепить · '+row[4]).onclick=()=>setPref('bridge',i)
+   });
    if([5,16,20].includes(unit)){
     const cards=[...catalog.querySelectorAll('.n5-grammar-card')];
     cards.forEach((card,i)=>{
@@ -3782,7 +3788,7 @@ SOFTWARE.
  if(dest){
    if(page==='n5-practice')dest.innerHTML=practiceHub();
    if(page==='n5-queue'||page==='n5-errors')reviewQueue(dest,page==='n5-errors');
-   if(page==='n5-guide')guide(dest);
+   if(page==='n5-guide')n5Guide(dest);
    if(page==='n5-lab')labPanel(dest);
    if(page==='n5-bridge')bridgePanel(dest);
    if(page==='n5-backup')backupPanel(dest);
@@ -3827,6 +3833,13 @@ if(location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.h
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',event=>{
+ if(event.key===dailyKey||event.key===prefsKey){
+   const target=event.key===dailyKey?daily:prefs;
+   const updated=localValue(event.key,{});
+   if(!recordOK(event.key,updated)){localProblem();return}
+   for(const k of Object.keys(target))delete target[k];
+   Object.assign(target,updated);return
+ }
  if(event.key && event.key!==courseKey && !event.key.startsWith(progressPrefix))return;
  courseState=readCourse();
  if(location.hash==='#n5-final' && (!event.key||event.key===courseKey||event.key===progressPrefix+'exam')){

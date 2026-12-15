@@ -42,6 +42,10 @@ def main():
         if manifest.keys() - bank.keys():
             raise ValueError("Offline study bank is incomplete")
         clips.update({key: bank[key]["mp3"] for key in manifest})
+    for source in ('n5-lab', 'n5-mock'):
+        bank = json.loads((ROOT / f'src/{source}.json').read_text())
+        manifest = json.loads((ROOT / f'src/{source}-text.json').read_text())
+        clips.update({key: bank[key]["mp3"] for key in manifest})
     with ThreadPoolExecutor(max_workers=4) as executor:
         results = list(executor.map(measure, clips.items()))
     shortest = min(results, key=lambda row: row[1])

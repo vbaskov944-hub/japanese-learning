@@ -5,23 +5,30 @@ for(const row of courseLexicon){
  const rows=vocabGroups.get(group);rows.push(row);aliasRows.set(row,rows)
 }
 const visibleWords=[...vocabGroups.values()].map(rows=>rows.sort((a,b)=>Number(/[一-龯]/.test(b[0]))-Number(/[一-龯]/.test(a[0])))[0]);
-function wordsIn(s){
- return visibleWords.filter(([w])=>w.length>1&&s.includes(w)).sort((a,b)=>b[0].length-a[0].length).slice(0,10)
+function wordsIn(s,reading){
+ const tokens=normalizeKana(n5KanaText(reading)).split(/[ 、。]+/);
+ return visibleWords.filter(([w,k])=>s.includes(w)&&tokens.includes(normalizeKana(k))).sort((a,b)=>b[0].length-a[0].length).slice(0,10)
 }
 const contextual=new Map();
 function indexExample(example,k,words=[]){
  for(const w of words)contextual.set(w,[example,k]);
- for(const [w,r] of visibleWords)if(w.length>1&&example[0].includes(w)&&normalizeKana(n5KanaText(example[1]).replaceAll(' ','')).includes(normalizeKana(r))&&!contextual.has(w))contextual.set(w,[example,k])
+ for(const [w,r] of wordsIn(example[0],example[1])){
+  const id=lexiconKey([w,r]);
+  if(!contextual.has(id)&&!['は','へ','を'].includes(w))contextual.set(id,[example,k])
+ }
 }
 for(const cards of Object.values(n5Content.grammar))for(const c of cards)for(const e of c.examples)indexExample(e,e[4]);
 for(const name of ['bridge','stories','transfer','context'])lab[name].forEach((row,i)=>indexExample(name==='transfer'?[row[0],row[1],row[6]]:row,name+'-'+i,name==='context'?row[3].split(' '):[]));
+for(const t of n5SyntaxTasks.filter(t=>t.id.startsWith('translation-'))){
+ const k=studyEntry(t.text)?.[1];if(k&&t.translation)indexExample([t.text,t.kana,t.translation],k)
+}
 lab.scenes.forEach((s,i)=>s.lines.forEach((e,j)=>indexExample(e,'line-'+i+'-'+j)));
 function contextFor(entry){
  for(const row of aliasRows.get(entry)||[entry]){
    const old=examplesByHeadword.get(lexiconKey(row));
    if(old)return [[n5KanaText(old[0]),old[0],old[1]],old[3]||studyEntry(n5KanaText(old[0]))?.[1]]
  }
- return contextual.get(entry[0])
+ return contextual.get(entry[0])||contextual.get(lexiconKey(entry))
 }
 function romanKey(s){
  return s.toLowerCase().replace(/ō|ou|oo/g,'o').replace(/ū|uu/g,'u').replace(/[\s'’.-]/g,'').replace(/ā/g,'a').replace(/ī/g,'i').replace(/ē/g,'e')
@@ -54,16 +61,25 @@ function lexExtras(cell,row){
  }
  if(form){
   const d=el(cell,'details');d.dataset.n5Own='';el(d,'summary','Формы глагола');
-  el(d,'p',form[0]);el(d,'p',[row[0],...form.slice(1)].join(' · ')).lang='ja';
+  el(d,'p',form[0]);
+  if(row[0]==='行く'&&row[1]==='ゆく')el(d,'p','Книжный вариант. В разговоре чаще いく. Формы て и た читаются いって и いった.');el(d,'p',[row[0],...form.slice(1)].join(' · ')).lang='ja';
   jump(d,unitId(16),'Как образовать форму て')
  }
  if(unit)jump(cell,unitId(unit),'Тема '+unit);
+ const glyphs=[...row[0]].filter(ch=>/\p{Script=Han}/u.test(ch));
+ if(glyphs.length){
+   const links=el(cell,'details');links.dataset.n5Own='';el(links,'summary','Связи');
+   for(const ch of new Set(glyphs))act(links,'Другие слова с '+ch,()=>{
+     const field=$('n5-lex').querySelector('input');$('lex-theme').value='';field.value=ch;field.oninput();field.focus()
+   },'inline-word');
+   jump(links,'n5-guide','Примеры в правилах').onclick=()=>setPref('guide',row[0])
+ }
  const b=act(cell,daily[id]?.star?'★ В коллекции':'☆ На повторение',()=>{
   if(!daily[id])schedule(id,unit,null);
   daily[id].star=!daily[id].star;saveDaily();b.textContent=daily[id].star?'★ В коллекции':'☆ На повторение'
  },'inline-word');
 }
-function guide(panel){
+function n5Guide(panel){
  const search=el(panel,'input');search.type='search';search.placeholder='Слово, перевод, форма или смысл';search.setAttribute('aria-label','Поиск по курсу');search.value=prefs.guide||'';
  const results=el(panel,'section');
  function render(){
@@ -77,7 +93,7 @@ function guide(panel){
   el(results,'h2','Грамматика и произношение');
   let found=0;
   for(const [u,cards] of Object.entries(n5Content.grammar))cards.forEach((card,i)=>{
-   if(q&&!normalizeKana([card.title,card.formula,card.analysis,card.use,card.forms,card.mistake,topicsById(+u)].join(' ')).includes(q))return;
+   if(q&&!normalizeKana([card.title,card.formula,card.analysis,card.use,card.forms,card.mistake,...card.examples.map(e=>e[0]),topicsById(+u)].join(' ')).includes(q))return;
    const d=el(results,'details');found++;el(d,'summary',u+' · '+card.title);el(d,'p',card.use);el(d,'p',card.formula);
    exampleLine(d,card.examples[0],card.examples[0][4]);
    jump(d,unitId(+u),'К правилу и упражнению').onclick=()=>{openCard=[+u,i]}

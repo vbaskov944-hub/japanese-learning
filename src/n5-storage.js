@@ -4,7 +4,7 @@ function backupKeys(){return [...new Set([...Object.keys(localStorage),...Array.
 function snapshot(){
  const records={};
  for(const k of backupKeys())records[k]=k.startsWith(progressPrefix)&&sessionProgress.has(k.slice(progressPrefix.length))?sessionProgress.get(k.slice(progressPrefix.length)):JSON.parse(localStorage.getItem(k));
- return {app:'kana-n5',version:2,saved:Date.now(),records}
+ return {app:'kana-n5',version:2,saved:Date.now(),count:Object.keys(records).length,records}
 }
 function validExamRecord(x){
  if(x===null)return true;
@@ -20,9 +20,9 @@ function validCard(id,a){
  const n=Number(x),i=Number(y);
  if(type==='syntax')return !y&&n5SyntaxTasks.some(t=>t.id===x);
  if(!Number.isInteger(n)||String(n)!==x)return false;
- if(['lesson','grammar','write','scene'].includes(type)){
+ if(['lesson','grammar','write','scene','dictation'].includes(type)){
   if(!Number.isInteger(i)||i<0)return false;
-  if(type==='scene')return !!lab.scenes[n]&&i<2;
+  if(type==='scene'||type==='dictation')return !!lab.scenes[n]&&i<2;
   if(type==='lesson'&&checkpoints.includes(-n))return !!practiceBank(n)[i];
   if(n<1||n>24)return false;
   return !!(type==='write'?writingTasks(n):type==='grammar'?n5Content.grammar[n]:practiceBank(n))[i]
@@ -49,13 +49,14 @@ function recordOK(k,v){
  if(!k.startsWith(progressPrefix))return false;
  const sub=k.slice(progressPrefix.length),[type,x]=sub.split(':'),n=Number(x);
  if(sub==='exam')return validExamRecord(v);
- if(type==='syntax')return n5SyntaxTasks.some(t=>t.id===x)&&typeof v?.correct==='boolean';
+ if(type==='syntax')return sub===type+':'+x&&n5SyntaxTasks.some(t=>t.id===x)&&typeof v?.correct==='boolean';
  if(!(Number.isInteger(n)&&n>=1&&n<=24||checkpoints.includes(-n)))return false;
- if(type==='lesson'||type==='past')return validLesson(v,practiceBank(n))&&typeof v.id==='string'&&(v.completed===undefined||Number.isFinite(v.completed));
- return ['written','done'].includes(type)&&v===true
+ if(type==='lesson'||type==='past')return (type==='lesson'?sub==='lesson:'+n:sub==='past:'+n+':'+v?.id)&&validLesson(v,practiceBank(n))&&typeof v.id==='string'&&(v.completed===undefined||Number.isFinite(v.completed));
+ return n>0&&v===true&&(sub==='done:'+n||type==='written'&&writingTasks(n).some(w=>sub==='written:'+n+':'+w.text))
 }
 function validateBackup(data){
- if(data?.app!=='kana-n5'||data.version!==2||!Number.isFinite(data.saved)||!data.records||typeof data.records!=='object'||Array.isArray(data.records)||!Object.keys(data.records).length||
+ if(data?.app!=='kana-n5'||data.version!==2||!Number.isFinite(data.saved)||!data.records||typeof data.records!=='object'||Array.isArray(data.records)||data.count!==Object.keys(data.records).length||
+   !Object.hasOwn(data.records,dailyKey)||data.records[prefsKey]?.version!==2||
    !Object.entries(data.records).every(([k,v])=>recordOK(k,v)))throw Error('Файл неполный, повреждён или имеет другую версию. Изменений нет.');
  return data.records
 }
@@ -95,6 +96,7 @@ function backupPanel(panel){
  }
 }
 function checkLocal(){
+ if(!recordOK(historyKey,localValue(historyKey,[])))localProblem();
  if(!validPrefs(prefs)){localProblem();for(const k of Object.keys(prefs))delete prefs[k]}
  for(const [id,a] of Object.entries(daily))if(!validCard(id,a)){localProblem();delete daily[id]}
 }

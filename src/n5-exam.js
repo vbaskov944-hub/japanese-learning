@@ -22,6 +22,8 @@ function validMock(e){
    Number.isInteger(e.section)&&e.section>=0&&e.section<3&&Number.isInteger(e.cursor)&&
    e.cursor>=mockRanges[e.section]&&e.cursor<mockRanges[e.section+1]&&
    typeof e.finished==='boolean'&&typeof e.heard==='boolean'&&
+   [undefined,true,false].includes(e.strict)&&[undefined,true,false].includes(e.started)&&
+   (!e.strict||!e.heard||e.finished||Number.isFinite(e.until))&&
    (e.deadline===null||Number.isFinite(e.deadline))&&Array.isArray(e.answers)&&
    e.answers.length===form.length&&e.answers.every((v,i)=>v===null||(Number.isInteger(v)&&v>=0&&v<form[i].options.length));
 }
@@ -206,7 +208,7 @@ function examDestination(e,j){
  if(item.kind>=10)return ['n5-lab','Практика аудирования'];
  const special={'1:27':0,'2:23':2,'2:27':4,'2:36':6}[e.form+':'+j];
  if(special!==undefined)return ['n5-bridge',lab.bridge[special][4],special];
- if(item.kind<=3)return ['n5-guide','Словарь и грамматика'];
+ if(item.kind<=3)return ['n5-guide','Повторить лексику'];
  const grammar=[[9,10,14,16,18,15,13,22,10],[10,11,5,14,20,17,17,14,9],[11,7,21,19,14,13,20,19,14]];
  const n=item.kind===4?grammar[e.form][j-21]:[20,20,11,15,11,20,16,20,5,19,19,11][e.form*4+j-30]||[20,23,12][item.kind-6]||23;
  return [unitId(n),'Тема '+n+' · '+topicsById(n)]
@@ -214,7 +216,10 @@ function examDestination(e,j){
 function examJump(host,e,j){
  const [page,label,index]=examDestination(e,j);
  const a=jump(host,page,label);
- a.onclick=()=>{if(index!==undefined)setPref('bridge',index);if(page==='n5-guide')setPref('guide','')};
+ a.onclick=()=>{if(index!==undefined)setPref('bridge',index);if(page==='n5-guide'){
+   const q=mockForms[e.form][j];
+   setPref('guide',q.kind===2?q.options[q.answer]:q.prompt.match(/_([^_]+)_/)?.[1]||'')
+  }};
 }
 function filterResults(panel,e){
  const entries=[...panel.querySelectorAll(':scope > details')];
@@ -254,7 +259,7 @@ function historyPanel(panel){
     el(d,'p',q.reason);examJump(d,e,j)
   }
   if(errors.length)act(details,'Повторить ошибки',()=>{
-   const area=el(details,'section');let pos=0;
+   details.querySelector('section')?.remove();const area=el(details,'section');let pos=0;
    function show(){
     area.replaceChildren();if(pos===errors.length){el(area,'p','Повтор завершён.');return}
     const j=errors[pos],q=questions[j];el(area,'h3','Повтор · '+(pos+1)+' из '+errors.length).focus();

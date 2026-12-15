@@ -98,7 +98,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  await p.waitForFunction(()=>playing?.reading==='line-0-1'&&playing.audio.currentTime>0);
  await press('ロシア');await press('Только пропуск');
  await p.locator('#daily-content input').fill('ロシア');await press('Проверить');
- assert(await p.getByText('Записано верно.').isVisible());await press('Ответить за Б');await press('Сравнить с образцом');await press('Ответил сам');await press('Изменить ситуацию');
+ assert(await p.getByText('Записано верно.').isVisible());assert.equal(await p.evaluate(()=>daily['dictation:0:0'].step),1);await press('Ответить за Б');await press('Сравнить с образцом');await press('Ответил сам');await press('Изменить ситуацию');
  assert.match(await p.locator('#daily-content h2').innerText(),/2 из 2/);
  await go('n5-bridge');await press('行く');await p.locator('#daily-content input').fill('ねる');await press('Проверить');assert.equal(await p.evaluate(()=>daily['bridge:1'].step),1);
  assert.deepEqual(await p.evaluate(async()=>{
@@ -108,8 +108,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
    try{const b=await ctx.decodeAudioData(Uint8Array.from(atob(audioPayload(key)),c=>c.charCodeAt(0)).buffer);if(!b.getChannelData(0).some(v=>Math.abs(v)>.01))bad.push(key)}catch{bad.push(key)}
   }
   await ctx.close();return [keys.length,bad]
- }),[134,[]]);
- console.log('PASS dialog, cloze dictation, shadowing, transfer and 134 non-silent recordings');
+ }),[181,[]]);
+ console.log('PASS dialog, cloze dictation, shadowing, transfer and 181 non-silent recordings');
  await p.evaluate(()=>{
   const e={id:'strict',order:2,strict:true,section:2,form:0,cursor:43,answers:mockForms[0].map(()=>null),deadline:null,heard:false,finished:false};
   recordCourseValue('exam',e)
@@ -130,13 +130,35 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  const download=p.waitForEvent('download');await press('Скачать копию JSON');const file=await (await download).path();
  const upload=p.locator('#daily-content input[type=file]');
  await upload.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"version":2}')});
+ await p.waitForFunction(()=>document.querySelector('#daily-content [role=status]').textContent.length>0);
  assert.match(await p.locator('#daily-content [role=status]').innerText(),/повреждённый/);
  await p.evaluate(()=>{localStorage.removeItem(historyKey);localStorage.setItem('untouched','1')});
  await upload.setInputFiles({name:'good.json',mimeType:'application/json',buffer:require('fs').readFileSync(file)});
  await p.waitForSelector('#daily-content button:text("Подтвердить замену")');assert.equal(await p.evaluate(()=>pastResults().length),0);
- await Promise.all([p.waitForEvent('load'),press('Подтвердить замену')]);
+ assert(await p.evaluate(()=>{
+  const data=snapshot();delete data.records[dailyKey];try{restoreBackup(data);return false}catch{return !!localStorage.getItem(dailyKey)}
+ }));
+ await Promise.all([p.waitForEvent('load',{timeout:30000}),press('Подтвердить замену')]);
  assert.deepEqual(await p.evaluate(()=>[pastResults().length,localStorage.getItem('untouched'),prefs.query]),[1,'1','gakkou']);
  console.log('PASS validated export, damaged file rejection and confirmed restore');
+ await go('lesson1');assert(await p.locator('#guide path').count()>0);await press('Изучено');
+ assert(await p.evaluate(()=>state.due[0]===daily['write:1:0'].due&&!!validateBackup(snapshot())));
+ await go('n5-lexicon');
+ console.log('Dictionary',await p.evaluate(()=>[visibleWords.length,visibleWords.filter(r=>contextFor(r)).length,visibleWords.filter(r=>verbForms(r[0])).length]));
+ assert.deepEqual(await p.evaluate(()=>visibleWords.filter(r=>contextFor(r)?!audioPayload(contextFor(r)[1]):verbForms(r[0])).map(r=>r[0])),[]);
+ await p.getByRole('searchbox').fill('');
+  for(const width of [320,390,412,1280]){
+  await p.setViewportSize({width,height:820});
+  for(const size of [100,200]){
+   await p.evaluate(s=>setPref('size',s),size);
+   for(const page of ['home','N5','n5-practice','n5-topic-5','n5-topic-16','n5-topic-20','n5-lexicon','n5-guide','n5-bridge','n5-lab','n5-history','n5-queue','n5-backup']){
+    await go(page);
+    const extra=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+    assert.equal(extra,0,page+' '+width+'px '+size+'%')
+   }
+  }
+ }
+ console.log('PASS 13 routes at 320, 390, 412, 1280 and 100%, 200% text');
  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
