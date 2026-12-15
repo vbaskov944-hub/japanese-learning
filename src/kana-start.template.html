@@ -637,7 +637,13 @@ function optionOrder(options,seed){
  }
  return indices;
 }
-function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=null){
+function retryLesson(unit,attempt,questions,indices){
+ const round={indices,index:0,answers:[]};
+ (attempt.retries??=[]).push(round);
+ saveLessonProgress(unit,attempt);
+ startLessonPractice(unit,questions);
+}
+function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=null,round=attempt){
  const panel=$('practice');
  panel.replaceChildren();
  function add(tag,text){
@@ -646,14 +652,24 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
  if(questionIndex===questions.length){
    add('h2','Результат: '+correctCount+' из '+questions.length);
    if(unit){
-      recordCourseValue('done:'+unit,true);
+      if(unit>0&&!courseState.done.includes(unit))recordCourseValue('done:'+unit,true);
+      if(!attempt.completed){
+        attempt.completed=Date.now();saveLessonProgress(unit,attempt);
+      }
+      if(round!==attempt)add('p','Первая попытка — '+attempt.answers.filter((v,i)=>v===practiceBank(unit)[i][2]).length+' из '+attempt.answers.length+'. Исправления сохранены.');
       add('p',mistakes.length?'Попытка завершена. Ошибок для повторения: '+mistakes.length+'.':'Попытка завершена. Все ответы верны.');
-     if(checkpoints.includes(unit)){const review=add('a','Повторить темы '+(unit-5)+'–'+unit);review.href='#n5-review-'+unit;review.className='next-review'}
-     const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic';
+     if(unit<0){const back=add("a","Вернуться к курсу");back.href="#N5"}else if(checkpoints.includes(unit)){const review=add('a','Повторить темы '+(unit-5)+'–'+unit);review.href='#n5-review-'+unit;review.className='next-review'}
+     if(unit>0){const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic'}
    }
-   if(mistakes.length)add('button','Повторить ошибки · '+mistakes.length).onclick=()=>{questionIndex=0;correctCount=0;showQuestion(mistakes)};
+   if(mistakes.length)add('button','Повторить ошибки · '+mistakes.length).onclick=()=>{
+     if(attempt){
+       const indices=round.answers.flatMap((v,i)=>v===questions[i][2]?[]:[round.indices?.[i]??i]);
+       retryLesson(unit,attempt,practiceBank(unit),indices);return;
+     }
+     questionIndex=0;correctCount=0;showQuestion(mistakes)
+   };
     add('button','Пройти ещё раз').onclick=()=>{
-      if(unit){startLessonPractice(unit,questions,true);return}
+      if(unit){startLessonPractice(unit,practiceBank(unit),true);return}
       questionIndex=0;correctCount=0;showQuestion(questions,shortTest,unit);
     };
    return;
@@ -681,8 +697,8 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
       const next=add('button',questionIndex+1===questions.length?'Результат':'Дальше');
       next.onclick=()=>{
         stopSound();questionIndex++;
-        if(attempt){attempt.index=questionIndex;saveLessonProgress(unit,attempt)}
-        showQuestion(questions,shortTest,unit,mistakes,attempt);
+        if(attempt){round.index=questionIndex;saveLessonProgress(unit,attempt)}
+        showQuestion(questions,shortTest,unit,mistakes,attempt,round);
         if(isN5Route(lastPage))focusHeading(panel);
      };
       if(moveFocus && isN5Route(lastPage))next.focus({preventScroll:true});
@@ -694,11 +710,11 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
     const button=document.createElement('button');choices.append(button);
     if(n5)formatJapanese(button,text);else button.textContent=text;
     button.onclick=()=>{
-      if(attempt){attempt.answers[questionIndex]=index;saveLessonProgress(unit,attempt)}
+      if(attempt){round.answers[questionIndex]=index;saveLessonProgress(unit,attempt)}
       reveal(index,true);
     };
  });
- if(attempt && attempt.answers.length>questionIndex)reveal(attempt.answers[questionIndex],false);
+ if(round && round.answers.length>questionIndex)reveal(round.answers[questionIndex],false);
 }
 
 const n5Topics=[
@@ -3003,10 +3019,10 @@ function readCourse(){
  }
  for(const [key,value] of entries){
    const [type,number,text]=key.split(':'),unit=Number(number);
-   if(!validUnit(unit))continue;
+   if(!validUnit(unit)&&!(type==='lesson'&&checkpoints.includes(-unit)))continue;
    if(type==='done'&&value===true)fresh.done.push(unit);
    if(type==='written'&&value===true&&text)(fresh.written[unit]??=[]).push(text);
-   if(type==='lesson')fresh.lessons[unit]=value;
+   if(type==='lesson'&&validLesson(value,practiceBank(unit)))fresh.lessons[unit]=value;
  }
  fresh.done=[...new Set(fresh.done)].sort((a,b)=>a-b);
  for(const unit of Object.keys(fresh.written))fresh.written[unit]=[...new Set(fresh.written[unit])];
@@ -3028,18 +3044,33 @@ function recordCourseValue(key,value){
  }
  courseState=readCourse();
 }
+function practiceBank(unit){return unit<0?checkpointQuestions(-unit):lessonQuestions(unit)}
+function pendingErrors(a,bank){
+ const latest=[...a.answers];
+ for(const r of a.retries||[])r.answers.forEach((v,i)=>latest[r.indices[i]]=v);
+ return latest.flatMap((v,i)=>v===bank[i][2]?[]:[i]);
+}
+function validRound(r,qs){
+ return !!r&&Number.isInteger(r.index)&&r.index>=0&&r.index<=qs.length&&Array.isArray(r.answers)&&
+   r.answers.length>=r.index&&r.answers.length<=Math.min(qs.length,r.index+1)&&
+   r.answers.every((v,i)=>Number.isInteger(v)&&v>=0&&v<qs[i][1].length);
+}
+function validLesson(a,bank){
+ return validRound(a,bank)&&(a.retries===undefined||Array.isArray(a.retries)&&a.retries.every(r=>
+   Array.isArray(r?.indices)&&r.indices.length&&r.indices.every(i=>Number.isInteger(i)&&i>=0&&i<bank.length)&&validRound(r,r.indices.map(i=>bank[i]))));
+}
 function startLessonPractice(unit,questions,restart=false){
  let attempt=courseState.lessons[unit];
- const valid=attempt && Number.isInteger(attempt.index) && attempt.index>=0 && attempt.index<=questions.length &&
-   Array.isArray(attempt.answers) && attempt.answers.length>=attempt.index &&
-   attempt.answers.length<=Math.min(questions.length,attempt.index+1) &&
-   attempt.answers.every((index,i)=>Number.isInteger(index)&&index>=0&&index<questions[i][1].length);
+ const valid=validLesson(attempt,questions);
+ if(valid&&restart)recordCourseValue('past:'+unit+':'+attempt.id,attempt);
  if(restart||!valid)attempt={id:newAttemptId(),index:0,answers:[]};
  if(restart)saveLessonProgress(unit,attempt,true);
- questionIndex=attempt.index;
- const mistakes=questions.slice(0,questionIndex).filter((q,i)=>q[2]!==attempt.answers[i]);
+ const round=attempt.retries?.at(-1)||attempt;
+ if(round.indices)questions=round.indices.map(i=>questions[i]);
+ questionIndex=round.index;
+ const mistakes=questions.slice(0,questionIndex).filter((q,i)=>q[2]!==round.answers[i]);
  correctCount=questionIndex-mistakes.length;
- showQuestion(questions,false,unit,mistakes,attempt);
+ showQuestion(questions,false,unit,mistakes,attempt,round);
 }
 function saveLessonProgress(unit,attempt,restart=false){
  const value={...attempt,answers:[...attempt.answers]},key='lesson:'+unit;
@@ -3700,6 +3731,7 @@ SOFTWARE.
    host.nextElementSibling.querySelector('[data-speed]').value=String(n5PlaybackRate);
  }
  if(isUnit)startLessonPractice(unit,lessonQuestions(unit));
+ else if(checkpoints.includes(checkpoint))startLessonPractice(-checkpoint,checkpointQuestions(checkpoint));
  else if(!inside && $('practice')){questionIndex=0;correctCount=0;showQuestion(checkpoint?checkpointQuestions(checkpoint):(shortTest?.questions ?? practiceSets[page.slice(9)]),Boolean(shortTest))}
  if(page==='n5-lexicon')openLexicon();
  if($('n5-syntax-practice'))openSyntaxPractice(Number($('n5-syntax-practice').dataset.unit));

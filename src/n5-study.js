@@ -105,7 +105,10 @@ function addStudyHints(root){
    let offset=0;
    for(const match of value.matchAll(n5Japanese)){
      const text=match[0];
-     const particle=/частиц[аыеу]\s*«?\s*$/iu.test(value.slice(0,match.index))&&['は','へ','を'].includes(text);
+     const particle=['は','へ','を'].includes(text)&&(
+       !!prose.closest('#n5-grammar,#n5-syntax-practice')||
+       /частиц[аыеу]\s*«?\s*$/iu.test(prose.textContent.slice(0,prose.textContent.indexOf(text)))
+     )&&!/букв[ау]|знак (?:каны|хираганы)/iu.test(prose.textContent);
      const entry=particle?['['+text+']',({は:'わ',へ:'え',を:'お'})[text]]:studyEntry(text);
      if(!entry)continue;
      const [reading,key]=entry;
@@ -113,7 +116,7 @@ function addStudyHints(root){
      wrapper.className='n5-hint';
      const ja=document.createElement('span');
      ja.lang='ja';ja.textContent=text;wrapper.append(ja);
-     wrapper.insertAdjacentHTML('beforeend',hepburnLine(reading)+studyPlay(key,text));
+     wrapper.insertAdjacentHTML('beforeend',hepburnLine(reading)+(particle?transcriptionLine(reading,true):"")+studyPlay(key,text));
      let inline=wrapper;
      if(mixed){
        inline=ja.cloneNode(true);

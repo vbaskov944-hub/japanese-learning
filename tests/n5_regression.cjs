@@ -296,7 +296,7 @@ async function main() {
       localStorage.setItem(legacy,JSON.stringify({done:[3],exam:{finished:false}}));
     },[legacy,prefix]);
     await page.reload();
-    await page.getByText('Прежнюю попытку не удалось восстановить. Можно начать новую.').waitFor();
+    await page.getByText('Прежнюю попытку не удалось восстановить.').waitFor();
     assert(await page.evaluate(()=>courseState.done.includes(3)));
     const examTab = await context.newPage();
     await go(examTab,'n5-final');
@@ -337,7 +337,8 @@ async function main() {
       }
       await context.close();return [bank.length,bad];
     });
-    assert.equal(audio[0],507);
+    const expected=new Set(['audio-clips','n5-audio-text','n5-mock-text'].flatMap(name=>Object.keys(JSON.parse(fs.readFileSync(path.join(root,'src',name+'.json'))))));
+    assert.equal(audio[0],expected.size);
     assert.deepEqual(audio[1],[]);
     await play(page,'example-6',.8);
     await page.locator('#catalog [data-speed]').selectOption('1');

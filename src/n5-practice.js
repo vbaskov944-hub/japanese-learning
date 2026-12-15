@@ -145,11 +145,13 @@ function n5SyntaxTask(kind,i){
  const action=kind==='negative'?'Поставь сказуемое в отрицание. ':kind==='time'?'Поставь сказуемое '+timeDirection+'. ':
    ordinary?'Выбери обычную форму именной связки. ':'Выбери соединительную форму: глагольную て／で или форму прилагательного くて／で. ';
  const reason=kind==='negative'?'Отрицание изменяет сказуемое, сохраняя исходное время.':
-   kind==='time'?'Форма сказуемого меняется по времени, остальные части сохраняются.':
+   kind==='time'?'Форма сказуемого меняется по времени, согласуй её с указателем времени.':
      ordinary?'В обычном утверждении после существительного используется だ.':
        'Соединительная форма зависит от группы глагола или типа прилагательного.';
- const finalParts=field==='form'?[['v',answer,reading]]:[...prefix,['v',answer,reading]];
- return correct(action+text+'。',choices,answer,reason,{unit:unitFor[field],
+ const timed=field==='time'&&base.time_first;
+ const stem=timed?[[prefix[0][0],...base.time_first],...prefix.slice(1)]:prefix;
+ const finalParts=field==='form'?[['v',answer,reading]]:[...stem,['v',answer,reading]];
+ return correct(action+text+'。',choices,answer,reason+(timed?' Меняем '+prefix[0][1]+' на '+base.time_first[0]+'.':''),{unit:unitFor[field],
    text:syntaxText(finalParts)+(field==='form'?'':'。'),kana:syntaxKana(finalParts)+(field==='form'?'':'。'),
    translation:null,parts:finalParts});
 }

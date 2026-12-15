@@ -19,6 +19,8 @@ def load_practice():
         assert all(len(piece) == 3 and piece[0] in "tsnopavd" for piece in pieces)
         assert pieces[int(particle)][0] == "p"
         sentences.append({
+            "time_first": {"今": ["その時", "そのとき"], "昨日": ["明日", "あした"],
+                           "去年": ["来年", "らいねん"], "今日": ["昨日", "きのう"]}.get(pieces[0][1]),
             "unit": int(unit), "translation": translation, "parts": pieces, "particle": int(particle),
             "negative": pair(negative), "time": pair(time), "form": pair(form),
             "plain": pieces[-1][1].endswith(("泳ぐ", "作った")),
@@ -47,6 +49,9 @@ def spoken_sentences(practice):
         prefix_kana = reading_parts[:len(prefix)]
         for field in ("negative", "time"):
             form, kana = item[field]
+            if field == "time" and item["time_first"]:
+                prefix = [["a", *item["time_first"]], *prefix[1:]]
+                prefix_kana = [item["time_first"][1], *prefix_kana[1:]]
             yield "".join(p[1] for p in prefix) + form + "。", " ".join(prefix_kana + [kana]) + "。"
         yield item["form"][0], item["form"][1]
     for _, written, reading, *_ in practice["particles"]:
