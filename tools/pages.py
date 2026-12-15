@@ -22,4 +22,6 @@ for asset in ('index.html','kana.webmanifest','kana-icon.png','kana-icon-192.png
 worker = worker.replace('n5-v1.0-2', 'pages-' + digest.hexdigest()[:16])
 assert 'pages-' in worker and "'index.html'" in worker and 'kana-icon-192.png' in worker
 (site / 'kana-sw.js').write_text(worker)
-assert len(list(site.iterdir())) == 5
+from compare.render import render
+(site/"audio-check.html").write_text(render())
+assert len(list(site.iterdir())) == 6

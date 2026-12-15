@@ -53,7 +53,7 @@ Run `python3 tools/audio_registry.py` to validate the MP3 hashes and playback ke
 
 With Playwright for Node.js and Chromium available, run `node tests/pages.cjs` after building the Pages artifact. This tests the repository subpath, manifest icons, offline reload, audio, lesson persistence and import. Set `CHROMIUM` to a system browser path if needed. The course suites are `n5_daily.cjs`, `n5_study.cjs`, `n5_mock.cjs` and `n5_regression.cjs` under `tests/`. They use the portable build.
 
-In **Settings → Pages**, choose **GitHub Actions**. The [deployment workflow](.github/workflows/pages.yml) publishes only the five files in `_site/` on pushes to `main` or manual dispatch. Relative assets and scope support a project site under `/japanese-learning/`.
+In **Settings → Pages**, choose **GitHub Actions**. The [deployment workflow](.github/workflows/pages.yml) publishes the five app files and the standalone audio comparison page in `_site/` on pushes to `main` or manual dispatch. Relative assets and scope support a project site under `/japanese-learning/`.
 
 ## Credits and scope
 

@@ -43,7 +43,7 @@ jobs:
         run: |
           set -eu
           cd "$RUNNER_TEMP"
-          for file in index.html kana.webmanifest kana-sw.js kana-icon-192.png kana-icon.png
+          for file in index.html audio-check.html kana.webmanifest kana-sw.js kana-icon-192.png kana-icon.png
           do
             target="${SITE%/}/$file"
             if [ "$file" = index.html ]; then target="${SITE%/}/"; fi

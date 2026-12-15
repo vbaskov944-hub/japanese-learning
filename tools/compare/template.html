@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение озвучки · Японский с нуля</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f6f5ee;color:#173830;font:16px/1.45 system-ui;max-width:820px;padding:24px 12px 60px}h1{font-size:clamp(25px,5vw,36px);margin:8px 0}p{margin:6px 0 15px}small,summary{color:#506762}header>strong{letter-spacing:.14em;font-size:12px;color:#946032}nav{position:sticky;top:0;background:#f6f5ee;padding:10px 0;border-bottom:1px solid #d5dad3;z-index:1}button,select{font:inherit;font-weight:600;cursor:pointer;background:#fffef9;color:#204b40;border:1px solid #afc0b9;border-radius:12px;min-height:44px;padding:6px 10px}button:hover,button[aria-pressed=true]{background:#dceee6}button:focus-visible,select:focus-visible{outline:3px solid #ac5a20}button.new{background:#215846;color:white}button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #d5983c}nav div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#state{display:block;margin-top:6px;font-size:14px}article{background:#fffefa;border:1px solid #dfe3d8;border-radius:18px;margin:12px 0;padding:16px}article b{font-size:26px;font-weight:500;line-height:1.55}em{font-style:normal;color:#526960;padding-left:12px}summary{cursor:pointer}article>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}article button{padding:7px 2px;font-size:clamp(12px,3.7vw,16px)}article button span{display:block;font-size:12px;font-weight:400}article>small{display:block}details{font-size:14px;overflow-wrap:anywhere}select{max-width:100%}#filter{flex:1}
+</style>
+<header><strong>日本語　/　N5</strong><h1>Сравнение озвучки</h1>
+<p>Начните с く и む. Сравните их с て и で в разделе «Контроль». Для повтора нажмите кнопку ещё раз.</p>
+<details><summary>Чем отличаются версии</summary>«Сейчас» — сборка 03df635. «Раньше» — 117e8f7. «Проба» — отдельные образцы Kokoro, голос jf_alpha. Для остальных кнопка «Без правок» повторяет текущую запись. Голос Mei — Open JTalk, MMDAgent Project Team, © 2009–2013 Nagoya Institute of Technology, CC BY 3.0. Аудио синтезировано и обработано.</details></header>
+<nav><div><select id="filter" aria-label="Раздел"><option>Для оценки</option><option>Контроль</option><option>Все образцы</option><option>Кана</option><option>Слова и формы</option><option>Предложения</option></select><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value="0.8">0,8×</option></select><button id="stop">Стоп</button></div><output id="state" aria-live="polite"></output></nav>
+<main></main>
+<script>
+const [rows,samples]=__DATA__;
+const get=id=>document.getElementById(id),list=document.querySelector('main'),statusLine=get('state');
+let active=null;
+function halt(){
+ if(active){active.audio.pause();active.btn.setAttribute('aria-pressed','false');active=null}
+ statusLine.textContent='Воспроизведение остановлено';
+}
+get('stop').onclick=halt;
+get('speed').onchange=()=>{if(active)active.audio.playbackRate=+get('speed').value};
+function play(btn,data,title){
+ halt();
+ const audio=new Audio('data:audio/mpeg;base64,'+data);
+ active={audio,btn};audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.playbackRate=+get('speed').value;
+ btn.setAttribute('aria-pressed','true');statusLine.textContent='▶ '+title;
+ audio.onended=()=>{if(active?.audio===audio){halt();statusLine.textContent='Готово · '+title}};
+ audio.play().catch(()=>{if(active?.audio===audio){halt();statusLine.textContent='Ошибка воспроизведения. Откройте страницу в браузере.'}});
+}
+function render(){
+ halt();list.replaceChildren();const ix=get('filter').selectedIndex;
+ const selection=rows.filter(r=>[!!samples[r.jp],r.control,true][ix]??r.group===ix-3);
+ if(ix===0)selection.sort((a,b)=>['く','む','あお','あ','い','う','え','お'].indexOf(a.jp)-['く','む','あお','あ','い','う','え','お'].indexOf(b.jp));
+ statusLine.textContent='Записей в разделе · '+selection.length;
+ for(const r of selection){
+ const item=document.createElement('article'),trial=samples[r.jp],note=({'example-1':'Урок 1 · пример по морам','n5-grammar-1-1-2':'Урок 1 · разбор','あお':'Урок 1 · слово','く':'書く → 書いて','む':'読む → 読んで'})[r.key];
+ item.innerHTML='<small>'+(note||(r.control?'Контрольный образец':'Без изменений'))+'</small><b lang="ja">'+r.jp+'</b><em>'+r.latin+'</em><div></div><details><summary>Источник и ключ</summary>'+r.key+' · Kokoro — jf_alpha. '+(r.old?'Текущая и прежняя записи различаются.':'Текущая и прежняя записи совпадают.')+'</details>';
+ for(const [label,source,value] of [['Сейчас',r.source,r.audio],['Раньше','Kokoro',r.old||r.audio],[trial?'Проба':'Без правок',trial?'Kokoro':r.source,trial||r.audio]]){
+ const btn=document.createElement('button');btn.innerHTML='▶ '+label+'<span>'+source+'</span>';btn.setAttribute('aria-pressed','false');const title=r.jp+' · '+label;btn.setAttribute('aria-label',title);btn.onclick=()=>play(btn,value,title);
+ if(label==='Проба')btn.className='new';item.querySelector('div').append(btn)
+ }
+ list.append(item)
+ }
+}
+get('filter').onchange=render;render();
+</script></html>
