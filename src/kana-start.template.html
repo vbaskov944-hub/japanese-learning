@@ -669,7 +669,9 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
       if(round!==attempt)add('p','Первая попытка — '+attempt.answers.filter((v,i)=>v===practiceBank(unit)[i][2]).length+' из '+attempt.answers.length+'. Исправления сохранены.');
       add('p',mistakes.length?'Попытка завершена. Ошибок для повторения: '+mistakes.length+'.':'Попытка завершена. Все ответы верны.');
      if(unit<0){const back=add("a","Вернуться к курсу");back.href="#N5"}else if(checkpoints.includes(unit)){const review=add('a','Повторить темы '+(unit-5)+'–'+unit);review.href='#n5-review-'+unit;review.className='next-review'}
-     if(unit>0){const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic'}
+     if(unit>0){
+        if(mistakes.length){const revisit=add('a','Вернуться к правилу');revisit.href='#'+unitId(unit);revisit.onclick=ev=>{ev.preventDefault();$('n5-grammar').scrollIntoView();$('n5-grammar').querySelector('summary')?.focus({preventScroll:true})}}
+        const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic'}
    }
    if(mistakes.length)add('button','Повторить ошибки · '+mistakes.length).onclick=()=>{
      if(attempt){
@@ -2976,23 +2978,22 @@ function openLexicon(){
      const wordKey=lexiconKey([word,reading]);
      const key=n5Support.words[wordKey];
      cell.insertAdjacentHTML('beforeend',studyPlay(key,word));
-     const example=examplesByHeadword.get(wordKey);
-     if(example){
-       const [kana,translation,,existing]=example,text=n5KanaText(kana);
-       cell.insertAdjacentHTML('beforeend','<details data-n5-own><summary>Пример</summary><p lang="ja">'+n5Text(text)+'</p>'+
-         hepburnLine(kana)+'<p>'+n5Text(translation)+'</p>'+studyPlay(existing||studyEntry(text)?.[1],text)+'</details>');
-     }
      lexExtras(cell,entry);
    }
    offset+=30;more.hidden=offset>=matches.length;
  }
  function filter(){
    const query=normalizeKana(search.value.trim());
-    matches=visibleWords.filter(entry=>matchWord(entry,query,theme.value));
+    matches=findWords(query,theme.value);
     setPref('query',search.value);setPref('theme',theme.value);
-   offset=0;list.replaceChildren();count.textContent='Найдено: '+matches.length;append();
+   offset=0;list.replaceChildren();
+   count.textContent=matches.length?'Найдено: '+matches.length:'Ничего не найдено. Проверьте написание или сбросьте фильтр.';
+   panel.querySelector('table').hidden=!matches.length;
+   $('lex-reset').hidden=!query&&!theme.value;append();
+   if(matches.length===1)list.querySelector('.lex-example').open=true;
  }
  search.value=prefs.query||'';theme.value=prefs.theme||'';
+ $('lex-reset').onclick=()=>{theme.value='';search.value='';filter();search.focus()};
  more.onclick=append;search.oninput=theme.onchange=filter;
  const taught=new Set(n5Topics.flatMap(topic=>topic.readings??[]).flatMap(([word])=>word.match(/\p{Script=Han}/gu)??[]));
  const searchable=[...new Set([...taught,...n5Characters])].filter(glyph=>courseLexicon.some(([word])=>word.includes(glyph)));
@@ -3672,7 +3673,7 @@ function route(){
    title=unit+'. '+n5Topics[unit-1].title;parent='N5';back='Все темы N5';body=courseLesson(unit);
  }else if(page==='n5-lexicon'){
    title='Словарь N5';parent='N5';back='Курс N5';
-   body=`<article id="n5-lex"><label>Найти слово или перевод<br><input type="search" placeholder="学校, gakkō или школа"></label><p><label>Тема <select id="lex-theme"><option value="">Весь словарь</option></select></label></p><details><summary>Посмотреть слова с кандзи</summary><div class="row"></div></details><output aria-live="polite"></output><table><thead><tr><th>Написание и чтение</th><th>Перевод</th></tr></thead><tbody></tbody></table><button id="lex-more">Показать ещё</button></article><details><summary>Об этом списке</summary><p>Учебная подборка на основе <a href="https://github.com/Bluskyo/JLPT_Vocabulary">JLPT Vocabulary</a>. Чтения отредактированы, добавлены русские переводы.</p><small>MIT License
+   body=`<article id="n5-lex"><label>Найти слово или перевод<br><input type="search" placeholder="学校, gakkō или школа"></label><p><label>Тема <select id="lex-theme"><option value="">Весь словарь</option></select></label></p><details><summary>Посмотреть слова с кандзи</summary><div class="row"></div></details><div class="row"><output aria-live="polite"></output><button type="button" id="lex-reset">Сбросить поиск</button></div><table><thead><tr><th>Написание и чтение</th><th>Перевод</th></tr></thead><tbody></tbody></table><button id="lex-more">Показать ещё</button></article><details><summary>Об этом списке</summary><p>Учебная подборка на основе <a href="https://github.com/Bluskyo/JLPT_Vocabulary">JLPT Vocabulary</a>. Чтения отредактированы, добавлены русские переводы.</p><small>MIT License
 
 Copyright (c) 2026 Bluskyo
 
@@ -3731,6 +3732,7 @@ SOFTWARE.
  if(isUnit){
    openWriting(unit);
    const nav=catalog.querySelector('nav');nav.classList.add('n5-unit-nav');
+   if(unit===1)nav.insertAdjacentHTML('beforebegin','<p class="note" data-n5-own>Сначала послушай пять гласных. Затем обведи знаки в разделе «Письмо» и проверь себя в «Заданиях». Повторение появится на странице «Сегодня».</p>');
    for(const [id,label] of [['n5-grammar','Грамматика'],['n5-words','Слова темы']]){
      const link=jump(nav,page,label);link.onclick=ev=>{ev.preventDefault();$(id)?.scrollIntoView()}
    }

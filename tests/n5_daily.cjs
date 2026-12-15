@@ -10,7 +10,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  const go=async k=>{await p.evaluate(k=>location.hash=k,k);await p.waitForFunction(k=>lastPage===k,k)};
  const press=name=>p.getByRole('button',{name,exact:true}).first().click();
  await p.goto(url+'#home');
- const hero=p.locator('[data-continue]');
+ const hero=p.locator('.daily-start[data-continue]');
  assert.equal(await hero.innerText(),'Начать с нуля — N5');
  for(const m of [5,30,60,15]){
    await press(m+' мин');assert.match(await p.locator('.plan').evaluate(e=>e.previousElementSibling.innerText),new RegExp(m+' минут'))
@@ -41,6 +41,9 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
    time+=day+1;states.push(lessonStatus(2));schedule('transfer:2',2,true);states.push(lessonStatus(2));
    time+=day+1;states.push(lessonStatus(2));schedule('transfer:2',2,true,true);states.push(lessonStatus(2));
    schedule('transfer:2',2,false);
+   const tomorrow=time+day;
+   schedule('word:0',0,true);schedule('word:0',0,true);
+   if(daily['word:0'].due!==tomorrow||daily['word:0'].step!==1)throw Error('premature interval');
    const held=daily['transfer:2'].due===time+day&&!dueItems().some(([k])=>k==='transfer:2');
    return [wrong,states,held,today().includes('Сегодня без нового материала')]
   }finally{Date.now=real}
@@ -73,6 +76,9 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  await go('n5-topic-1');await answer(false);await press('Повторить ошибки · 4');await answer(true);await p.reload();
  assert.match(await p.locator('#practice').innerText(),/4 из 4/);
  assert.equal(await p.evaluate(()=>pendingErrors(courseState.lessons[1],lessonQuestions(1)).length),0);
+ await go('home');assert.equal(await hero.getAttribute('href'),'#n5-topic-2');
+ await p.locator('[data-plan-practice]').click();await p.waitForURL(/topic-2$/);
+ assert(await p.evaluate(()=>document.activeElement===document.querySelector('#practice h2')));
  await go('n5-review-6');await p.locator('#practice .menu button').first().click();await p.locator('#practice>button').last().click();await p.reload();
  assert.match(await p.locator('#practice').innerText(),/2 из 6/);
  console.log('PASS particles, tense, retries, checkpoints');
@@ -108,8 +114,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
    try{const b=await ctx.decodeAudioData(Uint8Array.from(atob(audioPayload(key)),c=>c.charCodeAt(0)).buffer);if(!b.getChannelData(0).some(v=>Math.abs(v)>.01))bad.push(key)}catch{bad.push(key)}
   }
   await ctx.close();return [keys.length,bad]
- }),[181,[]]);
- console.log('PASS dialog, cloze dictation, shadowing, transfer and 181 non-silent recordings');
+ }),[443,[]]);
+ console.log('PASS dialog, cloze dictation, shadowing, transfer and 443 non-silent recordings');
  await p.evaluate(()=>{
   const e={id:'strict',order:2,strict:true,section:2,form:0,cursor:43,answers:mockForms[0].map(()=>null),deadline:null,heard:false,finished:false};
   recordCourseValue('exam',e)
@@ -144,9 +150,32 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  await go('lesson1');assert(await p.locator('#guide path').count()>0);await press('Изучено');
  assert(await p.evaluate(()=>state.due[0]===daily['write:1:0'].due&&!!validateBackup(snapshot())));
  await go('n5-lexicon');
- console.log('Dictionary',await p.evaluate(()=>[visibleWords.length,visibleWords.filter(r=>contextFor(r)).length,visibleWords.filter(r=>verbForms(r[0])).length]));
- assert.deepEqual(await p.evaluate(()=>visibleWords.filter(r=>contextFor(r)?!audioPayload(contextFor(r)[1]):verbForms(r[0])).map(r=>r[0])),[]);
- await p.getByRole('searchbox').fill('');
+ const audit=await p.evaluate(()=>{
+   const missing=[],bad=[];
+   for(const row of courseLexicon){
+     const result=contextFor(row);
+     if(!result){missing.push(lexiconKey(row));continue}
+     const [[jp,k,ru],clip]=result;
+     const roman=romanizeN5(k),russian=transcribeKana(k);
+     if(!jp||!k||!/[а-яё]/i.test(ru)||!audioPayload(clip)||!/[а-я]/i.test(russian)||!/[a-zāīōūē]/i.test(roman)||/[ぁ-ゖァ-ヺ一-龯]/.test(roman+russian)||/[か][?？]/.test(jp))bad.push([row[0],k,clip])
+   }
+   for(const [w,r] of visibleWords.filter(x=>['一日','一月','私','四','七','毎年','毎月','九','何'].includes(x[0]))){
+     const row=visibleWords.find(a=>a[0]===w&&a[1]===r);
+     if(!contextFor(row)[0][1].includes(r))bad.push([w,r])
+   }
+   return [courseLexicon.length,visibleWords.length,visibleWords.filter(r=>verbForms(r[0])).length,missing.slice(0,5),bad.slice(0,8)]
+ });
+ assert.deepEqual(audit,[829,791,111,[],[]]);
+ await search.fill('gobbledegook');assert.match(await p.locator('#n5-lex output').innerText(),/Ничего/);
+ await press('Сбросить поиск');assert.equal(await search.inputValue(),'');
+ await search.fill('目覚まし時計');
+ const example=p.locator('#n5-lex .lex-example .lab-example');
+ await example.waitFor();assert(await example.locator('.n5-romaji').isVisible());assert.match(await example.innerText(),/будильник/);
+ await example.locator('button[data-sound]').click();await p.waitForFunction(()=>playing?.audio?.currentTime>0&&playing.reading.startsWith('context-'));
+ await p.evaluate(()=>stopSound());
+ await search.fill('一日');assert.equal(await p.locator('#n5-lex tbody tr').first().locator('b').first().innerText(),'一日');
+ await search.fill('');
+ console.log('PASS 791 contexts with translations, two transcriptions, homographs, 829 spellings and offline sample');
   for(const width of [320,390,412,1280]){
   await p.setViewportSize({width,height:820});
   for(const size of [100,200]){

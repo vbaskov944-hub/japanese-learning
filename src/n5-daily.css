@@ -37,3 +37,17 @@
 }
 @media(max-width:1039px){#catalog .n5-unit-nav a{display:none}}
 @media(max-width:390px){#daily-nav:not([hidden]){grid-template-columns:repeat(2,1fr)}}
+#n5-lex .lex-example summary{color:#234d40;font-weight:600;cursor:pointer}
+#n5-lex .lab-example small{display:block;line-height:1.45}
+#n5-lex .lab-example{padding-left:8px}
+#n5-lex td details{margin:8px 0}
+#n5-lex .n5-speaking-cell>button.inline-word{padding-left:0}
+#n5-lex output{margin-block:8px}
+#n5-lex .lab-example .jp-example{line-height:1.5;line-break:strict}
+@media(max-width:520px){
+ #n5-lex thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #n5-lex table:not([hidden]),#n5-lex tbody,#n5-lex tr,#n5-lex td{display:block;width:100%;max-width:100%}
+ #n5-lex td{border:0;padding:4px 0}
+ #n5-lex tr{border-top:1px solid #c5cdc5;padding:10px 0}
+ #n5-lex td:first-child b{font-size:1.25em}
+}

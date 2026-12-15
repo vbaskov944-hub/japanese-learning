@@ -23,13 +23,15 @@ function schedule(id,n,ok,help=false){
  a.h.push([now,Boolean(ok),Boolean(help)]);
  if(a.h.length>40)a.h.shift();
  a.fail=good?0:(a.fail||0)+1;
+ // An early unassisted rehearsal still belongs to the current interval.
+ if(good&&a.step>0&&a.due>now){saveDaily();return}
  a.step=good?Math.min(intervals.length,a.step+1):0;
  a.due=now+(good?intervals[a.step-1]*day:a.fail>=2?day:0);
  if(/^write:1:[0-4]$/.test(id)){state.due[id.slice(-1)]=a.due;save()}
  if(a.fail===2&&n>0&&!id.startsWith('transfer:')){
    // The separate transfer question cannot promote a lesson before the next day.
    const other='transfer:'+n;
-   if(!daily[other])daily[other]={n,h:[],step:0,due:now};
+   if(!daily[other])daily[other]={n,h:[],step:0,due:now+day};
  }
  saveDaily()
 }
@@ -73,27 +75,35 @@ function progressOverview(){
 function nextLesson(){
  return n5Topics.findIndex((t,i)=>!courseState.done.includes(i+1))+1
 }
+function reviewLimit(mins,total){
+ return Math.min(total,total>=mins||mins===5?mins:Math.ceil(mins*.4))
+}
 function today(){
  const mins=sessions.includes(prefs.minutes)?prefs.minutes:15;
- const due=dueItems(),weak=[...new Set(Object.values(daily).filter(x=>x.fail&&x.n).map(x=>x.n))];
+ const due=dueItems(),mistakes=Object.values(daily).filter(x=>x.fail).length,weak=[...new Set(Object.values(daily).filter(x=>x.fail&&x.n).map(x=>x.n))];
  const next=nextLesson(),current=prefs.last?.page||unitId(next||1);
  const first=!prefs.last&&!courseState.done.length&&!Object.keys(daily).length;
- const hold=due.length>=mins||mins===5&&due.length;
- const target=courseState.exam&&!courseState.exam.finished?'n5-final':first?unitId(1):current;
+ const lastUnit=Number(current.split('topic-')[1]);
+ const done=courseState.lessons[lastUnit];
+ const lastRound=done?.retries?.at(-1)||done;
+ const finished=lastRound&&lastRound.index===(lastRound.indices||lessonQuestions(lastUnit)).length;
+ const following=due.length?'n5-queue':next?unitId(next):'n5-lab';
+ const target=courseState.exam&&!courseState.exam.finished?'n5-final':first?unitId(1):finished?following:current;
  const action=first?'Начать с нуля — N5':'Продолжить обучение';
- const repeat=Math.min(mins,due.length,hold?mins:Math.ceil(mins*.4));
- const learn=Math.max(0,mins-repeat);
+ const repeat=reviewLimit(mins,due.length);
+ const learn=mins-repeat;
  const ready=n5Topics.filter((_,i)=>lessonStatus(i+1)===4).length;
  const soon=Math.min(...Object.values(daily).map(x=>x.due).filter(d=>d>Date.now()));
  const number=Number(current.split('topic-')[1]),check=Number(current.split('review-')[1]),a=courseState.lessons[number||-check],r=a?.retries?.at(-1)||a;
- const point=(number?'Тема '+number+' · '+topicsById(number):routeName(current))+(r?' · '+(r.index===(r.indices||practiceBank(number||-check)).length?'результат':'задание '+(r.index+1)):'');
+ const point=finished?(target==='n5-queue'?'Повторение · '+repeat+' из '+due.length:next?'Тема '+next+' · '+topicsById(next):routeName(target)):(number?'Тема '+number+' · '+topicsById(number):routeName(current))+(r?' · '+(r.index===(r.indices||practiceBank(number||-check)).length?'результат':'задание '+(r.index+1)):'');
  return '<section data-n5-own><article><h2>Сегодня · N5</h2><p>'+n5Text(target==='n5-final'?'Незавершённый экзамен':point)+'</p><a class="daily-start" data-continue href="#'+target+'">'+action+'</a>'+
+ (finished?'<p class="note"><a data-continue href="#'+current+'">Результат темы '+lastUnit+'</a></p>':'')+
  '<div class="row durations">'+sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')+'</div>'+
  '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+repeat+' мин</a> ('+due.length+' на сегодня)</li>':'')+
- (learn?'<li><a href="#'+(next?unitId(next):'n5-lab')+'">'+(next?'Разобрать пример · '+n5Text(topicsById(next)):'Проверить понимание диалога')+' · '+Math.ceil(learn*.55)+' мин</a></li>'+(learn>1?'<li><a href="#'+(learn>15?'n5-lab':next?unitId(next):'n5-practice')+'">'+(learn>15?'Ответить за собеседника':'Повторить вслух и проверить себя')+' · '+Math.floor(learn*.45)+' мин</a></li>':''):'<li>Сегодня без нового материала. Начни с самых трудных карточек.</li>')+
+ (learn?'<li><a href="#'+(next?unitId(next):'n5-lab')+'">'+(next?'Разобрать пример · '+n5Text(topicsById(next)):'Проверить понимание диалога')+' · '+Math.ceil(learn*.55)+' мин</a></li>'+(learn>1?'<li><a '+(learn<=15&&next?'data-plan-practice ':'')+'href="#'+(learn>15?'n5-lab':next?unitId(next):'n5-practice')+'">'+(learn>15?'Ответить за собеседника':'Повторить вслух и проверить себя')+' · '+Math.floor(learn*.45)+' мин</a></li>':''):'<li>Сегодня без нового материала. Начни с самых трудных карточек.</li>')+
  '</ol><p class="note">'+(due.length?'Начни с повторения.':isFinite(soon)?'Ближайшее повторение — '+new Date(soon).toLocaleString('ru-RU'):'Прочитай пример, послушай, закрой текст и повтори.')+'</p></article>'+
- '<article><h2>Пройдено '+courseState.done.length+' из 24 · освоено '+ready+'</h2><progress max="24" value="'+ready+'" aria-label="Освоено тем"></progress><p>'+(weak.length?'Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'. <a href="#n5-errors">Разобрать ошибки</a>':'Новых ошибок нет.')+'</p>'+progressOverview()+'</article>'+
- '<div class="links"><a href="#levels">Изучение</a><a href="#tables">Таблицы</a><a href="#n5-lexicon">Словарь</a><a href="#n5-backup">Прогресс и копия</a></div></section>'
+ '<article><h2>Пройдено '+courseState.done.length+' из 24 · освоено '+ready+'</h2><progress max="24" value="'+ready+'" aria-label="Освоено тем"></progress><p>'+(weak.length?'Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'. <a href="#n5-errors">Разобрать ошибки</a>':mistakes?'<a href="#n5-errors">Разобрать ошибки · '+mistakes+'</a>':'Новых ошибок нет.')+'</p>'+progressOverview()+'</article>'+
+ '<div class="links"><a href="#levels">Изучение</a><a href="#tables">Таблицы</a><a href="#n5-lexicon">Словарь</a><a href="#n5-backup">Прогресс и копия</a></div><p class="note">Японский с нуля · N5 v1.0</p></section>'
 }
 const n5Pages={
  'n5-practice':'Практика','n5-queue':'Повторение','n5-errors':'Ошибки','n5-lab':'Разговоры и чтение',
@@ -106,7 +116,7 @@ function routeName(page){
 function practiceHub(){
  return menu([['n5-queue','Коллекция и повторение · '+dueItems().length],['n5-errors','Работа над ошибками'],['n5-syntax','Грамматический практикум'],['n5-bridge','От звуков к конструкциям'],['n5-lab','Аудирование, диалоги и диктанты'],['lesson1','Первые гласные · письмо'],...checkpoints.map(n=>['n5-review-'+n,'Контрольная · '+(n-5)+'–'+n]),['n5-final','Пробные экзамены'],['n5-history','Результаты экзаменов']])
 }
-let resumeNow=false;
+let resumeNow=false,planPractice=false;
 function rememberPoint(){
  if(!prefs.last||prefs.last.page!==lastPage||location.hash!=='#'+lastPage)return;
  const root=$('catalog');
@@ -114,6 +124,7 @@ function rememberPoint(){
 }
 document.addEventListener('click',ev=>{
  if(ev.target.closest('[data-continue]'))resumeNow=true;
+ if(ev.target.closest('[data-plan-practice]'))planPractice=true;
  if(ev.target.closest('a[href]'))rememberPoint();
  const m=ev.target.closest('[data-minute]');
  if(m){setPref('minutes',Number(m.dataset.minute));route();document.querySelector('[data-minute="'+prefs.minutes+'"]').focus()}
@@ -138,7 +149,8 @@ function finishRoute(page,unit,checkpoint){
    else scrollTo(0,old.y||0)
   }
  }
- resumeNow=false;
+ if(planPractice&&unit&&$('practice')){$('practice').scrollIntoView();focusHeading($('practice'))}
+ planPractice=resumeNow=false;
 }
 function el(parent,tag,text='',cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e
@@ -155,7 +167,7 @@ function choose(host,values,onchange,selected){
 function exampleLine(host,row,key){
  const line=el(host,'div','','lab-example');line.dataset.n5Own='';
  const jp=el(line,'p',row[0],'jp-example');jp.lang='ja';
- if(row[0]!==n5KanaText(row[1]))el(line,'div',n5KanaText(row[1])).lang='ja';
+ if(row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1])).lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
  el(line,'p',row[2]);
  const words=wordsIn(row[0],row[1]);
@@ -217,13 +229,15 @@ function reviewQueue(panel,errors){
  picker.setAttribute('aria-label','Показать карточки');
  function reset(){
   const all=Object.entries(daily);
-  items=(filter==='due'?dueItems():all.filter(([,a])=>filter==='all'||(filter==='star'?a.star:a.fail))).slice(0,filter==='due'?mins:Infinity);
+  items=(filter==='due'?dueItems():all.filter(([,a])=>filter==='all'||(filter==='star'?a.star:a.fail))).slice(0,filter==='due'?reviewLimit(mins,all.filter(([,a])=>a.due<=Date.now()).length):Infinity);
   index=0;render()
  }
  function render(){
   stopSound();where.replaceChildren();
   if(!items[index]){
    el(where,'h2',items.length?'Сессия завершена':'В этой подборке нет карточек');
+   if(filter==='due'&&dueItems().length)act(where,'Продолжить повторение',reset);
+   else if(filter==='due'&&nextLesson())jump(el(where,'p'),unitId(nextLesson()),'Дальше · '+topicsById(nextLesson()));
    jump(where,'home','К плану на сегодня');return
   }
   const [id,a]=items[index],card=describeCard(id);
@@ -255,13 +269,14 @@ function reviewQueue(panel,errors){
    if(a.fail>=2&&a.n){
     const block=n5Content.grammar[a.n][0];
     el(box,'h3','Разбор · '+topicsById(a.n));
-    el(box,'p',card.rule||card.reason);
+    if(card.rule)el(box,'p',card.rule);
     if(id.startsWith('transfer:'))exampleLine(box,block.examples[0],block.examples[0][4]);
     else exampleLine(box,...describeCard('transfer:'+a.n).example);
    }
    el(box,'p','Следующая проверка · '+new Date(a.due).toLocaleString('ru-RU'),'note');
    act(box,'Дальше',()=>{index++;render()},'primary').focus();
    if(a.n)jump(box,unitId(a.n),' К теме '+a.n);
+   if(ok&&assisted)el(box,'p','Ответ с подсказкой. Проверь себя ещё раз без неё.','note');
   }
   if(id.startsWith('dictation:')){
    replyBox(box,[card.answer,n5KanaText(card.example[0][1])],result)

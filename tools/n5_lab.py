@@ -31,7 +31,7 @@ def clips(data):
         for i,row in enumerate(data.get(name,[])):
             yield f'{name}-{i}',row[1]
 def script():
-    return {key:re.sub(r'\s+','',text.replace('[は]','ワ').replace('[へ]','エ').replace('[を]','オ')) for key,text in clips(lab())}
+    return {key:re.sub(r'\s+','',text.replace('こんにちは','こんにちワ').replace('こんばんは','こんばんワ').replace('[は]','ワ').replace('[へ]','エ').replace('[を]','オ')) for key,text in clips(lab())}
 
 if __name__=='__main__':
     (SRC/'n5-lab-text.json').write_text(json.dumps(script(),ensure_ascii=False,indent=2)+'\n')

@@ -15,7 +15,7 @@ TOKEN = b"/*__AUDIO_CLIPS__*/"
 WEB_FILES = ("kana-start.html", "kana-sw.js", "kana.webmanifest", "kana-icon.png")
 SUPPORT_FILES = (
     "README.md", "AGENTS.md", "N5_MASTER_PROMPT.md", "PROJECT_STATUS.md",
-    "ROADMAP_N5.md", "CHANGELOG.md", "AUDIT_AFTER_FIXES.md", "N5_FINAL_AUDIT.md", "FINAL_AUDIT.md", "FINAL_AUDIT_AFTER.md",
+    "ROADMAP_N5.md", "CHANGELOG.md", "AUDIT_AFTER_FIXES.md", "N5_FINAL_AUDIT.md", "FINAL_AUDIT.md", "FINAL_AUDIT_AFTER.md", "FINAL_RELEASE_REPORT.md",
     "tests/n5_regression.cjs", "tests/test_offline.py", "tests/test_https.cjs",
     "tests/n5_daily.cjs", "tests/n5_study.cjs", "tests/n5_mock.cjs", "TASK_PROGRESS.md",
     "docs/N5_COVERAGE.md", "docs/N5_LESSONS.md", "docs/N5_DICTIONARY.md",

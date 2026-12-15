@@ -9,29 +9,52 @@ function wordsIn(s,reading){
  const tokens=normalizeKana(n5KanaText(reading)).split(/[ 、。]+/);
  return visibleWords.filter(([w,k])=>s.includes(w)&&tokens.includes(normalizeKana(k))).sort((a,b)=>b[0].length-a[0].length).slice(0,10)
 }
-const contextual=new Map();
+const contextual=new Map(),explicitContexts=new Map();
+const transferTranslations={
+ 6:'Сейчас четыре часа.',7:'Четыре булочки, пожалуйста.',12:'Вчера я написал письмо.',
+ 16:'Отец сейчас читает газету.',23:'Говорите, пожалуйста, немного медленнее.'
+};
 function indexExample(example,k,words=[]){
- for(const w of words)contextual.set(w,[example,k]);
+ for(const w of words){
+  if(w.includes('@'))explicitContexts.set(lexiconKey(w.split('@')),[example,k]);
+  else contextual.set(w,[example,k])
+ }
  for(const [w,r] of wordsIn(example[0],example[1])){
   const id=lexiconKey([w,r]);
   if(!contextual.has(id)&&!['は','へ','を'].includes(w))contextual.set(id,[example,k])
  }
 }
 for(const cards of Object.values(n5Content.grammar))for(const c of cards)for(const e of c.examples)indexExample(e,e[4]);
-for(const name of ['bridge','stories','transfer','context'])lab[name].forEach((row,i)=>indexExample(name==='transfer'?[row[0],row[1],row[6]]:row,name+'-'+i,name==='context'?row[3].split(' '):[]));
+for(const name of ['bridge','stories','transfer','context'])lab[name].forEach((row,i)=>indexExample(name==='transfer'?[row[0],row[1],transferTranslations[i]||row[2].split('。')[0]]:row,name+'-'+i,name==='context'?row[3].split(' '):[]));
 for(const t of n5SyntaxTasks.filter(t=>t.id.startsWith('translation-'))){
  const k=studyEntry(t.text)?.[1];if(k&&t.translation)indexExample([t.text,t.kana,t.translation],k)
 }
 lab.scenes.forEach((s,i)=>s.lines.forEach((e,j)=>indexExample(e,'line-'+i+'-'+j)));
 function contextFor(entry){
- for(const row of aliasRows.get(entry)||[entry]){
+ const group=aliasRows.get(entry)||[entry];
+ for(const row of group){
+   const exact=explicitContexts.get(lexiconKey(row));
+   if(exact)return exact
+ }
+ for(const row of group){
    const old=examplesByHeadword.get(lexiconKey(row));
    if(old)return [[n5KanaText(old[0]),old[0],old[1]],old[3]||studyEntry(n5KanaText(old[0]))?.[1]]
  }
- return contextual.get(entry[0])||contextual.get(lexiconKey(entry))
+ for(const row of group){
+   const example=contextual.get(row[0])||contextual.get(lexiconKey(row));
+   if(example)return example
+ }
 }
 function romanKey(s){
  return s.toLowerCase().replace(/ō|ou|oo/g,'o').replace(/ū|uu/g,'u').replace(/[\s'’.-]/g,'').replace(/ā/g,'a').replace(/ī/g,'i').replace(/ē/g,'e')
+}
+function findWords(query,theme=''){
+ const words=visibleWords.filter(r=>matchWord(r,query,theme));
+ if(!query)return words;
+ const latin=/[a-zāīōūē]/i.test(query);
+ const exact=r=>latin?romanKey(romanizeN5(r[1]))===romanKey(query):
+  aliasRows.get(r).some(a=>a.some(x=>normalizeKana(x)===query));
+ return words.sort((a,b)=>Number(exact(b))-Number(exact(a)))
 }
 function matchWord(row,query,theme){
  const aliases=aliasRows.get(row);
@@ -56,19 +79,24 @@ function verbForms(word){
 function lexExtras(cell,row){
  const id='word:'+courseLexicon.indexOf(row),unit=n5Topics.findIndex(t=>t.words.some(([w,r])=>aliasRows.get(row).some(x=>x[0]===w&&x[1]===r)))+1;
  const form=verbForms(row[0]),extra=contextFor(row);
- if(extra&&!examplesByHeadword.has(lexiconKey(row))){
-  const d=el(cell,'details');d.dataset.n5Own='';el(d,'summary','Пример');exampleLine(d,...extra)
+ if(extra){
+  const d=el(cell,'details','','lex-example');d.dataset.n5Own='';el(d,'summary','Пример');
+  // Keep the 30-row search light. Only build the expanded context when requested.
+  d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.lab-example'))exampleLine(d,...extra)})
  }
  if(form){
   const d=el(cell,'details');d.dataset.n5Own='';el(d,'summary','Формы глагола');
   el(d,'p',form[0]);
-  if(row[0]==='行く'&&row[1]==='ゆく')el(d,'p','Книжный вариант. В разговоре чаще いく. Формы て и た читаются いって и いった.');el(d,'p',[row[0],...form.slice(1)].join(' · ')).lang='ja';
+  if(row[0]==='行く'&&row[1]==='ゆく')el(d,'p','Книжный вариант. В разговоре чаще いく. Формы て и た читаются いって и いった.');
+  const labels=['Словарная форма','Вежливо','Форма て','Отрицание','Прошедшее'];
+  [row[0],...form.slice(1)].forEach((value,i)=>el(el(d,'p',labels[i]+' · '),'b',value).lang='ja');
   jump(d,unitId(16),'Как образовать форму て')
  }
- if(unit)jump(cell,unitId(unit),'Тема '+unit);
+
  const glyphs=[...row[0]].filter(ch=>/\p{Script=Han}/u.test(ch));
- if(glyphs.length){
+ if(glyphs.length||unit){
    const links=el(cell,'details');links.dataset.n5Own='';el(links,'summary','Связи');
+   if(unit)jump(links,unitId(unit),'Тема '+unit);
    for(const ch of new Set(glyphs))act(links,'Другие слова с '+ch,()=>{
      const field=$('n5-lex').querySelector('input');$('lex-theme').value='';field.value=ch;field.oninput();field.focus()
    },'inline-word');
@@ -80,11 +108,11 @@ function lexExtras(cell,row){
  },'inline-word');
 }
 function n5Guide(panel){
- const search=el(panel,'input');search.type='search';search.placeholder='Слово, перевод, форма или смысл';search.setAttribute('aria-label','Поиск по курсу');search.value=prefs.guide||'';
+ const search=el(panel,'input');search.type='search';search.autocomplete='off';search.placeholder='Слово, перевод, форма или смысл';search.setAttribute('aria-label','Поиск по курсу');search.value=prefs.guide||'';
  const results=el(panel,'section');
  function render(){
   const q=normalizeKana(search.value.trim());setPref('guide',search.value);results.replaceChildren();
-  const matches=visibleWords.filter(r=>matchWord(r,q,''));
+  const matches=findWords(q);
   const all=jump(results,'n5-lexicon','Открыть словарь · '+matches.length);
   all.onclick=()=>{setPref('query',q);setPref('theme','')};
   if(q)for(const r of matches.slice(0,5)){
