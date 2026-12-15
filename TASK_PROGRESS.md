@@ -58,3 +58,6 @@ Prepared an anonymised source history and replaced the unverified legacy bank. T
 
 ### Сравнение звука · этап 3
 Страница /japanese-learning/audio-check.html и автономная копия готовы. Изменены tools/compare, tools/pages.py, workflow Pages, tests/audio_compare.cjs и документация. Chromium прошёл 111 кнопок, контроль остановки, 320 px и 0,8× / 1×. SHA-256 index.html остался fb64f3645e5a2ba7bbbafbe19618daa2bec8f0afddac21a2e0e332000c5a30ad. ASR распознал пробы く и む, для あお результат ненадёжен. Следующий шаг — дождаться личной оценки пользователя по каждому звуку. До подтверждения не переносить пробы в основной банк и не запускать массовую генерацию.
+
+### Живой голос · источники
+В tools/compare/prepare_human.py и human.json подготовлены 26 записей Lingua Libre, включая все 17 кан. Атрибуция в AUDIO_CREDITS.md, результаты анализа в AUDIO_AUDIT.md. Проверены контрольные суммы, метаданные, сигнал, спектры кан и автоматическое распознавание слов. Носительство Fukujinzuke не подтверждено. Следующий шаг — проверить вторую запись あお и страницу оценок.
