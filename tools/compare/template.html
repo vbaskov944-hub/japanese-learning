@@ -144,7 +144,7 @@ function show(target,scroll=false){
  if(current?.reference){
   const origin=rows.find(r=>r.options.some(o=>o.id===current.reference));
   const copy=card(origin.options.find(o=>o.id===current.reference));
-  copy.querySelector('b').textContent='В курсе · общий звук с '+origin.jp;
+  copy.querySelector('b').textContent='До замены · общий звук с '+origin.jp;
   for(const node of copy.querySelectorAll('.best,.rates,input'))node.remove();
   $('options').append(copy);
  }

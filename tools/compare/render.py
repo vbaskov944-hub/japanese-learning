@@ -13,6 +13,7 @@ def render():
         bank.update(json.loads((HERE.parents[1]/'src'/f'{name}.json').read_text()))
     people={}
     for entry in approved.values():
+        if entry.get('basis')=='source':continue
         data=bank[entry['keys'][0]]
         people[entry['jp']]=dict(audio=data if isinstance(data,str) else data['mp3'],url=entry['url'])
     items={}
@@ -52,6 +53,7 @@ def render():
     ratings=json.loads((HERE/'ratings.json').read_text())
     known={o['id']:jp for jp,item in items.items() for o in item['options']}
     assert set(known)==set(ratings)
+    archived=json.loads((HERE/'preferred-baseline.json').read_text())
     candidates=json.loads((HERE/'candidates.json').read_text())
     index={r['key']:r for r in map(json.loads,(HERE.parents[1]/'docs/N5_AUDIO.jsonl').read_text().splitlines())}
     letters=[k for k in bank if len(k)==1]
@@ -64,15 +66,18 @@ def render():
         item=items[jp]=dict(jp=jp,latin=index[key]['romaji'] if key in index else 'cha',
                             group=0 if len(jp)==1 or jp=='ちゃ' else 1,control=False,
                             keys=[key] if key in index else [],options={})
-        add(rec['audio'],'На проверку','Fukujinzuke',rec['url'])
+        installed=key in archived
+        if installed:assert rec['audio']==bank[key],key
+        add(rec['audio'],'В курсе' if installed else 'На проверку','Fukujinzuke',rec['url'])
         first=next(iter(item['options'].values()))
-        first['candidate']=True
+        first['candidate']=not installed
         if key in bank:
-            digest=index[key]['sha256']
+            previous=archived.get(key,bank[key])
+            digest=hashlib.sha256(base64.b64decode(previous)).hexdigest()
             if digest in known:
                 item['reference']=digest
             else:
-                add(bank[key],'В курсе','Kokoro' if key in 'げごぜへれ' else 'Mei')
+                add(previous,'До замены' if installed else 'В курсе','Kokoro' if key in 'げごぜへれ' else 'Mei')
                 known[digest]=jp
         item['options']=list(item['options'].values())
     for item in items.values():

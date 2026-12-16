@@ -112,13 +112,28 @@ def check():
         assert bykey[key]['reading']==expected,key
     reviews=json.loads((ROOT/'tools/compare/ratings.json').read_text())
     approved=read('n5-approved')
-    assert len(approved)==26
+    # A kana's spelling matters even where two syllables sound alike.
+    def token(row):
+        glyph=row['text']
+        if isinstance(glyph,str) and glyph in ('を','ヲ','ぢ','ヂ','づ','ヅ'):
+            return {'ヲ':'を','ヂ':'ぢ','ヅ':'づ'}.get(glyph,glyph)
+        return row['reading'].rstrip('。')
+    letters=[k for k in read('audio-clips') if len(k)==1]
+    assert len(letters)==71 and set(letters)<=approved.keys()
+    assert sum('basis' not in a for a in approved.values())==26
+    katakana=read('n5-support')['readings']
+    for k in letters:
+        alias=katakana[chr(ord(k)+96)][1]
+        assert approved[k]['sha256']==bykey[k]['sha256']==bykey[alias]['sha256'],k
     for reading,record in approved.items():
         digest=record['sha256']
-        assert reviews[digest]==['Хорошо',True] or (reading=='く' and reviews[digest][0]=='Хорошо')
+        if record.get('basis')=='source':
+            assert record['file']=='LL-Q5287 (jpn)-Fukujinzuke-'+record['jp']+'.wav'
+        else:
+            assert reviews[digest]==['Хорошо',True] or (reading=='く' and reviews[digest][0]=='Хорошо')
         assert record['file'].startswith('LL-Q5287 (jpn)-Fukujinzuke-')
         assert record['url'].startswith('https://commons.wikimedia.org/wiki/File:')
-        keys={r['key'] for r in entries if r['reading'].rstrip('。')==reading}
+        keys={r['key'] for r in entries if token(r)==reading}
         assert keys==set(record['keys']) and all(bykey[k]['sha256']==digest for k in keys),reading
     assert not hashes.intersection(k for k,v in reviews.items() if v[0] in ('Неестественно','Неправильно'))
     print(len(entries),'bindings;',len(hashes),'unique recordings')

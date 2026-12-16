@@ -68,7 +68,7 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
   }
   await p.evaluate(()=>location.hash='N5');
   await p.waitForFunction(()=>lastPage==='N5');
-  assert.equal(await p.locator('#n5-audio-credits a[lang=ja]').count(),26);
-  assert.deepEqual(errors,[]);console.log('PASS 59 bindings, 142 kana buttons, two rates, offline, credits, progress. Cache upgrade:',!!process.env.OLD_SITE);
+  assert.equal(await p.locator('#n5-audio-credits a[lang=ja]').count(),Object.keys(approved).length);
+  assert.deepEqual(errors,[]);console.log('PASS',Object.values(approved).flatMap(a=>a.keys).length,'bindings, 142 kana buttons, two rates, offline, credits, progress. Cache upgrade:',!!process.env.OLD_SITE);
  }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e.stack.slice(0,480));process.exitCode=1});

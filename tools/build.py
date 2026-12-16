@@ -42,8 +42,7 @@ def make_html(require_complete=False):
         if bank[key].get("text_sha256") != expected:
             raise ValueError(f"N5 speech asset is out of date: {key}")
     forms, audio = load_mock()
-    speech = json.dumps({key: record["mp3"] for key, record in bank.items()} | audio,
-                        ensure_ascii=False, separators=(",", ":")).encode()
+    speech_bank = {key: record["mp3"] for key, record in bank.items()} | audio
     course_token = b"/*__N5_CONTENT__*/"
     if template.count(course_token) != 1:
         raise ValueError("Expected exactly one N5 content placeholder")
@@ -73,6 +72,13 @@ def make_html(require_complete=False):
         support['audioText'][key] = text
     def packed(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").encode()
+    # Embed a WAV once. The existing JS maps still return the same base64 strings.
+    shared = {data:key for key,data in clips.items() if data.startswith("UklG")}
+    def pack_audio(items):
+        def value(data):
+            return b'clips[' + packed(shared[data]) + b']' if data in shared else packed(data)
+        return b'{' + b','.join(packed(k)+b':'+value(v) for k,v in items.items()) + b'}'
+    speech = pack_audio(speech_bank)
     credits = json.loads((ROOT / "src/n5-approved.json").read_text())
     template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
     modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage'))
@@ -80,7 +86,7 @@ def make_html(require_complete=False):
     template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes())
     return (template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
             .replace(b"/*__N5_SUPPORT__*/", packed(support))
-            .replace(b"/*__N5_SUPPORT_AUDIO__*/", packed(packed_support))
+            .replace(b"/*__N5_SUPPORT_AUDIO__*/", pack_audio(packed_support))
             .replace(b"/*__N5_MOCK__*/", (ROOT / "src/n5-exam.js").read_bytes().replace(b"/*__N5_FORMS__*/", packed(forms)))
             .replace(b"/*__N5_PRACTICE__*/", packed(load_practice()))
             .replace(b"/*__N5_STUDY_JS__*/", (ROOT / "src/n5-study.js").read_bytes()+b"\n"+(ROOT / "src/n5-practice.js").read_bytes()))

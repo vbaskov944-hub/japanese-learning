@@ -52,9 +52,7 @@
     "sha256": "da2ab5e71c45cf3915da9f64f25a7092102aab143d34b7afc360bc7d63527e4e",
     "keys": [
       "お",
-      "を",
-      "n5-local-19e6e37a2fdbab5ad418",
-      "n5-local-17ca7f0f8b60cd3f0150"
+      "n5-local-19e6e37a2fdbab5ad418"
     ],
     "file": "LL-Q5287 (jpn)-Fukujinzuke-お.wav",
     "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8A.wav",
@@ -317,5 +315,1123 @@
     "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%83%A8%E5%B1%8B.wav",
     "sha1": "1a7fd19bd964ab944480376babd33b6fc3bc2e29",
     "gain": -0.19
+  },
+  "あい": {
+    "jp": "あい",
+    "sha256": "0e5ef1e72ef81202508e23ca3290d8d37fb0612a5b7775a3f965d70326a77284",
+    "keys": [
+      "あい",
+      "transfer-0"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-あい.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%84.wav",
+    "sha1": "bec42a860a8a9b41f46a8f6baba6eac6ae140b6d",
+    "gain": 2.98
+  },
+  "あう": {
+    "jp": "あう",
+    "sha256": "3e6fa1355784764581bc541bf07c0a7d9cc750d562aca22854be062970584454",
+    "keys": [
+      "あう",
+      "n5-local-13f7edc4036de0611b66"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-あう.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%86.wav",
+    "sha1": "0fafa9ddc68df53b44d6c4feb479b9a522cd4938",
+    "gain": 1.61
+  },
+  "いい": {
+    "jp": "いい",
+    "sha256": "496f6debd014c01df537286453d07df8edd8db5502e2411ea47eb8ef5dc901ad",
+    "keys": [
+      "いい",
+      "n5-word-いい"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-いい.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%84.wav",
+    "sha1": "dc934331cddb23630e2b2ddf4c8923c332992ed2",
+    "gain": -2.11
+  },
+  "いえ": {
+    "jp": "いえ",
+    "sha256": "82dc722abf4a9a2c7879eb70b49fef805b7844f749eb244478baaeaced52a53f",
+    "keys": [
+      "いえ",
+      "n5-grammar-1-1-1",
+      "n5-local-1e68849cb713fe09d468"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-いえ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%88.wav",
+    "sha1": "7b58eff3c9183b782d0dc89af362e21d38d9aba4",
+    "gain": -3.13
+  },
+  "いす": {
+    "jp": "いす",
+    "sha256": "d8df67ea43dda16667605bb634ca767087420955ebdff3dff58a76fec2145781",
+    "keys": [
+      "いす",
+      "n5-local-9039b6af44e372b5edcb"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-いす.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%99.wav",
+    "sha1": "23264eccc1fbd80de28be2b9f0d20c39bf790997",
+    "gain": 3.34
+  },
+  "いち": {
+    "jp": "いち",
+    "sha256": "d319ddf66c037cc5b7ec8982a964691a3e2480c2d723ea94be893faa35d9a875",
+    "keys": [
+      "いち",
+      "n5-local-6ca3852fd52eb320e861"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-いち.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%A1.wav",
+    "sha1": "348bc0233014a3fc0fc4b174616a17edca6bd598",
+    "gain": 1.56
+  },
+  "うえ": {
+    "jp": "うえ",
+    "sha256": "00f20ca7b9ec62614ed15ce20a901f76ff73738807eb43851e78f44074383c26",
+    "keys": [
+      "うえ",
+      "n5-local-eb6855b05435e5d98e0f"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-うえ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%86%E3%81%88.wav",
+    "sha1": "0c01be97577d141cb25f2bff1c0d32836bb6fcaf",
+    "gain": -3.47
+  },
+  "えん": {
+    "jp": "えん",
+    "sha256": "31fa18105c9a2e73c2880293b1de04170757a8dd530cf8cc996fb8576c4a06c2",
+    "keys": [
+      "えん",
+      "n5-local-cf954d7d019b51ff9604"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-えん.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%88%E3%82%93.wav",
+    "sha1": "1cc953023c0e7c1d72b9e5ad90c0dd29b1c95f1d",
+    "gain": -2.21
+  },
+  "かす": {
+    "jp": "かす",
+    "sha256": "08c9b5cb2e4e6ad6349612960ba2177bdeef9fbec21084c37a287bd10301f074",
+    "keys": [
+      "かす"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-かす.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%81%99.wav",
+    "sha1": "d7217c5c0a858c61d89833c4ea6d16b6436ec1bf",
+    "gain": -1.01
+  },
+  "が": {
+    "jp": "が",
+    "sha256": "589b1595c2ed975beddc1fb524563bd954ccb84e1ed8da109a60d9af3ea6fcdd",
+    "keys": [
+      "が",
+      "n5-local-0ce4a3ddbd00020fc8ae"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-が.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8C.wav",
+    "sha1": "2992d6d10554d04aade35e00b65386a060a3ea33",
+    "gain": 0.89
+  },
+  "きく": {
+    "jp": "きく",
+    "sha256": "45a919a3e98afe36b4d49af59b1cce9deaa5d51eacc150d5d81bf41fdaa29745",
+    "keys": [
+      "きく",
+      "n5-local-6b0eab75d29102aee320"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-きく.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%81%8F.wav",
+    "sha1": "8e36cf42d60da6b3444af956bbeeedfc177edc56",
+    "gain": -1.73
+  },
+  "きゅう": {
+    "jp": "きゅう",
+    "sha256": "02f5895ee8aca4b10714b2ababf0044b6d7e625946362d8952e4851846389fb5",
+    "keys": [
+      "きゅう",
+      "n5-local-5278afc155c70f211ff4"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-きゅう.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%82%85%E3%81%86.wav",
+    "sha1": "03b1244f19dc8e5f11f05cc82d8019eb2748ebdb",
+    "gain": -0.99
+  },
+  "きょう": {
+    "jp": "きょう",
+    "sha256": "55ed15daa6f4a2d4a149ea16b04b45b7fc6902824edd1e6e66e5351bdab40012",
+    "keys": [
+      "きょう",
+      "n5-grammar-4-1-2",
+      "n5-local-5295e74331310a5e1150"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-きょう.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%82%87%E3%81%86.wav",
+    "sha1": "165a221bb393523522c8c59debed460c2417941d",
+    "gain": -0.08
+  },
+  "ぎ": {
+    "jp": "ぎ",
+    "sha256": "899d6c3c6cd0888d3f274823a0e28b9ad01c693f847674ebd95a1015146872c5",
+    "keys": [
+      "ぎ",
+      "n5-local-1ede47e1681e96caa605"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぎ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8E.wav",
+    "sha1": "c27ca40fbf01d31ca9009baa6a087b7c3bb4e17a",
+    "gain": 1.87
+  },
+  "くつ": {
+    "jp": "くつ",
+    "sha256": "9b146cddaa265dbbca92cab8b48f74ddc517f91464511a5b40deff9bcf866350",
+    "keys": [
+      "くつ",
+      "n5-grammar-2-1-1",
+      "n5-local-cf5b308fcc25ce51835a"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-くつ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8F%E3%81%A4.wav",
+    "sha1": "8ad44cc13a473a57aa17ae96f019245d87cbb8a6",
+    "gain": -0.3
+  },
+  "ぐ": {
+    "jp": "ぐ",
+    "sha256": "5575a5ed165f697e7d93935bfccedfdc1d825a57b545133e1920e8f6d784f67b",
+    "keys": [
+      "ぐ",
+      "n5-local-64a67eee96655af852d1"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぐ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%90.wav",
+    "sha1": "342310f21a0b0d8341b59ed9f712c7d68ea3bfa0",
+    "gain": 0.65
+  },
+  "げ": {
+    "jp": "げ",
+    "sha256": "fc77b14d7db831a75353d186935e06285045d217e487d501b6515e18b777189c",
+    "keys": [
+      "げ",
+      "n5-local-4fa4e281067f1c932b26"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-げ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%92.wav",
+    "sha1": "1e287e8d999c022a911f86652d2fc2f5343aad16",
+    "gain": -0.76
+  },
+  "ご": {
+    "jp": "ご",
+    "sha256": "393fc5b790fe183586a503e484dd50a7092532d2942fb2f8ac62e48707e05331",
+    "keys": [
+      "ご",
+      "n5-local-c284cc889cb8a6c4b028"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ご.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%94.wav",
+    "sha1": "9a4dca07b3425327a206d59a7cbaa40a7df3b2c6",
+    "gain": -3.08
+  },
+  "さ": {
+    "jp": "さ",
+    "sha256": "15012dcc5bc8104a71a5f9f5ffcb6fce8d3b0599fda4735dd1d84e7c4c9896fc",
+    "keys": [
+      "さ",
+      "n5-local-dcc564340d0d513f7526"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-さ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%95.wav",
+    "sha1": "229d59a013536fdc3490d8b2afd7ecab0591f9a6",
+    "gain": 4.06
+  },
+  "ざ": {
+    "jp": "ざ",
+    "sha256": "916c0ab519c78f74cce7381b35400f4973d07747084597074a7e8cf4a11d7edd",
+    "keys": [
+      "ざ",
+      "n5-local-ee84cff607134549dccd"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ざ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%96.wav",
+    "sha1": "b5df27d0a5c827ca602e42888076be9dbf1b1d33",
+    "gain": -0.01
+  },
+  "し": {
+    "jp": "し",
+    "sha256": "d58b372443f67311c47fd1629abdd036723d26db9a2c07f09da0644e19fe2236",
+    "keys": [
+      "し",
+      "n5-local-f3666aa0d13b6c6a13c4"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-し.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%97.wav",
+    "sha1": "28c0d99c6f7c7f3da2a4fe3efc17ef3f6dc0ab95",
+    "gain": 6.64
+  },
+  "じ": {
+    "jp": "じ",
+    "sha256": "de9d86937f0a70875739afe9b9188eed4ac2c8e9211d85f7719025811001a536",
+    "keys": [
+      "じ",
+      "n5-local-fde72e59dd4a50aa5131"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-じ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%98.wav",
+    "sha1": "51a720e397aeee9ceb226f132ca5112439ed9f66",
+    "gain": 1.03
+  },
+  "す": {
+    "jp": "す",
+    "sha256": "3cced66a8ba3aeec159997cd93e399919cb611a1df6a5d048be63c39f2c18770",
+    "keys": [
+      "す",
+      "n5-local-56f2b721baad46f8a3a9"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-す.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%99.wav",
+    "sha1": "315c9198d6765f2f669ea166414d3655f924eaba",
+    "gain": -2.09
+  },
+  "ず": {
+    "jp": "ず",
+    "sha256": "8fa4cadfb78717e04315677570d4bcab220f922571fd9a8bfa570441affee0fb",
+    "keys": [
+      "ず",
+      "n5-local-23076f29d7521e2a7146"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ず.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9A.wav",
+    "sha1": "483b1f4dca41e5018a7b9709a967c03587a98c45",
+    "gain": 1.34
+  },
+  "せ": {
+    "jp": "せ",
+    "sha256": "4abc7fa1c13b3d87ece12c642830c0670c7cc9e6d631a77a01272a4441a90b9a",
+    "keys": [
+      "せ",
+      "n5-local-c466ba88b1e978068755"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-せ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9B.wav",
+    "sha1": "f8872a26818032d9b6a6b967d142d7ece8c2388e",
+    "gain": 1.15
+  },
+  "ぜ": {
+    "jp": "ぜ",
+    "sha256": "d8f1b189644f28fad9ecb4b6340ecf70ce85781c93941e911d30e268abb25c86",
+    "keys": [
+      "ぜ",
+      "n5-local-d917be71ffac525f3a11"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぜ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9C.wav",
+    "sha1": "fd332191cb7d84e0a6239803d99a86c9d20320e0",
+    "gain": -0.52
+  },
+  "そ": {
+    "jp": "そ",
+    "sha256": "2a59006cdd769badab8390918906164f1af767cdbee074445e9c857e8f8a55fe",
+    "keys": [
+      "そ",
+      "n5-local-930142342b78962172a0"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-そ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9D.wav",
+    "sha1": "f6b6e0b5f920ba85e544ccddbab3269727ed0dc6",
+    "gain": -0.37
+  },
+  "ぞ": {
+    "jp": "ぞ",
+    "sha256": "6f25a9cab9c8017b984ea423271ff6b69da6e6f2f78a3eefa10e1b7e84a56e06",
+    "keys": [
+      "ぞ",
+      "n5-local-3c91b482464711496a95"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぞ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9E.wav",
+    "sha1": "955e6c6f3fca5a3e7b075b26a5b68fbfb4f8154e",
+    "gain": -2.93
+  },
+  "た": {
+    "jp": "た",
+    "sha256": "1d3f77b44001d5a988378adaefbbdbdcc1a40a12fb9b6f53aaa98cb22b1be684",
+    "keys": [
+      "た",
+      "n5-local-3f02a97fabc7e0303fa9"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-た.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F.wav",
+    "sha1": "ff85c4808710e980a9de651d6af55329d9409d71",
+    "gain": -0.56
+  },
+  "たべる": {
+    "jp": "たべる",
+    "sha256": "5636dc8b0d932d369da23918ef9498aa30987a0d582f67e1a46377934ecd19af",
+    "keys": [
+      "たべる",
+      "n5-local-c56bcd0a2732dead8bf9"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-たべる.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F%E3%81%B9%E3%82%8B.wav",
+    "sha1": "02c3087afd6bfcdd33713b248d8994e740b98c5a",
+    "gain": -0.82
+  },
+  "だ": {
+    "jp": "だ",
+    "sha256": "7fa42168f96a2bad100f570ef4d60d4e5c063888ddc29f7b6cde1b4daaf1bb60",
+    "keys": [
+      "だ",
+      "n5-local-d79edd02b3cd414055b1"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-だ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A0.wav",
+    "sha1": "41527266b042f36cd3fa6b44b32fb3130f6c6d92",
+    "gain": -4.0
+  },
+  "ち": {
+    "jp": "ち",
+    "sha256": "babef80f5c60011c2b6c10c3d79829eabf0dbefdf484843dc9d22b4d852afb9b",
+    "keys": [
+      "ち",
+      "n5-local-2fa92c53b879e4d88d02"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ち.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1.wav",
+    "sha1": "2feaf37f295f0a0acdec51e006ba6560fe158953",
+    "gain": 2.37
+  },
+  "ちち": {
+    "jp": "ちち",
+    "sha256": "f5ee6c55f4e9b073daf9d2dd8311d2a2845f21f96ef430b626a4e4fc719c03ef",
+    "keys": [
+      "ちち"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ちち.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1%E3%81%A1.wav",
+    "sha1": "7366791f350b94ef21c7a29ec5c3082aa30ca89f",
+    "gain": 3.2
+  },
+  "ぢ": {
+    "jp": "ぢ",
+    "sha256": "a65ac59b5a02d54f20ad1ff32561c25f98c2d340fd8e5d370b9076a01703b281",
+    "keys": [
+      "ぢ",
+      "n5-local-74c96f97cd9c5f74d4d6"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぢ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A2.wav",
+    "sha1": "9ec3ae332bc18057ded6d1c8b56e79118e258972",
+    "gain": 2.18
+  },
+  "つ": {
+    "jp": "つ",
+    "sha256": "ead247de50eb11d4c1b7eca56c5bf24ec9b22147a386e076ce528603fbbcbfce",
+    "keys": [
+      "つ",
+      "n5-local-3d21cd4a05abb31b3516"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-つ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A4.wav",
+    "sha1": "a71b923a26e81cb82a9882d23a3abefa3ad56674",
+    "gain": -0.32
+  },
+  "づ": {
+    "jp": "づ",
+    "sha256": "d381721fa4214dfce8e1a765faa494e4d6555be1382d22162a83f2b4e656dbd8",
+    "keys": [
+      "づ",
+      "n5-local-c7662e61270c76924f0a"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-づ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A5.wav",
+    "sha1": "7cb7b646c652537be1a3c23fea76217e8e8e4df4",
+    "gain": 0.17
+  },
+  "と": {
+    "jp": "と",
+    "sha256": "4eb6609b9c141b9bfbc58b22305e272b3977060f40d7cb973b4578471792179a",
+    "keys": [
+      "と",
+      "n5-local-b26a2d796c27bc7ba975"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-と.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A8.wav",
+    "sha1": "92660be1f2c1d9fd0212d0e771cf20e72125d5c3",
+    "gain": 2.9
+  },
+  "ど": {
+    "jp": "ど",
+    "sha256": "bebf3ec3836b560f21c4757321151e70c471e0dd6ee2347c62081a4f007863d8",
+    "keys": [
+      "ど",
+      "n5-local-712d53db3a2795387804"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ど.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A9.wav",
+    "sha1": "6d8f50390e898d917b933cf5ec7351b25ee30edd",
+    "gain": -4.28
+  },
+  "な": {
+    "jp": "な",
+    "sha256": "97ff015fc1c458be55f1c0dfbd7fd1a2ea62246376f5e7505dd72ac60bed63bd",
+    "keys": [
+      "な",
+      "n5-local-daeec56715f9dd0af099"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-な.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AA.wav",
+    "sha1": "e8ad038cd70d49f71ded19660ec821c96005524a",
+    "gain": 3.27
+  },
+  "に": {
+    "jp": "に",
+    "sha256": "ea0bb780a1e2cab37aabb45d696d6435e236f3725595e660cd0d62dfbdc5a13a",
+    "keys": [
+      "に",
+      "n5-local-944d02bc7499b38acb46",
+      "n5-local-e18220b45b7012fd6988"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-に.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AB.wav",
+    "sha1": "af9cf57fe5da703c0aa635dff68e761526097a71",
+    "gain": 2.78
+  },
+  "にし": {
+    "jp": "にし",
+    "sha256": "6ecaa641eadb7b567912c30562c2fe088cd7bfe5013c49899eacb374256a8c36",
+    "keys": [
+      "にし"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-にし.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AB%E3%81%97.wav",
+    "sha1": "ee7a53c761d1480478877085c06d674ab2b27316",
+    "gain": -0.55
+  },
+  "ぬ": {
+    "jp": "ぬ",
+    "sha256": "d78ef55f5b0a7095f0d7efa9e3394243581bb2fb45866420c655aa92499deea5",
+    "keys": [
+      "ぬ",
+      "n5-local-57572a446c1d6fe7d387"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぬ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AC.wav",
+    "sha1": "c031491a08647b935e5606636f62f6286bca17af",
+    "gain": -2.37
+  },
+  "ね": {
+    "jp": "ね",
+    "sha256": "8980d1c88d1736020a3d91ec8c4dd6cfee7f3cca85c6e327c14d123ce2d7e332",
+    "keys": [
+      "ね",
+      "n5-local-46a30d65ac6eda2ce40f"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ね.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AD.wav",
+    "sha1": "93500f2bf5d499647e801e10298028779e5c137f",
+    "gain": -1.06
+  },
+  "の": {
+    "jp": "の",
+    "sha256": "526d731cc2e95d6e3bad7aed302b577a886ec69f20ff70bf8d63de4a6b6eac0e",
+    "keys": [
+      "の",
+      "n5-local-aa59218a318ee3ffd443"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-の.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AE.wav",
+    "sha1": "c005e75cdeb447197ad5b65994fd14e772beaad0",
+    "gain": 1.61
+  },
+  "は": {
+    "jp": "は",
+    "sha256": "ea821ce114d04dda626c2e7580f167e173f8f06c987facd659641838a9ec497a",
+    "keys": [
+      "は",
+      "n5-local-5a5eb8495e7e1ac0c271"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-は.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AF.wav",
+    "sha1": "62baef592fffb34607155cae10609025d0ae4278",
+    "gain": 4.89
+  },
+  "ば": {
+    "jp": "ば",
+    "sha256": "e8b7da6f84c7bdad5a7f925b9c6b0787d4fd578ea647075755683efb9d764f74",
+    "keys": [
+      "ば",
+      "n5-local-05493030fbfdb7baac7e"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ば.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B0.wav",
+    "sha1": "4779fe20a099823b2afd3cc41c2f1af8cca8ced1",
+    "gain": -3.13
+  },
+  "ぱ": {
+    "jp": "ぱ",
+    "sha256": "9f02f107a79858bd3b5d5921356503454ecfd8a1188a8b7639fca92333b0eb97",
+    "keys": [
+      "ぱ",
+      "n5-local-0352b0ed3717b2ad3c74"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぱ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B1.wav",
+    "sha1": "c21aa891f7071347d680bb87a60fbb268570e125",
+    "gain": -8.06
+  },
+  "ひ": {
+    "jp": "ひ",
+    "sha256": "e767a916b146e26192603c94772432d2a9c9fc77c4508bab1e4af00048db7aa6",
+    "keys": [
+      "ひ",
+      "n5-local-167cf0fe1ebe89ed3db8"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ひ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B2.wav",
+    "sha1": "41b4adb8e42146252c9260e33abd8052a2106f36",
+    "gain": -0.2
+  },
+  "ひゃく": {
+    "jp": "ひゃく",
+    "sha256": "8ffae709ec3766d556afeb4550c73ed76082b6a0ea6887b3d1df9db4fab98833",
+    "keys": [
+      "ひゃく",
+      "n5-local-cfe788eb0f9b3f4953d2"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ひゃく.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B2%E3%82%83%E3%81%8F.wav",
+    "sha1": "c42f19bf22f238f449faed6b651f93b4e277a5a1",
+    "gain": -0.36
+  },
+  "び": {
+    "jp": "び",
+    "sha256": "e7d278c918b1fdaf11bf9a0a24bc807356c8ed20ae0c513273d92c2f2a5207ff",
+    "keys": [
+      "び",
+      "n5-local-b607e5b6b6c1be6421e9"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-び.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B3.wav",
+    "sha1": "61f4270d0f227b924517d5a0051cd62c0962876a",
+    "gain": -0.61
+  },
+  "ぴ": {
+    "jp": "ぴ",
+    "sha256": "4062375941674787616d042bb903a85bcdf659a3ab4d9821e8b692f95afc1c89",
+    "keys": [
+      "ぴ",
+      "n5-local-62e25c17ef8aa1d34324"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぴ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B4.wav",
+    "sha1": "838b4625620a90279c61df8ef3cc45d660c6fb32",
+    "gain": 3.31
+  },
+  "ふ": {
+    "jp": "ふ",
+    "sha256": "a233dca61659291ec0df688d570a0fbc0fc25bf8ea36a6f2174b929d9e2d7a6e",
+    "keys": [
+      "ふ",
+      "n5-local-9df8cbce8468e7905842"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ふ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B5.wav",
+    "sha1": "cc259eb3c9653752327d713f7db04384aa33933d",
+    "gain": -1.35
+  },
+  "ぶ": {
+    "jp": "ぶ",
+    "sha256": "5e36dc7e1c052939c85c5a36c9567a5a629956b2a2fcb5404a406e1cb4697c0b",
+    "keys": [
+      "ぶ",
+      "n5-local-981566a722787e2e9c80"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぶ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B6.wav",
+    "sha1": "084161d6db97473f235ab350460075dbeeebe686",
+    "gain": -8.29
+  },
+  "ぷ": {
+    "jp": "ぷ",
+    "sha256": "ee8ac8d49d08e17935b0351a8c8db3747c61a045cecd74a169cefdbe979aef13",
+    "keys": [
+      "ぷ",
+      "n5-local-40d0b0b23fd7fea36d24"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぷ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B7.wav",
+    "sha1": "328f64588d8da91e8593771e1b9e1ed7a006a202",
+    "gain": -1.79
+  },
+  "へ": {
+    "jp": "へ",
+    "sha256": "8bbf141c8c25264630b8b6cb376cbeec218142ea0f1624fc6507cba7f37d09bb",
+    "keys": [
+      "へ",
+      "n5-local-959b5fb556dc3ca72066"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-へ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B8.wav",
+    "sha1": "d6cfc3efd6e9af27d743b4750a8ac4adf18135f5",
+    "gain": 1.95
+  },
+  "べ": {
+    "jp": "べ",
+    "sha256": "9814a13861e7bc6120b4db9684d115d2b12c9ce18ab5e7efc0df79339c80b0d4",
+    "keys": [
+      "べ",
+      "n5-local-9fbb4234bd2446302b8b"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-べ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B9.wav",
+    "sha1": "a8293ad922b57f4379e2fd486113ffa72a638603",
+    "gain": -5.92
+  },
+  "ぺ": {
+    "jp": "ぺ",
+    "sha256": "e9a2a79039cd4191a6996c779546c16161619e5977d741ba0e5817843ffed9c7",
+    "keys": [
+      "ぺ",
+      "n5-local-0ba10292bcf21f7efe7a"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぺ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BA.wav",
+    "sha1": "c90ca89427e09c5d4de6281fd7020c93883323a8",
+    "gain": -3.49
+  },
+  "ほ": {
+    "jp": "ほ",
+    "sha256": "ade81fe3cd178db73b99fe588f6b8ef0a53e7445d908e54449327b68528893c6",
+    "keys": [
+      "ほ",
+      "n5-local-58de2f238b974b80165c"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ほ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB.wav",
+    "sha1": "408dba0bc2e4c4e4a9d8ac9937241afb3f666d6b",
+    "gain": -4.48
+  },
+  "ほん": {
+    "jp": "ほん",
+    "sha256": "c76fe655cdf45465c2e2b96fbe6c37dce03470f928c4ab2b5e81f3818b09cb0b",
+    "keys": [
+      "ほん",
+      "n5-grammar-3-1-2",
+      "n5-local-31985038026a64a5ddde"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ほん.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB%E3%82%93.wav",
+    "sha1": "f4d6e22e25875d6ffea79ab722bff84e59274a5e",
+    "gain": -1.8
+  },
+  "ぼ": {
+    "jp": "ぼ",
+    "sha256": "125cf7c2d96a45b085df0ece5b78955dfa282a6c7b65d7e04f7072628e2ab6f5",
+    "keys": [
+      "ぼ",
+      "n5-local-3fa71ead9a69b4ecd5c4"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぼ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BC.wav",
+    "sha1": "c980f9fd99961de9653cd3fd71b30896c2a46a70",
+    "gain": -0.77
+  },
+  "ぽ": {
+    "jp": "ぽ",
+    "sha256": "2060980ac7357bb29fc136f5be0eb2b7fdf1f3a0b65e14bc07771d9eed7ef873",
+    "keys": [
+      "ぽ",
+      "n5-local-56ae0008815437ae5719"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ぽ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BD.wav",
+    "sha1": "6b6804b0e9a4872b4dd27d3c5a90ef8ecb49652e",
+    "gain": -5.25
+  },
+  "みぎ": {
+    "jp": "みぎ",
+    "sha256": "ff1604f66d966ecbda7f2a39c738e71f759d76c4cfb6d58a2de768aec7d03a4e",
+    "keys": [
+      "みぎ",
+      "n5-local-81a5b038ae0c1987213f"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-みぎ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%81%8E.wav",
+    "sha1": "9c2bf8ab36a8e438ca81ac79382f6beb107bbddb",
+    "gain": 1.46
+  },
+  "みみ": {
+    "jp": "みみ",
+    "sha256": "5276ee4050f95037d015ecb97c2c297ed0c4b27c680a6c4f7fff2333137c98c7",
+    "keys": [
+      "みみ",
+      "n5-local-46d9a16910557710836d"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-みみ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%81%BF.wav",
+    "sha1": "1ca512af90cc50902a6fff6df78604a21f445e95",
+    "gain": -3.73
+  },
+  "や": {
+    "jp": "や",
+    "sha256": "d14059ff83a3cbad96df6456d9523db1bc7430c980cb6164cc0fa22d34a56da3",
+    "keys": [
+      "や",
+      "n5-local-c916ed7c78e4c4def073"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-や.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%84.wav",
+    "sha1": "4ac97d60675c260c2f11206e98db3e779e2d535c",
+    "gain": 1.75
+  },
+  "ゆ": {
+    "jp": "ゆ",
+    "sha256": "cfa8c13838dcd1c5c32e0f70ec90294cc42ec8539a0833e885d9173c4111b4a0",
+    "keys": [
+      "ゆ",
+      "n5-local-310b2a07f46e00fefbef"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ゆ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%86.wav",
+    "sha1": "3781d17c170d207fa07c008f68c6c20c3eee0b3c",
+    "gain": -5.16
+  },
+  "ゆき": {
+    "jp": "ゆき",
+    "sha256": "ebe08381ca5d9e40ac4a6aef299b70999efe0397e4ad4bc1a372bbb0814f7d75",
+    "keys": [
+      "ゆき"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ゆき.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%86%E3%81%8D.wav",
+    "sha1": "2e92def2e19f288b185a9bc9246b6dc4d480cd48",
+    "gain": 2.37
+  },
+  "よ": {
+    "jp": "よ",
+    "sha256": "1b5db20b86d9ab252a8474d55a04bebded5be92f776bc5feaad048e4c8528498",
+    "keys": [
+      "よ",
+      "n5-local-b9dead0b43355e2415a7"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-よ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%88.wav",
+    "sha1": "1047cb8764fc5e6b820e8574a48039dd3da1d6ce",
+    "gain": -1.69
+  },
+  "ら": {
+    "jp": "ら",
+    "sha256": "157bc954ca763987e8adc9d519ad070309337ba080beb52cbf5747894ca3fee6",
+    "keys": [
+      "ら",
+      "n5-local-8fcf513a744912b19b68"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ら.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%89.wav",
+    "sha1": "5b05681dcc0e404012fbe0ecc32718c387740105",
+    "gain": 1.69
+  },
+  "り": {
+    "jp": "り",
+    "sha256": "bfd8a925907b0d1ac9c670d04402b227deb9aeb0f8fd66d12ca80cd203017fd7",
+    "keys": [
+      "り",
+      "n5-local-14b9c3492157eccbcf1b"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-り.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8A.wav",
+    "sha1": "028dd7476ece7471c9611fc148dcf2d7b4ae2bcc",
+    "gain": -1.87
+  },
+  "る": {
+    "jp": "る",
+    "sha256": "22c9cae6aca3161f20d65eb3aadc3f40fd5b8435dd4de6db3df79b57cabe3318",
+    "keys": [
+      "る",
+      "n5-local-74322165253f3b17c4d9"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-る.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8B.wav",
+    "sha1": "c93783211cb7a614401ccec1716c902eeaeac5d6",
+    "gain": -1.45
+  },
+  "れ": {
+    "jp": "れ",
+    "sha256": "90631d9d8e70a445effedefcc664486fee41ad6302468f4465a2034215a0fd30",
+    "keys": [
+      "れ",
+      "n5-local-7ca522a92e77cc2f5074"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-れ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8C.wav",
+    "sha1": "b40bd9ccbec7edb72b758b694975b3123482340f",
+    "gain": -1.72
+  },
+  "ろ": {
+    "jp": "ろ",
+    "sha256": "e44f39efa8c4f7b4e5382612af03b6f626a0293bfd7ca35fd1f89ac0ff048c2c",
+    "keys": [
+      "ろ",
+      "n5-local-413fcd407e2aa8e30ffb"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ろ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8D.wav",
+    "sha1": "1941001e4d9825c1dde0937c5d4ff0ec9c52419f",
+    "gain": 0.09
+  },
+  "わ": {
+    "jp": "わ",
+    "sha256": "258208b31f421ebdcc715576a260923cc3efdee2e9c48cac941dde839c864def",
+    "keys": [
+      "わ",
+      "n5-local-9de21f408717795fcdba"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-わ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8F.wav",
+    "sha1": "4a9899cf27c3f278e1a4874bf23c514419ad0fec",
+    "gain": -1.03
+  },
+  "を": {
+    "jp": "を",
+    "sha256": "4b51ab6c1e88d29fa2bd9363d13ea452ac0bc2c14c39ff62b184932de8bb85a6",
+    "keys": [
+      "を",
+      "n5-local-17ca7f0f8b60cd3f0150"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-を.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%92.wav",
+    "sha1": "c4a3145e59cb1c2d33bc7c8f6d2322d57a10210d",
+    "gain": -0.53
+  },
+  "ん": {
+    "jp": "ん",
+    "sha256": "d34457cef2b44209e55491d67246a6a9b6b5915e7dcb35d6b64b211c523cacc6",
+    "keys": [
+      "ん",
+      "n5-local-0f66959f485070f69857"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-ん.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%93.wav",
+    "sha1": "a2f36ecf1d23514245279ff7e8ababa358beb557",
+    "gain": -0.07
+  },
+  "ばす": {
+    "jp": "バス",
+    "sha256": "d09c213539d0c67d677154eb5cadefed8dd74e62802d93289fa45ff841ffb311",
+    "keys": [
+      "ばす",
+      "n5-word-ばす",
+      "n5-local-bbd83456cff6eef362f3"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-バス.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%83%90%E3%82%B9.wav",
+    "sha1": "158e599340835c05d2cc8ae01dfc9cd9450f9b6f",
+    "gain": 4.99
+  },
+  "まえ": {
+    "jp": "前",
+    "sha256": "9e0cdfcfb23c7846634f92d6f22198033e0417bf2a6b3481dbdb97d876cc15b4",
+    "keys": [
+      "まえ",
+      "n5-local-b593765cf1d64698af29"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-前.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%89%8D.wav",
+    "sha1": "ca845886cb1fd2366f057416d9483b1ddd0f3046",
+    "gain": -2.06
+  },
+  "じゅう": {
+    "jp": "十",
+    "sha256": "a8c092a221bb724ddd13c5ce1c0f908dbba543f7cff1615eef771687550bc4d8",
+    "keys": [
+      "じゅう",
+      "n5-local-2875cb61211bbc8d9ac0"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-十.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%8D%81.wav",
+    "sha1": "23facaea2cca1d3f367a28c78f797840bd1da639",
+    "gain": 3.03
+  },
+  "はん": {
+    "jp": "半",
+    "sha256": "e8ac55601b46e2c4bac2e531ed201d686c63e6d141c5efa3f9ac6c6da4510072",
+    "keys": [
+      "はん"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-半.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%8D%8A.wav",
+    "sha1": "0f776a195c70cc8aac4cc01dd64964d2f2ff8ea1",
+    "gain": -3.21
+  },
+  "はは": {
+    "jp": "母",
+    "sha256": "a95c2d48405607481e7ae114d7100437d422706c610094ec86a65576dd1a8bdd",
+    "keys": [
+      "はは"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-母.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%AF%8D.wav",
+    "sha1": "da09e7415f1f5ab56de051ed83d6a11ba1b7b247",
+    "gain": 3.41
+  },
+  "かお": {
+    "jp": "かお",
+    "sha256": "da92f9af01660c6c1f67daa2d44da55ad399af732aa1761933d5c721e33aef6c",
+    "keys": [
+      "かお",
+      "n5-local-4effde7b36302fc9e8ab"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-かお.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%81%8A.wav",
+    "sha1": "811815c10fd3a5a63d4a3f8150d7a989d55471c4",
+    "gain": 0.74
+  },
+  "かさ": {
+    "jp": "かさ",
+    "sha256": "58aeb2ed2fcd8fd1f4d69d5a9ef2aa870e6f9cacfeed7c8402877a00a7abd8a5",
+    "keys": [
+      "かさ",
+      "n5-grammar-2-1-2",
+      "n5-local-8ace7b597d31aa14a8c0"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-かさ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%81%95.wav",
+    "sha1": "180c39d981e168692d1cf715fb73518b1a1e18f7",
+    "gain": 1.3
+  },
+  "こえ": {
+    "jp": "こえ",
+    "sha256": "4e64dbb35838ea88d410f3660dacef14c2ea3a886918f78bb56fbf5622dc93fd",
+    "keys": [
+      "こえ",
+      "n5-local-62fd7d3e7cd3c33830a3"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-こえ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%93%E3%81%88.wav",
+    "sha1": "bc65eb1982f347c80c1fb24c66fc02b404486998",
+    "gain": -4.84
+  },
+  "みず": {
+    "jp": "みず",
+    "sha256": "a70ecffbaea6482b8f1eb6588ca57a7692514a71ad4ad31802565680530f7974",
+    "keys": [
+      "みず",
+      "n5-grammar-3-1-1",
+      "n5-local-c304348db91796034e19"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-みず.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%81%9A.wav",
+    "sha1": "5813ea6a8337cf66226f0bbef0a1b43f760507ec",
+    "gain": -0.4
+  },
+  "もつ": {
+    "jp": "もつ",
+    "sha256": "1bbb85007b415bbeecf73dc963efcb4eec23f3b22239ed841be175c582a7c8b4",
+    "keys": [
+      "もつ"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-もつ.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%82%E3%81%A4.wav",
+    "sha1": "1b64a1512318cf800acf0f25036ff20dc9dd09a0",
+    "gain": -1.01
+  },
+  "つくる": {
+    "jp": "作る",
+    "sha256": "7156272b296f35e01e9e2063159ff60ccf712f7cc031158a49cde5749f264785",
+    "keys": [
+      "つくる"
+    ],
+    "basis": "source",
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-作る.wav",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%BD%9C%E3%82%8B.wav",
+    "sha1": "56eeb00d2cf1b26b365910a6ba85e1b1e0859131",
+    "gain": -1.27
   }
 }
