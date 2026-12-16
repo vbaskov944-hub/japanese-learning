@@ -110,7 +110,18 @@ def check():
     for key,expected in {'n5-word-くじはん':'くじはん','n5-grammar-7-2-2':'しがつです。',
                          'n5-grammar-13-1-1':'きのうほんおよみました。'}.items():
         assert bykey[key]['reading']==expected,key
-    print(len(entries),'bindings;',len(hashes),'unique MP3s')
+    reviews=json.loads((ROOT/'tools/compare/ratings.json').read_text())
+    approved=read('n5-approved')
+    assert len(approved)==26
+    for reading,record in approved.items():
+        digest=record['sha256']
+        assert reviews[digest]==['Хорошо',True] or (reading=='く' and reviews[digest][0]=='Хорошо')
+        assert record['file'].startswith('LL-Q5287 (jpn)-Fukujinzuke-')
+        assert record['url'].startswith('https://commons.wikimedia.org/wiki/File:')
+        keys={r['key'] for r in entries if r['reading'].rstrip('。')==reading}
+        assert keys==set(record['keys']) and all(bykey[k]['sha256']==digest for k in keys),reading
+    assert not hashes.intersection(k for k,v in reviews.items() if v[0] in ('Неестественно','Неправильно'))
+    print(len(entries),'bindings;',len(hashes),'unique recordings')
 if __name__=='__main__':
     if '--write' in sys.argv:build()
     check()

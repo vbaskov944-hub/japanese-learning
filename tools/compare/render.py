@@ -6,11 +6,15 @@ HERE=Path(__file__).parent
 def render():
     rows=json.loads((HERE/'rows.json').read_text())
     samples=json.loads((HERE/'samples.json').read_text())
-    people=json.loads((HERE/'human.json').read_text())
+    approved=json.loads((HERE.parents[1]/'src/n5-approved.json').read_text())
     assert set(samples)==set('あいうえおくむ')|{'あお'}
     bank={}
     for name in ['audio-clips','n5-support-audio','n5-audio']:
         bank.update(json.loads((HERE.parents[1]/'src'/f'{name}.json').read_text()))
+    people={}
+    for entry in approved.values():
+        data=bank[entry['keys'][0]]
+        people[entry['jp']]=dict(audio=data if isinstance(data,str) else data['mp3'],url=entry['url'])
     items={}
     def add(data,label,voice,source=None,key=None):
         sha=hashlib.sha256(base64.b64decode(data,validate=True)).hexdigest()
@@ -22,7 +26,7 @@ def render():
         options[sha]=dict(id=sha,keys=[key] if key else item['keys'][:],labels=[label],voice=voice,audio=data,url=source)
     for r in rows:
         rec=bank[r['key']]
-        mp3=rec if isinstance(rec,str) else rec['mp3']
+        mp3=r.get('previous') or (rec if isinstance(rec,str) else rec['mp3'])
         assert hashlib.sha256(base64.b64decode(mp3,validate=True)).hexdigest()==r['sha'],r['key']
         jp=r['jp']
         item=items.setdefault(jp,dict(jp=jp,latin=r['latin'],group=r['group'],control=r['control'],keys=[],options={}))
