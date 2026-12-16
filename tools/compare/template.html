@@ -8,12 +8,12 @@
 <header><strong>日本語　/　N5</strong><h1>Сравнение озвучки</h1>
 <details><summary>Как сравнивать записи и отправить оценки</summary>
 <p>Послушайте каждый вариант, оцените его и отметьте лучший звёздочкой. Повторное нажатие снимает отметку. Комментарий можно добавить к каждому варианту. Оценки хранятся только в этом браузере. Фильтры показывают звуки с подходящими оценками вместе со всеми вариантами для сравнения. Нажмите «Экспорт JSON» и прикрепите AUDIO_FEEDBACK.json в чате.</p>
-<p>«Сейчас» — сборка 03df635. «Git» — 117e8f7. «Проба» — прошлые тестовые образцы. Одинаковые MP3 объединены. У あお есть отдельная учебная запись по морам. Оценивайте её отдельно от произношения слова.</p>
+<p>«В курсе» — установленная запись. «До замены» — версия 9dce046. В фильтре «Новые» оцените первую запись и нажмите «Следующий звук». Хирагана и катакана используют один звук. «Git» — 117e8f7. «Проба» — прошлые тестовые образцы. Одинаковые MP3 объединены. Архивные варианты あお по морам оставлены для сравнения.</p>
 <p>В описании Ja-ao-blue.ogg (Marsian, общественное достояние) указан носитель японского, имя диктора не приведено. Запись декодирована в WAV с коррекцией уровня. Fukujinzuke — диктор проекта Lingua Libre. На странице автора не указан родной язык. Записи с Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Скорректированы заголовок WAV и уровень сигнала. Скорость, высота и паузы исходных файлов сохранены.</p>
 <p>Синтез речи — <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro jf_alpha</a> (модель Apache 2.0) и Open JTalk Mei (голос © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, MMDAgent Project Team, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Записи обработаны и закодированы в MP3.</p></details></header>
 <div id="tools" class="row"><button id="export">Экспорт JSON</button><button id="import">Импорт JSON</button><input id="key" type="file" accept=".json,application/json"><span id="save"></span></div>
 <div class="row"><span id="count"></span></div><progress aria-label="Оценено записей" id="progress"></progress><output id="notice"></output>
-<nav><div class="row" id="pick"><select id="filter" aria-label="Фильтр"><option>Все образцы</option><option>Без оценки</option><option>Проблемные</option><option>Контроль</option><option>Кана</option><option>Слова и формы</option><option>Предложения</option><option>Живой голос</option></select><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value="0.8">0,8×</option></select></div>
+<nav><div class="row" id="pick"><select id="filter" aria-label="Фильтр"><option>Все образцы</option><option>Без оценки</option><option>Проблемные</option><option>Контроль</option><option>Кана</option><option>Слова и формы</option><option>Предложения</option><option>Живой голос</option><option>Новые · без оценки</option></select><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value="0.8">0,8×</option></select></div>
 <select id="item" aria-label="Пример"></select></nav>
 <main><h2 lang="ja" id="title" tabindex="-1"></h2><small id="latin"></small><div id="options"></div></main>
 <footer><output id="state" aria-live="polite"></output><div class="row"><button id="stop">Стоп</button><button id="back">Назад</button><button class="primary" id="next">Следующий звук →</button></div></footer>
@@ -35,10 +35,13 @@ function validate(file){
   map.set(id,{grade,comment,best:chosen});
   if(chosen)best.add(jp);
  }
- for(const o of all)if(!map.has(o.id))map.set(o.id,{grade:'',comment:'',best:false});
+ for(const [id,value] of marks)if(!map.has(id))map.set(id,value);
  return map;
 }
-const blank=()=>new Map(all.map(o=>[o.id,{grade:'',comment:'',best:false}]));
+const blank=()=>new Map(all.map(o=>[o.id,{grade:o.review?.[0]||'',comment:'',best:o.review?.[1]||false}]));
+const newOnly=()=>$('filter').selectedIndex===8;
+if(location.hash==='#new')$('filter').selectedIndex=8;
+const caption=r=>r.kata?r.jp+' · '+r.kata:r.jp;
 let marks=blank(),current,player;
 try{
  const raw=localStorage.getItem(storage);
@@ -48,9 +51,10 @@ function snapshot(){
  return JSON.stringify({version:1,records:all.map(o=>({...o,...marks.get(o.id)}))},null,2);
 }
 function count(){
- const n=[...marks.values()].filter(m=>m.grade).length;
- $('progress').max=all.length;$('progress').value=n;
- $('count').textContent='Оценено '+n+' из '+all.length+' записей';
+ const pool=newOnly()?all.filter(o=>o.candidate):all;
+ const n=pool.filter(o=>marks.get(o.id).grade).length;
+ $('progress').max=pool.length;$('progress').value=n;
+ $('count').textContent='Оценено '+n+' из '+pool.length+' записей'+(newOnly()?' · новые':'');
 }
 function save(){
  count();
@@ -61,6 +65,7 @@ function filtered(){
  const f=$('filter').selectedIndex;
  return rows.filter(r=>{
   if(f===0)return true;
+  if(f===8)return r.options.some(o=>o.candidate&&!marks.get(o.id).grade);
   if(f===3)return r.control;
   if(f>=4&&f<=6)return r.group===f-4;
   return r.options.some(o=>{
@@ -77,9 +82,10 @@ function stop(){
 function card(o){
  const box=document.createElement('article');
  if(o.url)box.className='human';
+ box.dataset.id=o.id;
  box.innerHTML='<div class="row"><button class="play" aria-pressed="false">▶ Слушать</button><button class="best">★ Лучший</button></div><small><b></b> · <span></span></small><div class="rates"></div><input maxlength="240" aria-label="Комментарий" placeholder="Комментарий">';
  const find=s=>box.querySelector(s),play=find('.play'),best=find('.best'),mark=marks.get(o.id);
- find('b').textContent=o.labels.join(' / ');
+ find('b').textContent=o.labels.join(' / ')+(o.review?.[0]==='Хорошо'&&!o.url?' · одобрено':'');
  const info=find('small');
  info.append(' · ');
  if(o.url){
@@ -126,15 +132,22 @@ function card(o){
  return box;
 }
 function show(target,scroll=false){
- stop();
+ stop();count();
  const list=filtered();
  current=list.includes(target)?target:list[0];
- $('item').replaceChildren(...list.map((r,i)=>new Option((i+1)+' / '+list.length+'　'+r.jp,r.jp)));
+ $('item').replaceChildren(...list.map((r,i)=>new Option((i+1)+' / '+list.length+'　'+caption(r),r.jp)));
  $('item').disabled=$('back').disabled=$('next').disabled=!current;
- $('title').textContent=current?.jp||'Нет записей по фильтру';
+ $('title').textContent=current?caption(current):'Нет записей по фильтру';
  $('latin').textContent=current?current.latin+(current.control?' · Контроль':''):'Выберите другой фильтр';
  $('item').value=current?.jp||'';
  $('options').replaceChildren(...(current?current.options.map(card):[]));
+ if(current?.reference){
+  const origin=rows.find(r=>r.options.some(o=>o.id===current.reference));
+  const copy=card(origin.options.find(o=>o.id===current.reference));
+  copy.querySelector('b').textContent='В курсе · общий звук с '+origin.jp;
+  for(const node of copy.querySelectorAll('.best,.rates,input'))node.remove();
+  $('options').append(copy);
+ }
  if(scroll)$('pick').scrollIntoView();
 }
 function move(step){

@@ -6,8 +6,8 @@ import numpy as np
 HERE=Path(__file__).parent
 def prepare(source,meta):
     output={}
-    for jp in [*'あいうえおかきくけこまみむめもてで','あお','こんにちは','ありがとう','学校','切手','書く','読む','下','部屋']:
-        p=source/(jp+'.wav')
+    for p in sorted(source.glob('*.wav')):
+        jp=p.stem
         if not p.exists() or not p.stat().st_size:continue
         name='LL-Q5287 (jpn)-Fukujinzuke-'+p.name
         info=meta[name]
@@ -29,7 +29,7 @@ def prepare(source,meta):
         x=np.frombuffer(raw,'<i2')/32768
         levels=np.sqrt(np.mean(x[:len(x)//480*480].reshape(-1,480)**2,axis=1))
         active=np.where(levels>levels.max()*.055)[0]
-        assert len(active)>=12 and min(active[0],len(levels)-active[-1])>=4
+        assert len(active)>=12 and min(active[0],len(levels)-active[-1])>=4,jp
         gain=min(.1/np.sqrt(np.mean(levels[active]**2)),.85/np.max(np.abs(x)))
         y=np.rint(x*gain*32768).astype('<i2')
         assert np.max(np.abs(y))<29000
@@ -46,4 +46,4 @@ if __name__=='__main__':
     source=Path(sys.argv[1])
     output=prepare(source,json.loads((source/'met').read_text()))
     print(len(output),'verified WAVs')
-    (HERE/'human.json').write_text(json.dumps(output,ensure_ascii=False,indent=1)+'\n')
+    (HERE/'candidates.json').write_text(json.dumps(output,ensure_ascii=False,indent=1)+'\n')

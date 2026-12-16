@@ -32,7 +32,7 @@ def render():
         item=items.setdefault(jp,dict(jp=jp,latin=r['latin'],group=r['group'],control=r['control'],keys=[],options={}))
         item['keys'].append(r['key'])
         context={'example-1':' · по морам','n5-grammar-1-1-2':' · разбор','あお':' · слово'}.get(r['key'],'')
-        add(mp3,'Сейчас'+context,r['source'],key=r['key'])
+        add(mp3,('До замены' if 'previous' in r else 'В курсе')+context,r['source'],key=r['key'])
         add(r['old'] or mp3,'Git'+context,'Kokoro',key=r['key'])
         if r['control']:assert not r['old'] and jp not in samples
     assert len(rows)==37 and sum(r['control'] for r in rows)==15
@@ -41,7 +41,7 @@ def render():
         if jp in people:
             rec=people[jp]
             assert rec['url'].startswith('https://commons.wikimedia.org/wiki/File:')
-            add(rec['audio'],'Живой голос','Fukujinzuke',rec['url'])
+            add(rec['audio'],'В курсе · одобрено','Fukujinzuke',rec['url'])
         if jp=='あお':
             rec=json.loads((HERE/'blue.json').read_text())
             add(rec['audio'],'Живой голос','Marsian',rec['url'])
@@ -49,6 +49,37 @@ def render():
         choices=list(item['options'].values())
         item['options']=[choices[0]]+sorted(choices[1:],key=lambda o:not o['url'])
     assert set(people)<=set(items)
+    ratings=json.loads((HERE/'ratings.json').read_text())
+    known={o['id']:jp for jp,item in items.items() for o in item['options']}
+    assert set(known)==set(ratings)
+    candidates=json.loads((HERE/'candidates.json').read_text())
+    index={r['key']:r for r in map(json.loads,(HERE.parents[1]/'docs/N5_AUDIO.jsonl').read_text().splitlines())}
+    letters=[k for k in bank if len(k)==1]
+    assert len(letters)==71 and set(letters)=={k for k in people|candidates if len(k)==1 and 'あ'<=k<='ん'}
+    for jp in [k for k in letters if k in candidates]+[k for k in candidates if len(k)>1]:
+        rec=candidates[jp]
+        key='ばす' if jp=='バス' else jp
+        assert jp not in items and rec['file']=='LL-Q5287 (jpn)-Fukujinzuke-'+jp+'.wav'
+        assert rec['url'].startswith('https://commons.wikimedia.org/wiki/File:')
+        item=items[jp]=dict(jp=jp,latin=index[key]['romaji'] if key in index else 'cha',
+                            group=0 if len(jp)==1 or jp=='ちゃ' else 1,control=False,
+                            keys=[key] if key in index else [],options={})
+        add(rec['audio'],'На проверку','Fukujinzuke',rec['url'])
+        first=next(iter(item['options'].values()))
+        first['candidate']=True
+        if key in bank:
+            digest=index[key]['sha256']
+            if digest in known:
+                item['reference']=digest
+            else:
+                add(bank[key],'В курсе','Kokoro' if key in 'げごぜへれ' else 'Mei')
+                known[digest]=jp
+        item['options']=list(item['options'].values())
+    for item in items.values():
+        if item['group']==0:
+            item['kata']=''.join(chr(ord(c)+96) for c in item['jp'])
+        for o in item['options']:
+            if o['id'] in ratings:o['review']=ratings[o['id']]
     ids=[o['id'] for item in items.values() for o in item['options']]
     assert len(set(ids))==len(ids)
     return (HERE/'template.html').read_text().replace('__DATA__',json.dumps(list(items.values()),ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))

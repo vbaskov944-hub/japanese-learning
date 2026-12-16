@@ -37,6 +37,90 @@
 | 下 | [LL-Q5287 (jpn)-Fukujinzuke-下.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%B8%8B.wav) | `26f8f1b5ab71ce680f82a2b1d01a610ebde054a0` | -3.25 |
 | 部屋 | [LL-Q5287 (jpn)-Fukujinzuke-部屋.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%83%A8%E5%B1%8B.wav) | `1a7fd19bd964ab944480376babd33b6fc3bc2e29` | -0.19 |
 
+## Lingua Libre · только для сравнения
+
+Все записи ниже произнёс и записал [Fukujinzuke](https://commons.wikimedia.org/wiki/User:Fukujinzuke) для Lingua Libre. На каждый файл действует [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Проверены метаданные автора, лицензии и SHA-1 оригиналов на Wikimedia Commons. Обработка та же, что в таблице выше. Сохранены начало, конец, частота дискретизации и темп. Новые образцы не включены в курс.
+
+| Текст | Файл на Commons | SHA-1 | Усиление, дБ |
+|---|---|---|---:|
+| あい | [LL-Q5287 (jpn)-Fukujinzuke-あい.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%84.wav) | `bec42a860a8a9b41f46a8f6baba6eac6ae140b6d` | +2.98 |
+| あう | [LL-Q5287 (jpn)-Fukujinzuke-あう.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%86.wav) | `0fafa9ddc68df53b44d6c4feb479b9a522cd4938` | +1.61 |
+| いい | [LL-Q5287 (jpn)-Fukujinzuke-いい.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%84.wav) | `dc934331cddb23630e2b2ddf4c8923c332992ed2` | -2.11 |
+| いえ | [LL-Q5287 (jpn)-Fukujinzuke-いえ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%88.wav) | `7b58eff3c9183b782d0dc89af362e21d38d9aba4` | -3.13 |
+| いす | [LL-Q5287 (jpn)-Fukujinzuke-いす.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%99.wav) | `23264eccc1fbd80de28be2b9f0d20c39bf790997` | +3.34 |
+| いち | [LL-Q5287 (jpn)-Fukujinzuke-いち.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%A1.wav) | `348bc0233014a3fc0fc4b174616a17edca6bd598` | +1.56 |
+| うえ | [LL-Q5287 (jpn)-Fukujinzuke-うえ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%86%E3%81%88.wav) | `0c01be97577d141cb25f2bff1c0d32836bb6fcaf` | -3.47 |
+| えん | [LL-Q5287 (jpn)-Fukujinzuke-えん.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%88%E3%82%93.wav) | `1cc953023c0e7c1d72b9e5ad90c0dd29b1c95f1d` | -2.21 |
+| かす | [LL-Q5287 (jpn)-Fukujinzuke-かす.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%81%99.wav) | `d7217c5c0a858c61d89833c4ea6d16b6436ec1bf` | -1.01 |
+| が | [LL-Q5287 (jpn)-Fukujinzuke-が.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8C.wav) | `2992d6d10554d04aade35e00b65386a060a3ea33` | +0.89 |
+| きく | [LL-Q5287 (jpn)-Fukujinzuke-きく.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%81%8F.wav) | `8e36cf42d60da6b3444af956bbeeedfc177edc56` | -1.73 |
+| きゅう | [LL-Q5287 (jpn)-Fukujinzuke-きゅう.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%82%85%E3%81%86.wav) | `03b1244f19dc8e5f11f05cc82d8019eb2748ebdb` | -0.99 |
+| きょう | [LL-Q5287 (jpn)-Fukujinzuke-きょう.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%82%87%E3%81%86.wav) | `165a221bb393523522c8c59debed460c2417941d` | -0.08 |
+| ぎ | [LL-Q5287 (jpn)-Fukujinzuke-ぎ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8E.wav) | `c27ca40fbf01d31ca9009baa6a087b7c3bb4e17a` | +1.87 |
+| くつ | [LL-Q5287 (jpn)-Fukujinzuke-くつ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8F%E3%81%A4.wav) | `8ad44cc13a473a57aa17ae96f019245d87cbb8a6` | -0.30 |
+| ぐ | [LL-Q5287 (jpn)-Fukujinzuke-ぐ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%90.wav) | `342310f21a0b0d8341b59ed9f712c7d68ea3bfa0` | +0.65 |
+| げ | [LL-Q5287 (jpn)-Fukujinzuke-げ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%92.wav) | `1e287e8d999c022a911f86652d2fc2f5343aad16` | -0.76 |
+| ご | [LL-Q5287 (jpn)-Fukujinzuke-ご.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%94.wav) | `9a4dca07b3425327a206d59a7cbaa40a7df3b2c6` | -3.08 |
+| さ | [LL-Q5287 (jpn)-Fukujinzuke-さ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%95.wav) | `229d59a013536fdc3490d8b2afd7ecab0591f9a6` | +4.06 |
+| ざ | [LL-Q5287 (jpn)-Fukujinzuke-ざ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%96.wav) | `b5df27d0a5c827ca602e42888076be9dbf1b1d33` | -0.01 |
+| し | [LL-Q5287 (jpn)-Fukujinzuke-し.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%97.wav) | `28c0d99c6f7c7f3da2a4fe3efc17ef3f6dc0ab95` | +6.64 |
+| じ | [LL-Q5287 (jpn)-Fukujinzuke-じ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%98.wav) | `51a720e397aeee9ceb226f132ca5112439ed9f66` | +1.03 |
+| す | [LL-Q5287 (jpn)-Fukujinzuke-す.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%99.wav) | `315c9198d6765f2f669ea166414d3655f924eaba` | -2.09 |
+| ず | [LL-Q5287 (jpn)-Fukujinzuke-ず.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9A.wav) | `483b1f4dca41e5018a7b9709a967c03587a98c45` | +1.34 |
+| せ | [LL-Q5287 (jpn)-Fukujinzuke-せ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9B.wav) | `f8872a26818032d9b6a6b967d142d7ece8c2388e` | +1.15 |
+| ぜ | [LL-Q5287 (jpn)-Fukujinzuke-ぜ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9C.wav) | `fd332191cb7d84e0a6239803d99a86c9d20320e0` | -0.52 |
+| そ | [LL-Q5287 (jpn)-Fukujinzuke-そ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9D.wav) | `f6b6e0b5f920ba85e544ccddbab3269727ed0dc6` | -0.37 |
+| ぞ | [LL-Q5287 (jpn)-Fukujinzuke-ぞ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9E.wav) | `955e6c6f3fca5a3e7b075b26a5b68fbfb4f8154e` | -2.93 |
+| た | [LL-Q5287 (jpn)-Fukujinzuke-た.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F.wav) | `ff85c4808710e980a9de651d6af55329d9409d71` | -0.56 |
+| たべる | [LL-Q5287 (jpn)-Fukujinzuke-たべる.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F%E3%81%B9%E3%82%8B.wav) | `02c3087afd6bfcdd33713b248d8994e740b98c5a` | -0.82 |
+| だ | [LL-Q5287 (jpn)-Fukujinzuke-だ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A0.wav) | `41527266b042f36cd3fa6b44b32fb3130f6c6d92` | -4.00 |
+| ち | [LL-Q5287 (jpn)-Fukujinzuke-ち.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1.wav) | `2feaf37f295f0a0acdec51e006ba6560fe158953` | +2.37 |
+| ちち | [LL-Q5287 (jpn)-Fukujinzuke-ちち.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1%E3%81%A1.wav) | `7366791f350b94ef21c7a29ec5c3082aa30ca89f` | +3.20 |
+| ちゃ | [LL-Q5287 (jpn)-Fukujinzuke-ちゃ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1%E3%82%83.wav) | `771e6b2a2be192e99fe9edad26cca0e3ec4a1792` | -3.13 |
+| ぢ | [LL-Q5287 (jpn)-Fukujinzuke-ぢ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A2.wav) | `9ec3ae332bc18057ded6d1c8b56e79118e258972` | +2.18 |
+| つ | [LL-Q5287 (jpn)-Fukujinzuke-つ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A4.wav) | `a71b923a26e81cb82a9882d23a3abefa3ad56674` | -0.32 |
+| づ | [LL-Q5287 (jpn)-Fukujinzuke-づ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A5.wav) | `7cb7b646c652537be1a3c23fea76217e8e8e4df4` | +0.17 |
+| と | [LL-Q5287 (jpn)-Fukujinzuke-と.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A8.wav) | `92660be1f2c1d9fd0212d0e771cf20e72125d5c3` | +2.90 |
+| ど | [LL-Q5287 (jpn)-Fukujinzuke-ど.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A9.wav) | `6d8f50390e898d917b933cf5ec7351b25ee30edd` | -4.28 |
+| な | [LL-Q5287 (jpn)-Fukujinzuke-な.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AA.wav) | `e8ad038cd70d49f71ded19660ec821c96005524a` | +3.27 |
+| に | [LL-Q5287 (jpn)-Fukujinzuke-に.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AB.wav) | `af9cf57fe5da703c0aa635dff68e761526097a71` | +2.78 |
+| にし | [LL-Q5287 (jpn)-Fukujinzuke-にし.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AB%E3%81%97.wav) | `ee7a53c761d1480478877085c06d674ab2b27316` | -0.55 |
+| ぬ | [LL-Q5287 (jpn)-Fukujinzuke-ぬ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AC.wav) | `c031491a08647b935e5606636f62f6286bca17af` | -2.37 |
+| ね | [LL-Q5287 (jpn)-Fukujinzuke-ね.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AD.wav) | `93500f2bf5d499647e801e10298028779e5c137f` | -1.06 |
+| の | [LL-Q5287 (jpn)-Fukujinzuke-の.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AE.wav) | `c005e75cdeb447197ad5b65994fd14e772beaad0` | +1.61 |
+| は | [LL-Q5287 (jpn)-Fukujinzuke-は.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AF.wav) | `62baef592fffb34607155cae10609025d0ae4278` | +4.89 |
+| ば | [LL-Q5287 (jpn)-Fukujinzuke-ば.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B0.wav) | `4779fe20a099823b2afd3cc41c2f1af8cca8ced1` | -3.13 |
+| ぱ | [LL-Q5287 (jpn)-Fukujinzuke-ぱ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B1.wav) | `c21aa891f7071347d680bb87a60fbb268570e125` | -8.06 |
+| ひ | [LL-Q5287 (jpn)-Fukujinzuke-ひ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B2.wav) | `41b4adb8e42146252c9260e33abd8052a2106f36` | -0.20 |
+| ひゃく | [LL-Q5287 (jpn)-Fukujinzuke-ひゃく.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B2%E3%82%83%E3%81%8F.wav) | `c42f19bf22f238f449faed6b651f93b4e277a5a1` | -0.36 |
+| び | [LL-Q5287 (jpn)-Fukujinzuke-び.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B3.wav) | `61f4270d0f227b924517d5a0051cd62c0962876a` | -0.61 |
+| ぴ | [LL-Q5287 (jpn)-Fukujinzuke-ぴ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B4.wav) | `838b4625620a90279c61df8ef3cc45d660c6fb32` | +3.31 |
+| ふ | [LL-Q5287 (jpn)-Fukujinzuke-ふ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B5.wav) | `cc259eb3c9653752327d713f7db04384aa33933d` | -1.35 |
+| ぶ | [LL-Q5287 (jpn)-Fukujinzuke-ぶ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B6.wav) | `084161d6db97473f235ab350460075dbeeebe686` | -8.29 |
+| ぷ | [LL-Q5287 (jpn)-Fukujinzuke-ぷ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B7.wav) | `328f64588d8da91e8593771e1b9e1ed7a006a202` | -1.79 |
+| へ | [LL-Q5287 (jpn)-Fukujinzuke-へ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B8.wav) | `d6cfc3efd6e9af27d743b4750a8ac4adf18135f5` | +1.95 |
+| べ | [LL-Q5287 (jpn)-Fukujinzuke-べ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B9.wav) | `a8293ad922b57f4379e2fd486113ffa72a638603` | -5.92 |
+| ぺ | [LL-Q5287 (jpn)-Fukujinzuke-ぺ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BA.wav) | `c90ca89427e09c5d4de6281fd7020c93883323a8` | -3.49 |
+| ほ | [LL-Q5287 (jpn)-Fukujinzuke-ほ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB.wav) | `408dba0bc2e4c4e4a9d8ac9937241afb3f666d6b` | -4.48 |
+| ほん | [LL-Q5287 (jpn)-Fukujinzuke-ほん.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB%E3%82%93.wav) | `f4d6e22e25875d6ffea79ab722bff84e59274a5e` | -1.80 |
+| ぼ | [LL-Q5287 (jpn)-Fukujinzuke-ぼ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BC.wav) | `c980f9fd99961de9653cd3fd71b30896c2a46a70` | -0.77 |
+| ぽ | [LL-Q5287 (jpn)-Fukujinzuke-ぽ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BD.wav) | `6b6804b0e9a4872b4dd27d3c5a90ef8ecb49652e` | -5.25 |
+| みぎ | [LL-Q5287 (jpn)-Fukujinzuke-みぎ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%81%8E.wav) | `9c2bf8ab36a8e438ca81ac79382f6beb107bbddb` | +1.46 |
+| みみ | [LL-Q5287 (jpn)-Fukujinzuke-みみ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%81%BF.wav) | `1ca512af90cc50902a6fff6df78604a21f445e95` | -3.73 |
+| や | [LL-Q5287 (jpn)-Fukujinzuke-や.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%84.wav) | `4ac97d60675c260c2f11206e98db3e779e2d535c` | +1.75 |
+| ゆ | [LL-Q5287 (jpn)-Fukujinzuke-ゆ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%86.wav) | `3781d17c170d207fa07c008f68c6c20c3eee0b3c` | -5.16 |
+| ゆき | [LL-Q5287 (jpn)-Fukujinzuke-ゆき.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%86%E3%81%8D.wav) | `2e92def2e19f288b185a9bc9246b6dc4d480cd48` | +2.37 |
+| よ | [LL-Q5287 (jpn)-Fukujinzuke-よ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%88.wav) | `1047cb8764fc5e6b820e8574a48039dd3da1d6ce` | -1.69 |
+| ら | [LL-Q5287 (jpn)-Fukujinzuke-ら.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%89.wav) | `5b05681dcc0e404012fbe0ecc32718c387740105` | +1.69 |
+| り | [LL-Q5287 (jpn)-Fukujinzuke-り.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8A.wav) | `028dd7476ece7471c9611fc148dcf2d7b4ae2bcc` | -1.87 |
+| る | [LL-Q5287 (jpn)-Fukujinzuke-る.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8B.wav) | `c93783211cb7a614401ccec1716c902eeaeac5d6` | -1.45 |
+| れ | [LL-Q5287 (jpn)-Fukujinzuke-れ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8C.wav) | `b40bd9ccbec7edb72b758b694975b3123482340f` | -1.72 |
+| ろ | [LL-Q5287 (jpn)-Fukujinzuke-ろ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8D.wav) | `1941001e4d9825c1dde0937c5d4ff0ec9c52419f` | +0.09 |
+| わ | [LL-Q5287 (jpn)-Fukujinzuke-わ.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%8F.wav) | `4a9899cf27c3f278e1a4874bf23c514419ad0fec` | -1.03 |
+| を | [LL-Q5287 (jpn)-Fukujinzuke-を.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%92.wav) | `c4a3145e59cb1c2d33bc7c8f6d2322d57a10210d` | -0.53 |
+| ん | [LL-Q5287 (jpn)-Fukujinzuke-ん.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%93.wav) | `a2f36ecf1d23514245279ff7e8ababa358beb557` | -0.07 |
+| バス | [LL-Q5287 (jpn)-Fukujinzuke-バス.wav](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%83%90%E3%82%B9.wav) | `158e599340835c05d2cc8ae01dfc9cd9450f9b6f` | +4.99 |
+
 ## あお · 青
 
 [Ja-ao-blue.ogg](https://commons.wikimedia.org/wiki/File:Ja-ao-blue.ogg) на Wikimedia Commons. Автор Marsian, общественное достояние (Public domain). По описанию говорит носитель японского, имя диктора не указано. SHA-1 оригинала `6f8dcb073ef180f86c873c89a84ec885d8c0c2d1`. Ogg Vorbis декодирован в моно WAV PCM 16 бит, усиление -5.54 дБ. Временная структура сохранена.
