@@ -46,6 +46,29 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
    }
    return out;
   },Object.values(approved));assert.deepEqual(hashes,[]);
+  const installed=Object.values(approved).filter(row=>row.basis==='catalog');
+  assert(installed.length>0);
+  const started=await p.evaluate(async keys=>{
+   let count=0;
+   for(const rate of [1,0.8]){
+    n5PlaybackRate=rate;
+    for(const k of keys){
+     const old=playing?.audio;
+     speak(k);
+     const a=playing?.audio;
+     if(!a||a.playbackRate!==rate||!a.preservesPitch||(old&&!old.paused))throw Error(k);
+     await new Promise((ok,fail)=>{
+      const timer=setTimeout(()=>fail(Error(k+' failed to play')),4000);
+      a.addEventListener('playing',()=>{clearTimeout(timer);ok()},{once:true});
+     });
+     if(!Number.isFinite(a.duration)||a.duration<=0)throw Error(k+' duration');
+     count++;
+    }
+   }
+   stopSound();return count;
+  },installed.map(entry=>entry.keys[0]));
+  assert.equal(started,installed.length*2);
+  console.log('Offline starts for new recordings:',started);
   for(const [route,rate] of [['hiragana',1],['katakana',0.8]]){
    await p.evaluate(r=>location.hash=r,route);await p.waitForFunction(r=>lastPage===r,route);
    const count=await p.evaluate(async({rate,expected})=>{

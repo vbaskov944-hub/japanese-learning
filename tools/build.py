@@ -72,14 +72,15 @@ def make_html(require_complete=False):
         support['audioText'][key] = text
     def packed(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").encode()
-    # Embed a WAV once. The existing JS maps still return the same base64 strings.
-    shared = {data:key for key,data in clips.items() if data.startswith("UklG")}
+    # Reuse an existing clip when embedding another bank. The existing JS maps still return the same base64 strings.
+    shared = {data:key for key,data in clips.items()}
     def pack_audio(items):
         def value(data):
             return b'clips[' + packed(shared[data]) + b']' if data in shared else packed(data)
         return b'{' + b','.join(packed(k)+b':'+value(v) for k,v in items.items()) + b'}'
     speech = pack_audio(speech_bank)
     credits = json.loads((ROOT / "src/n5-approved.json").read_text())
+    credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]
     template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
     modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage'))
     template = template.replace(b"/*__DAILY__*/", modules.replace(b"/*__LAB__*/",packed(lab())))

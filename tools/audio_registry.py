@@ -67,7 +67,11 @@ def build():
         if name=='n5-support-audio':
             text=next(iter(aliases.get(key,[])),t)
         if name=='audio-clips' and len(key)==1:text=key
-        if key in grammar:r=spoken(grammar[key])
+        # The isolated spelling 丈夫 has another reading. This dictionary card means sturdy.
+        if key=='n5-local-142646ce3064eee65042':
+            assert t=='丈夫' and 'じょうぶ' in aliases[key]
+            r='じょうぶ'
+        elif key in grammar:r=spoken(grammar[key])
         elif key.startswith(('example-','n5-full-','n5-parts-')):
             r=spoken(examples[int(key.split('-')[-1])-1])
         elif key.startswith('n5-word-') or name=='audio-clips':
@@ -127,6 +131,18 @@ def check():
         assert approved[k]['sha256']==bykey[k]['sha256']==bykey[alias]['sha256'],k
     for reading,record in approved.items():
         digest=record['sha256']
+        if record.get('basis')=='catalog':
+            speaker=record['speaker']
+            assert record['file']==f"LL-Q5287 (jpn)-{speaker}-{record['jp']}.wav"
+            assert record['url'].startswith('https://commons.wikimedia.org/wiki/File:')
+            assert (speaker,record['license'],record['licenseUrl']) in {
+                ('Fukujinzuke','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),
+                ('Higa4','CC0','https://creativecommons.org/publicdomain/zero/1.0/')}
+            assert record['keys'] and len(record['keys'])==len(record['readings'])
+            for k,expected in zip(record['keys'],record['readings']):
+                assert bykey[k]['sha256']==digest and bykey[k]['reading']==expected,k
+                assert not k.startswith(('mock-','line-','followup-','n5-parts-','n5-full-','example-','stories-'))
+            continue
         if record.get('basis')=='source':
             assert record['file']=='LL-Q5287 (jpn)-Fukujinzuke-'+record['jp']+'.wav'
         else:

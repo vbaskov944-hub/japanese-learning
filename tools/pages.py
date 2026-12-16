@@ -19,7 +19,7 @@ worker = worker.replace("url.hash = '';", "url.hash = ''; url.search = '';")
 digest = hashlib.sha256(worker.encode())
 for asset in ('index.html','kana.webmanifest','kana-icon.png','kana-icon-192.png'):
     digest.update((site / asset).read_bytes())
-worker = worker.replace('n5-v1.0-4', 'pages-' + digest.hexdigest()[:16])
+worker = worker.replace('n5-v1.0-5', 'pages-' + digest.hexdigest()[:16])
 assert 'pages-' in worker and "'index.html'" in worker and 'kana-icon-192.png' in worker
 (site / 'kana-sw.js').write_text(worker)
 from compare.render import render

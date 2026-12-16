@@ -61,9 +61,11 @@ def lookup(folder):
     tasks={norm(s) for s,_ in spoken_sentences(practice)}
     forms.update(item[k][0] for item in practice['sentences'] for k in ('negative','time','form'))
     examples={norm(item[0]) for group in json.loads((ROOT/'src/n5-content.json').read_text())['wordExamples'].values() for item in group.values()}
+    other_levels=set('きんじょ かりて たべた しめきり えんき ように そち だきょう はじめて しゅっぱつ のりかえます ついたら ゆうがた もどします かっておきました'.split())
     groups={};plan={}
     for row in index:
         key=row['key'];text=row['text'];reading=norm(row['reading'])
+        if key in other_levels:continue
         choices=[] if isinstance(text,list) else [norm(re.sub('（[ぁ-ん]+$','',t)) for t in [text,*row['aliases']]]
         choices=[v for v in choices if v and not v.startswith('助詞')]
         if not isinstance(text,list) and not re.search(r'[、。/／]',reading):choices.append(reading)

@@ -6,7 +6,7 @@ from audio_registry import assets,check
 
 def measure(key,data):
     x,hz=sf.read(io.BytesIO(data),dtype='float32')
-    assert hz==(48000 if data.startswith(b'RIFF') else 24000) and x.ndim==1 and np.isfinite(x).all(),key
+    assert hz in ((48000,) if data.startswith(b'RIFF') else (24000,44100,48000)) and x.ndim==1 and np.isfinite(x).all(),key
     n=hz//100
     energy=np.sqrt(np.mean(x[:len(x)//n*n].reshape(-1,n)**2,axis=1))
     active=np.where(energy>energy.max()*.035)[0]

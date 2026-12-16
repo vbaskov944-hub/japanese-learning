@@ -13,7 +13,7 @@ def render():
         bank.update(json.loads((HERE.parents[1]/'src'/f'{name}.json').read_text()))
     people={}
     for entry in approved.values():
-        if entry.get('basis')=='source':continue
+        if entry.get('basis') in ('source','catalog'):continue
         data=bank[entry['keys'][0]]
         people[entry['jp']]=dict(audio=data if isinstance(data,str) else data['mp3'],url=entry['url'])
     items={}
