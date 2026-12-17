@@ -57,8 +57,19 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
    }
    return out;
   },Object.values(approved));assert.deepEqual(hashes,[]);
-  const installed=Object.values(approved).filter(row=>['commons-native','catalog'].includes(row.basis));
-  assert(installed.length>0);
+  const registry=fs.readFileSync('docs/N5_AUDIO.jsonl','utf8').trim().split('\n').map(line=>JSON.parse(line));
+  const excluded=new Set('きんじょ かりて たべた しめきり えんき ように そち だきょう はじめて しゅっぱつ のりかえます ついたら ゆうがた もどします かっておきました'.split(' '));
+  const installed=registry.filter(r=>!excluded.has(r.key));
+  assert.equal(installed.length,2761);
+  assert.deepEqual(await p.evaluate(async rows=>{
+    const wrong=[];
+    for(const {key,sha256} of rows){
+      const bytes=Uint8Array.from(atob(audioPayload(key)),c=>c.charCodeAt(0));
+      const digest=await crypto.subtle.digest('SHA-256',bytes);
+      if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==sha256)wrong.push(key);
+    }
+    return wrong;
+  },installed),[]);
   const started=await p.evaluate(async keys=>{
    let count=0;
    for(const rate of [1,0.8]){
@@ -77,7 +88,7 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
     }
    }
    stopSound();return count;
-  },installed.map(entry=>entry.keys[0]));
+  },installed.map(entry=>entry.key));
   assert.equal(started,installed.length*2);
   console.log('Offline starts for new recordings:',started);
   for(const [route,rate] of [['hiragana',1],['katakana',0.8]]){
@@ -103,6 +114,6 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
   await p.evaluate(()=>location.hash='N5');
   await p.waitForFunction(()=>lastPage==='N5');
   assert.equal(await p.locator('#n5-audio-credits a[lang=ja]').count(),Object.keys(approved).length);
-  assert.deepEqual(errors,[]);console.log('PASS',Object.values(approved).flatMap(a=>a.keys).length,'bindings, 142 kana buttons, two rates, offline, credits, progress. Cache upgrade:',!!process.env.OLD_SITE);
+  assert.deepEqual(errors,[]);console.log('PASS',installed.length,'bindings, 142 kana buttons, two rates, offline, credits, progress. Cache upgrade:',!!process.env.OLD_SITE);
  }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e.stack.slice(0,480));process.exitCode=1});

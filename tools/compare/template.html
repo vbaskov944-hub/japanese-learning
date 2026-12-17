@@ -4,17 +4,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0 auto;background:#f6f5ee;color:#173830;font:16px/1.45 system-ui;max-width:820px;padding:20px 14px 80px}h1{font-size:clamp(23px,5vw,32px);margin:4px 0}p{margin:6px 0 12px}small,summary,output{color:#48635b}header>strong{letter-spacing:.14em;font-size:12px;color:#946032}nav{background:#f6f5ee;padding:10px 0;border-bottom:1px solid #d5dad3}button,select,input{font:inherit;background:#fffef9;color:#204b40;border:1px solid #afc0b9;border-radius:11px;min-height:44px;padding:7px 10px;max-width:100%;min-width:0}button,select{font-weight:600;cursor:pointer}button:hover,button[aria-pressed=true]{background:#dceee6;border-color:#215846}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #ac5a20}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}output,small{display:block;font-size:14px}article{background:#fffefa;border:1px solid #dfe3d8;border-radius:18px;margin:12px 0;padding:14px}h2{font-size:27px;font-weight:500;line-height:1.55;margin:9px 0 0}summary{cursor:pointer}details{font-size:14px;overflow-wrap:anywhere}select{flex:1}#filter{flex:2}#speed{flex:0 0 78px}progress{width:100%;height:10px;accent-color:#215846}.play,.primary{background:#205744;color:white}.play:hover,.primary:hover,.play[aria-pressed=true]{background:#12372c}.play{min-width:120px}.best{margin-left:auto;font-size:14px}.best[aria-pressed=true]{color:#784d09;background:#fff1ce;border-color:#b88534}article small{margin:7px 0}a{color:#206653}.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rates button{font-size:14px;padding:4px}.rates button[aria-pressed=true]{background:#205744;color:white}.rates button:nth-child(2)[aria-pressed=true],.rates button:nth-child(3)[aria-pressed=true]{background:#963e25}input{width:100%;margin-top:8px;font-size:16px}footer{position:sticky;bottom:0;background:#f6f5ee;padding:8px 0;box-shadow:0 -6px 10px #f6f5ee}footer .primary{flex:1}#notice{color:#8e341c}#state{min-height:21px}#tools{margin:10px 0}#tools button{font-size:14px}#item{width:100%;flex:auto}#save{margin-left:auto}#save,#count{font-size:14px}#pick{flex-wrap:nowrap}article.human{border-color:#67a38d}#title{scroll-margin:10px}#key{display:none}
 @media(max-width:610px){.rates{grid-template-columns:1fr 1.3fr}.rates button{font-size:13px}article{padding:10px}#tools button{flex:1}body{padding:12px 9px 40px}.play,.best{font-size:13px;padding:5px 7px}.row{gap:6px}.play{min-width:0}footer button{font-size:14px}}
-</style>
+#source,#voice{width:100%;margin-bottom:5px}#title,#latin{overflow-wrap:anywhere}</style>
 <header><strong>日本語　/　N5</strong><h1>Сравнение озвучки</h1>
 <details><summary>Как сравнивать записи и отправить оценки</summary>
-<p>Послушайте каждый вариант, оцените его и отметьте лучший звёздочкой. Повторное нажатие снимает отметку. Комментарий можно добавить к каждому варианту. Оценки хранятся только в этом браузере. В очереди новых есть 23 целые реплики и предложения для сравнения Open JTalk Mei с голосом курса. Фильтры показывают звуки с подходящими оценками вместе со всеми вариантами для сравнения. Нажмите «Экспорт JSON» и прикрепите AUDIO_FEEDBACK.json в чате.</p>
-<p>«В курсе» — установленная запись. «До замены» — версия 9dce046. В фильтре «Новые» оцените первую запись и нажмите «Следующий звук». Хирагана и катакана используют один звук. «Git» — 117e8f7. «Проба» — прошлые тестовые образцы. Одинаковые MP3 объединены. Архивные варианты あお по морам оставлены для сравнения.</p>
+<p>Послушайте каждый вариант, оцените его и отметьте лучший звёздочкой. Повторное нажатие снимает отметку. Комментарий можно добавить к каждому варианту. Оценки хранятся только в этом браузере. Очередь «Kokoro · без оценки» показывает новые пары. Оцените первый вариант и нажмите «Следующий звук». Пробы вне курса не меняют занятия. Фильтры показывают звуки с подходящими оценками вместе со всеми вариантами для сравнения. Нажмите «Экспорт JSON» и прикрепите AUDIO_FEEDBACK.json в чате.</p>
+<p>«В курсе» — установленная запись. «До замены» — предыдущая версия записи. В фильтре «Новые» оцените первую запись и нажмите «Следующий звук». Хирагана и катакана используют один звук. «Git» — 117e8f7. «Проба» — прошлые тестовые образцы. Одинаковые MP3 объединены. Архивные варианты あお по морам оставлены для сравнения.</p>
 <p>В описании Ja-ao-blue.ogg (Marsian, общественное достояние) указан носитель японского, имя диктора не приведено. Запись декодирована в WAV с коррекцией уровня. Fukujinzuke — диктор проекта Lingua Libre. На странице автора не указан родной язык. Записи с Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Скорректированы заголовок WAV и уровень сигнала. Скорость, высота и паузы исходных файлов сохранены.</p>
 <p>Синтез речи — <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro jf_alpha</a> (модель Apache 2.0) и Open JTalk Mei (голос © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, MMDAgent Project Team, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Записи обработаны и закодированы в MP3.</p></details></header>
 <div id="tools" class="row"><button id="export">Экспорт JSON</button><button id="import">Импорт JSON</button><input id="key" type="file" accept=".json,application/json"><span id="save"></span></div>
 <div class="row"><span id="count"></span></div><progress aria-label="Оценено записей" id="progress"></progress><output id="notice"></output>
-<nav><div class="row" id="pick"><select id="filter" aria-label="Фильтр"><option>Все образцы</option><option>Без оценки</option><option>Проблемные</option><option>Контроль</option><option>Кана</option><option>Слова и формы</option><option>Предложения</option><option>Живой голос</option><option>Новые · без оценки</option></select><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value="0.8">0,8×</option></select></div>
-<select id="voice" aria-label="Диктор"><option value="">Все дикторы</option></select><select id="item" aria-label="Пример"></select></nav>
+<nav><div class="row" id="pick"><select id="filter" aria-label="Фильтр"><option>Все образцы</option><option>Без оценки</option><option>Проблемные</option><option>Контроль</option><option>Кана</option><option>Слова и формы</option><option>Предложения</option><option>Живой голос</option><option>Архив проб Mei и Commons</option><option>Kokoro · без оценки</option></select><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value="0.8">0,8×</option></select></div>
+<select id="source" aria-label="Источник"><option value="">Все источники</option><option>Fukujinzuke</option><option>Другие носители</option><option>Kokoro</option><option>Прежняя озвучка</option></select><select id="voice" aria-label="Диктор"><option value="">Все дикторы</option></select><select id="item" aria-label="Пример"></select></nav>
 <main><h2 lang="ja" id="title" tabindex="-1"></h2><small id="latin"></small><p id="translation"></p><div id="options"></div></main>
 <footer><output id="state" aria-live="polite"></output><div class="row"><button id="stop">Стоп</button><button id="back">Назад</button><button class="primary" id="next">Следующий звук →</button></div></footer>
 <script>
@@ -40,7 +40,10 @@ function validate(file){
  return map;
 }
 const blank=()=>new Map(all.map(o=>[o.id,{grade:o.review?.[0]||'',comment:'',best:o.review?.[1]||false}]));
-const newOnly=()=>$('filter').selectedIndex===8;
+const batchOnly=()=>$('filter').selectedIndex===9;
+const newOnly=()=>batchOnly()||$('filter').selectedIndex===8;
+const targetSound=o=>batchOnly()?o.batch:!newOnly()||o.candidate;
+if(location.hash==='#kokoro')$('filter').selectedIndex=9;
 if(location.hash==='#new')$('filter').selectedIndex=8;
 const caption=r=>r.kata?r.jp+' · '+r.kata:r.jp;
 let marks=blank(),current,player;
@@ -52,7 +55,7 @@ function snapshot(){
  return JSON.stringify({version:1,records:all.map(o=>({...o,...marks.get(o.id)}))},null,2);
 }
 function count(){
- const pool=newOnly()?all.filter(o=>o.candidate):all;
+ const pool=newOnly()?all.filter(targetSound):all;
  const n=pool.filter(o=>marks.get(o.id).grade).length;
  $('progress').max=pool.length;$('progress').value=n;
  $('count').textContent='Оценено '+n+' из '+pool.length+' записей'+(newOnly()?' · новые':'');
@@ -66,7 +69,10 @@ function filtered(){
  const f=$('filter').selectedIndex;
  return rows.filter(r=>{
   const voice=$('voice').value;
-  if(voice&&!r.options.some(o=>o.voice===voice&&(!newOnly()||o.candidate)))return false;
+  const source=$('source').selectedIndex;
+  if(!r.options.some(o=>(!voice||o.voice===voice)&&targetSound(o)&&
+   [true,o.voice==='Fukujinzuke',o.voice==='Marsian',o.voice.startsWith('Kokoro'),o.voice==='Mei'||o.labels.some(l=>/^(До замены|Git)/.test(l))][source]))return false;
+  if(f===9)return r.options.some(o=>o.batch&&!marks.get(o.id).grade);
   if(f===0)return true;
   if(f===8)return r.options.some(o=>o.candidate&&!marks.get(o.id).grade);
   if(f===3)return r.control;
@@ -96,7 +102,8 @@ function card(o){
   const native=o.voice==='Marsian';
   link.textContent=native?'Wikimedia · автор Marsian · запись носителя':'Lingua Libre · Fukujinzuke';
   info.append(link,native?' · общественное достояние':' · CC BY 4.0');
- }else info.append(o.voice==='Mei'?'Open JTalk · Mei · CC BY 3.0':(o.voice==='Kokoro jm_kumo'?'Kokoro · jm_kumo':'Kokoro · jf_alpha')+' · модель Apache 2.0');
+ }else if(o.voice.includes('+'))info.append(o.voice);
+ else info.append(o.voice==='Mei'?'Open JTalk · Mei · CC BY 3.0':(o.voice==='Kokoro jm_kumo'?'Kokoro · jm_kumo':'Kokoro · jf_alpha')+' · модель Apache 2.0');
  const audio=new Audio();
  audio.preload='metadata';
  audio.onloadedmetadata=()=>find('span').textContent=audio.duration.toFixed(2).replace('.',',')+' с';
@@ -162,7 +169,7 @@ function move(step){
  }
  show();
 }
-$('filter').onchange=$('voice').onchange=()=>show();
+$('source').onchange=$('filter').onchange=$('voice').onchange=()=>show();
 $('item').onchange=()=>show(rows.find(r=>r.jp===$('item').value));
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('stop').onclick=$('speed').onchange=stop;

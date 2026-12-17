@@ -157,6 +157,23 @@ def check():
         assert record['url'].startswith('https://commons.wikimedia.org/wiki/File:')
         keys={r['key'] for r in entries if token(r)==reading}
         assert keys==set(record['keys']) and all(bykey[k]['sha256']==digest for k in keys),reading
+    batch=json.loads((ROOT/'docs/N5_KOKORO.json').read_text())
+    protected={k for rec in approved.values() for k in rec['keys']}
+    assert protected.isdisjoint(batch['changes'])
+    for k,rec in batch['changes'].items():
+        row=bykey[k]
+        assert row['sha256']==rec['sha256']!=rec['previous'] and row['reading']==rec['reading'],k
+        if 'cues' in rec:
+            assert k.startswith('mock-') and int(k[5:])>=39
+            assert [bykey[c]['reading'] for c in rec['cues']]==['いち','に','さん']
+            assert protected.issuperset(rec['cues'])
+        else:
+            assert len(rec['texts'])==len(rec['phones']) and rec['voice'] in ('jf_alpha','jm_kumo')
+            assert all(re.fullmatch('[ァ-ヶー、。？！ ]+',t) for t in rec['texts']),k
+    assert all(bykey[k]['sha256']==rec['previous'] for k,rec in batch['trial'].items())
+    for k in read('audio-clips'):
+        linked='n5-full-'+k[8:] if k.startswith('example-') else 'n5-word-'+k
+        if linked in bykey:assert bykey[k]['sha256']==bykey[linked]['sha256'],k
     assert not hashes.intersection(k for k,v in reviews.items() if v[0] in ('Неестественно','Неправильно'))
     print(len(entries),'bindings;',len(hashes),'unique recordings')
 if __name__=='__main__':

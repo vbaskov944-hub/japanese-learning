@@ -8,11 +8,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   if(!process.env.COMPARE_URL)await page.route(url,r=>r.fulfill({path:path.resolve('_site/audio-check.html'),contentType:'text/html; charset=utf-8'}));
   await page.goto(url);await page.context().setOffline(true);
   const [size,total,live]=await page.evaluate(()=>[rows.length,all.length,all.filter(o=>o.url).length]);
-  assert.equal(size,136);assert.equal(live,105);assert.equal(total,286);
+  assert.equal(size,196);assert.equal(live,105);assert.equal(total,406);
   assert.equal(await page.evaluate(()=>new Set(all.map(o=>o.id)).size),total);
   assert.deepEqual(await page.evaluate(()=>rows.slice(0,5).map(r=>r.jp)),['く','む','め','も','あお']);
   const filter=i=>page.selectOption('#filter',{index:i});
-  for(const [index,count] of [size,101,23,15,72,36,28,104,25].entries()){
+  const words=require('../tools/compare/kokoro-review.json').filter(x=>x.group===1).length;
+  for(const [index,count] of [size,161,23,15,72,36+words,88-words,104,25,60].entries()){
    await filter(index);assert.equal(await page.locator('#item option').count(),count);
   }
   await filter(0);
@@ -81,12 +82,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   for(const b of await page.locator('.rates button:first-child').all())await b.click();
   await page.click('#next');assert.equal(await page.innerText('#title'),'七');
   assert.equal(await page.locator('#item option').count(),24);
-  await filter(1);assert.equal(await page.locator('#item option').count(),100);
+  await filter(1);assert.equal(await page.locator('#item option').count(),160);
   await page.context().setOffline(false);
   await page.goto(url+'#new');await page.reload();
   assert.equal(await page.locator('#filter').evaluate(s=>s.selectedIndex),8);
   assert.equal(await page.locator('#item option').count(),24);
   assert.equal(await page.locator('#progress').evaluate(p=>p.value),1);
+  await filter(9);
+  assert.equal(await page.locator('#item option').count(),60);
+  assert.equal(await page.locator('article').count(),2);
+  assert(await page.evaluate(()=>rows.filter(r=>r.options.some(o=>o.batch)).every(r=>r.options.length===2&&!r.control)));
+  await first.locator('.rates button').first().click();await page.click('#next');
+  assert.equal(await page.locator('#item option').count(),59);
+  await filter(0);
+  for(const source of ['Fukujinzuke','Другие носители','Kokoro','Прежняя озвучка']){
+    await page.selectOption('#source',{label:source});
+    assert(await page.locator('#item option').count()>0,source);
+  }
   assert.deepEqual(errors,[]);
   console.log('PASS',{size,total,live,played},'offline playback, ratings, persistence, filters, import/export');
  }finally{await browser.close()}

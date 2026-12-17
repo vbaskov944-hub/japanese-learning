@@ -1,0 +1,2424 @@
+{
+  "base": "f6aec10",
+  "model": "Kokoro-82M v1.0 ONNX",
+  "files": {
+    "model.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+    "voice.bin": "56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6",
+    "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+    "kumo.bin": "09e959d239724c734d65661f06f14cdabcddfd476bfaaad905a937099ae9e64f"
+  },
+  "changes": {
+    "n5-full-12": {
+      "texts": [
+        "トショカンワジュージカラロクジマデデス。ニチヨービワヤスミデス。"
+      ],
+      "sha256": "02fa961de2bb482aecd5dfe17b0b98bc8d0df43b86ad8717bad753a9df890085",
+      "previous": "40dfbabc00dfb3d7c1a3ccb66c55acccd857bb2afb5d12ce69601e01611b702c",
+      "reading": "としょかんわじゅうじからろくじまでです。にちようびわやすみです。",
+      "phones": [
+        "toɕokaɴβaʥɨːʥikaɾaɾokɯʥimadedesɨ. ɲiʨijoːbʲiβajasɨmʲidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日曜日は休みです",
+      "segments": "['図書館わ十時から六時までです', '日曜日は休みです']"
+    },
+    "n5-full-23": {
+      "texts": [
+        "アシタジュウジニエキノマエデアイマショウ。チズオモッテキテクダサイ。"
+      ],
+      "sha256": "1d294b52de9c59289717f78cdc7275496dd8fc1be25fe9ea67bab55789da3487",
+      "previous": "edbffc2b5d1f1906c3c142a51f08834660a5e75022054995a378c0142b99acc9",
+      "reading": "あしたじゅうじにえきのまえであいましょう。ちずおもってきてください。",
+      "phones": [
+        "aɕitaʥɨɯʥiɲiekʲinomaedeaimaɕoɯ. ʨizɨomoʔtekʲitekɯdasai."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "明日十時に駅の前で会いましょう地図を持ってきてください"
+    },
+    "n5-grammar-12-1-2": {
+      "texts": [
+        "トショカンワニチヨービガヤスミデス。"
+      ],
+      "sha256": "5aa5ad91a0288d86e3e372943dbc1f4caa7077249edab2ee2cd115411c46fc56",
+      "previous": "ecdd202f7152560483d434aed89cce86abf6c9ee6b5734b923a7cbbe3ec897ed",
+      "reading": "としょかんわにちようびがやすみです。",
+      "phones": [
+        "toɕokaɴβaɲiʨijoːbʲiɡajasɨmʲidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "図書館は日曜日が休みです"
+    },
+    "n5-grammar-12-2-1": {
+      "texts": [
+        "ドヨービニイキマス。"
+      ],
+      "sha256": "74ddc0642adfe69ef6bed875b853c2c95208484ca7190432b8f087954bdd1d15",
+      "previous": "bc3973bdf2d9aa6f62cdaa543ffea91393e53e2c12d377b315e7ff736048fc2a",
+      "reading": "どようびにいきます。",
+      "phones": [
+        "dojoːbʲiɲiikʲimasɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "土曜日に行きます"
+    },
+    "n5-grammar-12-2-2": {
+      "texts": [
+        "カヨービワヤスミデス。"
+      ],
+      "sha256": "888dcd727f8da44ace8bae6885ee30f9e00e1bf7ea9a9bff6053a8be828ad720",
+      "previous": "663368aa24881de4d7b107459207f339b8dc3baa47329642904f3a5a89f9f674",
+      "reading": "かようびわやすみです。",
+      "phones": [
+        "kajoːbʲiβajasɨmʲidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "火曜日は休みです"
+    },
+    "n5-grammar-13-1-1": {
+      "texts": [
+        "キノウ、ホンオヨミマシタ。"
+      ],
+      "sha256": "55ed9ae5ea430b3f317b8381949666649cf287e531c489b7e3c68aff10965239",
+      "previous": "9888069a8c7ddcbf0c8eac32bb5f7beb5909768611b225d6ebf6bf2531b4810c",
+      "reading": "きのうほんおよみました。",
+      "phones": [
+        "kʲino ɯ, hoɴojomʲimaɕita."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "昨日本を読みました"
+    },
+    "n5-grammar-20-2-1": {
+      "texts": [
+        "キノー、ホンオヨンダ。"
+      ],
+      "sha256": "66e2d6f5b7f499f7a1caba813fecc1665a23a86d5aa451384a6e19557d9f52b4",
+      "previous": "76676542fee41ec16c24959b772418fcd10c8bef9e7afda874ea5814e27e9e76",
+      "reading": "きのうほんおよんだ。",
+      "phones": [
+        "kʲino ː, hoɴojonda."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "昨日本を読んだ"
+    },
+    "n5-grammar-23-1-1": {
+      "texts": [
+        "アシタジュージニエキノマエデアイマショー。"
+      ],
+      "sha256": "5348f7f09617fb119546618a2e64e5ab2343a88142e8ab79c591617bd63e2a08",
+      "previous": "e2da1c854ef30a96c85910888f63b43db7039a01352b77de292a7edbe63bbde1",
+      "reading": "あしたじゅうじにえきのまえであいましょう。",
+      "phones": [
+        "aɕitaʥɨːʥiɲiekʲinomaedeaimaɕoː."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "あした十時に駅の前で会いましょう"
+    },
+    "n5-grammar-23-2-2": {
+      "texts": [
+        "アシタアイマショー。デモ、アメノトキワエキノナカデアイマショー。"
+      ],
+      "sha256": "5d6a697dd06d5095e8fb3ca1b82fe87c5717001be82a6576bb301d587da267e4",
+      "previous": "a4d29448d95a3d1de8b79ce69ca51e21c39caef66ed752fa13eb2844594de484",
+      "reading": "あしたあいましょう。でも、あめのときわえきのなかであいましょう。",
+      "phones": [
+        "aɕitaaimaɕoː. demo, amenotokʲiβaekʲinonakadeaimaɕoː."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "明日会いましょうでも雨のときわ駅の中で会いましょう"
+    },
+    "n5-local-102c4f9e7fa1cb6f7f03": {
+      "texts": [
+        "ワタシワセンセーデス"
+      ],
+      "sha256": "9c3394b4976aa20b3b8cdd44197a4c3c72acf44d4be2170a619ebdbb750b981f",
+      "previous": "2dcd6893ade3b8355f4906973222ebe5737863f05c6fa32d7a0c8449a9899d48",
+      "reading": "わたしわせんせいです",
+      "phones": [
+        "βataɕiβaseɴseːdesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "私は先生です"
+    },
+    "n5-local-d38914df7169110ca05f": {
+      "texts": [
+        "タナカサンワガクセーデス"
+      ],
+      "sha256": "95c72cfb4a43ee37b99d0aa6f45e1a88cd50e038b0994998c4377655dcead3ae",
+      "previous": "1f1114e89031fa5b4720ecf17682deca15f631490c29fb484f17a506f6dac9e6",
+      "reading": "たなかさんわがくせいです",
+      "phones": [
+        "tanakasaɴβaɡakɯseːdesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "田中さんは学生です"
+    },
+    "n5-local-a95bbc9a7b43add25500": {
+      "texts": [
+        "アシタワゲツヨービデス"
+      ],
+      "sha256": "2c8e3bc2a803679512b5924a9ce39e9a2075b74cb179c40d6fa33dcd30e58775",
+      "previous": "970c937db8589874f0c65c0f51cabdef185c71d865ac35c94f790b00ed6a23af",
+      "reading": "あしたわげつようびです",
+      "phones": [
+        "aɕitaβaɡeʦɨjoːbʲidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "明日は月曜日です"
+    },
+    "n5-local-0113e96f8f87982f4c05": {
+      "texts": [
+        "アシタワゲツヨービデスカ"
+      ],
+      "sha256": "97f8d67bd0966cf1f508b26882b825df8b493b51678cdb1fd10a750a19f285c8",
+      "previous": "b089467cef037bc025e97b35ebd9c320562b0e6bccd5a9847918cf5871d45925",
+      "reading": "あしたわげつようびですか",
+      "phones": [
+        "aɕitaβaɡeʦɨjoːbʲidesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "あしたは月曜日ですか"
+    },
+    "n5-local-2d6a00b5d91d1b23b85f": {
+      "texts": [
+        "チチ ワ バス デ キマス。"
+      ],
+      "sha256": "f8a18760cc31610598057ad72fc66c43e378b868f61cae62bcea7c70df28422e",
+      "previous": "89bd040ac9b2becb257b8b70cdc20cf57054cc02d2116072f72fd51e940aacc8",
+      "reading": "ちちわばすできます",
+      "phones": [
+        "ʨiʨi βa basɨ de kʲi masɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "父はバスで来ます"
+    },
+    "n5-local-b0bdab52f8900860d661": {
+      "texts": [
+        "ゲツヨービワヤスミデス"
+      ],
+      "sha256": "831397fe1a82e5ccb515b458d59e48edae55607812f7ba2cc70ceed298c6ceda",
+      "previous": "38cf6cb5e94f160c1c7f5b2b7fcb6296b88405236ff8e7028c10d0750ea83133",
+      "reading": "げつようびわやすみです",
+      "phones": [
+        "ɡeʦɨjoːbʲiβajasɨmʲidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "月曜日は休みです"
+    },
+    "n5-local-865b91c36a7f9b91f424": {
+      "texts": [
+        "ニチヨービワトショカンノヤスミデス"
+      ],
+      "sha256": "bb58158c17e097c4bc23d00ec167a386cf4c7552e02c1397fcce29f183058eea",
+      "previous": "3e66924429c9c1e9b4582bd506d7a611da376f7c589b07e8cc2a50db55057a83",
+      "reading": "にちようびわとしょかんのやすみです",
+      "phones": [
+        "ɲiʨijoːbʲiβatoɕokannojasɨmʲidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日曜日は図書館の休みです"
+    },
+    "n5-local-b0f563588a86633dbf2f": {
+      "texts": [
+        "キノーワヤスミデシタ"
+      ],
+      "sha256": "20b3f440de0925530c6cfe3864445d07d0ca69a7e5926e02fee8c890ed78244d",
+      "previous": "4184d2b2e79969f7b6eba50af3e980e237ddd4f790454cd6c0e82b03d1202327",
+      "reading": "きのうわやすみでした",
+      "phones": [
+        "kʲinoːβajasɨmʲideɕita"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "昨日は休みでした"
+    },
+    "n5-local-c538477d83ed68e9951f": {
+      "texts": [
+        "ニホンエリョコーニイキタイデス"
+      ],
+      "sha256": "6b64278b35409c7e1d6b4e9eeef400263f55f707b9e6ecc5e0d405d57e2bda0b",
+      "previous": "23a778fe7cb14a6ea5056ff3ebad0856238b77b7ef6961dfed0c575db8a9fea5",
+      "reading": "にほんえりょこうにいきたいです",
+      "phones": [
+        "ɲihoɴeɾʲokoːɲiikʲitaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本へ旅行に行きたいです"
+    },
+    "n5-local-64c9ddfc3f9ca9374f54": {
+      "texts": [
+        "コーエンエイキマショー"
+      ],
+      "sha256": "6abde96b14522e7c800b5841d630df579de03fc1048604263bfd49077321d932",
+      "previous": "8bcec727600a5dacaee34de3c491fbbe4547cf5825fd1f878344ade177ebd7b2",
+      "reading": "こうえんえいきましょう",
+      "phones": [
+        "koːeɴeikʲimaɕoː"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "公園へ行きましょう"
+    },
+    "n5-local-154ee0ec3d3641b98a72": {
+      "texts": [
+        "キノーワハシラナカッタ"
+      ],
+      "sha256": "93b4be2c51e8c7f2e636248ecaee620df0aa96df8e55bcba8815bda6cde2f630",
+      "previous": "0cbb33a931a127594955cd05bac045e4732e81d16a8e9b6304c62b25993efe2b",
+      "reading": "きのうわはしらなかった",
+      "phones": [
+        "kʲinoːβahaɕiɾanakaʔta"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "昨日は走らなかった"
+    },
+    "n5-local-a6b502c26c9237a97d0d": {
+      "texts": [
+        "アシタノテンキワドーデスカ"
+      ],
+      "sha256": "b12ec30bd41e1a014d297edf74ab669ae530ae60800f2f4c16a1bb1dd4129079",
+      "previous": "a83adeab04be607aaa70a5cbabd27e1bee6446034e3b81557ded4519ebd8b850",
+      "reading": "あしたのてんきわどうですか",
+      "phones": [
+        "aɕitanoteŋkʲiβadoːdesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "あしたの天気はどうですか"
+    },
+    "n5-local-d537ceb93e85f76aee96": {
+      "texts": [
+        "キョーワアツイデス"
+      ],
+      "sha256": "1f2bd47a9b594c862e6e755675dc667b3d2f66e41b8d398655a85fac13baa08a",
+      "previous": "73cc5fa2bd7e3ff31b47ba8dc30485add8a6513f688a0e4c5c1a75065ebe271f",
+      "reading": "きょうわあついです",
+      "phones": [
+        "kʲoːβaaʦɨidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "きょうは暑いです"
+    },
+    "n5-local-31211b2bf196e520bf10": {
+      "texts": [
+        "キョーワカゼガツヨイデス"
+      ],
+      "sha256": "544e806c2d825c06e763f2a2340471d8e0a655d8443696f63b15d7eb43b81231",
+      "previous": "a273b1b91db96603d6c529fc70c889e7433d2498e9a50d1ebc64bfd36222cbe3",
+      "reading": "きょうわかぜがつよいです",
+      "phones": [
+        "kʲoːβakaʣeɡaʦɨjoidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "今日は風が強いです"
+    },
+    "n5-local-e265c38cbe6a1cfdf673": {
+      "texts": [
+        "コノ ノートワ、アノ ノートヨリ ヤスイデス。"
+      ],
+      "sha256": "50de0ef2a3e151977a6fd68b18bff307f23f2c4daa4c3ac02694a563aee0acf5",
+      "previous": "7b95119fbe8951e9fbda6d4cde4e8d7245cb4e25770ebe53c2e97951d98413db",
+      "reading": "こののーとわあののーとよりやすいです",
+      "phones": [
+        "kono noːto βa, ano noːto joɾʲi jasɨidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "このノートはあのノートより安いです"
+    },
+    "n5-local-d4c9437a495c451a56e8": {
+      "texts": [
+        "キョーワヒトガスクナイデス"
+      ],
+      "sha256": "15537355ec40b05a5926605178d349e7a2905b29c5dcd52a161ff0de85604f8e",
+      "previous": "2619dc0cdaf71963614d19b838a2736a6db0c20b534563a4b7ebb5be5bb9ba32",
+      "reading": "きょうわひとがすくないです",
+      "phones": [
+        "kʲoːβaçitoɡasɨkɯnaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "今日は人が少ないです"
+    },
+    "n5-local-e0f80af9eefe235e443a": {
+      "texts": [
+        "ガッコーエ"
+      ],
+      "sha256": "a095e80dd44a5dc5b6b8128fb9d79b1460482954d1d83d60e710e7349526b4d3",
+      "previous": "05204484677493a85b5de2b0ffb940ebb7521da085e59fcbf3fe18dfe3a493d0",
+      "reading": "がっこうえ",
+      "phones": [
+        "ɡaʔkoː e"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "学校へ"
+    },
+    "n5-local-5bef178eb8f1ee72a119": {
+      "texts": [
+        "ミセワゲツヨービカラドヨービマデデス"
+      ],
+      "sha256": "93765be656a296ec455625a844b8a97f0dbb8c39096d745709dc6bfe949d434f",
+      "previous": "303d7f84157f67292629b91bff80efa880161b9d5b14c0bc7dfa71334fe984a8",
+      "reading": "みせわげつようびからどようびまでです",
+      "phones": [
+        "mʲiseβaɡeʦɨjoːbʲikaɾadojoːbʲimadedesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "店は月曜日から土曜日までです"
+    },
+    "n5-local-26dcc63a0796c42ce9b9": {
+      "texts": [
+        "タナカサンワウタガジョーズデス"
+      ],
+      "sha256": "5c065a86b9e454071c86da5628f01884d00268c105f4628dbffadccb7eb4b238",
+      "previous": "cbe8f9745bd272dc797ca7752c1f4d36b6d49a48b9e7ded28a16ac3e95d82a67",
+      "reading": "たなかさんわうたがじょうずです",
+      "phones": [
+        "tanakasaɴβaɯtaɡaʥoːzɨdesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "田中さんは歌が上手です"
+    },
+    "n5-local-4b3ab87e39f5c36ed71e": {
+      "texts": [
+        "ドヨービワチョット"
+      ],
+      "sha256": "a32a295a8a297c3f889340d501ca276211c8a0267754e3f46392726aca5d08cc",
+      "previous": "0e92d573568235172efb90c80ec3428be24f5d617764700939560d0180b96a84",
+      "reading": "どようびわちょっと",
+      "phones": [
+        "dojoːbʲiβaʨoʔto"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "土曜日はちょっと"
+    },
+    "n5-local-224a046af396b8bca629": {
+      "texts": [
+        "ドヨービワヤスミデス"
+      ],
+      "sha256": "5b48b1926f255fbf919b4cd88946bd4c25240ba0a6a6c20b7928e36af5f3eb63",
+      "previous": "66213ea6e428ffbfd604769cbdd753be1e49d00b6d850ce41987021c43062034",
+      "reading": "どようびわやすみです",
+      "phones": [
+        "dojoːbʲiβajasɨmʲidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "土曜日は休みです"
+    },
+    "n5-local-ad73c83003fbe3d8be70": {
+      "texts": [
+        "キノーワヤスミ"
+      ],
+      "sha256": "841ebc8b23d1b1ecea17d075ce9b975a0e38bd5e03f26105c97c16a18401f18a",
+      "previous": "a68920ac61dfcf53b2b4316afb70ace56b12f7efa8b53212a0c6bd84e695e9a0",
+      "reading": "きのうわやすみ",
+      "phones": [
+        "kʲinoːβajasɨmʲi"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "昨日は休み"
+    },
+    "n5-local-15659543f9dda640f38d": {
+      "texts": [
+        "ニチヨービヤスミ。"
+      ],
+      "sha256": "7fc2bf6770210811261e796deb1f6951d2c05040051c9c482de9558e0a604d00",
+      "previous": "0f0ee30e64f2f6da828bb15a7c51117fc240a80f824e4f7534a41baf86e08cd2",
+      "reading": "にちようびやすみ。",
+      "phones": [
+        "ɲiʨijoːbʲijasɨmʲi."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日曜日休み"
+    },
+    "n5-local-7eb519fb5832c95db6aa": {
+      "texts": [
+        "ドヨービワシゴトデス。ニチヨービワイッショニコーエンエイキマセンカ。"
+      ],
+      "sha256": "95bcbe17923ef3ca575ca1db41b3169a2c9925371312fa0c3850bdf9abde7158",
+      "previous": "866b0d68b4b68e2e134eedbe1a0a860b84a730bd54229b08fb5f338109ab82bd",
+      "reading": "どようびわしごとです。にちようびわいっしょにこうえんえいきませんか。",
+      "phones": [
+        "dojoːbʲiβaɕiɡotodesɨ. ɲiʨijoːbʲiβaiʔɕoɲikoːeɴeikʲimaseŋka."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "土曜日は仕事です日曜日は一緒に公園へ行きませんか"
+    },
+    "n5-local-3a7e43f2f8e95aa82967": {
+      "texts": [
+        "タナカサンワガクセーデスカ"
+      ],
+      "sha256": "d75ed72efde3d948a0b6e37c0ee9c39338c756ad0a227121333a272f948fb0d3",
+      "previous": "17c378275bd2d1833198323237b466163dca817054d33502175406ac4329da3a",
+      "reading": "たなかさんわがくせいですか",
+      "phones": [
+        "tanakasaɴβaɡakɯseːdesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "田中さんは学生ですか"
+    },
+    "n5-local-08a3d17176ec5c0b622b": {
+      "texts": [
+        "ニチヨービワヤスミデス"
+      ],
+      "sha256": "c98fd787d048690632fe4c1edc4871ba4b870b33037f663e48a4917f9724c613",
+      "previous": "5520f050358cdfb47fc82f91368d921cd7292ffa851a1efd729d084b566ed514",
+      "reading": "にちようびわやすみです",
+      "phones": [
+        "ɲiʨijoːbʲiβajasɨmʲidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日曜日は休みです"
+    },
+    "すき": {
+      "texts": [
+        "スキ。"
+      ],
+      "speed": 0.86,
+      "sha256": "d9fd97253b80c521d2e02ee9644ba6bd515c04da9b3b80d8000fc32b975895f6",
+      "previous": "470956ef66fa709d61670eea41470ff69559a8b2c13e6b08a8c90bc9c30653ee",
+      "reading": "すき",
+      "phones": [
+        "sɨkʲi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "好き"
+    },
+    "n5-full-15": {
+      "texts": [
+        "オンガクガスキデス。ニホンニイキタイデス。"
+      ],
+      "sha256": "2dc7e8f55a41515db556d91e973bb2d7120081ef77b1c13c7e38c5a31ba35af4",
+      "previous": "850873a879bbcabad1f38299c0c487ce3a80829d2c5f322c6d7d81c1d98bdc7b",
+      "reading": "おんがくがすきです。にほんにいきたいです。",
+      "phones": [
+        "oŋɡakɯɡasɨkʲidesɨ. ɲihoɲɲiikʲitaidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "音楽が好きです日本に行きたいです"
+    },
+    "n5-parts-12": {
+      "texts": [
+        "トショカンワジュウジカラロクジマデデス",
+        "ニチヨウビワヤスミデス"
+      ],
+      "sha256": "748b3c28c2e903ced78ef884eb1502ea2fb799a62a172d0c5ee9d0efb137d268",
+      "previous": "f1da3cecf14c9d8a528e2d16294836d8da4fd47a9b2928601bd82b1683433694",
+      "reading": "としょかんわじゅうじからろくじまでです。にちようびわやすみです。",
+      "phones": [
+        "toɕokaɴβaʥɨɯʥikaɾaɾokɯʥimadedesɨ",
+        "ɲiʨijoɯbʲiβajasɨmʲidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日曜日は休みです",
+      "segments": "['図書館は十時から六時までです', '日曜日は休みです']"
+    },
+    "n5-parts-15": {
+      "texts": [
+        "オンガクガスキデス",
+        "ニホンニイキタイデス"
+      ],
+      "sha256": "bf7f65597981b9ce3dbfcfbc35be1b9b7c81a69acf19ea201c9b8fb572ad762e",
+      "previous": "21518a43a20e57af7ab0ecfee1222b5cd25d89b26d15d249acf838ed54e6a583",
+      "reading": "おんがくがすきです。にほんにいきたいです。",
+      "phones": [
+        "oŋɡakɯɡasɨkʲidesɨ",
+        "ɲihoɲɲiikʲitaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本に行きたいです",
+      "segments": "['音楽が好きです', '日本に行きたいです']"
+    },
+    "n5-parts-23": {
+      "texts": [
+        "アシタジュウジニエキノマエデアイマショウ",
+        "チズオモッテキテクダサイ"
+      ],
+      "sha256": "0df4444287fd8233c7db8b7c1e6958233ddf2c67a2046f91ba5d3bb4b597a524",
+      "previous": "d3e2d78256a464f0fe19af54f97f999b91c1b2461b17e1f3a39a82050f5afa42",
+      "reading": "あしたじゅうじにえきのまえであいましょう。ちずおもってきてください。",
+      "phones": [
+        "aɕitaʥɨɯʥiɲiekʲinomaedeaimaɕoɯ",
+        "ʨizɨomoʔtekʲitekɯdasai"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "明日十時に駅の前で会いましょう地図を持ってきてください"
+    },
+    "n5-word-くじはん": {
+      "texts": [
+        "クジハン"
+      ],
+      "sha256": "bf9b62dc104ece783342d16c3c3e3c07273bb99bc216e143a92c3fc41bfe6f2a",
+      "previous": "d94a999524f0a7e91f26f6a6a88a5b90463f5c8a1dd241cf73e87287aa9c0c2b",
+      "reading": "くじはん",
+      "phones": [
+        "kɯʥi haɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "九時半"
+    },
+    "n5-grammar-5-5-2": {
+      "texts": [
+        "ニホンノダイガクデス。"
+      ],
+      "sha256": "957fde8531371e6c1b6ea2f0a7b77da86bc50aa4e16d1d88007e0ab8c938f7ad",
+      "previous": "0c60bc3804a3c0aee70459aa58af3b05bf89d470827034f5fdcff9ca26e99d8f",
+      "reading": "にほんのだいがくです。",
+      "phones": [
+        "ɲihonnodaiɡakɯdesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本の大学です"
+    },
+    "n5-grammar-7-1-2": {
+      "texts": [
+        "ゴゼンクジゴフンデス。"
+      ],
+      "sha256": "34c67d28506d74deeb9a6333c8e2a31fe1901c09d96e5e0439357a34478525dc",
+      "previous": "03cb1724de8d71046a10eec11ce1070d181d1fe11dfbcd76393e5d744643ee36",
+      "reading": "ごぜんくじごふんです。",
+      "phones": [
+        "ɡoʣeŋkɯʥiɡoɸɯndesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "午前九時五分です"
+    },
+    "n5-grammar-7-2-2": {
+      "texts": [
+        "シガツデス。"
+      ],
+      "sha256": "49c998bb66da8e80958a537e634126eb4e433d0a70691bcf26a85a504fc75fd7",
+      "previous": "182a6dac22baa52e1f1b988b7063649f97eb112ff94baf8a2ff08ce2ea252e93",
+      "reading": "しがつです。",
+      "phones": [
+        "ɕi ɡaʦɨ desɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "四月です"
+    },
+    "n5-grammar-12-1-1": {
+      "texts": [
+        "ゴゼンクジカラゴゴゴジマデデス。"
+      ],
+      "sha256": "0bb7f48ce56ee22708f69714e3ae06247c99d7b911a68681a001957a0a62435a",
+      "previous": "0717800e2340eddd58b310895d7f19634337b4eefad433fa1d5b62b912310776",
+      "reading": "ごぜんくじからごごごじまでです。",
+      "phones": [
+        "ɡoʣeŋkɯʥikaɾaɡoɡoɡoʥimadedesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "午前九時から午後五時までです"
+    },
+    "n5-grammar-15-2-1": {
+      "texts": [
+        "ニホンニイキタイデス。"
+      ],
+      "sha256": "96913a0a7283883e0f977466c1b9b68661e66fdf0ec6a311f7ca0291e6a307d8",
+      "previous": "0f3325b1563029a2df86da63620912ab4ef9536e8ce577fe418162327a9d0500",
+      "reading": "にほんにいきたいです。",
+      "phones": [
+        "ɲihoɲɲiikʲitaidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本に行きたいです"
+    },
+    "n5-grammar-17-2-2": {
+      "texts": [
+        "ニホンニスンデイマス。"
+      ],
+      "sha256": "ff5f0fd41ee1449373b039450d70535db033e91b79519efe75a028ff8e7fa288",
+      "previous": "a5f8a7b8b5b04009783d466f7432a2d195a3f418df7453f58a1f2be12f90c3d9",
+      "reading": "にほんにすんでいます。",
+      "phones": [
+        "ɲihoɲɲisɨndeimasɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本に住んでいます"
+    },
+    "n5-grammar-20-3-2": {
+      "texts": [
+        "ニホンゴデハナスコトガデキマスカ。"
+      ],
+      "sha256": "104dc85022493ca9c90b4710710b920be962236601badb25f501d6e981b285d3",
+      "previous": "13a281bac58e540851a77819cdb5920323b5fa76fef6aa8958ae110cdbaa6046",
+      "reading": "にほんごではなすことができますか。",
+      "phones": [
+        "ɲihoŋɡodehanasɨkotoɡadekʲimasɨka."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本語で話すことができますか"
+    },
+    "n5-grammar-20-4-2": {
+      "texts": [
+        "アシタクルヒトデス。"
+      ],
+      "sha256": "bf4911a9823c5812d1d9b59004c5e50d12ed12c6f3a386fdc739024a13f0fee8",
+      "previous": "a0df82b4c1fcf2669a40b66eb6a79f7203e8eac249963c2970e9e0b0a056ba3d",
+      "reading": "あしたくるひとです。",
+      "phones": [
+        "aɕitakɯɾɯçitodesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "あしたくる人です"
+    },
+    "n5-local-d4478352455cb7f72a83": {
+      "texts": [
+        "サア"
+      ],
+      "sha256": "a7212aa7345389e69a435459413501b882e48b453fc30079bbf4f1f74af30dcc",
+      "previous": "d458ae1d5d1930f35c11e00a83760d51e6acdcda9efe52b990070176737e78bf",
+      "reading": "さあ",
+      "phones": [
+        "saː"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "さあ"
+    },
+    "n5-local-c74239ee16ea82ad90dc": {
+      "texts": [
+        "シカシ。"
+      ],
+      "speed": 0.86,
+      "sha256": "f34c3da9f464feee34464815743f10ab3393be160d8784c9ad59c3f5f4552038",
+      "previous": "707bdb52da22d8b1bc8bb851ab90e8e639d4019a7dce30fec785a278011fbf46",
+      "reading": "しかし",
+      "phones": [
+        "ɕika ɕi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "しかし"
+    },
+    "n5-local-dbf40ac16b2f709b2fb8": {
+      "texts": [
+        "ワタシノナマエワアンナデス"
+      ],
+      "sha256": "a8864b7c31b9d887061e0ec9255aea611504cf86a1653bba59fd5f6d838b4964",
+      "previous": "23380b87f2c5720fbe9f9d1803c8598dbe4c3910fd39c078e597c8deaf740afa",
+      "reading": "わたしのなまえわあんなです",
+      "phones": [
+        "βataɕinonamaeβaannadesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "私の名前はアンナです"
+    },
+    "n5-local-f9ee631f4546631e398a": {
+      "texts": [
+        "ワタシワカイシャインデス"
+      ],
+      "sha256": "a8254946b45848979fa7d9d8387d73b3c3d6ab7901cd62cf36a0a4f4d3652f96",
+      "previous": "7d0ea6eb499df03164b18d0c57b4b8a25e7d3be6dfb6b8315461d7731be67f89",
+      "reading": "わたしわかいしゃいんです",
+      "phones": [
+        "βataɕiβakaiɕaindesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "私は会社員です"
+    },
+    "n5-local-8654c47cd0d6f64600f5": {
+      "texts": [
+        "コレワバスデス"
+      ],
+      "sha256": "2449196f9a85d44ecc6b6bb31cd62c2601de20d3e96e76e56d28c7da8f22e436",
+      "previous": "34bca46741d7d34ac219c9dabd621615405f14bee278540bbfe811beff1e81a8",
+      "reading": "これわばすです",
+      "phones": [
+        "koɾeβabasɨdesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはバスです"
+    },
+    "n5-local-a169575c265f8816ab25": {
+      "texts": [
+        "コレワテレビデスカ"
+      ],
+      "sha256": "a3b8f241e71abdd198d6c7e3c99da97aaae65a4c23e5ee9a21046fb5fb658224",
+      "previous": "5d601c091764111c398ffe15178deaaa1a62b767c4b56d1a72d997d30b300e99",
+      "reading": "これわてれびですか",
+      "phones": [
+        "koɾeβateɾebʲidesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはテレビデスカ"
+    },
+    "n5-local-ebd57e49fc40f118570c": {
+      "texts": [
+        "コレワコーヒーデス"
+      ],
+      "sha256": "cc77ae7910e1898634d605c08a91b31d2051e34384fd4b1ccf312b10ea5839bd",
+      "previous": "60d43fd8fc074479b9fef8d60469679a25f5ad6530822ea37773985bbd868c51",
+      "reading": "これわこーひーです",
+      "phones": [
+        "koɾeβakoːçiːdesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはコーヒーです"
+    },
+    "n5-local-15ed0bbc4483beb77320": {
+      "texts": [
+        "コレワホテルデス"
+      ],
+      "sha256": "c5d430ccb5edbad13cc15f42bb5bf48bcc1b41127312d1c4abe0d37d4121ff5e",
+      "previous": "b74d0097a94fa832f8b4cab19b61031a070b117bea4ee72d65182184adf0650a",
+      "reading": "これわほてるです",
+      "phones": [
+        "koɾeβahoteɾɯdesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはホテルです"
+    },
+    "n5-local-8ea435c7efeb9ca29378": {
+      "texts": [
+        "コレワパンデス"
+      ],
+      "sha256": "2b132fafd769fbd3d897eba3da5928c8c7765caffb2d69e6be55970758ca89c6",
+      "previous": "161a7cc9354ba7e78479414018f3745ae81d91498b174f1b27b34b6a6c8ad9eb",
+      "reading": "これわぱんです",
+      "phones": [
+        "koɾeβapandesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはパンです"
+    },
+    "n5-local-6272202bbfa6761a6346": {
+      "texts": [
+        "コレワタクシーデスカ"
+      ],
+      "sha256": "329d771672ab67d054cb617710560f853c6bee14f8abde000dd0b2b267f9b0a5",
+      "previous": "91516a9fdbc6085401a982420475a901a87fa82882dc6c394625b2cc0eda9740",
+      "reading": "これわたくしーですか",
+      "phones": [
+        "koɾeβatakɯɕiːdesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはタクシーですか"
+    },
+    "n5-local-5879bf3fbb564c65e12c": {
+      "texts": [
+        "イマワサンジハンデス"
+      ],
+      "sha256": "d7552a7c960d58ca11c5ee7a0243c7a01ef609cafad128f7cfafadadf091da01",
+      "previous": "e6b5e02e6225c7bb63a67c3b2f97767503f6bc4c2b22997c381cf575fb2c3673",
+      "reading": "いまわさんじはんです",
+      "phones": [
+        "imaβasaɲʥihandesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "今は三時半です"
+    },
+    "n5-local-48d33874732231c0b230": {
+      "texts": [
+        "イマワサンジゴフンデス"
+      ],
+      "sha256": "641add7942349b3958ffab17bc5342aa21b74295636c1d869138552ec8b74e6f",
+      "previous": "4bd0aebe07faf1a2f99bde27a511e6ebdf13ddbb268e5081b4ddebb6e0c5e407",
+      "reading": "いまわさんじごふんです",
+      "phones": [
+        "imaβasaɲʥiɡoɸɯndesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "今は三時五分です"
+    },
+    "n5-local-746666bb7dbc2b4f919a": {
+      "texts": [
+        "コレワパンノミセデス"
+      ],
+      "sha256": "c40306bee97abc1e879438fb17d3ca159c30eac19916f401db7b06340351cc3e",
+      "previous": "b589fe1b0f9745d3e8146030fe59c69716f722b4c397524d8fba2d99b73768de",
+      "reading": "これわぱんのみせです",
+      "phones": [
+        "koɾeβapannomʲisedesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはパンの店です"
+    },
+    "n5-local-c3aa059134fd5ddc57fc": {
+      "texts": [
+        "コレワイクラデスカ"
+      ],
+      "sha256": "276de870b6ad26017a81d8a00b0f4b45d9aaf9e225f2dccc3ea69a6135401ba3",
+      "previous": "d0a5198b24f09bbca2e0a9b243a559c01f5c7bf21d5d67f6064e1b7473a0e625",
+      "reading": "これわいくらですか",
+      "phones": [
+        "koɾeβaikɯɾadesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはいくらですか"
+    },
+    "n5-local-99e1e57cd4036249075c": {
+      "texts": [
+        "ネコワニワニイマス"
+      ],
+      "sha256": "5cb2450b7b39d13c872dde60b17fbc8c384c8ffe070f993dc6dcfa6d956611c7",
+      "previous": "2bfc55d297022a4b2c7276ddc5fa7b1a6b37ab8bd92af210409e3bc5e9dc530d",
+      "reading": "ねこわにわにいます",
+      "phones": [
+        "nekoβaɲiβaɲiimasɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "猫は庭にいます"
+    },
+    "n5-local-0d3bee162952a83fef59": {
+      "texts": [
+        "イスワソコニアリマス"
+      ],
+      "sha256": "222e68cc23a3b27d8db57df92f24ba7541c51e31c221d5eab51a0b4675eedafd",
+      "previous": "92f5c475ea676f457adda70f3b221d057b0969331cd249a80718a5cbeff96f02",
+      "reading": "いすわそこにあります",
+      "phones": [
+        "isɨβasokoɲiaɾʲimasɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "椅子はそこにあります"
+    },
+    "n5-local-24b5307e5ce88ac153e8": {
+      "texts": [
+        "エキエイキマス"
+      ],
+      "sha256": "506033a83d63833ef13446160fc47ad0dd03f07b3b25fe90b26628a7adced67f",
+      "previous": "350b5052b6b68419c2214588f768ca1f3f82b1702094ec0ae961382382bae4bd",
+      "reading": "えきえいきます",
+      "phones": [
+        "ekʲieikʲimasɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "駅へ行きます"
+    },
+    "n5-local-a0c6444be29eee170322": {
+      "texts": [
+        "クルマデエキエイキマス"
+      ],
+      "sha256": "6e32e0764f15455271e360eff9799ad0ac28bb76c7d8c5ffa35827508747b867",
+      "previous": "97552fde6ec823e7ccff1561edc2eacea36c71b83b16a143b297da4b1fa27340",
+      "reading": "くるまでえきえいきます",
+      "phones": [
+        "kɯɾɯmadeekʲieikʲimasɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "車で駅へ行きます"
+    },
+    "n5-local-f3e2f64708e98bd6a1b6": {
+      "texts": [
+        "イリグチワドコデスカ"
+      ],
+      "sha256": "d902fd8d545a3d52eb224a24a05345742343a41b08bbd461c00c00b1cc07cd10",
+      "previous": "da7f417d5dc0245be695710cb426264bb75fec23ab611d31ccf811d5a192b578",
+      "reading": "いりぐちわどこですか",
+      "phones": [
+        "iɾʲiɡɯʨiβadokodesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "入り口はどこですか"
+    },
+    "n5-local-64cf4caef00d4e8a8ddb": {
+      "texts": [
+        "デグチワアソコデス"
+      ],
+      "sha256": "5d2f6053da8ac65338e7497e9ada0bdcc9efc2d7718c1bce939d35b44d1d3168",
+      "previous": "7fe71456b271b358a4a5518abfccf6c22f0e4324f0c5f50deb5ef5ce1913c814",
+      "reading": "でぐちわあそこです",
+      "phones": [
+        "deɡɯʨiβaasokodesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "出口はあそこです"
+    },
+    "n5-local-c2899657b8e14118a252": {
+      "texts": [
+        "コレワフルイホンデス"
+      ],
+      "sha256": "01d7723bde83640b03c552e59293c8cb16f297850e1f8c7a8d6d5e9a60f67883",
+      "previous": "06443cd3e703fa12f4c11c06ee020b9a89d60fe481932a7276a81889c62bfbad",
+      "reading": "これわふるいほんです",
+      "phones": [
+        "koɾeβaɸɯɾɯihondesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これは古い本です"
+    },
+    "n5-local-c750a81c5383dd38014a": {
+      "texts": [
+        "コノカメラワタカイデス"
+      ],
+      "sha256": "18e5d62e7dbe5035a40c491685bfdc0181b8c2ee629e1604d302e385a020da0e",
+      "previous": "5ad15a9e3c7d98aa56c4346200df61b1d861ab5b6f22d27ed55ce68acef3f05b",
+      "reading": "このかめらわたかいです",
+      "phones": [
+        "konokameɾaβatakaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "このカメラは高いです"
+    },
+    "n5-local-b1c2197f081cbe224545": {
+      "texts": [
+        "シャシンオトッテワイケマセン"
+      ],
+      "sha256": "8dae29867eba1dabf838e1d2f5c892338ae6374f1e14ef147cf189f42a72a768",
+      "previous": "93037e0bbe5b8796ea0f5a6fcd0912cb8b3866e20b4c86166fab7ff1ff58197d",
+      "reading": "しゃしんおとってわいけません",
+      "phones": [
+        "ɕaɕiɴotoʔteβaikemaseɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "写真を撮ってはいけません"
+    },
+    "n5-local-a7047b43d1d245758d85": {
+      "texts": [
+        "トショカンデハナシテワイケマセン"
+      ],
+      "sha256": "0f70067a4222d639d73be45aa27182903cd8480b0895108a44ff14302e0c4735",
+      "previous": "619e64bf544ac98994663f91144ceb5800e9dca2e589327845e4a4367dcca5cf",
+      "reading": "としょかんではなしてわいけません",
+      "phones": [
+        "toɕokandehanaɕiteβaikemaseɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "図書館で話してはいけません"
+    },
+    "n5-local-146ffd2ca35395f6e7a0": {
+      "texts": [
+        "コノミチワアノミチヨリナガイデス"
+      ],
+      "sha256": "7015b9676c6a0c75c44bec986528f3fdee1cda1e4b5f2cd98a22cd7e5045252c",
+      "previous": "2056f1d0d67da39279e8030a449faa202cd71d42d52e4f93c5f3b4086685aba2",
+      "reading": "このみちわあのみちよりながいです",
+      "phones": [
+        "konomʲiʨiβaanomʲiʨijoɾʲinaɡaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "この道はあの道より長いです"
+    },
+    "n5-local-0908cdbd9819ca327d59": {
+      "texts": [
+        "ワタシワ"
+      ],
+      "sha256": "662eeb52b149dd66d195f4bf92584cb309a5529e7da48118bf49c979760280be",
+      "previous": "d59e362228a012a39f8ed8dd918c317c17dacd07e9a44ec116b65c949b366a9e",
+      "reading": "わたしわ",
+      "phones": [
+        "βataɕi βa"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "私は"
+    },
+    "n5-local-1e1acf2ad9d955e41c3b": {
+      "texts": [
+        "コーヒー"
+      ],
+      "sha256": "bb97e4b91431bac106fa949901e02ffac5546afbd4524e16c8a6995099760307",
+      "previous": "ad913cf49fb1a82deded271d8d017141015787ba30585400c0425c6107aa8889",
+      "reading": "こーひー",
+      "phones": [
+        "koːçiː"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "コーヒー"
+    },
+    "n5-local-fff3e7e96be9b9af202b": {
+      "texts": [
+        "コレワ"
+      ],
+      "sha256": "f904028ff9699a7633c4e6effac8b3f3653707ae7f818c23353c95f6914894d5",
+      "previous": "b6bde79aa6c9647f7849873227069cd0aee60747a02d175c04b6d78928f86295",
+      "reading": "これわ",
+      "phones": [
+        "koɾe βa"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これは"
+    },
+    "n5-local-0d3adbbffb71bb9a918c": {
+      "texts": [
+        "コレワナンデスカ"
+      ],
+      "sha256": "647e2c88c75db0f0ac16c5707a450dec727edd86ac88df8a0d3a59005148cab5",
+      "previous": "ec61ea53d98277d3742e302b93ea20e01c96ca15dc86b64266dc74c8b12582db",
+      "reading": "これわなんですか",
+      "phones": [
+        "koɾeβanandesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これは何ですか"
+    },
+    "n5-local-bec2612393937544bf02": {
+      "texts": [
+        "トイレワドコデスカ"
+      ],
+      "sha256": "26db30dc61f9af6e202b82590d65b291cb429099ccc123fd747beb7d415ccfa0",
+      "previous": "b1f0ba8c70c5c1beddbd541f40027e61f13cb74da7003e06564008b80364c2cb",
+      "reading": "といれわどこですか",
+      "phones": [
+        "toiɾeβadokodesɨka"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "トイレはどこですか"
+    },
+    "n5-local-208a279a2a74c8eb5fda": {
+      "texts": [
+        "ネコワヘヤニイマス"
+      ],
+      "sha256": "7afbb91b5e2e1c14312c27f733b0b0f660366b5e5a6480907c395fbc8f6e1bf4",
+      "previous": "e16539261c9a01b6b9cb8ad6d19e1b52bfde0f4cf46837bd77511b046072bb62",
+      "reading": "ねこわへやにいます",
+      "phones": [
+        "nekoβahejaɲiimasɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "猫は部屋にいます"
+    },
+    "n5-local-0c15f06f53dc2dd582c5": {
+      "texts": [
+        "ヘヤワシズカデス"
+      ],
+      "sha256": "961c391338fefbca83e74d495e069e4d1648e6366c01766d74e01d5cf8f45c94",
+      "previous": "f92d74ca0c533b8ec70793258441527b16ffb560a4b916fb93a7d24778245514",
+      "reading": "へやわしずかです",
+      "phones": [
+        "hejaβaɕizɨkadesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "部屋は静かです"
+    },
+    "n5-local-4a4476a96cc8db8143b2": {
+      "texts": [
+        "コノホンワアノホンヨリナガイデス"
+      ],
+      "sha256": "cddd06c61bafee8ac72c2d53b65611d50ae4ebcff005c435279dd143f52d0db9",
+      "previous": "e952e3ee7f65449d2bc3bdd505414bfa9475f2289e832de4a473c5c295bab66a",
+      "reading": "このほんわあのほんよりながいです",
+      "phones": [
+        "konohoɴβaanohoɴjoɾʲinaɡaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "この本はあの本より長いです"
+    },
+    "n5-local-3b868dded18d76e68f88": {
+      "texts": [
+        "バスデ"
+      ],
+      "sha256": "5e2ef53e97ebff4a2af102b4c31a45cc5d88c2662b59a35048eb469c9488a8bc",
+      "previous": "a95f7d9cad441d2f86e615595a6a534eaa70e49d009d4cdfce103ceca78825c1",
+      "reading": "ばすで",
+      "phones": [
+        "basɨ de"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "バスで"
+    },
+    "n5-local-1c4fb9300e5ec0a742a7": {
+      "texts": [
+        "デンシャエ"
+      ],
+      "sha256": "53da4396ae2e59e8b6334444240945996e0a1e76f9f4f1e357236f27bae03602",
+      "previous": "44b2e514333233047559bfaaaab56b8635dcebaf08727ff5c30a8cd1335edb93",
+      "reading": "でんしゃえ",
+      "phones": [
+        "deɴɕae"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "電車へ"
+    },
+    "n5-local-2f1d4defbd6ac18fa859": {
+      "texts": [
+        "マドオアケテワイケマセン"
+      ],
+      "sha256": "a4047e4bff1ba1c5acd02a5bac852e6bd7096423fcbae562da57b68fb3ff4049",
+      "previous": "9426cb7119355e8cb69f22fa330294a0b268d577148acc1384383a257ba40f79",
+      "reading": "まどおあけてわいけません",
+      "phones": [
+        "madooaketeβaikemaseɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "窓を開けてはいけません"
+    },
+    "n5-local-664e84678202b59addfe": {
+      "texts": [
+        "ニホンエイキマセン"
+      ],
+      "sha256": "e86cb045403ba30c84b18963417e61cde6a60c76e8ef78670fc1626140e179c0",
+      "previous": "818709cc56a1406c3a75a5aa3bb2d9446c5614e420b2a78a0957cd1e5b2b3608",
+      "reading": "にほんえいきません",
+      "phones": [
+        "ɲihoɴeikʲimaseɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本へ行きません"
+    },
+    "n5-local-e31c73b851ace4723b53": {
+      "texts": [
+        "ニホンエイキマシタ"
+      ],
+      "sha256": "4a3abc828292eab42d9b4eac4077d1278b96374274bc5a796e8826f8832e5746",
+      "previous": "ce49c74e718fb521ac55dec312effca2eb1a24c912578104c3ec2250aee562d4",
+      "reading": "にほんえいきました",
+      "phones": [
+        "ɲihoɴeikʲimaɕita"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本へ行きました"
+    },
+    "n5-local-078c19f56b7f9a1942b8": {
+      "texts": [
+        "ニホンエイキタイデス"
+      ],
+      "sha256": "cb956a26e622d2e0ada7b1c9b7eb33f507afd4493aa74524d0dacbd6ce10dc8b",
+      "previous": "051ee772e85696e57ebbdfe520db5a62ca156ee9c947c1ed9f287294a212585e",
+      "reading": "にほんえいきたいです",
+      "phones": [
+        "ɲihoɴeikʲitaidesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日本へ行きたいです"
+    },
+    "n5-local-a6e2f950068b6141a0a7": {
+      "texts": [
+        "コレワカメラデス"
+      ],
+      "sha256": "86da6c0becc40bd7c236f0c331d75b02b8b71e19e8985f6b6158e83371f0cc1a",
+      "previous": "5e6e845fc48a1145478cf295f5eae7121d3a94204f1812fb433e87f683d09145",
+      "reading": "これわかめらです",
+      "phones": [
+        "koɾeβakameɾadesɨ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはカメラです"
+    },
+    "n5-local-41c3e751045b680ed179": {
+      "texts": [
+        "コレワカメラジャアリマセン"
+      ],
+      "sha256": "42930e5fd2ee6c24233cd86c00c3a09c3bad938d413b9039e38d7785a318bc67",
+      "previous": "4ac9c3f3d2b9ccbcd1ddea3f1fbc9277b12af54cbf59fe3e91a48a7188b81a80",
+      "reading": "これわかめらじゃありません",
+      "phones": [
+        "koɾeβakameɾaʥaaɾʲimaseɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはカメラじゃありません"
+    },
+    "n5-local-e9ad7caa2fa1ba08c0d3": {
+      "texts": [
+        "コレワカメラデシタ"
+      ],
+      "sha256": "c96e6e5220806bb615fb574f193a2caaef6bbceeaea6b26f1bdc56e08d0f1198",
+      "previous": "e7d8c53249d7072a184ee96e07fc330ca50aa1ad97465f8672cef1f2de05a627",
+      "reading": "これわかめらでした",
+      "phones": [
+        "koɾeβakameɾadeɕita"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "これはカメラでした"
+    },
+    "n5-local-b4b1c9d70167ce8c6b17": {
+      "texts": [
+        "タカクテ。"
+      ],
+      "speed": 0.86,
+      "sha256": "3192c7082a04874a2198df052b6b51a8751f47529be6dbcc1acffae34010e398",
+      "previous": "cc1459d87112dfa1b9f85e7b8dd6a97925de2bfb66af4de7cc93e47a698b5a39",
+      "reading": "たかくて",
+      "phones": [
+        "takakɯte."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "高くて"
+    },
+    "n5-local-13d7663f431a6c55a736": {
+      "texts": [
+        "アメノトキワ"
+      ],
+      "sha256": "e022dab8c7941cd08f31c0f860a59ff6d483f02c314424542b7fe8cd89e3939c",
+      "previous": "c93890694504676b4fdf07f5f15bdc05a2c396ab1759f2545e0622cfec6e5432",
+      "reading": "あめのときわ",
+      "phones": [
+        "ame no tokʲi βa"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "雨の時は"
+    },
+    "n5-local-79b259755d2254427cb5": {
+      "texts": [
+        "コーヒー"
+      ],
+      "sha256": "bb97e4b91431bac106fa949901e02ffac5546afbd4524e16c8a6995099760307",
+      "previous": "ad913cf49fb1a82deded271d8d017141015787ba30585400c0425c6107aa8889",
+      "reading": "こーひー",
+      "phones": [
+        "koːçiː"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "コーヒー"
+    },
+    "n5-local-b6c164ca8a2e0d2b1945": {
+      "texts": [
+        "タクシー"
+      ],
+      "sha256": "9c2d57e1c99dbf57bcb9c47139c63c2d9cb44b57671eee271999e5e459329296",
+      "previous": "f0e7a30d99784c1f83e5624a10c03bc649d5291411eb11469123b321c36f1363",
+      "reading": "たくしー",
+      "phones": [
+        "takɯɕiː"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "タクシー"
+    },
+    "n5-local-d811a0527c439c0993d7": {
+      "texts": [
+        "テレビ"
+      ],
+      "sha256": "6135dba90c383ee2195839e4d78425c6fd77c2c27211409287f19c4d2220e838",
+      "previous": "c151fcbd3e237453dab2d4dbd3feaddfaa2bd75f55b5a4063f8909bd8e11b061",
+      "reading": "てれび",
+      "phones": [
+        "teɾebʲi"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "テレビ"
+    },
+    "n5-local-2a8732a0da393ef1bf71": {
+      "texts": [
+        "ホテル"
+      ],
+      "sha256": "bb914f4bff4d6ebb0fafecddb37ed975668cd22ba2cf913b29e0cc3c665df8d6",
+      "previous": "59f38b0ebda4bf01324ca836f0acfb770d2b8979da2e9132e86751ff40ceb46d",
+      "reading": "ほてる",
+      "phones": [
+        "hoteɾɯ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "ホテル"
+    },
+    "n5-local-d8c5f24cb60cdec0b6fc": {
+      "texts": [
+        "ヒト"
+      ],
+      "sha256": "bd07e292868cac9f4e73f097fdf5cac980db6996a7b58c139cc58b35cbbc3bfc",
+      "previous": "13651874d7c1e11216342889f036f0264de625f63d9608899423655d80ee0103",
+      "reading": "ひと",
+      "phones": [
+        "çito"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "人"
+    },
+    "n5-local-7a4e92d7ca09cc1d71ff": {
+      "texts": [
+        "ヤスミ"
+      ],
+      "sha256": "692d8df51a3a769b8824bd1edb5286368bcaa628e99a619e301f57227d111114",
+      "previous": "a2537b41c8ac0635bdd86d63f004ebee84b3f8615e1fb10e3874f51992ca9d17",
+      "reading": "やすみ",
+      "phones": [
+        "jasɨmʲi"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "やすみ"
+    },
+    "n5-local-c0759f1e6952647fabf6": {
+      "texts": [
+        "セーター。"
+      ],
+      "speed": 0.86,
+      "sha256": "b39f76ad955568d8796a2b18199ba4afae6a66f5ad0b0ecc44309ed458862a5b",
+      "previous": "9cd2d4870256c2ff8b9b778272983e14d3ec3c368c982a76cf36c139684c1842",
+      "reading": "せーたー",
+      "phones": [
+        "seːtaː."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "セーター"
+    },
+    "n5-local-5392f0ec147a2f8fea18": {
+      "texts": [
+        "ヌルイ。"
+      ],
+      "speed": 0.86,
+      "sha256": "434787dc813f582a82e6d19f4821ebbaf99fac83dbd024152ce42ba99c7232d5",
+      "previous": "7527246c8e9e1907c18483621cfb1ee320a469fb26d3312c7c56dbf458d27bdc",
+      "reading": "ぬるい",
+      "phones": [
+        "nɯɾɯi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "ぬるい"
+    },
+    "n5-local-774d484e234861a52758": {
+      "texts": [
+        "フトイ。"
+      ],
+      "speed": 0.86,
+      "sha256": "055e9dfa0658c99dd518a62934607cd6bd52397008755d25c4098267c47f6775",
+      "previous": "429a2fcd63d1d3ae772be22cd274850190130cb54c878aaadc439dc971cf1845",
+      "reading": "ふとい",
+      "phones": [
+        "ɸɯ toi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "ふとい"
+    },
+    "n5-local-75e160c116e437d173c6": {
+      "texts": [
+        "ハハトチチ。"
+      ],
+      "speed": 0.86,
+      "sha256": "58769b8b45aa468270add75f2a9bda977e7bec5f4d5d238caf09e6b5d0968ce5",
+      "previous": "bf7cb3f3aeb3430f2732187270ee93dd543c553a0af21667df717b33ce3b3b99",
+      "reading": "ははとちち",
+      "phones": [
+        "hahatoʨiʨi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "母と父"
+    },
+    "n5-local-9212539aab4c4f393461": {
+      "texts": [
+        "デシタ。"
+      ],
+      "speed": 0.86,
+      "sha256": "61edc501f522c0bf97f50085c6ed7425d43f478ded3abe8555e07a379cae38f2",
+      "previous": "af5c971247e1c1b8577102786dc776043b24b2c2bf45f138b51d1e05c50f7157",
+      "reading": "でした",
+      "phones": [
+        "deɕi ta."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "でした"
+    },
+    "n5-local-9d7fdddf2c3d8b8c11cb": {
+      "texts": [
+        "シタノイス。"
+      ],
+      "speed": 0.86,
+      "sha256": "4c6dde7e663acb6b2ae62dfd4642b6e3e830de376eea34372c0324e457a8509d",
+      "previous": "43df60b838b7c8a0dc082aaf44a67ad8cadec79e5358671fd0b2170e789723a4",
+      "reading": "したのいす",
+      "phones": [
+        "ɕitanoisɨ."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "下のイス"
+    },
+    "n5-local-cdf6a2ece72801dec3ee": {
+      "texts": [
+        "マチマセン。"
+      ],
+      "speed": 0.86,
+      "sha256": "cbce91884ec64db3f27754e4fe0d4cbb2cd9e3e467f64bfc1227f542ed1988ec",
+      "previous": "f3bde850278c40a04e8730e9d394c325ad8d9c5583c9fb0aa3a349d0e56a481d",
+      "reading": "まちません",
+      "phones": [
+        "maʨimaseɴ."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "待ちません"
+    },
+    "n5-local-35e6b863e14d0d60ec3d": {
+      "texts": [
+        "ハハト。"
+      ],
+      "speed": 0.86,
+      "sha256": "3c772f03f8e8dfcff6033e60a7c80207c15b7759b90c5acd27d7e93376c8a16d",
+      "previous": "fec853514d8028f5c075e535b3028cc2d924efb5b9c5b318ba78da178f1366b0",
+      "reading": "ははと",
+      "phones": [
+        "ha hato."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "母と"
+    },
+    "くじはん": {
+      "texts": [
+        "クジハン"
+      ],
+      "sha256": "bf9b62dc104ece783342d16c3c3e3c07273bb99bc216e143a92c3fc41bfe6f2a",
+      "previous": "4525f95dd987f3f3d753bbadbe2708e3c33172cd67d25a22b2f30ef011f8b877",
+      "reading": "くじはん",
+      "phones": [
+        "kɯʥi haɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "九時半"
+    },
+    "example-12": {
+      "texts": [
+        "トショカンワジュージカラロクジマデデス。ニチヨービワヤスミデス。"
+      ],
+      "sha256": "02fa961de2bb482aecd5dfe17b0b98bc8d0df43b86ad8717bad753a9df890085",
+      "previous": "53e2c31c729e28e94e9f53885f0586f5cfe8c965a0ae8bef03173f5a06a97370",
+      "reading": "としょかんわじゅうじからろくじまでです。にちようびわやすみです。",
+      "phones": [
+        "toɕokaɴβaʥɨːʥikaɾaɾokɯʥimadedesɨ. ɲiʨijoːbʲiβajasɨmʲidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "日曜日は休みです",
+      "segments": "['図書館わ十時から六時までです', '日曜日は休みです']"
+    },
+    "example-15": {
+      "texts": [
+        "オンガクガスキデス。ニホンニイキタイデス。"
+      ],
+      "sha256": "2dc7e8f55a41515db556d91e973bb2d7120081ef77b1c13c7e38c5a31ba35af4",
+      "previous": "3438fd8c9449b2d323d810587aea698c263b39fe8234729dffa6d7aec3babe71",
+      "reading": "おんがくがすきです。にほんにいきたいです。",
+      "phones": [
+        "oŋɡakɯɡasɨkʲidesɨ. ɲihoɲɲiikʲitaidesɨ."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "音楽が好きです日本に行きたいです"
+    },
+    "example-23": {
+      "texts": [
+        "アシタジュウジニエキノマエデアイマショウ。チズオモッテキテクダサイ。"
+      ],
+      "sha256": "1d294b52de9c59289717f78cdc7275496dd8fc1be25fe9ea67bab55789da3487",
+      "previous": "314832a07d9177c1b546e0b2684ec7a52650b547959823fc912a567785353649",
+      "reading": "あしたじゅうじにえきのまえであいましょう。ちずおもってきてください。",
+      "phones": [
+        "aɕitaʥɨɯʥiɲiekʲinomaedeaimaɕoɯ. ʨizɨomoʔtekʲitekɯdasai."
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "明日十時に駅の前で会いましょう地図を持ってきてください"
+    },
+    "mock-39": {
+      "sha256": "7f0aaac87aa90e66f6bb34ff8bfe64f0fe007d2a19699985d7408e43908ccba7",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "3de545af23b168bce1913f7c86e081a9eec480b0df7e44a33e08a231afc23548",
+      "reading": "ともだちのいえにはいります。なんといいますか。 / いち。おかえりなさい。 / に。おじゃまします。 / さん。いらっしゃいませ。"
+    },
+    "mock-40": {
+      "sha256": "8d4411f0b679d80cec5c6aceb5075dcbb9936e60c7ea767da81f0de5203743f9",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "dbf390ba5e467e5a540c609be0f44ac00977de34f5011cdd52d854f899fe10c2",
+      "reading": "ぺんおわすれました。ともだちにかります。なんといいますか。 / いち。ぺんおかえすね。 / に。ぺんおかしましょーか。 / さん。ぺんおかしてくれる。"
+    },
+    "mock-41": {
+      "sha256": "bd75466b00775f929585dfb5b1f71c67070094481726532dc8a027aa962e93cf",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "75de03f1cf00413457116621e17f604be8abec070b4c134ba990609d1f604e3e",
+      "reading": "よる、ねるまえです。かぞくになんといいますか。 / いち。おやすみなさい。 / に。いただきます。 / さん。こんにちわ。"
+    },
+    "mock-42": {
+      "sha256": "1bbfafd53b8706cc6df03a57c466fa115a84784c50b2ffd4ac074331dd778fcc",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "a996ec2c1db90feac54c22a30908f7f95a521a3d7db23fd70f2aff57e2aa9014",
+      "reading": "ともだちのたんじょうびです。なんといいますか。 / いち。ごめんなさい。 / に。おめでとー。 / さん。おだいじに。"
+    },
+    "mock-43": {
+      "sha256": "a47320f0ca00d4f49174245795ecee9a7466831b7f46321ff9c2850a1a1abbc3",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "2abbb892f5b05c0bfb803671aa1d5e3cbff634ec7e35fd0301236cd3ca4c6a50",
+      "reading": "えきにいきたいです。みちおききます。なんといいますか。 / いち。えきからきました。 / に。えきにつきました。 / さん。えきわどちらですか。"
+    },
+    "mock-44": {
+      "sha256": "0bb24f8a484f5df1ed378fab69a4738524d429322352f67f9aee7b089bd29967",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "e2cf8b30891ec9093a0e440e736da9e4b750b8c59721bf07e2bdaeac66744a11",
+      "reading": "せんせーのこえがよくきこえません。なんといいますか。 / いち。もーいちどおねがいします。 / に。よくきこえます。 / さん。もーいいです。"
+    },
+    "mock-45": {
+      "sha256": "755e98d8d2decc3a8a4dd096ad0fe5a50b0e1c70271809e3eb8e8e0871f20691",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "809ce34ee388420d0c51123bae9cb246c9bcd82816e2880bae301225e0b7b77b",
+      "reading": "いえにかえりました。なんといいますか。 / いち。いってきます。 / に。ただいま。 / さん。おかえりなさい。"
+    },
+    "mock-46": {
+      "sha256": "807790d708d80ccf53c101546695338ff351be3d5789a7f32d936ac95d920826",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "67ff23a238b90bc8d154258cda4c358cf2177d72ef7b33240634d983ae61f157",
+      "reading": "ともだちおえーがにさそいます。なんといいますか。 / いち。えーがおみましたか。 / に。えーがおみています。 / さん。えーがおみませんか。"
+    },
+    "mock-47": {
+      "sha256": "e805d45acf6e1dae16eac68c15179dd14f7049b2f5d261f65f0c342f4e0e9506",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "25ce8942503bc0738c055b82552ac05692635cdb4172ec4d69d558cefac04c73",
+      "reading": "みせでねだんおききます。なんといいますか。 / いち。これわいつですか。 / に。これわいくらですか。 / さん。これわだれのですか。"
+    },
+    "mock-48": {
+      "sha256": "a624bb70cb42a9947c8ccb8cd87cf858c9c5b539c40de1d4fe8526de64673e24",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "0efb52bc3273f8dbd0c6b6ca656a72d739af34f3181371c1465f6cbe6221f5e5",
+      "reading": "せんせーにほんおかえします。なんといいますか。 / いち。ありがとーございました。 / に。どーいたしまして。 / さん。いただきます。"
+    },
+    "mock-49": {
+      "sha256": "507da3ef6675004e3f221991d0611c2adc9cbc0f9b4e7cd06d346481bb4df57a",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "ce6ab835c46ad745fa3d0e189763c14c020e540013fbc9f8d1c698f217fd59f7",
+      "reading": "しょくじおはじめます。なんといいますか。 / いち。いってきます。 / に。ごちそーさまでした。 / さん。いただきます。"
+    },
+    "mock-50": {
+      "sha256": "9ce93266b9ce21e21cfef6576328b76861bded74bd119fd32840adfeb23f74d0",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "0734710f917ace06f5ba87e233985473c08c4c591375fcbe77f2287ebf5c9108",
+      "reading": "おくれてきょーしつにはいりました。なんといいますか。 / いち。おさきにしつれーします。 / に。おそくなってすみません。 / さん。おかえりなさい。"
+    },
+    "mock-51": {
+      "sha256": "d2ac20e5ad41a1e31eb588a48c2370bc259f85f557daf58551886b3f5284f5eb",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "0d5bcc1c99e9cceb63d0e93a814dfbb4c3472120e1e8355210193137b590d265",
+      "reading": "しゃしんおとりたいです。せんせーにききます。なんといいますか。 / いち。とってもいいですか。 / に。とりましたね。 / さん。とりませんでした。"
+    },
+    "mock-52": {
+      "sha256": "aeb6c3a147fd8bb9a73615a19b2d1d9548b4d2996799c287fb7939d976af44e5",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "e9bad9e70c279c2e705fd6484f362f6fe3252867c91e0683c83fe628f464026b",
+      "reading": "ともだちがおもいにもつおもっています。てつだいたいです。なんといいますか。 / いち。もってください。 / に。もっていますか。 / さん。もちましょーか。"
+    },
+    "mock-53": {
+      "sha256": "865a514c1bfc44095074b7c1cc4730003a994c44177c468de2fe7ac646d6ca99",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "e3cbd0f31758b00df1fe0708d985441d8518e360dc92e50e530d0c048c2143e7",
+      "reading": "あさ、がっこーでせんせーにあいました。なんといいますか。 / いち。こんばんわ。 / に。おはよーございます。 / さん。おやすみなさい。"
+    },
+    "mock-54": {
+      "sha256": "953c7b13a983357aa5778502e3fde10d0c8c1c16c0c03d5d0d728dfe1007cfa1",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "da8495a2c70eee2725766d06105a468f6d9c177ac603d9310ddb802c077971f0",
+      "reading": "このかさ、だれのですか。 / いち。そこです。 / に。あめですね。 / さん。わたしのです。"
+    },
+    "mock-55": {
+      "sha256": "1e7943eff4097fa32a0454e8906b87da84d30dcf866c62c7591d381cb082185f",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "648e2bdf02a730a1bd7087bf0796da7582ee61ce09cdc0f8f5a6c5bdc37ad32d",
+      "reading": "こーひーにさとーおいれますか。 / いち。にじです。 / に。いーえ、けっこーです。 / さん。くろいです。"
+    },
+    "mock-56": {
+      "sha256": "8977b015473d45945bb75f3307e95622ecefccfe35bb224c757997ca64f109a1",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "b4df925f30aa881ae99f7000b52eedf37c330640aa9a5633dee0518e2b0d76c2",
+      "reading": "いっしょにかえりませんか。 / いち。えー、かえりましょー。 / に。ただいま。 / さん。いーえ、いえです。"
+    },
+    "mock-57": {
+      "sha256": "887bbfb66ad072b961263e57d9646e96583c150774bf983a2f7df1e24c3837ae",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "c4ff71767587faeae75d9ef65f20fa5a12c19a7afd91378ce576e1c3c509462c",
+      "reading": "にちようびはなにおしましたか。 / いち。らいしゅーです。 / に。にちようびです。 / さん。ほんおよみました。"
+    },
+    "mock-58": {
+      "sha256": "db9674b41c17948050718b24e5e699501b429adc987646b0d2c65a4a1eaa0247",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "23aea4c2a94b92ef8a1603d95e5f92fc2fc88173fab5a82e991060f310b1442b",
+      "reading": "ちょっとまどおあけてもいいですか。 / いち。まどですね。 / に。えー、どーぞ。 / さん。いただきます。"
+    },
+    "mock-59": {
+      "sha256": "38a14e33f1b66659d06a4f318817b7a5c508b896b1ba7ec563f03a583fcfa931",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "f562e627108d897d47851740e12f512875ce0901feb9ec81874440640bc83428",
+      "reading": "かぜおひきました。 / いち。おだいじに。 / に。ごちそーさま。 / さん。おめでとー。"
+    },
+    "mock-60": {
+      "sha256": "6283e92dbca55894acc13895954d3f316c32609c050dca1d2f7babe354f8c286",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "e057c5cd6d90209f2afb86390bfe82885f936e2af64ff52644c440c00e73b84b",
+      "reading": "えきまでどーやっていきますか。 / いち。あしたです。 / に。あるいていきます。 / さん。えきからです。"
+    },
+    "mock-61": {
+      "sha256": "0058f82031c907ef3ef03217b2860e8d734d45d61f75014e546da117dd573e10",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "fa2c2e6ced3c1fd73b660733729507b9582f1b66d1ef3f9bff685f88d4d0d873",
+      "reading": "にほんごのじゅぎょーわなんじからですか。 / いち。くじからです。 / に。さんにんです。 / さん。きょーしつです。"
+    },
+    "mock-62": {
+      "sha256": "b98643dc0e28ea169f3ceb67cd59c7adeac4c10b08efaa07a1818ac4ca6105e5",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "223c1d87aa1762df1bca44ea05cd8e75311433cac25684e456509eecebb7d0ec",
+      "reading": "そのとけー、いいですね。 / いち。いーえ、いまです。 / に。はい、ごじに。 / さん。ありがとーございます。"
+    },
+    "mock-63": {
+      "sha256": "cd8fed2b2395098ee6de63321890747f6cb137b3bc471a0b729933f1a000a035",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "7daf79ac01c7b0dbf972d683ddaa2e0c5d27a872f5b292bf23957a0fac5c42ee",
+      "reading": "すみません、といれはどこですか。 / いち。ふたつです。 / に。きのーです。 / さん。あちらです。"
+    },
+    "mock-64": {
+      "sha256": "af71522b000c5105c1b3e3739d95393e23614c95b0090b43ec2fa3d36e4ac27a",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "ba1e1ddfad34fde19dd6556a021d10f6082bb4c7afc3b8975797fc03fa4b9280",
+      "reading": "もーひるごはんおたべましたか。 / いち。はい、これからです。 / に。いーえ、まだです。 / さん。いーえ、たべました。"
+    },
+    "mock-65": {
+      "sha256": "a124c911ff5521df459c76bb6841721a2c2e71ddd802a25c9cb939e63c4b8083",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "31282431648dcb69c0533fb7270737bac919bab1f80becd32e7bdc2b9ce51143",
+      "reading": "このでんしゃわきょーとえいきますか。 / いち。いーえ、いきません。 / に。はい、きょーとからです。 / さん。いーえ、えきです。"
+    },
+    "mock-66": {
+      "sha256": "2a2c8674c1d2281946edabf4315d03736bc187ed6ea49da0bdc6b462a5139d4d",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "4ab901bcc056ba256f82969682c97143cc406950597fa3bbab16116fa5609a09",
+      "reading": "おちゃとみずとどちらがいいですか。 / いち。だいどころです。 / に。みずおおねがいします。 / さん。あつかったです。"
+    },
+    "mock-67": {
+      "sha256": "afd1de47c45f832373a08858bfb5041254df0ad82d0fb71f36513655cfb7bd6f",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "8bb65f1d18de57c85db7491d5c95f5236605711a8eb1b4beb654d52cc39bf4c8",
+      "reading": "にもつおもちましょーか。 / いち。にもつです。 / に。もっていませんでした。 / さん。おねがいします。"
+    },
+    "mock-68": {
+      "sha256": "2d90518c61a38b27a22dedb38a8cb474edb17791041ad631f13b88d824bdcc57",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "8ecfc1d46bc07db70ab32d2617cd481fa29c4b6b6d4f3711bd4cfa64e39e851c",
+      "reading": "きのうのてすとはどうでしたか。 / いち。むずかしかったです。 / に。らいしゅーあります。 / さん。きのーです。"
+    },
+    "mock-69": {
+      "sha256": "7769841c1525333dc86ba162dcd309d4963c0856ebb3f1a56ba725a7b06b394f",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "cdc58fc5902f07bf683d25f63eb1bc920b48447ce22215702ca1c22a64748056",
+      "reading": "どのくらいにほんにいましたか。 / いち。にほんじんです。 / に。はんとしです。 / さん。らいねんです。"
+    },
+    "mock-70": {
+      "sha256": "2a5849c61a14ebf37c873c9d49aad3420df88cc9507d23781713692580a79ffb",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "3bbe9074dbdab10c3730cb69bae3c7a2efa0b255d95575bef5a700d124379547",
+      "reading": "すみません、このせき、あいていますか。 / いち。はい、どーぞ。 / に。いーえ、あおいです。 / さん。しちじです。"
+    },
+    "mock-71": {
+      "sha256": "4e370982d42072e7f6a037c7a05359ec3ed3fc7eedfe800f964b3d392adbf943",
+      "cues": [
+        "いち",
+        "に",
+        "n5-local-6123d526869e5881be44"
+      ],
+      "previous": "37bc66e6881af5efebd6dd7745db47bb4f5c3181540ffd985b927148ddafee00",
+      "reading": "いってきます。 / いち。ただいま。 / に。おかえりなさい。 / さん。いってらっしゃい。"
+    }
+  },
+  "trial": {
+    "n5-local-b2aa13954d3c59c3c4a7": {
+      "texts": [
+        "キル。"
+      ],
+      "speed": 0.94,
+      "sha256": "15652881a5112fd084351626d17308e3ecc4a2a26694c60f70e8d960c555e21e",
+      "previous": "fd6033844db9605915344e50aa79926d224f2b0aa3685d357df8446197a3066a",
+      "reading": "きる",
+      "phones": [
+        "kʲiɾɯ."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "昼"
+    },
+    "n5-local-1651bc8dabacf87c8381": {
+      "texts": [
+        "ハシ。"
+      ],
+      "speed": 0.94,
+      "sha256": "8a8dfd608e43c22a38dfc94ec2e76efe35c82f7f0276cc5726007e1d10f696e5",
+      "previous": "6f80f5d132deb10386dcf4e216bd501d1e13911daae7db61562ffb419866310e",
+      "reading": "はし",
+      "phones": [
+        "haɕi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "はし"
+    },
+    "line-0-0": {
+      "texts": [
+        "ドコカラキマシタカ。"
+      ],
+      "speed": 0.94,
+      "voice": "jf_alpha",
+      "sha256": "6f364abe08c0c85be931518a38052ad94cb4060b9b49e24f505041f9d2fb1b2e",
+      "previous": "f5e17423b738760676c6efe5de9a2d0dc6f5e0b52acb6169505bab1d6d4cf8e6",
+      "reading": "どこからきましたか。",
+      "phones": [
+        "dokokaɾakʲimaɕitaka."
+      ],
+      "gap": 0.65,
+      "asr": "どこから来ましたか"
+    },
+    "line-0-1": {
+      "texts": [
+        "ロシアカラキマシタ。"
+      ],
+      "speed": 0.94,
+      "voice": "jm_kumo",
+      "sha256": "0d17fcd177187ade1234acc7738d012801c9f49a6c2e8a61546339c1113092b3",
+      "previous": "2e8b31281cd535075a684631fef1b5b176a8fb946f48dbd4395c61a90b631970",
+      "reading": "ろしあからきました。",
+      "phones": [
+        "ɾoɕiakaɾakʲimaɕita."
+      ],
+      "gap": 0.65,
+      "asr": "ロシアから来ました"
+    },
+    "line-0-2": {
+      "texts": [
+        "オクニワドチラデスカ。"
+      ],
+      "speed": 0.94,
+      "voice": "jf_alpha",
+      "sha256": "47feda2e1d2c74a34c7b00b98b896b836380ab6bb79fc2b40677ddf62bb501c6",
+      "previous": "3c75e377100de602876b48da71c00c3be0130270264649511c717bf4b491e30c",
+      "reading": "おくにわどちらですか。",
+      "phones": [
+        "okɯɲiβadoʨiɾadesɨka."
+      ],
+      "gap": 0.65,
+      "asr": "お国はどちらですか"
+    },
+    "line-2-2": {
+      "texts": [
+        "オノミモノワナニニシマスカ。"
+      ],
+      "speed": 0.94,
+      "voice": "jf_alpha",
+      "sha256": "bb81f567c3c3c540529b9abb758e9ea597af00eaa55a8846a87b830fda89ab9f",
+      "previous": "1c26f09d94d8480f56d91007e3453e00f8c7ad4c2e12ec4b5ab81059e4eca4d0",
+      "reading": "おのみものわなににしますか。",
+      "phones": [
+        "onomʲimonoβanaɲiɲiɕimasɨka."
+      ],
+      "gap": 0.65,
+      "asr": "お飲み物は何にしますか"
+    },
+    "line-4-1": {
+      "texts": [
+        "シチジカラデス。"
+      ],
+      "speed": 0.94,
+      "voice": "jm_kumo",
+      "sha256": "9daa7ef447578cf75f18bc30c6aee51bfca4da98e3d9ebe5d858f887913309bc",
+      "previous": "b151e37aa6abd98a0dcb89c7334d925240811aafe27c0713b65a39222e04266c",
+      "reading": "しちじからです。",
+      "phones": [
+        "ɕiʨiʥikaɾadesɨ."
+      ],
+      "gap": 0.65,
+      "asr": "七時からです"
+    },
+    "line-5-3": {
+      "texts": [
+        "カメラダケナラ、イイデスヨ。"
+      ],
+      "speed": 0.94,
+      "voice": "jm_kumo",
+      "sha256": "81bc7ec201215acb0c6cc4409cfe9cbbd74e92aba69cf8119b0176e3fc31883b",
+      "previous": "aee42d1470893952e4728ea29c3b12474a2eaecc387a08794f91c10b8c12268c",
+      "reading": "かめらだけなら、いいですよ。",
+      "phones": [
+        "kameɾadakenaɾa, iː desɨ jo."
+      ],
+      "gap": 0.65,
+      "asr": "カメラだけならいいですよ"
+    },
+    "ちず": {
+      "texts": [
+        "チズ。"
+      ],
+      "speed": 0.86,
+      "sha256": "23fbef4d470290f1fa3e5736b29a8af400de355bdc843d52e228ca85d8d1382c",
+      "previous": "7a2e70ccd6b86142a70bb82a7d5312b0fd8df13d12fbf86790f7065c90003761",
+      "reading": "ちず",
+      "phones": [
+        "ʨizɨ."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "ジーズだ"
+    },
+    "くち": {
+      "texts": [
+        "クチ"
+      ],
+      "sha256": "98820b180790e70294c0a4458b20f096eba171bb8e837271c8d405b324ed1d41",
+      "previous": "2e709dfd1a7900f42a15755ecdebb9ee0b6a16eb10559c723f5e798bd6b0113c",
+      "reading": "くち",
+      "phones": [
+        "kɯʨi"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "無事"
+    },
+    "ぱん": {
+      "texts": [
+        "パン"
+      ],
+      "sha256": "47aaa986a3d20abc611c1e183e5866b686b0916e8a655027a5f27044ffad39b1",
+      "previous": "3b39764beaa7a9dbbc94bab4e3266761dc583a7e90125a67a2eb28eb45bf115b",
+      "reading": "ぱん",
+      "phones": [
+        "paɴ"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "ワン"
+    },
+    "n5-local-17f2e070210341f8562f": {
+      "texts": [
+        "ヒトツキ"
+      ],
+      "sha256": "8e2c895ab0e6ffc996ea0acb8d1f5e7e1c43a93557048c22a7843ea3fd05c412",
+      "previous": "f0e48bc41b46ceb2b1705dc58de20e3fa469223e76e6549f5d5a7c54c90afe6b",
+      "reading": "ひとつき",
+      "phones": [
+        "çito ʦɨkʲi"
+      ],
+      "voice": "jf_alpha",
+      "speed": 1,
+      "gap": 0.65,
+      "asr": "井戸月"
+    },
+    "n5-local-9a6ff73b25cae4c62ea7": {
+      "texts": [
+        "シチジ。"
+      ],
+      "speed": 0.86,
+      "sha256": "3a43c3836c9354e2428d845c68fa9e98766e04bdf373b8d2d73fb687244adc2a",
+      "previous": "3ebc7bdce782e426776f8637e8a4ab6cff9ea653c0e28a22f585ebdb8e5e6009",
+      "reading": "しちじ",
+      "phones": [
+        "ɕiʨiʥi."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "セッシュ"
+    },
+    "n5-local-30150759063cf2a4f09d": {
+      "texts": [
+        "イッサツ。"
+      ],
+      "speed": 0.86,
+      "sha256": "53b08e91653b4021ce31c5c5b44daac01f3d0ec24770b510db2931439a465b10",
+      "previous": "512a3108a811215f93291b0ce85fae207fd6c1f09258bb1258b3c9cff3919e6c",
+      "reading": "いっさつ",
+      "phones": [
+        "iʔsa ʦɨ."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "いさズー"
+    },
+    "n5-local-51d3e141721104dff161": {
+      "texts": [
+        "ヨッカ。"
+      ],
+      "speed": 0.86,
+      "sha256": "f56ac031a1e6797b4b55453c4100db4e37415298399b6f62c404677875990fd4",
+      "previous": "311589f4d6611b2a7506ef0b94a38769083a2bc2069b55d08a45978f0ce0e37e",
+      "reading": "よっか",
+      "phones": [
+        "joʔka."
+      ],
+      "voice": "jf_alpha",
+      "gap": 0.65,
+      "asr": "八"
+    }
+  },
+  "legacy": [
+    "きゃ",
+    "としょかん",
+    "ちず",
+    "くち",
+    "ぱん",
+    "n5-parts-2",
+    "n5-parts-3",
+    "n5-parts-4",
+    "n5-word-ぱん",
+    "n5-local-cf13522e5745bad25972",
+    "n5-local-276081935ed5aca4a3d5",
+    "n5-local-a7f5e8370312410c0e4e",
+    "n5-local-b2aa13954d3c59c3c4a7",
+    "n5-local-e81d6cc7c61c6f8750d0",
+    "n5-local-23c5cc92861fe7156ea4",
+    "n5-local-bc3d3754d60a56479be0",
+    "n5-local-7743063061270e9aaa97",
+    "n5-local-8a5bb3f9c1742a0fe622",
+    "n5-local-1f89612bea589999db87",
+    "n5-local-79cd6c3f9a2f158b5b19",
+    "n5-local-ad167f5c6238ce20fcb2",
+    "n5-local-493f831fa10191b5f66c",
+    "n5-local-f4021b31a612b81ae82c",
+    "n5-local-db5681267183b89828ad",
+    "n5-local-f861bdcc04caec08c691",
+    "n5-local-17f2e070210341f8562f",
+    "n5-local-9ccaf461e5455a671de1",
+    "n5-local-bf5441701561d6285b50",
+    "n5-local-a312f281a233dd947840",
+    "n5-local-d9d42224ee4dd6839428",
+    "n5-local-d940b49001b333625427",
+    "n5-local-36f9d952887ed0f160ff",
+    "n5-local-3a3473d6d97f112d62de",
+    "n5-local-98fc11f046fda3e09f6c",
+    "n5-local-0688ffaa26eb12528338",
+    "n5-local-d254df89cdfce8d92406",
+    "n5-local-97269e140d649ee9e540",
+    "n5-local-a257aa699137062bcae9",
+    "n5-local-90ef26308656545db760",
+    "n5-local-162acc7b7572ed551e5d",
+    "n5-local-864ee655e6b4e597bc03",
+    "n5-local-446fd334a07dfa9a5e29",
+    "n5-local-5095be98853744bedfc4",
+    "n5-local-6aed328397b2ff00f583",
+    "n5-local-064125e966bbd5e8f62f",
+    "n5-local-e82f7b702fafcc35c106",
+    "n5-local-91efb985416238a4f9c1",
+    "n5-local-73016c825bd74ed02fe6",
+    "n5-local-c07e0ad82499b627ad19",
+    "n5-local-029e5c13827c6ff12475",
+    "n5-local-cd92e4e58b98f61587ad",
+    "n5-local-02cf9afd44d70abc805c",
+    "n5-local-a7a39171467ba46fb77a",
+    "n5-local-d915737504c61cc60127",
+    "n5-local-6cc91e40ff6a267f556d",
+    "n5-local-f03bbd56d915535d56d2",
+    "n5-local-780dae258d5dcc595bdf",
+    "n5-local-aa13f0d5f44efad4da5e",
+    "n5-local-5580a2cfd90ee8f68590",
+    "n5-local-4b2ad3e4d9e7ef30b55a",
+    "n5-local-b4d96fc005908057bc49",
+    "n5-local-1f2d7232011c87e6fa38",
+    "n5-local-9d71701958d95ebb0da0",
+    "n5-local-00254f040460a7fddacc",
+    "n5-local-85354c2a9b663e22b6ec",
+    "n5-local-e4a7a80138da871faeb1",
+    "n5-local-2187bf361aa9ff56a346"
+  ],
+  "flagged": [
+    "きゃ",
+    "ちず",
+    "くち",
+    "つき",
+    "ふん",
+    "とし",
+    "ぱん",
+    "example-13",
+    "n5-full-13",
+    "n5-word-ぱん",
+    "n5-local-fe3b79b5c01cd60ff554",
+    "n5-local-9a6ff73b25cae4c62ea7",
+    "n5-local-cb14a936788ad908bd87",
+    "n5-local-30150759063cf2a4f09d",
+    "n5-local-943d432a065a4ee21d5d",
+    "n5-local-e8c8cb80c1752af52950",
+    "n5-local-6cd5216a43534bfe85ed",
+    "n5-local-784027206d6f11a353f0",
+    "n5-local-7faf5c4e05b4279d942d",
+    "n5-local-b2aa13954d3c59c3c4a7",
+    "n5-local-e81d6cc7c61c6f8750d0",
+    "n5-local-428926567c1a54452c75",
+    "n5-local-f5536ab4b93e05084af1",
+    "n5-local-bc3d3754d60a56479be0",
+    "n5-local-8a5bb3f9c1742a0fe622",
+    "n5-local-cb13e2ac7f0e1d7e2493",
+    "n5-local-6878b2d7befea83ff469",
+    "n5-local-1651bc8dabacf87c8381",
+    "n5-local-17f2e070210341f8562f",
+    "n5-local-2bb9df2369234dd1a09c",
+    "n5-local-1558f37d26349df7486d",
+    "n5-local-51d3e141721104dff161",
+    "n5-local-1c34ee7eb9a37b80fbf7",
+    "n5-local-9cc4658fdc5135aba663",
+    "n5-local-484f767b0d09e8d0d07e",
+    "n5-local-aca58d556bbcd9db22bf",
+    "n5-local-afa423f585efbf0cb90c",
+    "n5-local-c7e73eee51b8aba4634a",
+    "n5-local-c52311f72848e51a1aa1",
+    "n5-local-8675f285947e8a37d13f",
+    "n5-local-3a3473d6d97f112d62de",
+    "n5-local-af6ff7254e62fa331aeb",
+    "n5-local-82d394a020e89a17a000",
+    "n5-local-98fc11f046fda3e09f6c",
+    "n5-local-0688ffaa26eb12528338",
+    "n5-local-d254df89cdfce8d92406",
+    "n5-local-c6619fbd93ea48724d98",
+    "n5-local-97269e140d649ee9e540",
+    "n5-local-90ef26308656545db760",
+    "n5-local-f37e649c3a210e965819",
+    "n5-local-5bdcd79ac2873f085c37",
+    "n5-local-864ee655e6b4e597bc03",
+    "n5-local-5095be98853744bedfc4",
+    "n5-local-1e8d3a6372cdb2854e1b",
+    "n5-local-263e69058a9ecc370242",
+    "n5-local-391fc5d56bc1b292dff0",
+    "n5-local-a774ec420a4d3e4ee1f3",
+    "n5-local-62865cc56a9e2b91399e",
+    "n5-local-de8b31278bec25f54cc7",
+    "n5-local-f25f289475c4d72f4dc8",
+    "n5-local-8399c8ede8e20ed276f7",
+    "n5-local-b515385b0f2daab80584",
+    "n5-local-a293854ebbd948ddc022",
+    "n5-local-73016c825bd74ed02fe6",
+    "n5-local-15db8cb78b041b56888a",
+    "n5-local-4bb50f3406a0e9caaf68",
+    "n5-local-ef453a8b60401e99ed0c",
+    "n5-local-780dae258d5dcc595bdf",
+    "n5-local-aa13f0d5f44efad4da5e",
+    "n5-local-17e1a09a3ff135a8f7ca",
+    "n5-local-11ed32a4a20c3b84f0b7",
+    "n5-local-0de87fa927610916371a",
+    "n5-local-ebeb6f94d6c2d4dc8e41",
+    "n5-local-774c4c9dd9df91600886",
+    "n5-local-5580a2cfd90ee8f68590",
+    "n5-local-b54cd429e28da3bb250f",
+    "n5-local-f184973ca745042e60aa",
+    "n5-local-46800114a83828141d6a",
+    "n5-local-b2c18d2679fa86a3ec29",
+    "n5-local-282606e80decf9b7df86",
+    "n5-local-e527a211abff48ba304b",
+    "n5-local-1a015807deb50a49d152",
+    "n5-local-dba8627924d47027fae8",
+    "n5-local-f044b6dffb7908babacc",
+    "n5-local-42654a3f09532aff6733",
+    "n5-local-a9fb84de3f3e1f04ad5a",
+    "n5-local-cab77ea897779d96ac54",
+    "n5-local-2e2032ed9c93a9ecb7ad",
+    "n5-local-9d71701958d95ebb0da0",
+    "n5-local-b5ead0c82aa178448a76",
+    "n5-local-fb67629e3302deefd695",
+    "n5-local-2a57718154a77189ca77",
+    "n5-local-de9b394be24ece4e2241",
+    "n5-local-d4b23b2adb55450377d4",
+    "n5-local-ea8b94bc5cbe114cf809",
+    "n5-local-d4a311990af91eef1b18",
+    "n5-local-2187bf361aa9ff56a346",
+    "line-0-0",
+    "line-0-1",
+    "line-0-2",
+    "line-2-2",
+    "line-4-1",
+    "line-5-3",
+    "context-95",
+    "context-205",
+    "context-208",
+    "context-234",
+    "context-236",
+    "context-237"
+  ]
+}

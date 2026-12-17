@@ -9,7 +9,7 @@ def render():
     approved=json.loads((HERE.parents[1]/'src/n5-approved.json').read_text())
     assert set(samples)==set('あいうえおくむ')|{'あお'}
     bank={}
-    for name in ['audio-clips','n5-support-audio','n5-audio','n5-lab']:
+    for name in ['audio-clips','n5-support-audio','n5-audio','n5-lab','n5-mock']:
         bank.update(json.loads((HERE.parents[1]/'src'/f'{name}.json').read_text()))
     people={}
     for entry in approved.values():
@@ -111,6 +111,24 @@ def render():
             item['kata']=''.join(chr(ord(c)+96) for c in item['jp'])
         for o in item['options']:
             if o['id'] in ratings:o['review']=ratings[o['id']]
+    queue=json.loads((HERE/'kokoro-review.json').read_text())
+    assert 50<=len(queue)<=70
+    for sample in queue:
+        key=sample['key']
+        rec=bank[key]
+        active=rec if isinstance(rec,str) else rec['mp3']
+        row=index[key]
+        jp=sample['jp']
+        assert jp not in items
+        item=items[jp]=dict(jp=jp,reading=row['reading'],latin=row['romaji'],group=sample['group'],
+                            control=False,keys=[key],options={},note=sample['note'])
+        installed=sample['installed']
+        add(active if installed else sample['audio'],'В курсе · новая' if installed else 'Проба · вне курса',sample['voice'])
+        assert sample['sha256'] in item['options']
+        item['options'][sample['sha256']]['batch']=True
+        add(sample['audio'] if installed else active,'До замены' if installed else 'В курсе',sample['before'])
+        assert sample['previous'] in item['options'] and len(item['options'])==2
+        item['options']=list(item['options'].values())
     ids=[o['id'] for item in items.values() for o in item['options']]
     assert len(set(ids))==len(ids)
     return (HERE/'template.html').read_text().replace('__DATA__',json.dumps(list(items.values()),ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
