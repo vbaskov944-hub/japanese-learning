@@ -21,7 +21,18 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
   await p.goto('http://127.0.0.1:'+server.address().port+'/japanese-learning/#n5-topic-1');
   await p.waitForFunction(()=>navigator.serviceWorker.controller);
   await p.locator('#practice .menu button').first().click();
-  const state=await p.evaluate(()=>snapshot().records);
+  // DOM measurements can be saved on pagehide. Compare persisted learning state
+  // separately from the transient scroll and expanded panels.
+  const learningState=()=>p.evaluate(()=>{
+   const records=snapshot().records;
+   for(const v of Object.values(records)){
+    if(v?.last&&typeof v.last==='object'){
+     for(const field of ['y','open','writing'])delete v.last[field];
+    }
+   }
+   return records;
+  });
+  const state=await learningState();
   if(process.env.OLD_SITE){
    const old=await p.evaluate(()=>caches.keys());
    assert.equal(old.length,1);dir='_site';
@@ -36,7 +47,7 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
    assert.equal(keys.length,1);assert.notEqual(keys[0],old[0]);
   }
   await p.context().setOffline(true);await p.reload();
-  assert.deepEqual(await p.evaluate(()=>snapshot().records),state);
+  assert.deepEqual(await learningState(),state);
   const hashes=await p.evaluate(async entries=>{
    const out=[];
    for(const a of entries)for(const k of a.keys){
@@ -46,7 +57,7 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
    }
    return out;
   },Object.values(approved));assert.deepEqual(hashes,[]);
-  const installed=Object.values(approved).filter(row=>row.basis==='catalog');
+  const installed=Object.values(approved).filter(row=>['commons-native','catalog'].includes(row.basis));
   assert(installed.length>0);
   const started=await p.evaluate(async keys=>{
    let count=0;

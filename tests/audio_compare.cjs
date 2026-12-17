@@ -8,11 +8,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   if(!process.env.COMPARE_URL)await page.route(url,r=>r.fulfill({path:path.resolve('_site/audio-check.html'),contentType:'text/html; charset=utf-8'}));
   await page.goto(url);await page.context().setOffline(true);
   const [size,total,live]=await page.evaluate(()=>[rows.length,all.length,all.filter(o=>o.url).length]);
-  assert.equal(size,112);assert.equal(live,104);assert.equal(total,238);
+  assert.equal(size,136);assert.equal(live,105);assert.equal(total,286);
   assert.equal(await page.evaluate(()=>new Set(all.map(o=>o.id)).size),total);
   assert.deepEqual(await page.evaluate(()=>rows.slice(0,5).map(r=>r.jp)),['く','む','め','も','あお']);
   const filter=i=>page.selectOption('#filter',{index:i});
-  for(const [index,count] of [size,77,23,15,72,35,5,103,1].entries()){
+  for(const [index,count] of [size,101,23,15,72,36,28,104,25].entries()){
    await filter(index);assert.equal(await page.locator('#item option').count(),count);
   }
   await filter(0);
@@ -73,16 +73,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   assert.equal(await first.locator('.rates [aria-pressed=true]').textContent(),'Неестественно');
   assert.equal(await page.locator('article img').count(),0);
   await filter(8);
+  await page.selectOption('#voice','Mei');
+  assert.equal(await page.locator('#item option').count(),23);
+  await page.selectOption('#voice','');
   assert.equal(await page.innerText('#title'),'ちゃ · チャ');
   assert.equal(await page.locator('#progress').evaluate(p=>p.value),0);
   for(const b of await page.locator('.rates button:first-child').all())await b.click();
-  await page.click('#next');assert.equal(await page.innerText('#title'),'Нет записей по фильтру');
-  assert.equal(await page.locator('#item option').count(),0);
-  await filter(1);assert.equal(await page.locator('#item option').count(),76);
+  await page.click('#next');assert.equal(await page.innerText('#title'),'七');
+  assert.equal(await page.locator('#item option').count(),24);
+  await filter(1);assert.equal(await page.locator('#item option').count(),100);
   await page.context().setOffline(false);
   await page.goto(url+'#new');await page.reload();
   assert.equal(await page.locator('#filter').evaluate(s=>s.selectedIndex),8);
-  assert.equal(await page.locator('#item option').count(),0);
+  assert.equal(await page.locator('#item option').count(),24);
   assert.equal(await page.locator('#progress').evaluate(p=>p.value),1);
   assert.deepEqual(errors,[]);
   console.log('PASS',{size,total,live,played},'offline playback, ratings, persistence, filters, import/export');

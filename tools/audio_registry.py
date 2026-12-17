@@ -131,6 +131,12 @@ def check():
         assert approved[k]['sha256']==bykey[k]['sha256']==bykey[alias]['sha256'],k
     for reading,record in approved.items():
         digest=record['sha256']
+        if record.get('basis')=='commons-native':
+            assert (record['speaker'],record['file'],record['license'])==('Marsian','Ja-7-shichi.ogg','Public domain')
+            assert record['keys']==['n5-local-9d111b3240723cf5eecf']
+            row=bykey[record['keys'][0]]
+            assert row['reading']=='しち' and '七' in row['aliases'] and row['sha256']==digest
+            continue
         if record.get('basis')=='catalog':
             speaker=record['speaker']
             assert record['file']==f"LL-Q5287 (jpn)-{speaker}-{record['jp']}.wav"

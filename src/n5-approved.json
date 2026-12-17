@@ -11969,5 +11969,22 @@
     "readings": [
       "おはようございます"
     ]
+  },
+  "commons:しち": {
+    "jp": "しち",
+    "file": "Ja-7-shichi.ogg",
+    "speaker": "Marsian",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Ja-7-shichi.ogg",
+    "sha1": "ddef58402be9e5938f530af78813fb25a23930f4",
+    "basis": "commons-native",
+    "gain": -2.15,
+    "sha256": "d04b80c904976bac3812f244e0e12dd697b19f0a178d16c030f1a079e5c6f14d",
+    "keys": [
+      "n5-local-9d111b3240723cf5eecf"
+    ],
+    "readings": [
+      "しち"
+    ]
   }
 }

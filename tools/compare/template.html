@@ -7,15 +7,15 @@
 </style>
 <header><strong>日本語　/　N5</strong><h1>Сравнение озвучки</h1>
 <details><summary>Как сравнивать записи и отправить оценки</summary>
-<p>Послушайте каждый вариант, оцените его и отметьте лучший звёздочкой. Повторное нажатие снимает отметку. Комментарий можно добавить к каждому варианту. Оценки хранятся только в этом браузере. Фильтры показывают звуки с подходящими оценками вместе со всеми вариантами для сравнения. Нажмите «Экспорт JSON» и прикрепите AUDIO_FEEDBACK.json в чате.</p>
+<p>Послушайте каждый вариант, оцените его и отметьте лучший звёздочкой. Повторное нажатие снимает отметку. Комментарий можно добавить к каждому варианту. Оценки хранятся только в этом браузере. В очереди новых есть 23 целые реплики и предложения для сравнения Open JTalk Mei с голосом курса. Фильтры показывают звуки с подходящими оценками вместе со всеми вариантами для сравнения. Нажмите «Экспорт JSON» и прикрепите AUDIO_FEEDBACK.json в чате.</p>
 <p>«В курсе» — установленная запись. «До замены» — версия 9dce046. В фильтре «Новые» оцените первую запись и нажмите «Следующий звук». Хирагана и катакана используют один звук. «Git» — 117e8f7. «Проба» — прошлые тестовые образцы. Одинаковые MP3 объединены. Архивные варианты あお по морам оставлены для сравнения.</p>
 <p>В описании Ja-ao-blue.ogg (Marsian, общественное достояние) указан носитель японского, имя диктора не приведено. Запись декодирована в WAV с коррекцией уровня. Fukujinzuke — диктор проекта Lingua Libre. На странице автора не указан родной язык. Записи с Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Скорректированы заголовок WAV и уровень сигнала. Скорость, высота и паузы исходных файлов сохранены.</p>
 <p>Синтез речи — <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro jf_alpha</a> (модель Apache 2.0) и Open JTalk Mei (голос © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, MMDAgent Project Team, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Записи обработаны и закодированы в MP3.</p></details></header>
 <div id="tools" class="row"><button id="export">Экспорт JSON</button><button id="import">Импорт JSON</button><input id="key" type="file" accept=".json,application/json"><span id="save"></span></div>
 <div class="row"><span id="count"></span></div><progress aria-label="Оценено записей" id="progress"></progress><output id="notice"></output>
 <nav><div class="row" id="pick"><select id="filter" aria-label="Фильтр"><option>Все образцы</option><option>Без оценки</option><option>Проблемные</option><option>Контроль</option><option>Кана</option><option>Слова и формы</option><option>Предложения</option><option>Живой голос</option><option>Новые · без оценки</option></select><select id="speed" aria-label="Скорость"><option value="1">1×</option><option value="0.8">0,8×</option></select></div>
-<select id="item" aria-label="Пример"></select></nav>
-<main><h2 lang="ja" id="title" tabindex="-1"></h2><small id="latin"></small><div id="options"></div></main>
+<select id="voice" aria-label="Диктор"><option value="">Все дикторы</option></select><select id="item" aria-label="Пример"></select></nav>
+<main><h2 lang="ja" id="title" tabindex="-1"></h2><small id="latin"></small><p id="translation"></p><div id="options"></div></main>
 <footer><output id="state" aria-live="polite"></output><div class="row"><button id="stop">Стоп</button><button id="back">Назад</button><button class="primary" id="next">Следующий звук →</button></div></footer>
 <script>
 const rows=__DATA__;
@@ -25,6 +25,7 @@ const priority=['く','む','め','も','あお'];
 const order=r=>priority.includes(r.jp)?priority.indexOf(r.jp):5;
 rows.sort((a,b)=>order(a)-order(b));
 const all=rows.flatMap(r=>r.options.map(({audio,...meta})=>({jp:r.jp,...meta})));
+for(const voice of [...new Set(all.map(o=>o.voice))].sort())$('voice').add(new Option(voice,voice));
 const storage='n5-voice-feedback-v1';
 function validate(file){
  if(file?.version!==1||!Array.isArray(file.records)||!file.records.length)throw Error();
@@ -64,6 +65,8 @@ function save(){
 function filtered(){
  const f=$('filter').selectedIndex;
  return rows.filter(r=>{
+  const voice=$('voice').value;
+  if(voice&&!r.options.some(o=>o.voice===voice&&(!newOnly()||o.candidate)))return false;
   if(f===0)return true;
   if(f===8)return r.options.some(o=>o.candidate&&!marks.get(o.id).grade);
   if(f===3)return r.control;
@@ -91,15 +94,15 @@ function card(o){
  if(o.url){
   const link=document.createElement('a');link.href=o.url;link.target='_blank';link.rel='noopener noreferrer';
   const native=o.voice==='Marsian';
-  link.textContent=native?'Wikimedia · автор Marsian · носитель':'Lingua Libre · Fukujinzuke';
+  link.textContent=native?'Wikimedia · автор Marsian · запись носителя':'Lingua Libre · Fukujinzuke';
   info.append(link,native?' · общественное достояние':' · CC BY 4.0');
- }else info.append(o.voice==='Mei'?'Open JTalk · Mei · CC BY 3.0':'Kokoro · jf_alpha · модель Apache 2.0');
+ }else info.append(o.voice==='Mei'?'Open JTalk · Mei · CC BY 3.0':(o.voice==='Kokoro jm_kumo'?'Kokoro · jm_kumo':'Kokoro · jf_alpha')+' · модель Apache 2.0');
  const audio=new Audio();
  audio.preload='metadata';
  audio.onloadedmetadata=()=>find('span').textContent=audio.duration.toFixed(2).replace('.',',')+' с';
  audio.onended=()=>{if(player===audio&&audio.ended)stop()};
  audio.onerror=()=>{find('span').textContent='Ошибка записи';play.disabled=true};
- audio.src='data:audio/'+(o.url?'wav':'mpeg')+';base64,'+o.audio;
+ audio.src='data:audio/'+(o.audio.startsWith('UklG')?'wav':'mpeg')+';base64,'+o.audio;
  play.onclick=async()=>{
   stop();player=audio;
   audio.preservesPitch=true;audio.playbackRate=Number($('speed').value);
@@ -138,7 +141,8 @@ function show(target,scroll=false){
  $('item').replaceChildren(...list.map((r,i)=>new Option((i+1)+' / '+list.length+'　'+caption(r),r.jp)));
  $('item').disabled=$('back').disabled=$('next').disabled=!current;
  $('title').textContent=current?caption(current):'Нет записей по фильтру';
- $('latin').textContent=current?current.latin+(current.control?' · Контроль':''):'Выберите другой фильтр';
+ $('latin').textContent=current?[current.reading,current.latin].filter(Boolean).join(' · ')+(current.control?' · Контроль':''):'Выберите другой фильтр';
+ $('translation').textContent=[current?.translation,current?.note].filter(Boolean).join('  ');
  $('item').value=current?.jp||'';
  $('options').replaceChildren(...(current?current.options.map(card):[]));
  if(current?.reference){
@@ -158,7 +162,7 @@ function move(step){
  }
  show();
 }
-$('filter').onchange=()=>show();
+$('filter').onchange=$('voice').onchange=()=>show();
 $('item').onchange=()=>show(rows.find(r=>r.jp===$('item').value));
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('stop').onclick=$('speed').onchange=stop;

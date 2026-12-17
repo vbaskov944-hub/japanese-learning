@@ -9,11 +9,11 @@ def render():
     approved=json.loads((HERE.parents[1]/'src/n5-approved.json').read_text())
     assert set(samples)==set('あいうえおくむ')|{'あお'}
     bank={}
-    for name in ['audio-clips','n5-support-audio','n5-audio']:
+    for name in ['audio-clips','n5-support-audio','n5-audio','n5-lab']:
         bank.update(json.loads((HERE.parents[1]/'src'/f'{name}.json').read_text()))
     people={}
     for entry in approved.values():
-        if entry.get('basis') in ('source','catalog'):continue
+        if entry.get('basis'):continue
         data=bank[entry['keys'][0]]
         people[entry['jp']]=dict(audio=data if isinstance(data,str) else data['mp3'],url=entry['url'])
     items={}
@@ -80,6 +80,32 @@ def render():
                 add(previous,'До замены' if installed else 'В курсе','Kokoro' if key in 'げごぜへれ' else 'Mei')
                 known[digest]=jp
         item['options']=list(item['options'].values())
+    seven=json.loads((HERE/'seven-baseline.json').read_text())
+    key=seven['key']
+    item=items['七']=dict(jp='七',reading='しち',latin='shichi',translation='семь',group=1,
+                        control=False,keys=[key],options={})
+    add(seven['audio'],'До замены','Kokoro')
+    add(bank[key]['mp3'],'В курсе','Marsian',approved['commons:しち']['url'])
+    item['options'][approved['commons:しち']['sha256']]['candidate']=True
+    item['options']=list(item['options'].values())
+    for trial in json.loads((HERE/'sentence-trial.json').read_text()):
+        jp=trial['text']
+        key=trial['key']
+        assert jp not in items and index[key]['text']==jp
+        item=items[jp]=dict(jp=jp,latin=index[key]['romaji'],reading=trial['reading'],
+                            translation=trial['translation'],group=2,control=False,keys=[key],options={})
+        voice='Kokoro jm_kumo' if key.startswith('followup-') and int(key.rsplit('-',1)[1]) % 2 else 'Kokoro'
+        add(bank[key]['mp3'],'В курсе',voice)
+        if key=='context-108':
+            item['note']='В пробной записи Mei распознавание пропустило часть приветствия. Проверьте начало на слух.'
+        add(trial['audio'],'На проверку','Mei')
+        item['options'][trial['sha256']]['candidate']=True
+        item['options']=list(item['options'].values())
+    for item in items.values():
+        for key in item['keys']:
+            if key in index:
+                item.setdefault('reading',index[key]['reading'])
+                break
     for item in items.values():
         if item['group']==0:
             item['kata']=''.join(chr(ord(c)+96) for c in item['jp'])
