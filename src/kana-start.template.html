@@ -698,19 +698,25 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
         }
       }
       if(round!==attempt)add('p','Первая попытка — '+attempt.answers.filter((v,i)=>v===practiceBank(unit)[i][2]).length+' из '+attempt.answers.length+'. Исправления сохранены.');
-      add('p',mistakes.length?'Попытка завершена. Ошибок для повторения: '+mistakes.length+'.':'Попытка завершена. Все ответы верны.');
+      add('p',mistakes.length?'Осталось исправить ошибок: '+mistakes.length+'.':'Все ответы верны.');
+      if(unit>0&&!mistakes.length&&lessonStatus(unit)!==4)
+        add('p','Чтобы закрепить тему, вернись к ней через день и выполни задание без подсказки. Оно появится в плане на вкладке «Сегодня».');
      if(unit<0){const back=add("a","Вернуться к курсу");back.href="#N5"}else if(checkpoints.includes(unit)){const review=add('a','Повторить темы '+(unit-5)+'–'+unit);review.href='#n5-review-'+unit;review.className='next-review'}
      if(unit>0){
         if(mistakes.length){const revisit=add('a','Вернуться к правилу');revisit.href='#'+unitId(unit);revisit.onclick=ev=>{ev.preventDefault();$('n5-grammar').scrollIntoView();$('n5-grammar').querySelector('summary')?.focus({preventScroll:true})}}
-        const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic'}
+        if(!mistakes.length){const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic'}}
    }
-   if(mistakes.length)add('button','Повторить ошибки · '+mistakes.length).onclick=()=>{
+   if(mistakes.length){
+     const retry=add('button','Повторить ошибки · '+mistakes.length);
+     retry.className='primary';
+     retry.onclick=()=>{
      if(attempt){
        const indices=pendingErrors(attempt,practiceBank(unit));
        retryLesson(unit,attempt,practiceBank(unit),indices);return;
      }
      questionIndex=0;correctCount=0;showQuestion(mistakes)
-   };
+     };
+   }
     add('button','Пройти ещё раз').onclick=()=>{
       if(unit){startLessonPractice(unit,practiceBank(unit),true);return}
       questionIndex=0;correctCount=0;showQuestion(questions,shortTest,unit);

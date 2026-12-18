@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - run: python3 tools/audio_registry.py && python3 tools/check_content.py && python3 tools/pages.py
       - id: digest
-        run: echo "checksums=$(cd _site && sha256sum *.html *.js *.webmanifest *.png | base64 -w0)" >> "$GITHUB_OUTPUT"
+        run: echo "checksums=$(cd _site && sha256sum * | base64 -w0)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
@@ -43,10 +43,11 @@ jobs:
         run: |
           set -eu
           cd "$RUNNER_TEMP"
-          for file in index.html start.html audio-check.html kana.webmanifest kana-sw.js kana-icon-192.png kana-icon.png
+          echo "$CHECKSUMS" | base64 -d > checksums.txt
+          while read -r hash file
           do
             target="${SITE%/}/$file"
             if [ "$file" = index.html ]; then target="${SITE%/}/"; fi
             curl -fsSL --retry 5 --retry-all-errors "$target?release=$GITHUB_SHA" -o "$RUNNER_TEMP/$file"
-          done
-          echo "$CHECKSUMS" | base64 -d | sha256sum --check
+          done < checksums.txt
+          sha256sum --check checksums.txt

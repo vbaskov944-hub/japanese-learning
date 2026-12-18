@@ -22,12 +22,12 @@ A Russian-language, offline-first web app for beginners learning Japanese. A lea
 |---|---|
 | Client | Vanilla JavaScript, semantic HTML, responsive CSS, SVG stroke models and Pointer Events |
 | Learning state | Local storage, versioned JSON backups, dated review intervals and separate first-attempt and correction records |
-| Audio | Embedded MP3, HTML media playback and Web Speech fallback. Speech is generated ahead of time. |
+| Audio | Native Japanese recordings and local Kokoro synthesis. HTML media playback with a Japanese Web Speech fallback. |
 | Offline delivery | Web app manifest, scope-specific Cache Storage and a service worker with a content-derived cache version |
 | Build and release | Python standard library, GitHub Actions and GitHub Pages |
 | Verification | Playwright browser tests, content assertions and FFmpeg audio checks |
 
-The first visit downloads roughly 39 MB before HTTP compression. Embedding the recordings keeps a saved lesson usable without a separate media server. The worker caches the application shell on installation and cleans up older versions only after the new cache is ready.
+The initial HTML is about 1.7 MB. Five vowels are available immediately. The site fetches speech packs on demand while the service worker saves the full course in the background (about 52 MB before compression). The worker caches the application shell on installation and cleans up older versions only after the new cache is ready.
 
 ## Run locally
 
@@ -41,6 +41,10 @@ python3 -m http.server 8000 --directory _site
 
 Open [localhost:8000](http://localhost:8000/) and wait for offline readiness before disconnecting. For a portable file, run `python3 tools/build.py` and open `kana-start.html`. Run `python3 tools/build.py --check` to verify the generated files.
 
+## Quick start
+
+Open the [course](https://vbaskov944-hub.github.io/japanese-learning/start.html) in Chrome, Edge or Safari. Choose **Сегодня → Начать с нуля — N5**, listen to the five vowels and complete the first set of questions. Use **Повторить ошибки** to correct missed answers. The next day, return to **Сегодня** for scheduled reviews. Wait for **Курс сохранён для занятий без сети** before disconnecting. If a link opens inside a messenger, choose **Open in browser** from its menu.
+
 ## Install and move progress
 
 Open the deployed site over HTTPS. On Windows, choose **Install app** in Edge or Chrome. On Android, choose **Install app** or **Add to Home screen** in Chrome. On iPhone or iPad, use Safari → Share → Add to Home Screen, then open the installed app while online once.
@@ -53,7 +57,7 @@ Run `python3 tools/audio_registry.py` to validate the MP3 hashes and playback ke
 
 With Playwright for Node.js and Chromium available, run `node tests/pages.cjs` after building the Pages artifact. This tests the repository subpath, manifest icons, offline reload, audio, lesson persistence and import. Set `CHROMIUM` to a system browser path if needed. The course suites are `n5_daily.cjs`, `n5_study.cjs`, `n5_mock.cjs` and `n5_regression.cjs` under `tests/`. They use the portable build.
 
-In **Settings → Pages**, choose **GitHub Actions**. The [deployment workflow](.github/workflows/pages.yml) publishes the five app files and the standalone audio comparison page in `_site/` on pushes to `main` or manual dispatch. Relative assets and scope support a project site under `/japanese-learning/`.
+In **Settings → Pages**, choose **GitHub Actions**. The [deployment workflow](.github/workflows/pages.yml) publishes the application, content-addressed speech packs and the standalone audio comparison page in `_site/` on pushes to `main` or manual dispatch. Relative assets and scope support a project site under `/japanese-learning/`.
 
 ## Credits and scope
 
