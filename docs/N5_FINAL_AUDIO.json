@@ -1,0 +1,994 @@
+{
+  "きゃ": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キャ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲa"
+    ],
+    "speed": 0.84,
+    "asr": "キャ",
+    "previous": "fc78b7fbcbe388a21cf5c8578d452458064b07d795c507387efb7a03c7b2e7cc",
+    "sha256": "b098c1f9fb33638c3e03f59e1101c743a641619b14f6273e5383e198e7125b02",
+    "reading": "きゃ"
+  },
+  "としょかん": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "トショカン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. toɕokaɴ"
+    ],
+    "speed": 0.84,
+    "asr": "図書館",
+    "previous": "ac8ff478e8529e8691b6088da66cc886daa474091d04766900133bc55e8f546e",
+    "sha256": "b84d02534535956fc95faf8a6a8c71247b8364eeafaab254bc86594e5709642a",
+    "reading": "としょかん"
+  },
+  "ちず": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "チズ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʨizɨ"
+    ],
+    "speed": 0.84,
+    "asr": "地図",
+    "previous": "7a2e70ccd6b86142a70bb82a7d5312b0fd8df13d12fbf86790f7065c90003761",
+    "sha256": "6305aa1f6cfa8cd7a8721c736af17598d2acf3eadec5e64b0fa0c0f927b409f4",
+    "reading": "ちず"
+  },
+  "くち": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "クチ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kɯʨi"
+    ],
+    "speed": 0.84,
+    "asr": "口",
+    "previous": "2e709dfd1a7900f42a15755ecdebb9ee0b6a16eb10559c723f5e798bd6b0113c",
+    "sha256": "ef737310858da952a7d0aacc8c2180da83f3cc5d6ca69216572a030f77fb6536",
+    "reading": "くち"
+  },
+  "ぱん": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "パン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. paɴ"
+    ],
+    "speed": 0.84,
+    "asr": "パン",
+    "previous": "3b39764beaa7a9dbbc94bab4e3266761dc583a7e90125a67a2eb28eb45bf115b",
+    "sha256": "40334f657d283be3285fa624600861f9884de53c1f840f9eb24eaa8395416014",
+    "reading": "ぱん"
+  },
+  "n5-parts-2": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "カオ",
+      "コエ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kao",
+      "ɲihoŋɡoo jomʲimasɨ. koe"
+    ],
+    "speed": 0.84,
+    "asr": "顔声",
+    "previous": "9201f07f4ac2f78a7857614f5b95296fc81535d9cf72971b44a31de77365ddb8",
+    "sha256": "729ac480fc01bd9227408e92a2af4380bb2a53faf9818205210fef3ab71d9be9",
+    "reading": "かお/こえ"
+  },
+  "n5-parts-3": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ヤマ",
+      "ミズ",
+      "ホン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. jama",
+      "ɲihoŋɡoo jomʲimasɨ. mʲizɨ",
+      "ɲihoŋɡoo jomʲimasɨ. hoɴ"
+    ],
+    "speed": 0.97,
+    "asr": "山",
+    "previous": "b6700f3ca38efc6230a6685fd5d3f20f390c7cfd2bc0a01154b5c71f3a257d52",
+    "sha256": "1e5bd22b081c9acc6a7073970e610c8581cb11df4b72f8ddcff3aa3cd99c0df2",
+    "reading": "やま/みず/ほん"
+  },
+  "n5-parts-4": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キッテ",
+      "キョー"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲiʔte",
+      "ɲihoŋɡoo jomʲimasɨ. kʲo ː"
+    ],
+    "speed": 0.97,
+    "asr": "来て",
+    "previous": "cfeb14d1b030001b53f9d7fa2e16d7d9eaf7749e0757ff7f4cfcef65816df687",
+    "sha256": "878c4f191d07373492c34b0fa80d444e84fb1766be230cbf04fcc4838d60c398",
+    "reading": "きって。きょう。"
+  },
+  "n5-word-ぱん": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "パン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. paɴ"
+    ],
+    "speed": 0.84,
+    "asr": "パン",
+    "previous": "3b39764beaa7a9dbbc94bab4e3266761dc583a7e90125a67a2eb28eb45bf115b",
+    "sha256": "40334f657d283be3285fa624600861f9884de53c1f840f9eb24eaa8395416014",
+    "reading": "ぱん"
+  },
+  "n5-local-cf13522e5745bad25972": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ニサツ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ɲi saʦɨ"
+    ],
+    "speed": 0.97,
+    "asr": "二冊",
+    "previous": "d40dc52e1cf300870e05f52c559556760faded468392a7a32baededd5d22c1b2",
+    "sha256": "72f99910557884af131e1ab033afc09215aaa6bc81b5ae796354aba8fe48dd20",
+    "reading": "にさつ"
+  },
+  "n5-local-276081935ed5aca4a3d5": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "カキカタ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kakʲi kata"
+    ],
+    "speed": 0.84,
+    "asr": "書き方",
+    "previous": "a68a5526945ffc3f3535ba793f5e2f0647b1a11022c36838c0e3ec19a4b012d4",
+    "sha256": "3b79123ddf5cf4faaa86752f30bb054dff38d22cc7dfa4567257281ca70eaf38",
+    "reading": "かきかた"
+  },
+  "n5-local-a7f5e8370312410c0e4e": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "シケン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ɕike ɴ"
+    ],
+    "speed": 0.84,
+    "asr": "試験",
+    "previous": "2b384e0483adba1a870e3ff459f0c236069090663929f8b3c57beb98febc8fcc",
+    "sha256": "54f0df04d33524a8ffcea0040bc20ffda4072f3ada69ab376d652c6b5aba1cf9",
+    "reading": "しけん"
+  },
+  "n5-local-b2aa13954d3c59c3c4a7": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キル"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲiɾɯ"
+    ],
+    "speed": 0.84,
+    "asr": "きる",
+    "previous": "fd6033844db9605915344e50aa79926d224f2b0aa3685d357df8446197a3066a",
+    "sha256": "d8d6fd3ea80aa59a154a0bc2c4fb352952c33f4350cd67f129bb828a8447a264",
+    "reading": "きる"
+  },
+  "n5-local-e81d6cc7c61c6f8750d0": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "クチ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kɯʨi"
+    ],
+    "speed": 0.84,
+    "asr": "口",
+    "previous": "2e709dfd1a7900f42a15755ecdebb9ee0b6a16eb10559c723f5e798bd6b0113c",
+    "sha256": "ef737310858da952a7d0aacc8c2180da83f3cc5d6ca69216572a030f77fb6536",
+    "reading": "くち"
+  },
+  "n5-local-23c5cc92861fe7156ea4": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ケッコー"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. keʔkoː"
+    ],
+    "speed": 0.84,
+    "asr": "結構",
+    "previous": "26ec648cba12086cfde52df4843d673387cf11017c89d45d6d00575878536a7f",
+    "sha256": "de2f221861b9b8f35d977e79cacdae31f9ef6b97251ec46dc90ec81ec24fc05a",
+    "reading": "けっこう"
+  },
+  "n5-local-bc3d3754d60a56479be0": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ジャ。"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʥa."
+    ],
+    "speed": 0.92,
+    "asr": "じゃあ",
+    "previous": "f130f852d529b7b9a40c983f4ce9dc8c7ec6553f051560a81c301f127b9a327f",
+    "sha256": "8b7daa5c003e4bffc9c597d9eefaf3d92bc3fd780d2186de828a25fe95c357b0",
+    "reading": "じゃ"
+  },
+  "n5-local-7743063061270e9aaa97": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "シャツ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ɕaʦɨ"
+    ],
+    "speed": 0.84,
+    "asr": "シャツ",
+    "previous": "600d39434323f45d5633fff3d900f950b0701bb3f3a55e76d7127847d623d7f6",
+    "sha256": "8afc0997e922e6e9cf4ab69c4ac7b0cfb22ee03c33d277c75fef5b7fa9408c41",
+    "reading": "しゃつ"
+  },
+  "n5-local-8a5bb3f9c1742a0fe622": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "スム。"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. sɨmɯ."
+    ],
+    "speed": 0.92,
+    "asr": "スム",
+    "previous": "bde0117fad6c873aea95b171f49f580b3484c8dba5eab8a941b3470407989f8f",
+    "sha256": "82ab4f2bcb70f7888150ddeb97460996c37d4a4ac460df9307485b662a5f975d",
+    "reading": "すむ"
+  },
+  "n5-local-1f89612bea589999db87": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ソレデワ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. soɾedeβa"
+    ],
+    "speed": 0.84,
+    "asr": "それでは",
+    "previous": "34184011e81e81e851c35e5efe17a026e05a697682c7f55c1eab143def60b549",
+    "sha256": "dc349eaee797990de5890906a1a755454d8b1dfeb468ed8b04343956de6c8513",
+    "reading": "それでわ"
+  },
+  "n5-local-79cd6c3f9a2f158b5b19": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "タクサン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. takɯ saɴ"
+    ],
+    "speed": 0.84,
+    "asr": "拓さん",
+    "previous": "a7f71784dc89fb3df2e47b102afe4b01a88d8a45dfb0925f56e510be8b9d74db",
+    "sha256": "0aa000f7916bfff1c33b164d86f8008b648f7eda0e51c971abacd556cb244fc5",
+    "reading": "たくさん"
+  },
+  "n5-local-ad167f5c6238ce20fcb2": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "タテ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. tate"
+    ],
+    "speed": 0.84,
+    "asr": "たて",
+    "previous": "2e407caa76e0a5a7c7c911a2e63307a6e4d78dfcfbc10339f25adca1b3100669",
+    "sha256": "a5ce5fc4d23f89264ee7fd6325ef18e801562c641afa116a3351d133fe859f95",
+    "reading": "たて"
+  },
+  "n5-local-493f831fa10191b5f66c": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ツイタチ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʦɨi taʨi"
+    ],
+    "speed": 0.84,
+    "asr": "一日",
+    "previous": "575dc1c3a69f10b97832e491cc3916f8b67a44a0452c79ff165e493f05783b89",
+    "sha256": "4084f17cf46d1112232313c98935e8f3aa400dffca7ef3733d9cbe146c37907a",
+    "reading": "ついたち"
+  },
+  "n5-local-f4021b31a612b81ae82c": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ツカウ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʦɨ kaɯ"
+    ],
+    "speed": 0.84,
+    "asr": "使う",
+    "previous": "351a16760910e59ca07b47f827cbc0d8bf390d641ad623d8461d557de801b80c",
+    "sha256": "2efb57cc4fa4674fc3db86b8360855fe0e37eb59965f5582dcb4c688d8e0056c",
+    "reading": "つかう"
+  },
+  "n5-local-db5681267183b89828ad": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ドッチ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. doʔʨi"
+    ],
+    "speed": 0.84,
+    "asr": "どっち",
+    "previous": "c91dbeb2e8add5b8037b1d02f47bb44375c11b468a2d67a7bfb90c76b3b5a582",
+    "sha256": "102f569bf1568fd785fe5cba8db7f070d443b3ce61c40d0a9403368909585e06",
+    "reading": "どっち"
+  },
+  "n5-local-f861bdcc04caec08c691": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ハタチ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. hataʨi"
+    ],
+    "speed": 0.84,
+    "asr": "二十歳",
+    "previous": "dd0f678a94c2cdaabdd1259a5d9e4740c18c5aa24a2cd705aefcfcf4e474654f",
+    "sha256": "2bd9b5acd3e4c22f1cf63d93fbf9abcb1bead6721bb944d00983c247c4c74559",
+    "reading": "はたち"
+  },
+  "n5-local-17f2e070210341f8562f": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ヒトツキ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. çito ʦɨkʲi"
+    ],
+    "speed": 0.84,
+    "asr": "ひとつき",
+    "previous": "f0e48bc41b46ceb2b1705dc58de20e3fa469223e76e6549f5d5a7c54c90afe6b",
+    "sha256": "ef962ed1abebdb9b3e703dd916421ccc2fbeaa2b2db7707157af896ba66539c8",
+    "reading": "ひとつき"
+  },
+  "n5-local-9ccaf461e5455a671de1": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "フツカ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ɸɯʦɨ ka"
+    ],
+    "speed": 0.84,
+    "asr": "二日",
+    "previous": "1832c387a91f5440aebd98c219bddd3001168df0ded16f1f36d7c9e4e05fd5d4",
+    "sha256": "20c80c1c205aeba6f8418cf68dab568e3054f63168cb136028e95d73e474506f",
+    "reading": "ふつか"
+  },
+  "n5-local-bf5441701561d6285b50": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "イイホン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. iː hoɴ"
+    ],
+    "speed": 0.84,
+    "asr": "いい本",
+    "previous": "3f51cd3af88fa7eaf508f9aefdc8969a958829b371e652379468576bdec8318d",
+    "sha256": "48ccfb4995aa12ddf86aadb8f6816a31fb97753643be7cc0ab13482e955d17dd",
+    "reading": "いいほん"
+  },
+  "n5-local-a312f281a233dd947840": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ソラノツキ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. soɾano ʦɨkʲi"
+    ],
+    "speed": 0.84,
+    "asr": "空の月",
+    "previous": "93c02bf9095aaefc47f9966c6df4ce49486fb8455859d82c1ee13155e5aa9330",
+    "sha256": "3a41ef4f4e40a82cb13d36f8f5ab3fd4e7969e7accbb13ab4b28e972fc51c7fb",
+    "reading": "そらのつき"
+  },
+  "n5-local-d9d42224ee4dd6839428": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "シューマツワイエニイマシタ"
+    ],
+    "phones": [
+      "ɕɨːmaʦɨβaieɲiimaɕita"
+    ],
+    "speed": 0.96,
+    "asr": "週末は家にいました",
+    "previous": "87d6b6983bd2a7f137860727db1febcc707f384d35848ae4b3c655ff20c35222",
+    "sha256": "08a3b628034ec201edc12c0bad6f35fafd15954a6dda9650a8fcbbd7b5dc371a",
+    "reading": "しゅうまつわいえにいました"
+  },
+  "n5-local-d940b49001b333625427": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キノーワベンキョーシナカッタ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲinoːβabeŋkʲoːɕinakaʔta"
+    ],
+    "speed": 0.97,
+    "asr": "昨日は勉強しなかった",
+    "previous": "31ad6a51e73803ad26be3ac701e91d75f7b09af28347e97698aaaf35ddff8eb1",
+    "sha256": "18e939880c36b09d569b4a72bfe9249c26c48eb7978a1a5dbd054321e632a3ab",
+    "reading": "きのうわべんきょうしなかった"
+  },
+  "n5-local-36f9d952887ed0f160ff": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "エキ ワ、イエ カラ チカイ デス。"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ekʲi βa, ie kaɾa ʨikai desɨ."
+    ],
+    "speed": 0.92,
+    "asr": "駅は家から近いです",
+    "previous": "af6a2eb58bd38144018d3e14096f8507ef9b5b30b454bfb3c7e6665521fecf19",
+    "sha256": "8fd3b0d4a6a2934a85f9e5ed7339bc0ef6fd1cfe4bdf01a3c721a6545c836970",
+    "reading": "えきわいえからちかいです"
+  },
+  "n5-local-3a3473d6d97f112d62de": {
+    "speaker": "Fukujinzuke",
+    "drill": [
+      "あ",
+      "い",
+      "う",
+      "え",
+      "お"
+    ],
+    "previous": "cab438393e647e72447d2088d01d199af94207c53046c4125ebe3becab63a049",
+    "sha256": "b81d4ce8e2b8d9e24aa3e9e3fdc4421193be5209e1e0a2d91131f227c981b215",
+    "reading": "あいうえお"
+  },
+  "n5-local-98fc11f046fda3e09f6c": {
+    "speaker": "Fukujinzuke",
+    "drill": [
+      "か",
+      "き",
+      "く",
+      "け",
+      "こ"
+    ],
+    "previous": "999647fce11a35efdda8c8ab33f4ecc54a78bb837fb7b2cd8d6736e86cedac07",
+    "sha256": "5881071742a0a8947e25d15643485f2fe7b76df6d923f164f30d9541dc26ab9d",
+    "reading": "かきくけこ"
+  },
+  "n5-local-0688ffaa26eb12528338": {
+    "speaker": "Fukujinzuke",
+    "drill": [
+      "さ",
+      "し",
+      "す",
+      "せ",
+      "そ"
+    ],
+    "previous": "db7ee0a047b2c15e2cd8512f11288d5ed279d5c1ee8e881ad3db7ff02c266e08",
+    "sha256": "c5769ae5138be05b9029857e3fdf0f80bb4900da98ea2fd06ddf1e79b2c657b3",
+    "reading": "さしすせそ"
+  },
+  "n5-local-d254df89cdfce8d92406": {
+    "speaker": "Fukujinzuke",
+    "drill": [
+      "た",
+      "ち",
+      "つ",
+      "て",
+      "と"
+    ],
+    "previous": "6cdbd8f5c4917c08dfd75a5e1508c6ce868c883ffdc6efa07530d4a750dc914d",
+    "sha256": "788926dc6baea244a2b3a81dfe82836d18edd0a7bbc63b0ed1f6588f26b36aa7",
+    "reading": "たちつてと"
+  },
+  "n5-local-97269e140d649ee9e540": {
+    "speaker": "Fukujinzuke",
+    "drill": [
+      "な",
+      "は",
+      "ま",
+      "や",
+      "ら",
+      "わ"
+    ],
+    "previous": "db962c9abdd854d8553536e64b7207f40fae5b808e65a3774c1ecea5aaf45ade",
+    "sha256": "af77aa20e812cb668fd2febb6b9a42f879bb540839bb51593b1720eae0bfd100",
+    "reading": "なはまやらわ"
+  },
+  "n5-local-a257aa699137062bcae9": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ミツ。"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. mʲiʦɨ."
+    ],
+    "speed": 0.92,
+    "asr": "ミツ",
+    "previous": "8b29c4d46956c9918f52f87a45c7f4e2f4b5b4ee22596f00b28f7dd3041e06dc",
+    "sha256": "b639d731d98a7a4e04e127c88288951dec5f482730534c4ef512f32e15db549a",
+    "reading": "みつ"
+  },
+  "n5-local-90ef26308656545db760": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キャ",
+      "キュ",
+      "キョ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲa",
+      "ɲihoŋɡoo jomʲimasɨ. kʲɨ",
+      "ɲihoŋɡoo jomʲimasɨ. kʲo"
+    ],
+    "speed": 0.97,
+    "asr": "九",
+    "previous": "afb20e2d350ae264071df1ba138114c5f1b6fd2a0d240ba182bfb45a689e0846",
+    "sha256": "a8438eafef04021f48f77110cf7fe13265cfe867f6f96d17453ee67a8201e8d0",
+    "reading": "きゃ、きゅ、きょ"
+  },
+  "n5-local-162acc7b7572ed551e5d": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キョー"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲo ː"
+    ],
+    "speed": 0.84,
+    "asr": "今日へ",
+    "previous": "31abbf038bed8c08722bb4a2829058068f8077c1a331df742b0b30d0f017c513",
+    "sha256": "beed9c846fc716d33364622119d12c7e392e0d7d0778f1a6cf3469f14efff159",
+    "reading": "きょー"
+  },
+  "n5-local-864ee655e6b4e597bc03": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "シャ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ɕa"
+    ],
+    "speed": 0.97,
+    "asr": "しゃ",
+    "previous": "3bd7866a5dd36cbc89f6b137ada873c84da3bf89289b6717e6f21073fcb1def3",
+    "sha256": "78661ab71e0342f424a1e072347880b14f88de4a81ac743fd64166ebfdce1013",
+    "reading": "しゃ"
+  },
+  "n5-local-446fd334a07dfa9a5e29": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ジュ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʥɨ"
+    ],
+    "speed": 0.84,
+    "asr": "知恵",
+    "previous": "7de4b23278786178395d83b3ac25109c0f198233e3c8755beed9b39e7922a29b",
+    "sha256": "c9b3f4b5f65ee4778d40832c326271d1d8eed395e9197cc5f344054ce8ad621d",
+    "reading": "じゅ"
+  },
+  "n5-local-5095be98853744bedfc4": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "チョ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʨo"
+    ],
+    "speed": 0.84,
+    "asr": "超",
+    "previous": "ca5209a2b8b6e77e9ff340e9199e9c89e718ea6b84dfae7929e6e86c7a0dc80a",
+    "sha256": "c45d96cac06d2ac7423ddc3346abade8be86bbde9eca9658408740b33cd5c4ce",
+    "reading": "ちょ"
+  },
+  "n5-local-6aed328397b2ff00f583": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ナンガツ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. naɴ ɡaʦɨ"
+    ],
+    "speed": 0.84,
+    "asr": "何月",
+    "previous": "ac426c97a399872f55263ddd44162f89c95dc5779745695fb269aea33b7c9251",
+    "sha256": "c0c69fc9a9a269a447959b3e791f95b583179c7550f77553fbe97e4748a2e5ae",
+    "reading": "なんがつ"
+  },
+  "n5-local-064125e966bbd5e8f62f": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "サツ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. saʦɨ"
+    ],
+    "speed": 0.84,
+    "asr": "撮影",
+    "previous": "8dbfb25090c0b3a269841163749754078ecfa615e9bce3ebbc36c79ac6804db1",
+    "sha256": "a4c1b4f871febaafd335bb2898ac7b858fa916853c254bd7d92e37b72aceb7bc",
+    "reading": "さつ"
+  },
+  "n5-local-e82f7b702fafcc35c106": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "サツ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. saʦɨ"
+    ],
+    "speed": 0.84,
+    "asr": "撮影",
+    "previous": "e9a5f6c303a78c1b75c677ae707ae9c9428fd2823840bdedafce1c3055b3f942",
+    "sha256": "a4c1b4f871febaafd335bb2898ac7b858fa916853c254bd7d92e37b72aceb7bc",
+    "reading": "さつ"
+  },
+  "n5-local-91efb985416238a4f9c1": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "テワイケマセン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. teβaikemaseɴ"
+    ],
+    "speed": 0.97,
+    "asr": "手はいけません",
+    "previous": "c956f0cb5b85dab17d09d97f11345fbc0af552306b28469bfae5018281c32ce0",
+    "sha256": "4c897a433ffb3873193da041664d2933996f62b4e49907d011f504a96d9356f9",
+    "reading": "てわいけません"
+  },
+  "n5-local-73016c825bd74ed02fe6": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "トシ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. toɕi"
+    ],
+    "speed": 0.84,
+    "asr": "トシ",
+    "previous": "511d0135f6bc17e69a32a7bf1ae2d3a98911898f20c9f025a32d3859f570ca40",
+    "sha256": "9584babfaf1d2200a7b74f341ef18b74700db390f096deec8905c891f545cb8b",
+    "reading": "とし"
+  },
+  "n5-local-c07e0ad82499b627ad19": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "カシテ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kaɕi te"
+    ],
+    "speed": 0.84,
+    "asr": "かして",
+    "previous": "32c39b26151a9400f4d1f7238a7abec93264a787e5ea0067f31fd63abd3911d9",
+    "sha256": "00a68c64c8f9511aa27ef7815fc35d21c7effdba2dbee553b75e5f5a364b8b11",
+    "reading": "かして"
+  },
+  "n5-local-029e5c13827c6ff12475": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ツクッタ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʦɨkɯʔta"
+    ],
+    "speed": 0.84,
+    "asr": "作った",
+    "previous": "6f66760f3581aca571f9a8820c7b5d6ef0010f6e41a8a19de6b64b81bcab09fa",
+    "sha256": "adaa42c8d58789d6cf3a42446b6ebd004257af6c615c7a2d886686e6e7a6d395",
+    "reading": "つくった"
+  },
+  "n5-local-cd92e4e58b98f61587ad": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ツクッテ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ʦɨkɯʔte"
+    ],
+    "speed": 0.84,
+    "asr": "作って",
+    "previous": "b63da1ab96f72927c9b59bc092d6674063622c9cce16ab8173102b61e8eb3b4a",
+    "sha256": "ca8d10a10205fae547dd191d3eb9dae187f60cb771829134f22c16c7b752d00f",
+    "reading": "つくって"
+  },
+  "n5-local-02cf9afd44d70abc805c": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "アツイデス"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. aʦɨi desɨ"
+    ],
+    "speed": 0.84,
+    "asr": "暑いです",
+    "previous": "80d52fd7e905df1217a604ad15f19cb0a2cbbb895d00434f0c6f3429a970ace8",
+    "sha256": "304cfb4a4158c322751a0c7e2cb55f931364f054ed50e429c9c404995daf0bce",
+    "reading": "あついです"
+  },
+  "n5-local-a7a39171467ba46fb77a": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "デワアリマセン"
+    ],
+    "phones": [
+      "deβaaɾʲimaseɴ"
+    ],
+    "speed": 0.96,
+    "asr": "ではありません",
+    "previous": "e6dcfa6e06673cf95d159c9f8bdcc10c8eeb624230dca3a869c6a64988cc520c",
+    "sha256": "10e27793a082e30334df4452464f926505b95ed2116101f18ac02543515709c2",
+    "reading": "でわありません"
+  },
+  "n5-local-d915737504c61cc60127": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "ワタシワガクセイアリマセン"
+    ],
+    "phones": [
+      "βataɕiβaɡakɯseiaɾʲimaseɴ"
+    ],
+    "speed": 0.96,
+    "asr": "私は学生ありません",
+    "previous": "992aa1a362f38c78d429ab01b24271144626bb4c1f7893c8622d78048931946b",
+    "sha256": "1111f579837d78dc3f6df2956f902a12e40f093c7f4cb874076b6a47f8c53146",
+    "reading": "わたしわがくせいありません"
+  },
+  "n5-local-6cc91e40ff6a267f556d": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "ワタシワモガクセイデス"
+    ],
+    "phones": [
+      "βataɕiβamoɡakɯseidesɨ"
+    ],
+    "speed": 0.96,
+    "asr": "私はも学生です",
+    "previous": "98e0b0430f10de7f5e8f7f9fc59cf7b2305c7c335708cd674da2622b823df949",
+    "sha256": "4a9650824bf44b6a766ef4677360cfaf95e2ebbbdae3b66a575329ce79da081f",
+    "reading": "わたしわもがくせいです"
+  },
+  "n5-local-f03bbd56d915535d56d2": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "ワタシワナマエ"
+    ],
+    "phones": [
+      "βataɕiβanamae"
+    ],
+    "speed": 0.96,
+    "asr": "私は名前",
+    "previous": "10e25f69efd2c3ed34ae6b1e6e4ff073ba1b9bf55edf3a8d007edab81727d8e5",
+    "sha256": "65ecbc4fc63b9df5cfe3679c4eaf16af3aa7a75e487b23e0b65c136494bd3b73",
+    "reading": "わたしわなまえ"
+  },
+  "n5-local-780dae258d5dcc595bdf": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キャ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲa"
+    ],
+    "speed": 0.84,
+    "asr": "キャ",
+    "previous": "fc78b7fbcbe388a21cf5c8578d452458064b07d795c507387efb7a03c7b2e7cc",
+    "sha256": "b098c1f9fb33638c3e03f59e1101c743a641619b14f6273e5383e198e7125b02",
+    "reading": "きゃ"
+  },
+  "n5-local-aa13f0d5f44efad4da5e": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "キョ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. kʲo"
+    ],
+    "speed": 0.84,
+    "asr": "今日",
+    "previous": "aa16b56e9ea1b4b6153cccfae5771ef2d5e5fddf60da47050fef59f89912dd4b",
+    "sha256": "84bc0d0e0a9ad41e390efb652b7ba471f21de58f3d03057bfa5ce697a298a374",
+    "reading": "きょ"
+  },
+  "n5-local-5580a2cfd90ee8f68590": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "エキ エ。"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. ekʲi e."
+    ],
+    "speed": 0.92,
+    "asr": "駅へ",
+    "previous": "40c7017853480ad8b6fabfbf7b8ef2b355bd4b37dc48c44035f4fd48cba73633",
+    "sha256": "4d488cb21ab4446da32e0811432454a613900243c849c171dffba795c9de0b33",
+    "reading": "えきえ"
+  },
+  "n5-local-4b2ad3e4d9e7ef30b55a": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ワ イケマセン。"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. βa ikemaseɴ."
+    ],
+    "speed": 0.92,
+    "asr": "はいけません",
+    "previous": "1bd9c85949810d1ce64047332f9930a1cfbe4e6d261442c51ad395be43cb2a5b",
+    "sha256": "cb2d1144820768c14fd24c3428ab7a42abf57765adab9e954141d27e4b4ec567",
+    "reading": "わいけません"
+  },
+  "n5-local-b4d96fc005908057bc49": {
+    "speaker": "Fukujinzuke",
+    "source": "LL-Q5287 (jpn)-Fukujinzuke-とき.wav",
+    "previous": "37b675fa6a64074e0fbe35c967969a6e796fe7d12ce5662c383e84b4f0f21569",
+    "sha256": "da8270ae422c73270ea14cc8f36448e2236c1405abf831739b0c6d97f2f62fb6",
+    "reading": "とき"
+  },
+  "n5-local-1f2d7232011c87e6fa38": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "ニホンノエーガオ、タイデス"
+    ],
+    "phones": [
+      "ɲihoɴ no eː ɡao, tai desɨ"
+    ],
+    "speed": 0.96,
+    "asr": "日本の映画をタイです",
+    "previous": "79d41daea63dab3ca5f346be4447ddf544f71695863b4f6085a7b61d3ad07217",
+    "sha256": "c2f9cb160400ff757a5625603479e22f777edfa396911f42dfc225e9463e780c",
+    "reading": "にほんのえいがお()たいです。"
+  },
+  "n5-local-9d71701958d95ebb0da0": {
+    "speaker": "Fukujinzuke",
+    "source": "LL-Q5287 (jpn)-Fukujinzuke-しか.wav",
+    "previous": "9c2c2f5abbc9412feb6fe78fd086e4fc7ffb5912726d728e6044264f6fbadaf4",
+    "sha256": "c22cb3a81c2b880ad3b241fcc23c12610193581787dc75bff31eb3d4afae4a5e",
+    "reading": "しか"
+  },
+  "n5-local-00254f040460a7fddacc": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "オチャワイリマセン"
+    ],
+    "phones": [
+      "oʨaβaiɾʲimaseɴ"
+    ],
+    "speed": 0.96,
+    "asr": "お茶はいりません",
+    "previous": "8d118878ce93274221882884fed1b83945093b182c4d6a6de458bbb4280a2f67",
+    "sha256": "c54a2f00677ba982884cd6500c19e461a248035736e9fe865233cd64b21fa0b9",
+    "reading": "おちゃわいりません"
+  },
+  "n5-local-85354c2a9b663e22b6ec": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "ケイ"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. keː"
+    ],
+    "speed": 0.84,
+    "asr": "K",
+    "previous": "6ecbda08cd762b62f66466587dc2f19cb563286467a41008f7ed99d0c579a443",
+    "sha256": "d38fdbcfe4b232c85276d83d644b0051a1fa501c36a0cbbd719d857ee115fee5",
+    "reading": "けい"
+  },
+  "n5-local-e4a7a80138da871faeb1": {
+    "speaker": "jf_alpha",
+    "lead": "",
+    "texts": [
+      "コレワイエデス"
+    ],
+    "phones": [
+      "koɾeβaiedesɨ"
+    ],
+    "speed": 0.96,
+    "asr": "これは家です",
+    "previous": "f497462c002ad6be93088b5894c9abf0d5c81066f7a436d1cfc44e53c05d772e",
+    "sha256": "8af1fbb86f26b88c05743b419b076ea2774f70256dd9dcba354404bf32b95d38",
+    "reading": "これわいえです"
+  },
+  "n5-local-2187bf361aa9ff56a346": {
+    "speaker": "jf_alpha",
+    "lead": "ɲihoŋɡoo jomʲimasɨ. ",
+    "texts": [
+      "パン"
+    ],
+    "phones": [
+      "ɲihoŋɡoo jomʲimasɨ. paɴ"
+    ],
+    "speed": 0.84,
+    "asr": "パン",
+    "previous": "c42a2e4d32e72ac4557334d658629eedbdf49cab9a5b84d0abed942993650c59",
+    "sha256": "40334f657d283be3285fa624600861f9884de53c1f840f9eb24eaa8395416014",
+    "reading": "ぱん"
+  }
+}

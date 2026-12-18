@@ -170,7 +170,17 @@ def check():
         else:
             assert len(rec['texts'])==len(rec['phones']) and rec['voice'] in ('jf_alpha','jm_kumo')
             assert all(re.fullmatch('[ァ-ヶー、。？！ ]+',t) for t in rec['texts']),k
-    assert all(bykey[k]['sha256']==rec['previous'] for k,rec in batch['trial'].items())
+    final=json.loads((ROOT/'docs/N5_FINAL_AUDIO.json').read_text())
+    assert set(final)==set(batch['legacy'])
+    assert hashes.isdisjoint(rec['previous'] for rec in final.values())
+    for k,rec in final.items():
+        assert rec['sha256']==bykey[k]['sha256'] and rec['reading']==bykey[k]['reading'],k
+        if 'drill' in rec:
+            assert ''.join(rec['drill'])==rec['reading'] and protected.issuperset(rec['drill'])
+        elif k not in protected:
+            assert rec['speaker']=='jf_alpha' and rec['phones'] and rec['texts']
+    for k,rec in batch['trial'].items():
+        assert rec['previous']==(final[k]['previous'] if k in final else bykey[k]['sha256']),k
     for k in read('audio-clips'):
         linked='n5-full-'+k[8:] if k.startswith('example-') else 'n5-word-'+k
         if linked in bykey:assert bykey[k]['sha256']==bykey[linked]['sha256'],k

@@ -126,7 +126,9 @@ def render():
         add(active if installed else sample['audio'],'В курсе · новая' if installed else 'Проба · вне курса',sample['voice'])
         assert sample['sha256'] in item['options']
         item['options'][sample['sha256']]['batch']=True
-        add(sample['audio'] if installed else active,'До замены' if installed else 'В курсе',sample['before'])
+        baseline=sample.get('archive',sample['audio'] if installed else active)
+        label='Архив' if 'archive' in sample else ('До замены' if installed else 'В курсе')
+        add(baseline,label,sample['before'])
         assert sample['previous'] in item['options'] and len(item['options'])==2
         item['options']=list(item['options'].values())
     ids=[o['id'] for item in items.values() for o in item['options']]

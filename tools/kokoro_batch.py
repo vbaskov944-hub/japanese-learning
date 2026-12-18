@@ -27,8 +27,10 @@ def batch(model, folder, jobs):
         assert all(re.fullmatch('[ァ-ヶー、。？！ ]+',s) for s in texts),job
         context=job.get('context','')
         assert context in ('','。モウイチド。')
-        phones=[frontend(t+context)[0].strip() for t in texts]
-        recipe=dict(files=files,phones=phones,voice=job.get('voice','jf_alpha'),speed=job.get('speed',1),gap=job.get('gap',.65),version=1)
+        lead=job.get('lead','')
+        assert lead in ('','ɲihoŋɡoo jomʲimasɨ. ') and not (lead and context)
+        phones=[lead+frontend(t+context)[0].strip() for t in texts]
+        recipe=dict(files=files,phones=phones,voice=job.get('voice','jf_alpha'),speed=job.get('speed',1),gap=job.get('gap',.65),version=6 if lead else 1)
         path=folder/(sha(json.dumps(recipe,sort_keys=True).encode())+'.mp3')
         if not path.exists():
             parts=[]
@@ -38,6 +40,15 @@ def batch(model, folder, jobs):
                 assert 0<len(ids)<len(voice)
                 w=net.run(None,dict(input_ids=np.array([[0,*ids,0]],dtype='int64'),style=voice[len(ids):len(ids)+1],speed=np.array([recipe['speed']],dtype='float32')))[0].flatten()
                 assert np.isfinite(w).all() and abs(w).max()>.01
+                if lead:
+                    # Remove the spoken introduction at the longest silence.
+                    rms=np.sqrt(np.mean(w[:len(w)//240*240].reshape(-1,240)**2,axis=1))
+                    a=np.flatnonzero(rms>rms.max()*.05)
+                    g=np.argmax(np.diff(a))
+                    if a[g+1]-a[g]<=15:
+                        parts=[]
+                        break
+                    w=w[(a[g]+a[g+1])*120:]
                 if context:
                     # Keep the whole first utterance only across a clear silent boundary.
                     rms=np.sqrt(np.mean(w[:len(w)//240*240].reshape(-1,240)**2,axis=1))

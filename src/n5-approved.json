@@ -11986,5 +11986,41 @@
     "readings": [
       "しち"
     ]
+  },
+  "catalog:da8270ae422c7327": {
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-とき.wav",
+    "speaker": "Fukujinzuke",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A8%E3%81%8D.wav",
+    "sha1": "692966ced4cabc6b47918bd1013d2dbb1dcf32cc",
+    "gain": 3.78,
+    "sha256": "da8270ae422c73270ea14cc8f36448e2236c1405abf831739b0c6d97f2f62fb6",
+    "jp": "とき",
+    "basis": "catalog",
+    "keys": [
+      "n5-local-b4d96fc005908057bc49"
+    ],
+    "readings": [
+      "とき"
+    ]
+  },
+  "catalog:c22cb3a81c2b880a": {
+    "file": "LL-Q5287 (jpn)-Fukujinzuke-しか.wav",
+    "speaker": "Fukujinzuke",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%97%E3%81%8B.wav",
+    "sha1": "46404240024d4739a151c3cfa3b5a8377ddf1811",
+    "gain": 2.28,
+    "sha256": "c22cb3a81c2b880ad3b241fcc23c12610193581787dc75bff31eb3d4afae4a5e",
+    "jp": "しか",
+    "basis": "catalog",
+    "keys": [
+      "n5-local-9d71701958d95ebb0da0"
+    ],
+    "readings": [
+      "しか"
+    ]
   }
 }
