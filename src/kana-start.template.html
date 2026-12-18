@@ -698,7 +698,7 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
         }
       }
       if(round!==attempt)add('p','Первая попытка — '+attempt.answers.filter((v,i)=>v===practiceBank(unit)[i][2]).length+' из '+attempt.answers.length+'. Исправления сохранены.');
-      add('p',mistakes.length?'Осталось исправить ошибок: '+mistakes.length+'.':'Все ответы верны.');
+      add('p',mistakes.length?'Ошибок для повторения: '+mistakes.length+'.':'Все ответы верны.');
       if(unit>0&&!mistakes.length&&lessonStatus(unit)!==4)
         add('p','Чтобы закрепить тему, вернись к ней через день и выполни задание без подсказки. Оно появится в плане на вкладке «Сегодня».');
      if(unit<0){const back=add("a","Вернуться к курсу");back.href="#N5"}else if(checkpoints.includes(unit)){const review=add('a','Повторить темы '+(unit-5)+'–'+unit);review.href='#n5-review-'+unit;review.className='next-review'}
