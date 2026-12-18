@@ -51,7 +51,7 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
   const hashes=await p.evaluate(async entries=>{
    const out=[];
    for(const a of entries)for(const k of a.keys){
-    const data=Uint8Array.from(atob(audioPayload(k)),c=>c.charCodeAt(0));
+    const data=Uint8Array.from(atob(await loadClip(audioPayload(k))),c=>c.charCodeAt(0));
     const hash=await crypto.subtle.digest('SHA-256',data);
     if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==a.sha256)out.push(k);
    }
@@ -64,7 +64,7 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
   assert.deepEqual(await p.evaluate(async rows=>{
     const wrong=[];
     for(const {key,sha256} of rows){
-      const bytes=Uint8Array.from(atob(audioPayload(key)),c=>c.charCodeAt(0));
+      const bytes=Uint8Array.from(atob(await loadClip(audioPayload(key))),c=>c.charCodeAt(0));
       const digest=await crypto.subtle.digest('SHA-256',bytes);
       if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==sha256)wrong.push(key);
     }
@@ -100,11 +100,12 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
      const old=playing?.audio;
      b.click();
      const key=b.dataset.sound,a=playing.audio;
-     if(!a||a.src.split(',')[1]!==expected[key]||a.playbackRate!==rate||!a.preservesPitch||(old&&!old.paused))throw Error(key);
+     if(!a||a.playbackRate!==rate||!a.preservesPitch||(old&&!old.paused))throw Error(key);
      await new Promise((ok,fail)=>{
       const timer=setTimeout(()=>fail(Error(key+' did not start')),4000);
       a.addEventListener('playing',()=>{clearTimeout(timer);ok()},{once:true});
      });
+     if(a.src.split(',')[1]!==expected[key])throw Error(key+' wrong audio');
      keys.add(key);
     }
     stopSound();return keys.size;

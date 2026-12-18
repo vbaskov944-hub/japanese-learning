@@ -133,7 +133,7 @@ function mockView(panel,e){
    play=button('▶ きく',()=>{
      if(strict&&!e.started){strictLaunch=startKey;changeExam(e,{...e,started:true});return}
      stopSound();play.disabled=true;submit.disabled=true;play.textContent='♪';
-     const audio=new Audio('data:audio/mpeg;base64,'+audioPayload(q.sound));
+     const audio=new Audio();
      playing={audio,control:play,reading:q.sound};
      const retry=()=>{
        if(playing?.audio!==audio)return;
@@ -144,7 +144,7 @@ function mockView(panel,e){
        if(playing?.audio!==audio)return;
        stopSound();changeExam(e,{...e,heard:true,until:strict?Date.now()+12000:null});
      };
-     audio.play().catch(retry);
+     startClip(audio,audioPayload(q.sound),retry);
    });
  }
  const choices=add('div','');choices.className='menu';

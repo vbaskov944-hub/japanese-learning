@@ -6,7 +6,11 @@ import shutil
 
 site = ROOT / '_site'
 site.mkdir(exist_ok=True)
-html = make_html(require_complete=True)
+for old in site.glob('speech-*.json'):
+    old.unlink()
+html = make_html(require_complete=True, audio_folder=site)
+packs = sorted(file.name for file in site.glob('speech-*.json'))
+(site / 'start.html').write_bytes(html)
 (site / 'index.html').write_bytes(html)
 manifest = json.loads((ROOT / 'kana.webmanifest').read_text())
 manifest['start_url'] = './'
@@ -16,12 +20,13 @@ for icon in manifest['icons']:
 worker = (ROOT / 'kana-sw.js').read_text().replace("'kana-start.html'", "'index.html'").replace(
     "'kana-icon.png']", "'kana-icon.png', 'kana-icon-192.png']")
 worker = worker.replace("url.hash = '';", "url.hash = ''; url.search = '';")
+worker = worker.replace("'kana-icon-192.png']", "'kana-icon-192.png','start.html'," + json.dumps(packs)[1:])
 digest = hashlib.sha256(worker.encode())
 for asset in ('index.html','kana.webmanifest','kana-icon.png','kana-icon-192.png'):
     digest.update((site / asset).read_bytes())
-worker = worker.replace('n5-v1.0-7', 'pages-' + digest.hexdigest()[:16])
+worker = worker.replace('n5-v1.0-8', 'pages-' + digest.hexdigest()[:16])
 assert 'pages-' in worker and "'index.html'" in worker and 'kana-icon-192.png' in worker
 (site / 'kana-sw.js').write_text(worker)
 from compare.render import render
 (site/"audio-check.html").write_text(render())
-assert len(list(site.iterdir())) == 6
+assert len(list(site.iterdir())) == 7 + len(packs)

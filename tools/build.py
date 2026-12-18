@@ -24,7 +24,7 @@ SUPPORT_FILES = (
 )
 
 
-def make_html(require_complete=False):
+def make_html(require_complete=False, audio_folder=None):
     template = (ROOT / "src/kana-start.template.html").read_bytes()
     if template.count(TOKEN) != 1:
         raise ValueError("Expected exactly one audio placeholder")
@@ -78,6 +78,39 @@ def make_html(require_complete=False):
         def value(data):
             return b'clips[' + packed(shared[data]) + b']' if data in shared else packed(data)
         return b'{' + b','.join(packed(k)+b':'+value(v) for k,v in items.items()) + b'}'
+    if audio_folder is not None:
+        # Keep the first lesson's vowels in the shell. Deduplicate all other clips.
+        locations = {}
+        batch = {}
+        size = 0
+
+        def flush():
+            if not batch:
+                return
+            body = packed(list(batch))
+            filename = 'speech-' + hashlib.sha256(body).hexdigest()[:16] + '.json'
+            (audio_folder / filename).write_bytes(body)
+            for index, data in enumerate(batch):
+                locations[data] = [filename, index]
+            batch.clear()
+
+        for clips_by_key in (clips, speech_bank, packed_support):
+            for data in clips_by_key.values():
+                if data in locations or data in batch:
+                    continue
+                batch[data] = True
+                size += len(data)
+                if size >= 950000:
+                    flush()
+                    size = 0
+        flush()
+        def mapped(items):
+            return {key: data if key in 'あいうえお' and len(key)==1 else locations[data]
+                    for key,data in items.items()}
+        embedded = packed(mapped(clips))
+        speech_bank = mapped(speech_bank)
+        packed_support = mapped(packed_support)
+        pack_audio = packed
     speech = pack_audio(speech_bank)
     credits = json.loads((ROOT / "src/n5-approved.json").read_text())
     credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]

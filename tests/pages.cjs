@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 (async()=>{
  const base='/japanese-learning/';
- const types={'html':'text/html; charset=utf-8','js':'application/javascript','webmanifest':'application/manifest+json','png':'image/png'};
+ const types={'json':'application/json','html':'text/html; charset=utf-8','js':'application/javascript','webmanifest':'application/manifest+json','png':'image/png'};
  const server=http.createServer((req,res)=>{
   const name=req.url.slice(base.length)||'index.html';
   if(!req.url.startsWith(base)||!fs.readdirSync('_site').includes(name))return res.writeHead(404).end();
@@ -13,6 +13,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
  try{
   const c=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2}),p=await c.newPage(),errors=[];
   p.on('pageerror',err=>errors.push(err.message));
+  assert(fs.statSync('_site/index.html').size<2500000);
+  await p.goto(url+'start.html#n5-topic-1');
+  await p.locator('#practice .menu button').first().waitFor();
+  await p.locator('button[data-sound="あ"]:visible').first().click();
+  await p.waitForFunction(()=>playing?.audio.currentTime>0);
   await p.goto(url);await p.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url);
   const manifest=await p.evaluate(async()=>await (await fetch(document.querySelector('link[rel=manifest]').href)).json());
@@ -30,6 +35,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
   await go('n5-topic-1');await p.locator('#practice .menu button').first().click();await p.reload();
   assert(await p.locator('#practice .menu button').first().isDisabled());
   await p.locator('button[data-sound="あ"]:visible').first().click();await p.waitForFunction(()=>playing?.audio.currentTime>0);
+  await p.evaluate(()=>speak('mock-39'));
+  await p.waitForFunction(()=>playing?.reading==='mock-39'&&playing.audio.currentTime>0);
   await go('n5-backup');
   const data=await p.evaluate(()=>snapshot());
   const file=process.env.OLD_BACKUP?fs.readFileSync(process.env.OLD_BACKUP):Buffer.from(JSON.stringify(data));

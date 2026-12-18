@@ -82,7 +82,7 @@ function studyAudioText(key){
  return n5Support.audioText[wholeAudio(key)]||n5Support.audioText[key]||(/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(key)?key:null);
 }
 function japaneseSystemVoice(){
- const candidates=(window.speechSynthesis?.getVoices()||[]).filter(voice=>/^ja(?:-|$)/i.test(voice.lang));
+ const candidates=(window.speechSynthesis?.getVoices()||[]).filter(voice=>/^ja(?:-|$)/i.test(voice.lang)&&!/mei|open[ _-]?jtalk/i.test(voice.name+' '+voice.voiceURI));
  return candidates.find(voice=>voice.localService)||candidates[0];
 }
 function addStudyHints(root){
