@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Японский с нуля</title>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#234d40">
 <style>
@@ -726,6 +726,7 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
  const [prompt,options,answer,reason,sound,reviewSound]=questions[questionIndex];
  const section=shortTest?['Чтение','Лексика','Грамматика'][questionIndex]:'Вопрос';
  add('p',section+' · '+(questionIndex+1)+' из '+questions.length);
+ if(isN5Route(lastPage)){const gauge=add('progress','');gauge.max=questions.length;gauge.value=questionIndex;gauge.setAttribute('aria-label','Выполнено заданий')}
  const heading=add('h2',prompt);
  if(isN5Route(lastPage))formatJapanese(heading,prompt);
  if(sound){const replay=add('button',isMoraAudio(sound)?'▶ По морам':'▶ Послушать');replay.dataset.sound=sound}
@@ -734,6 +735,12 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
  if(isN5Route(lastPage))feedback.dataset.n5Reveal='';
  function reveal(index,moveFocus){
      for(const option of choices.children)option.disabled=true;
+     if(isN5Route(lastPage)){
+       choices.children[order.indexOf(answer)].classList.add('right-choice');
+       if(index!==answer)choices.children[order.indexOf(index)]?.classList.add('wrong-choice');
+       feedback.className=index===answer?'answer-ok':'answer-review';
+       panel.querySelector('progress').value=questionIndex+1
+     }
      if(index===answer)correctCount++;else mistakes.push(questions[questionIndex]);
       const message=(index===answer?'Верно. ':'Верный ответ: '+options[answer]+'. ')+reason;
       if(isN5Route(lastPage)){
@@ -748,9 +755,12 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
         stopSound();questionIndex++;
         if(attempt){round.index=questionIndex;saveLessonProgress(unit,attempt)}
         showQuestion(questions,shortTest,unit,mistakes,attempt,round);
-        if(isN5Route(lastPage))focusHeading(panel);
+        if(isN5Route(lastPage)){focusHeading(panel);panel.scrollIntoView({block:'nearest'})}
      };
-      if(moveFocus && isN5Route(lastPage))next.focus({preventScroll:true});
+      if(moveFocus && isN5Route(lastPage)){
+        next.classList.add('primary');next.focus({preventScroll:true});
+        if(next.getBoundingClientRect().bottom>innerHeight-90)next.scrollIntoView({block:'nearest'})
+      }
  }
  const n5=isN5Route(lastPage);
  const order=n5?optionOrder(options,attempt?.id&&attempt.id+':'+questionIndex):options.map((_,index)=>index);
@@ -3009,13 +3019,15 @@ function openLexicon(){
      const [word,reading,meaning]=entry;
      const row=list.insertRow();
      const jp=row.insertCell();jp.dataset.n5Own='';
-     jp.innerHTML='<b lang="ja">'+n5Text(word)+'</b><small lang="ja">'+n5Text(reading)+'</small>'+
+     jp.innerHTML='<b lang="ja">'+n5Text(word)+'</b><small lang="ja" class="kana-reading">'+n5Text(reading)+'</small>'+
        hepburnLine(reading)+transcriptionLine(reading);
-     const cell=row.insertCell();cell.className='n5-speaking-cell';cell.textContent=meaning;
+     const cell=row.insertCell();cell.className='n5-speaking-cell';el(cell,'span',meaning,'meaning');
      const wordKey=lexiconKey([word,reading]);
      const key=n5Support.words[wordKey];
      cell.insertAdjacentHTML('beforeend',studyPlay(key,word));
      lexExtras(cell,entry);
+     const card=daily['word:'+courseLexicon.indexOf(entry)];
+     if(card)el(jp,'small',card.fail?'Закрепить':card.due<=Date.now()?'Пора повторить':'В изучении','word-state');
    }
    offset+=30;more.hidden=offset>=matches.length;
  }
@@ -3403,7 +3415,7 @@ function n5Words(n){
  const examples=n5Content.wordExamples[n];
  return topic.words.map(([word,reading,meaning])=>{
    const [example,translation,note,audio]=examples[word];
-   const kana=/\p{Script=Han}/u.test(word)?'<small lang="ja">'+n5Text(reading)+'</small>':'';
+   const kana=/\p{Script=Han}/u.test(word)?'<small lang="ja" class="kana-reading">'+n5Text(reading)+'</small>':'';
    const listen=audioPayload(reading)?listenButton(reading):'';
    const text=n5KanaText(example);
    const exampleKey=audio||studyEntry(text)?.[1];
@@ -3422,9 +3434,9 @@ function n5Grammar(n){
    const examples=card.examples.map(([written,reading,meaning,note,audio])=>
      '<div class="n5-grammar-example"><p class="jp-example" data-n5-own lang="ja">'+n5Text(written)+'</p>'+
      (n5KanaText(reading).replace(/\s/g,'')===written.replace(/\s/g,'')?'':'<p class="note" data-n5-own lang="ja">'+n5Text(n5KanaText(reading))+'</p>')+
-     hepburnLine(reading)+transcriptionLine(reading,true)+'<p>'+n5Text(meaning)+'</p><p class="note" data-n5-prose>'+n5Text(note)+'</p>'+
+     hepburnLine(reading)+transcriptionLine(reading,true)+'<p class="meaning">'+n5Text(meaning)+'</p><p class="note" data-n5-prose>'+n5Text(note)+'</p>'+
      (n5Speech[audio]?listenButton(audio,'Прослушать пример'):'')+'</div>').join('');
-   const block=(title,text)=>'<dt>'+title+'</dt><dd data-n5-prose>'+n5Text(text)+'</dd>';
+   const block=(title,text)=>'<dt class="'+(title==='Формула'?'formula':title==='Типичная ошибка'?'pitfall':'')+'">'+title+'</dt><dd data-n5-prose>'+n5Text(text)+'</dd>';
    return '<details class="n5-grammar-card"'+(index===0?' open':'')+'><summary>'+n5Text(card.title)+'</summary>'+
      '<dl>'+block('Когда используется',card.use)+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
      (card.forms?block('Формы',card.forms):'')+block('Типичная ошибка',card.mistake)+'</dl>'+
@@ -3588,6 +3600,7 @@ function examView(){
  panel.replaceChildren();
  panel.removeAttribute('lang');
  $('daily-nav').hidden=!!exam&&!exam.finished;
+ document.body.classList.toggle('testing',!!exam&&!exam.finished);
  if(exam?.finished)keepResult(exam);
  if(exam?.order===2){mockView(panel,exam);if(exam.finished)filterResults(panel,exam);return}
  const questions=examQuestions(exam);
@@ -3688,7 +3701,7 @@ function route(){
  }
  else{
  let title='Японский с нуля',body='',parent='',back='';
- if(page==='home'){title='Японский с нуля';body=today()}
+ if(page==='home'){title='Сегодня';body=today()}
  else if(Object.hasOwn(n5Pages,page)){title=n5Pages[page];parent='N5';back='Курс N5';body='<article data-n5-own id="daily-content"></article>'}
  else if(page==='levels'){title='Уровни';body=menu(levels.map(v=>[v,v]));parent='home';back='Главная'}
  else if(levels.includes(page)){
@@ -3756,7 +3769,7 @@ SOFTWARE.
     catalog.querySelector('[data-speed]').value=String(n5PlaybackRate);
    catalog.querySelector('[data-transcription-toggle]').checked=!document.documentElement.classList.contains('hide-n5-transcription');
    catalog.querySelector('[data-romaji-toggle]').checked=romajiVisible();
-   document.title=title+' · Кана';scrollTo(0,openUnit.scroll);
+   document.title=title+' · Кана';scrollTo(0,openUnit.scroll);updateStep();returning=false;
    const fromTable=['hiragana','katakana','lesson1'].includes(previousPage);
    if(fromTable)catalog.querySelector('a[href="#'+previousPage+'"]')?.focus({preventScroll:true});
    return;
@@ -3831,6 +3844,7 @@ SOFTWARE.
    if(page==='n5-lab')labPanel(dest);
    if(page==='n5-bridge')bridgePanel(dest);
    if(page==='n5-backup')backupPanel(dest);
+   if(page==='n5-settings')displaySettings(dest);
    if(page==='n5-history')historyPanel(dest)
  }
  document.title=(inside?'Первые гласные':catalog.querySelector('h1').textContent)+' · Кана';
@@ -3847,7 +3861,9 @@ SOFTWARE.
      heading.focus({preventScroll:true});
    }
  }
+ const restorePosition=resumeNow||planPractice;
  finishRoute(page,unit,checkpoint);
+ tidyPage(page,unit,restorePosition);
  if(isUnit&&openCard?.[0]===unit){
    const card=document.querySelectorAll('#n5-grammar .n5-grammar-card')[openCard[1]];
    card.open=true;card.querySelector('summary').focus();card.scrollIntoView();openCard=null

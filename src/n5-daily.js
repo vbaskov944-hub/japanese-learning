@@ -96,16 +96,13 @@ function today(){
  const soon=Math.min(...Object.values(daily).map(x=>x.due).filter(d=>d>Date.now()));
  const number=Number(current.split('topic-')[1]),check=Number(current.split('review-')[1]),a=courseState.lessons[number||-check],r=a?.retries?.at(-1)||a;
  const point=finished?(target==='n5-queue'?'Повторение · '+repeat+' из '+due.length:next?'Тема '+next+' · '+topicsById(next):routeName(target)):(number?'Тема '+number+' · '+topicsById(number):routeName(current))+(r?' · '+(r.index===(r.indices||practiceBank(number||-check)).length?'результат':'задание '+(r.index+1)):'');
- return '<section data-n5-own><article><h2>Сегодня · N5</h2><p>'+n5Text(target==='n5-final'?'Незавершённый экзамен':point)+'</p><a class="daily-start" data-continue href="#'+target+'">'+action+'</a>'+
- (finished?'<p class="note"><a data-continue href="#'+current+'">Результат темы '+lastUnit+'</a></p>':'')+
- '<div class="row durations">'+sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')+'</div>'+
- '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+repeat+' мин</a> ('+due.length+' на сегодня)</li>':'')+
+ const plan= '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+repeat+' мин</a> ('+due.length+' на сегодня)</li>':'')+
  (learn?'<li><a href="#'+(next?unitId(next):'n5-lab')+'">'+(next?'Разобрать пример · '+n5Text(topicsById(next)):'Проверить понимание диалога')+' · '+Math.ceil(learn*.55)+' мин</a></li>'+(learn>1?'<li><a '+(learn<=15&&next?'data-plan-practice ':'')+'href="#'+(learn>15?'n5-lab':next?unitId(next):'n5-practice')+'">'+(learn>15?'Ответить за собеседника':'Повторить вслух и проверить себя')+' · '+Math.floor(learn*.45)+' мин</a></li>':''):'<li>Сегодня без нового материала. Начни с самых трудных карточек.</li>')+
- '</ol><p class="note">'+(due.length?'Начни с повторения.':isFinite(soon)?'Ближайшее повторение — '+new Date(soon).toLocaleString('ru-RU'):'Прочитай пример, послушай, закрой текст и повтори.')+'</p></article>'+
- '<article><h2>Пройдено '+courseState.done.length+' из 24 · освоено '+ready+'</h2><progress max="24" value="'+ready+'" aria-label="Освоено тем"></progress><p>'+(weak.length?'Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'. <a href="#n5-errors">Разобрать ошибки</a>':mistakes?'<a href="#n5-errors">Разобрать ошибки · '+mistakes+'</a>':'Новых ошибок нет.')+'</p>'+progressOverview()+'</article>'+
- '<div class="links"><a href="#levels">Изучение</a><a href="#tables">Таблицы</a><a href="#n5-lexicon">Словарь</a><a href="#n5-backup">Прогресс и копия</a></div><p class="note"><a href="#n5-backup">Перенести прогресс из HTML</a> · N5 v1.0</p></section>'
+ '</ol><p class="note">'+(due.length?'Начни с повторения.':isFinite(soon)?'Ближайшее повторение — '+new Date(soon).toLocaleString('ru-RU'):'Прочитай пример, послушай, закрой текст и повтори.')+'</p>';
+ return homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due})
 }
 const n5Pages={
+ 'n5-settings':'Настройки',
  'n5-practice':'Практика','n5-queue':'Повторение','n5-errors':'Ошибки','n5-lab':'Разговоры и чтение',
  'n5-guide':'Справочник','n5-backup':'Прогресс и копия','n5-history':'История экзаменов','n5-bridge':'Практика конструкций'
 };
@@ -134,9 +131,7 @@ window.addEventListener('scroll',()=>{clearTimeout(rememberTimer);rememberTimer=
 window.addEventListener('pagehide',rememberPoint);
 function finishRoute(page,unit,checkpoint){
  const inExam=page==='n5-final'&&courseState.exam&&!courseState.exam.finished;
- $('daily-nav').hidden=!!inExam||!(page==='home'||page==='N5'||page.startsWith('n5-')||page==='lesson1');
- const active=page==='home'?'home':page==='n5-guide'||page==='n5-lexicon'?'n5-guide':unit||page==='N5'?'N5':'n5-practice';
- for(const a of $('daily-nav').querySelectorAll('a'))a.setAttribute('aria-current',a.hash==='#'+active?'page':'false');
+ frame(page,unit,inExam);
  if(unit||checkpoint||/^(n5-syntax(-\d+)?|n5-lab|n5-bridge|lesson1)$/.test(page)){
   const old=prefs.last,restore=resumeNow&&old?.page===page;
   if(!restore)setPref('last',{page});
@@ -169,7 +164,7 @@ function exampleLine(host,row,key){
  const jp=el(line,'p',row[0],'jp-example');jp.lang='ja';
  if(row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1])).lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
- el(line,'p',row[2]);
+ el(line,'p',row[2],'meaning');
  const words=wordsIn(row[0],row[1]);
  if(words.length){
   const d=el(line,'details');el(d,'summary','Слова в контексте');
@@ -178,8 +173,11 @@ function exampleLine(host,row,key){
 }
 function optionsIn(host,choices,correct,done){
  const group=el(host,'div','','row');
- for(const i of optionOrder(choices))act(group,choices[i],()=>{
+ const order=optionOrder(choices);
+ for(const i of order)act(group,choices[i],()=>{
   for(const b of group.children)b.disabled=true;
+  group.children[order.indexOf(correct)]?.classList.add('right-choice');
+  if(i!==correct)group.children[order.indexOf(i)].classList.add('wrong-choice');
   done(i===correct,i)
  })
 }
@@ -274,6 +272,7 @@ function reviewQueue(panel,errors){
   const [id,a]=items[index],card=describeCard(id);
   const title=el(where,'h2',reviewLabels[id.split(':')[0]]+' · '+(index+1)+' из '+items.length);
   title.tabIndex=-1;title.focus({preventScroll:true});
+  const gauge=el(where,'progress');gauge.max=items.length;gauge.value=index;gauge.setAttribute('aria-label','Повторено');
   el(where,'p',card.prompt);
   if(card.sound)where.insertAdjacentHTML('beforeend',listenButton(card.sound,'Прослушать'));
   const box=el(where,'div');let assisted=false;

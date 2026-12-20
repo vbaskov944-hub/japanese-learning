@@ -109,6 +109,8 @@ function mockView(panel,e){
    if(!s)button('もどる',()=>changeExam(e,null));
    return;
  }
+ const remaining=e.answers.slice(mockRanges[s],end).filter(v=>v==null).length;
+ add('small','のこり '+remaining+' もん').className='exam-count';
  const clock=add('div','');clock.className='mock-clock';clock.setAttribute('role','timer');
  function tick(){
    const left=Math.ceil((e.deadline-Date.now())/1000);

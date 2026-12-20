@@ -115,9 +115,10 @@ def make_html(require_complete=False, audio_folder=None):
     credits = json.loads((ROOT / "src/n5-approved.json").read_text())
     credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]
     template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
-    modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage'))
+    modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage','ui'))
+    modules = modules.replace(b"/*__ART__*/", (ROOT / "src/fuji.svg").read_bytes())
     template = template.replace(b"/*__DAILY__*/", modules.replace(b"/*__LAB__*/",packed(lab())))
-    template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes())
+    template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes() + (ROOT/'src/n5-ui.css').read_bytes())
     return (template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
             .replace(b"/*__N5_SUPPORT__*/", packed(support))
             .replace(b"/*__N5_SUPPORT_AUDIO__*/", pack_audio(packed_support))
