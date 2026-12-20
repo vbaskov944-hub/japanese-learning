@@ -47,7 +47,7 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app #daily-nav [aria-current=page],.app #ui-sheet [aria-current=page]{background:var(--tint);color:var(--accent);font-weight:700}
 .app #daily-nav #ui-more,.app main>header .brand{display:none}
 .app.testing main{padding-left:0}
-.app.testing header,.app.testing #catalog>a:first-child,.app.testing #catalog>h1{display:none}
+.app.testing header,.app.testing #catalog>h1{display:none}
 .app #ui-sheet{width:min(420px,100%);margin:auto auto 0;border:0;border-radius:24px 24px 0 0;max-height:90dvh;padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
 #ui-sheet::backdrop{background:#0f242780}
 #ui-sheet .row{justify-content:space-between;align-items:center;margin:0 0 8px}
@@ -176,7 +176,7 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app #catalog .n5-romaji,.app #catalog .n5-transcription{font-size:.9em;line-height:1.55;overflow-wrap:anywhere;color:var(--sub)}
 .app .n5-cues,.app .word-entry{gap:10px}
 .app .n5-cues .n5-hint{padding:4px 6px 4px 10px;background:var(--bg);border-radius:12px}
-.app button.audio-key.listen,.app #catalog button[data-sound]:not(.kana-key){min-height:44px;min-width:44px;padding:8px 12px;color:var(--accent);background:var(--tint);border-color:transparent;font-family:"Segoe UI Symbol",system-ui,sans-serif}
+.app button.audio-key.listen,.app #catalog button[data-sound]:not(.kana-key){min-height:44px;min-width:44px;padding:8px 12px;color:var(--accent);background:var(--tint);border-color:transparent;font-variant-emoji:text;font-family:"Segoe UI Symbol",system-ui,sans-serif}
 .app button.audio-key.listen{border-radius:22px}
 .app button.audio-key[aria-pressed=true],.app #catalog button[data-sound][aria-pressed=true]{color:var(--paper);background:var(--accent);box-shadow:0 0 0 3px var(--tint)}
 .app .kana-key{padding:5px 0;min-width:44px;border:0}
@@ -270,4 +270,24 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
  .app #practice .menu button:before{display:none}
  .app #catalog :is(.kana-key,td){min-width:0}
  .app #catalog .kana-key{min-height:48px}
+}
+
+.app[data-view=n5-settings] [data-audio-speed] label:has(input){flex-direction:row-reverse}
+.app .n5-grammar-quiz [role=status]:not(:empty),.app #daily-content .review-answer{border-left:4px solid var(--accent);padding:10px 14px;background:var(--tint);border-radius:8px}
+.app .n5-grammar-quiz [role=status]:not(:empty):not([data-n5-reveal]),.app #daily-content .review-answer.retry{border-left-color:var(--red);background:var(--blush)}
+.app #catalog [data-audio-speed] label:first-child select{width:auto;min-width:0}
+.app #catalog #practice .menu button:disabled:not(.right-choice,.wrong-choice){opacity:.78}
+.app #catalog .n5-grammar-card .row button,.app #catalog #n5-syntax-practice .row button{min-width:44px}
+.app .n5-assembled{border-color:var(--sub);background:var(--bg);border-radius:12px}
+.app #catalog .n5-cues button[aria-pressed=true],.app #catalog .kana-key[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.app #catalog .n5-role-legend [class*="n5-role-"]{color:#202e29}
+.app #catalog #n5-exam .menu button[aria-pressed=true]:after{float:right}
+.app #catalog #practice .menu button:is(.right-choice,.wrong-choice):has(span):after{float:right}
+.app #catalog #practice .menu button:before{font-variant-numeric:tabular-nums}
+.app #catalog #n5-exam [role=timer]{top:env(safe-area-inset-top)}
+@media(max-width:700px){
+ .app .hero .fuji{mask-image:linear-gradient(transparent,black 24%)}
+ .app #catalog.n5-size .n5-unit-nav button{font-size:clamp(12px,3.4vw,16px)}
+ .app #catalog #n5-lex .n5-speaking-cell>button.listen{padding:9px}
+ .app #catalog #unit-study>article .row>button[data-sound]:not(.listen){min-width:44px}
 }

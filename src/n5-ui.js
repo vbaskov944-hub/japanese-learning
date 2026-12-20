@@ -60,7 +60,7 @@ function displaySettings(host){
 function createFrame(){
  const brand='<a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="14" fill="#ce503a"/><circle fill="#ffcc94" cx="30" cy="13" r="7"/><path fill="#fffdf7" d="M3 32 19 12l18 20-14-7-5 3-4-3z"/></svg>Японский с нуля</a>';
  const header=document.querySelector('main>header');
- header.insertAdjacentHTML('beforeend',brand+'<span class="date">'+icon('calendar')+new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+'</span><button id="theme-switch"></button><a aria-label="Настройки" href="#n5-settings">'+icon('settings')+'</a>');
+ header.insertAdjacentHTML('beforeend',brand+'<span class="date"></span><button id="theme-switch"></button><a aria-label="Настройки" href="#n5-settings">'+icon('settings')+'</a>');
  const nav=$('daily-nav');
  nav.dataset.n5Own='';
  nav.innerHTML=brand+uiLinks.map((item,i)=>(i===4?'<small>Материалы</small>':i===8?'<small>Тренировка</small>':i===10?'<hr>':'')+uiLink(item)).join('')+
@@ -77,18 +77,21 @@ function createFrame(){
  uiDark.addEventListener('change',applyDisplay);applyDisplay();
 }
 function frame(page,unit,inExam){
- markPage(page);
  const on=page==='home'||page==='N5'||isN5Route(page)||['lesson1','tables','hiragana','katakana','kanji','words','levels'].includes(page);
+ if(on)markPage(page);
  document.body.classList.toggle('app',on);
  document.body.dataset.view=page;
  document.body.classList.toggle('testing',!!inExam);
  const nav=$('daily-nav');nav.hidden=!on||!!inExam;
  const active=unit||page==='lesson1'?'N5':['hiragana','katakana'].includes(page)?'tables':page==='words'?'n5-lexicon':page==='n5-errors'?'n5-queue':uiLinks.some(l=>l[0]===page)?page:'n5-practice';
+ document.querySelector('header .date').innerHTML=icon('calendar')+new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
  for(const a of document.querySelectorAll('#daily-nav a:not(.brand),#ui-sheet a'))a.setAttribute('aria-current',a.hash==='#'+active?'page':'false');
  $('ui-more').setAttribute('aria-current',uiLinks.slice(4).some(l=>l[0]===active)?'page':'false');
  if($('ui-sheet').open)$('ui-sheet').close();
 }
 function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due}){
+ const midnight=new Date().setHours(0,0,0,0);
+ const reviewed=Object.values(daily).filter(card=>card.h?.some(([time])=>time>=midnight)).length;
  const done=courseState.done.length,lesson=/^n5-topic-(\d+)$/.exec(target);
  const heading=lesson?topicsById(+lesson[1]):target==='n5-final'?'Незавершённый экзамен':point;
  const step=lesson?'Урок '+lesson[1]+' из 24'+(point.match(/ · (?:задание \d+|результат)$/)?.[0]||''):'Продолжить';
@@ -102,6 +105,7 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  <article class="summary"><h2>Прогресс N5</h2><div class="meter-row">
  <div class="meter" style="--pct:${done/24*100}%"><strong>${Math.round(done/24*100)}%</strong></div>
  <div>Пройдено <b>${done} из 24</b><br>Освоено <b>${ready}</b></div></div>
+ ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
  <a href="#n5-queue">${icon('repeat')}К повторению <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
  ${weak.length?'<p>Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'</p>':''}
@@ -148,7 +152,9 @@ addEventListener('scroll',()=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('popstate',ev=>{returning=!!ev.state?.uiPage});
 function markPage(page){
- if(history.state?.uiPage!==page)history.replaceState({...history.state,uiPage:page},'')
+ try{
+  if(history.state?.uiPage!==page)history.replaceState({...history.state,uiPage:page},'')
+ }catch{/* Some embedded browsers restrict history updates. Keep the lesson usable. */}
 }
 function tidyPage(page,unit,restore){
  if(!document.body.classList.contains('app')){returning=false;return}

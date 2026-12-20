@@ -288,7 +288,7 @@ function reviewQueue(panel,errors){
     }
    }
    box.replaceChildren();
-   el(box,'h3',(ok?'Верно · ':'Ответ · ')+card.answer);
+   el(box,'h3',(ok?'Верно · ':'Ответ · ')+card.answer,ok?'review-answer':'review-answer retry');
    el(box,'p',card.reason);
    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));
    if(card.example)exampleLine(box,...card.example);
