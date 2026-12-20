@@ -760,8 +760,15 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
       if(isN5Route(lastPage))next.classList.add('primary');
       if(moveFocus && isN5Route(lastPage)){
         next.focus({preventScroll:true});
-        const over=next.getBoundingClientRect().bottom-innerHeight+parseFloat(getComputedStyle($('daily-nav')).height)*(innerWidth<=900)+18;
-        if(over>0)scrollBy(0,over)
+        // Read after the Japanese hint observer has laid out the explanation.
+        requestAnimationFrame(()=>{
+          if(!next.isConnected||document.activeElement!==next)return;
+          const bar=$('daily-nav').getBoundingClientRect();
+          const bottom=bar.top>0?Math.min(innerHeight,bar.top):innerHeight;
+          const over=next.getBoundingClientRect().bottom-bottom+14;
+          const start=feedback.getBoundingClientRect().top-(document.querySelector('.n5-unit-nav')?.offsetHeight||0)-12;
+          if(over>0&&start>0)scrollBy(0,Math.min(over,start))
+        })
       }
  }
  const n5=isN5Route(lastPage);
