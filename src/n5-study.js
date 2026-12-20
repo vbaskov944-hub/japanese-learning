@@ -185,10 +185,12 @@ function addRevealedOptions(feedback,options){
 
 function showSystemPlayer(state){
  if(playing!==state)return;
- n5Player.hidden=false;
+ playerVisibility(state.ended,state.control);
+ playerToggle.dataset.active=String(!state.ended&&!state.paused);
  playerSeek.parentElement.hidden=true;
  n5Player.querySelector('[data-speed]').value=String(n5PlaybackRate);
  playerToggle.textContent=state.ended?'Воспроизвести':state.paused?'Продолжить':'Пауза';
+ playerToggle.setAttribute('aria-label',playerToggle.textContent);
  state.control?.setAttribute('aria-pressed',String(!state.ended&&!state.paused));
 }
 function startSystemPlayback(state){

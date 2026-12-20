@@ -116,18 +116,36 @@ n5Player.setAttribute('aria-label','Управление записью');
 n5Player.innerHTML='<div class="row"><button type="button" data-media="toggle">Пауза</button><button type="button" data-media="restart">С начала</button><button type="button" data-media="stop">Стоп</button><select data-speed aria-label="Скорость записи"><option value="0.8">0,8×</option><option value="1">1×</option></select></div><div class="n5-timeline" hidden><input type="range" min="0" max="0" step="0.05" value="0" aria-label="Позиция в записи"><output></output></div>';
 document.querySelector('main').append(n5Player);
 const playerToggle=n5Player.querySelector('[data-media="toggle"]');
+for(const b of n5Player.querySelectorAll('button'))b.setAttribute('aria-label',b.textContent);
 const playerSeek=n5Player.querySelector('input');
 const playerTime=n5Player.querySelector('output');
 function mediaTime(seconds){
  const whole=Math.floor(seconds);
  return Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0');
 }
+let hidePlayerTimer;
+// Reserve space for the active passage when the dock or seek bar appears.
+if(window.ResizeObserver)new ResizeObserver(()=>{
+ const control=playing?.control;
+ if(n5Player.hidden||!control?.isConnected)return;
+ const box=control.getBoundingClientRect();
+ const top=n5Player.getBoundingClientRect().top;
+ if(box.top<innerHeight&&box.bottom>top-12&&box.bottom>0)scrollBy(0,box.bottom-top+12);
+}).observe(n5Player);
+function playerVisibility(ended,control){
+ clearTimeout(hidePlayerTimer);
+ n5Player.hidden=!!control?.matches('.kana-key');
+ if(ended)hidePlayerTimer=setTimeout(()=>{n5Player.hidden=true},700);
+}
 function updatePlayer(audio){
  if(playing?.audio!==audio)return;
  const active=!audio.paused&&!audio.ended;
  playing.control?.setAttribute('aria-pressed',String(active));
+ playerVisibility(audio.ended,playing.control);
  if(n5Player.hidden)return;
+ playerToggle.dataset.active=String(active);
  playerToggle.textContent=active?'Пауза':audio.ended?'Воспроизвести':'Продолжить';
+ playerToggle.setAttribute('aria-label',playerToggle.textContent);
  const duration=audio.duration;
  playerSeek.parentElement.hidden=!Number.isFinite(duration)||duration<2.5;
  if(!playerSeek.parentElement.hidden){
@@ -221,7 +239,6 @@ function speak(reading,control){
  audio.playbackRate=rate;
  playing={audio,control,reading};
  if(withPlayer){
-   n5Player.hidden=false;
    n5Player.querySelector('[data-speed]').value=String(n5PlaybackRate);
    for(const event of ['play','pause','ended','loadedmetadata','durationchange','timeupdate','seeked']){
      audio.addEventListener(event,()=>updatePlayer(audio));
@@ -351,11 +368,16 @@ const vocabulary=[
  ['声','こえ','голос'],['池','いけ','пруд'],['水','みず','вода'],['山','やま','гора'],['人','ひと','человек']
 ];
 function menu(items){return '<div class="menu">'+items.map(([dest,label])=>'<a href="#'+dest+'">'+label+'</a>').join('')+'</div>'}
+function kanaTile(glyph,key,caption){
+ return '<button class="audio-key kana-key" data-n5-sound-caption data-sound="'+key+'" aria-pressed="false" aria-label="Послушать '+glyph+'">'+
+  '<span lang="ja">'+glyph+'</span>'+hepburnLine(glyph)+'<small class="n5-transcription" lang="ru">'+caption+'</small>'+
+  '<svg aria-hidden="true" viewBox="0 0 20 16" width="17" height="15"><path fill="currentColor" d="M1 5h4l5-4v14l-5-4H1z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M13 4q4 4 0 8m3-10q6 6 0 12"/></svg></button>'
+}
 function kanaTable(katakana){
  const rows=kanaRows.map(([chars,sounds])=>'<tr>'+[...chars].map((ch,i)=>{
    if(ch==='・')return '<td>—</td>';
    const glyph=katakana?String.fromCodePoint(ch.codePointAt(0)+96):ch;
-   return '<td lang="ja"><button class="audio-key kana-key" data-sound="'+ch+'" aria-pressed="false" aria-label="Послушать '+glyph+'">'+glyph+'<small lang="ru">'+sounds.split(' ')[i]+'</small></button></td>';
+   return '<td lang="ja">'+kanaTile(glyph,ch,sounds.split(' ')[i])+'</td>';
  }).join('')+'</tr>').join('');
  return '<p class="note">Нажми на знак, чтобы услышать его произношение.</p><table aria-label="Знаки по рядам"><tbody>'+rows+'</tbody></table>';
 }
@@ -3028,7 +3050,7 @@ function openLexicon(){
      const [word,reading,meaning]=entry;
      const row=list.insertRow();
      const jp=row.insertCell();jp.dataset.n5Own='';
-     jp.innerHTML='<b lang="ja">'+n5Text(word)+'</b><small lang="ja" class="kana-reading">'+n5Text(reading)+'</small>'+
+     jp.innerHTML='<b lang="ja">'+n5Text(word)+'</b>'+(word===reading?'':'<small lang="ja" class="kana-reading">'+n5Text(reading)+'</small>')+
        hepburnLine(reading)+transcriptionLine(reading);
      const cell=row.insertCell();cell.className='n5-speaking-cell';el(cell,'span',meaning,'meaning');
      const wordKey=lexiconKey([word,reading]);
@@ -3237,15 +3259,17 @@ function kanaStrip(n){
  const glyph=ch=>n===6?String.fromCodePoint(ch.codePointAt(0)+96):ch;
  const groups=rows.map((row,index)=>{
    const [chars,labels]=kanaRows[row], sounds=labels.split(' ');
-   const keys=[...chars].map((ch,i)=>ch==='・'?'':'<button data-sound="'+ch+'" aria-pressed="false">'+glyph(ch)+' <small>'+sounds[i]+'</small></button>').join('');
-   if(n===1)return '<div class="row">'+keys+'</div>';
+   const keys='<div class="kana-grid">'+[...chars].map((ch,i)=>ch==='・'?'':kanaTile(glyph(ch),ch,sounds[i])).join('')+'</div>';
+   if(n===1)return keys;
    const active=[...chars].filter(ch=>ch!=='・');
    const pair=[active.at(-1),active[0]];
    const challenge=pair.map(glyph).join('・');
    const reading=pair.map(ch=>sounds[chars.indexOf(ch)]).join(' · ');
-   return '<details'+(index===0?' open':'')+'><summary>'+active.map(glyph).join('・')+'</summary><div class="row">'+keys+'</div><p>Прочитай по памяти: '+challenge+'</p><details><summary>Проверить чтение</summary><p>'+reading+'</p></details></details>';
+   const preview=active.map(glyph).join(' ');
+   return '<details class="kana-group"'+(index===0?' open':'')+'><summary aria-label="Ряд '+preview+'"><span lang="ja">'+preview+'</span><span>Свернуть ряд</span></summary>'+
+    keys+'<div class="recall"><p>Прочитай по памяти: <b lang="ja">'+challenge+'</b></p><details><summary>Проверить чтение</summary><p>'+reading+'</p></details></div></details>';
  });
- return '<article><h2>Прочитай, затем послушай</h2>'+(n===1?'':'<p>За один подход возьми один ряд. Прочитай его, послушай знаки и проверь себя внизу ряда.</p>')+groups.join('')+'</article>';
+ return '<article class="kana-strip" data-n5-own><h2>Прочитай, затем послушай</h2><label class="recall-switch"><input type="checkbox"> Скрыть чтения для самопроверки</label>'+(n===1?'':'<p>За один подход возьми один ряд. Прочитай его, послушай знаки и проверь себя внизу ряда.</p>')+groups.join('')+'</article>';
 }
 function readingPanel(cards){
  if(!cards)return '';

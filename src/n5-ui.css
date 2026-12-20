@@ -291,3 +291,53 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
  .app #catalog #n5-lex .n5-speaking-cell>button.listen{padding:9px}
  .app #catalog #unit-study>article .row>button[data-sound]:not(.listen){min-width:44px}
 }
+
+/* A row owns its captions. Keep the memory prompt independent of study hints. */
+.app #catalog .kana-strip{padding:14px;margin:8px 0}
+.app .kana-strip h2{margin-bottom:0}
+.recall-switch{display:flex;align-items:center;gap:6px;min-height:44px;font-size:.9em;color:var(--sub)}
+.app .kana-strip>p{margin:0 0 8px;font-size:.94em;line-height:1.45}
+.app .kana-group,.app .recall details{margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.app .kana-group+.kana-group{border-top:1px solid var(--line)}
+.app .kana-group>summary{color:var(--accent);font-size:1.12em;word-spacing:.28em}
+.kana-group[open]>summary span:first-child,.kana-group:not([open])>summary span:last-child{display:none}
+.app .kana-group[open]>summary{font-size:.9em;word-spacing:normal}
+.kana-grid{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:5px}
+.app #catalog .kana-key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:44px;padding:8px 1px;color:var(--accent);background:var(--tint);border-radius:11px;line-height:1.2}
+.app #catalog .kana-key>span[lang=ja]{font-size:calc(1.55rem * var(--jp));font-weight:550}
+.app #catalog .kana-key small{color:inherit;line-height:1.2;font-size:clamp(14px, .94rem, 16px)}
+.app #catalog .kana-key[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.kana-key svg{pointer-events:none;margin-top:3px}
+.app .kana-strip:has(.recall-switch input:checked) .kana-grid small{display:none}
+.app .recall{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-size:.93em;margin:4px 0}
+.app .recall p{margin:0}
+.app .recall summary{color:var(--accent)}
+.app #catalog table[aria-label="Знаки по рядам"] td{padding:3px;border:0}
+.app #catalog table[aria-label="Знаки по рядам"]{background:transparent}
+@media(max-width:480px){
+ .app #catalog .kana-strip{padding:11px}
+ .app .recall{font-size:.9em}
+ .app .recall summary{padding:8px 0}
+ .app #catalog .n5-grammar-example,.app #catalog .lab-example{margin:8px 0;padding:10px}
+ .app #catalog .n5-word details:not([open]){padding-block:0;margin:0}
+ .app #n5-lex tbody tr{padding-block:12px}
+ .app #n5-lex td.n5-speaking-cell>button.listen{top:12px}
+}
+@media(max-width:305px){.kana-grid{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}}
+/* Compact transport. Single kana replay directly on their tile. */
+.app #n5-player{width:fit-content;max-width:calc(100% - 12px);bottom:calc(var(--bottom) + 4px);padding:3px 6px;border-radius:16px}
+.app #n5-player .row{flex-wrap:nowrap;gap:4px}
+.app #n5-player .row button{width:44px;height:44px;padding:0;font-size:0;display:grid;place-items:center}
+.app #n5-player .row button:before{content:'';width:16px;height:16px;background:currentColor;border-radius:2px}
+.app #n5-player [data-media=toggle]:before{clip-path:polygon(10% 0,95% 50%,10% 100%)}
+.app #n5-player [data-media=toggle][data-active=true]:before{clip-path:polygon(5% 0,38% 0,38% 100%,62% 100%,62% 0,95% 0,95% 100%,5% 100%)}
+.app #n5-player .row [data-media=restart]:before{content:'↺';background:none;width:auto;height:auto;font:25px/1 system-ui}
+.app #n5-player select{font-size:16px;min-width:74px}
+.app #n5-player:has(.n5-timeline:not([hidden])){width:min(360px,100% - 16px)}
+.app #n5-player .n5-timeline:not([hidden]){margin:0 6px;font-size:13px}
+.app #n5-player input{min-height:32px}
+html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:100px}
+.app .kana-strip summary{list-style:none;display:flex;align-items:center;gap:10px}
+.app .kana-strip summary::-webkit-details-marker{display:none}
+.app .kana-strip summary:before{content:'';width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 3px}
+.app .kana-strip details[open]>summary:before{transform:rotate(135deg)}
