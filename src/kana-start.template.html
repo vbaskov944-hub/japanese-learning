@@ -755,11 +755,13 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
         stopSound();questionIndex++;
         if(attempt){round.index=questionIndex;saveLessonProgress(unit,attempt)}
         showQuestion(questions,shortTest,unit,mistakes,attempt,round);
-        if(isN5Route(lastPage)){focusHeading(panel);panel.scrollIntoView({block:'nearest'})}
+        if(isN5Route(lastPage)){focusHeading(panel);panel.scrollIntoView({block:'start'})}
      };
+      if(isN5Route(lastPage))next.classList.add('primary');
       if(moveFocus && isN5Route(lastPage)){
-        next.classList.add('primary');next.focus({preventScroll:true});
-        if(next.getBoundingClientRect().bottom>innerHeight-90)next.scrollIntoView({block:'nearest'})
+        next.focus({preventScroll:true});
+        const over=next.getBoundingClientRect().bottom-innerHeight+parseFloat(getComputedStyle($('daily-nav')).height)*(innerWidth<=900)+18;
+        if(over>0)scrollBy(0,over)
       }
  }
  const n5=isN5Route(lastPage);
@@ -3422,7 +3424,7 @@ function n5Words(n){
    return '<div class="n5-word"><div class="word-entry" data-n5-own><span><b lang="ja">'+n5Text(word)+'</b>'+kana+
      hepburnLine(reading)+transcriptionLine(reading)+'<span>'+n5Text(meaning)+'</span></span>'+listen+'</div>'+
      '<details><summary data-n5-own>Пример <span lang="ja">'+n5Text(word)+'</span></summary><p data-n5-own lang="ja">'+n5Text(text)+'</p>'+
-     hepburnLine(example)+transcriptionLine(example,true)+'<p>'+n5Text(translation)+'</p>'+(note?'<p class="note">'+n5Text(note)+'</p>':'')+
+     hepburnLine(example)+transcriptionLine(example,true)+'<p class="meaning">'+n5Text(translation)+'</p>'+(note?'<p class="note">'+n5Text(note)+'</p>':'')+
      (exampleKey&&audioPayload(exampleKey)?listenButton(exampleKey,'Прослушать пример'):'')+'</details></div>';
  }).join('');
 }
@@ -3533,7 +3535,7 @@ function courseLesson(n){
  const rule=grammar?'<details><summary>Краткая памятка</summary><p data-n5-prose>'+topic.rule+'</p></details>':'<p data-n5-prose>'+topic.rule+'</p>';
  const parts='n5-parts-'+n;
  const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
- return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example" data-n5-own>'+(hasKanji?example[1]:example[0])+'</p>'+hepburnLine(n5ExampleReadings[n-1])+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p>'+example[2]+'</p>'+(hasKanji?'<p lang="ja" data-n5-own>'+example[0]+'</p>'+hepburnLine(n5ExampleReadings[n-1]):'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
+ return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example" data-n5-own>'+(hasKanji?example[1]:example[0])+'</p>'+hepburnLine(n5ExampleReadings[n-1])+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p class="meaning">'+example[2]+'</p>'+(hasKanji?'<p lang="ja" data-n5-own>'+example[0]+'</p>'+hepburnLine(n5ExampleReadings[n-1]):'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
  '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><div role="status"></div><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];

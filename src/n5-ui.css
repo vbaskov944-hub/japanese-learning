@@ -162,7 +162,7 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app [data-audio-speed]{font-size:15px;align-items:center;gap:8px}
 .app [data-audio-speed] label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
 .app [data-audio-speed] label:first-child{font-size:0;gap:0}
-.app [data-audio-speed] label:first-child select{font-size:14px}
+.app #catalog [data-audio-speed] label:first-child select,.app #lesson [data-audio-speed] label:first-child select{font-size:14px;min-width:9em}
 .app [data-audio-speed] .reading-toggle{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:14px;margin-left:auto}
 .app [data-audio-speed]:has(.reading-toggle):not(.expanded)>:is(label:not(:first-child),select){display:none}
 .app #catalog [data-audio-speed] :is(button,select){border-color:var(--line)}
@@ -187,8 +187,8 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app .sheet{color-scheme:light}
 .app .sheet path{opacity:1}
 .hide-n5-transcription .app :is(.kana-key>small[lang=ru],#unit-study>article>.row button[data-sound]>small:not(.n5-romaji),#catalog>table td:nth-child(2)>small:not(.n5-romaji),.n5-transcription){display:none!important}
-.no-translation .app #catalog :is(.meaning,.word-entry>span>span:last-child,.n5-word details>.n5-transcription+p:not(.note),#unit-study>article p[lang=ja]>small[lang=ru],#unit-study>article>details>summary:first-child+ p:only-of-type:not([data-n5-prose])){display:none}
-.no-translation .app[data-view=kanji] tbody td:nth-child(3){color:transparent}
+.no-translation .app #catalog :is(.meaning,.word-entry>span>span:last-child,#unit-study>article p[lang=ja]>small[lang=ru]){display:none}
+.no-translation .app[data-view=kanji] tr>:nth-child(3){display:none}
 .no-furigana .app #catalog :is(rt,.kana-reading):not(#n5-exam *){display:none}
 .app #catalog .n5-unit-nav{position:sticky;inset:auto;top:env(safe-area-inset-top);width:100%;margin:12px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--bg);padding:8px 0;z-index:4;counter-reset:stage}
 .app #catalog .n5-unit-nav button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;min-height:48px;padding:6px;color:var(--sub);counter-increment:stage}
@@ -205,9 +205,9 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .n5-grammar-card :is(.formula,.pitfall)+dd{padding:4px 14px 12px;margin:0 0 16px;border-radius:0 0 12px 12px}
 .n5-grammar-card :is(.formula,.formula+dd){color:var(--accent);background:var(--tint)}
 .n5-grammar-card :is(.pitfall,.pitfall+dd){color:var(--red);background:var(--blush)}
-.app #unit-study>article:has(>.row>button[data-sound]:not(.listen)) .row{gap:6px}
-.app #catalog #unit-study>article>.row>button[data-sound]:not(.listen){flex:1;min-width:48px;padding:9px 3px;font-size:calc(1.6em * var(--jp));border-radius:14px}
-.app #catalog #unit-study>article>.row>button[data-sound] small{display:block;font:15px/1.45 system-ui;color:inherit}
+.app #unit-study>article .row:has(button[data-sound]:not(.listen)){gap:6px}
+.app #catalog #unit-study>article .row>button[data-sound]:not(.listen){flex:1;min-width:48px;padding:9px 3px;font-size:calc(1.6em * var(--jp));border-radius:14px}
+.app #catalog #unit-study>article .row>button[data-sound] small{display:block;font:15px/1.45 system-ui;color:inherit}
 .app .n5-word{padding-block:8px}
 .app #catalog .lesson-status{font-size:.84em;margin-left:auto;font-weight:400}
 .app[data-view=N5] #catalog>h2{margin-top:30px}
@@ -234,6 +234,8 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app #n5-lex .word-state{display:inline-block;font-size:.85em;border-radius:7px;background:var(--tint);color:var(--accent);padding:3px 8px}
 .app #practice .menu{counter-reset:answer}
 .app #practice .menu button,.app #n5-exam .menu button{min-height:54px;text-align:left;display:flex;gap:12px;align-items:center;counter-increment:answer;flex-wrap:wrap}
+.app #n5-exam .menu button,.app #practice .menu button:has(span){display:block}
+.app #practice .menu button:has(span):before{float:left;margin-right:10px}
 .app #practice .menu button:before{content:counter(answer);width:26px;height:26px;line-height:26px;border-radius:8px;text-align:center;background:var(--bg);color:var(--sub);font-size:14px}
 .app #catalog button:is(.right-choice,.wrong-choice){opacity:1;background:var(--tint);color:var(--accent);border-color:var(--accent)}
 .app #catalog button.wrong-choice{background:var(--blush);color:var(--red);border-color:var(--red)}
@@ -258,7 +260,7 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 @media(max-width:700px){
  .app #catalog .n5-unit-nav button{font-size:clamp(12px,3.4vw,16px);gap:4px;padding:5px 1px}
  .app #catalog .n5-unit-nav button:before{width:18px;line-height:18px;font-size:11px}
- .app #catalog .lesson-status{display:none}
+ .app #catalog .lesson-status{font-size:12px;max-width:34%}
  .app #n5-lex tbody tr{grid-template-columns:minmax(0,1fr);gap:4px}
  .app #n5-lex td:first-child{padding-right:52px}
  .app #n5-lex td.n5-speaking-cell>button.listen{position:absolute;right:0;top:18px}

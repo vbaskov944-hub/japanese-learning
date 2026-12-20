@@ -51,8 +51,11 @@ async function main(){
     const card=page.locator('#n5-lex tbody tr');
     assert(await card.locator('.n5-romaji').filter({hasText:/^otsuri$/}).isVisible());
     const toggle=page.getByRole('checkbox',{name:'Ромадзи',exact:true});
+    const readingControls=page.locator('#catalog .reading-toggle');
+    await readingControls.click();
     await toggle.uncheck();
     await page.reload();
+    await readingControls.click();
     assert(!(await toggle.isChecked()));
     await toggle.check();
     await search.fill('お釣り');

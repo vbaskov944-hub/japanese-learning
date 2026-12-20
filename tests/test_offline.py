@@ -37,8 +37,11 @@ def test_offline():
                 assert page.evaluate("transcribeKana(n5ExampleReadings[4])").startswith('ватаси ва гакусэй дэс')
                 assert page.evaluate("transcribeKana('がっこう きょう こーひー きって')") == 'гакко: кё: ко:хи: киттэ'
                 transcription = page.get_by_role('checkbox', name='Русская транскрипция')
+                reading_controls = page.locator('#catalog .reading-toggle')
+                reading_controls.click()
                 transcription.uncheck()
                 page.reload()
+                reading_controls.click()
                 assert not transcription.is_checked()
                 assert page.locator('#n5-grammar details[open] .n5-grammar-example .n5-transcription').first.is_hidden()
                 transcription.check()

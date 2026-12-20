@@ -77,6 +77,7 @@ function createFrame(){
  uiDark.addEventListener('change',applyDisplay);applyDisplay();
 }
 function frame(page,unit,inExam){
+ markPage(page);
  const on=page==='home'||page==='N5'||isN5Route(page)||['lesson1','tables','hiragana','katakana','kanji','words','levels'].includes(page);
  document.body.classList.toggle('app',on);
  document.body.dataset.view=page;
@@ -118,7 +119,8 @@ function lessonSteps(){
  const buttons=[...bar.querySelectorAll('button')];
  buttons.forEach((b,i)=>{
   b.setAttribute('aria-controls',blocks[i].id);
-  b.setAttribute('aria-label',(i+1)+' из 3 · '+b.textContent);
+  b.setAttribute('aria-label',b.textContent);
+  b.setAttribute('aria-description','Этап '+(i+1)+' из 3');
   if(i)act(blocks[i-1],'Далее · '+b.textContent,()=>b.click(),'next-step')
  });
  const quick=el($('unit-study'),'div','','quick-rule');
@@ -128,7 +130,7 @@ function lessonSteps(){
 }
 function updateStep(){
  const bar=document.querySelector('.n5-unit-nav');if(!bar)return;
- const edge=bar.offsetHeight+55;
+ const edge=bar.offsetHeight+125;
  const i=$('practice').getBoundingClientRect().top<=edge||scrollY+innerHeight>=document.documentElement.scrollHeight-2?2:
          $('unit-writing').getBoundingClientRect().top<=edge?1:0;
  [...bar.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',i===k?'step':'false'))
@@ -143,9 +145,13 @@ addEventListener('scroll',()=>{
   if($('unit-study'))updateStep()
  })
 },{passive:true});
-addEventListener('popstate',()=>{returning=true});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('popstate',ev=>{returning=!!ev.state?.uiPage});
+function markPage(page){
+ if(history.state?.uiPage!==page)history.replaceState({...history.state,uiPage:page},'')
+}
 function tidyPage(page,unit,restore){
- if(!document.body.classList.contains('app'))return;
+ if(!document.body.classList.contains('app')){returning=false;return}
  const root=page==='lesson1'?$('lesson'):$('catalog');
  const speed=root.querySelector('[data-audio-speed]');
  if(speed&&page!=='n5-settings'&&!speed.querySelector('.reading-toggle')){
@@ -166,7 +172,10 @@ function tidyPage(page,unit,restore){
    label.className='lesson-status'
   }
  }
- if(page==='n5-backup')$('daily-content').insertAdjacentHTML('beforeend',progressOverview());
+ if(page==='n5-backup'){
+  const dest=$('daily-content');
+  dest.insertAdjacentHTML('afterbegin','<h2>Пройдено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
+ }
  if(page==='n5-lexicon'){
   const list=$('n5-lex').querySelector('tbody');
   list.addEventListener('toggle',e=>{
