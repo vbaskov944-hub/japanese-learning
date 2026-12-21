@@ -1,0 +1,174 @@
+// Additional formats share the practice page but never insert items into the SRS bank.
+const composeKinds={complete:'Впиши пропуск',change:'Измени форму',repair:'Исправь фразу',produce:'Перевод по теме',dictate:'Печатный диктант',free:'Своя фраза'};
+const composeRules=[
+ [5,'complete','Я студент. 私（　）学生です。','は','Укажите тему. После 私 ставим は. Частица читается «ва». が выделила бы именно меня.'],
+ [6,'complete','Это фотоаппарат? これはカメラです（　）。','か','Вопрос задаёт конечная частица か. После неё в таком вопросе пишут 。'],
+ [7,'complete','Сейчас половина четвёртого. 今は三時（　）です。','半|はん','Полчаса после трёх — 三時半. Сначала назовите полный час.'],
+ [8,'complete','Сколько стоит этот хлеб? このパンは（　）ですか。','いくら','いくら спрашивает именно о цене. この уже относится к パン.'],
+ [9,'complete','В комнате есть кошка. 部屋に猫が（　）。','います','Для животного выбираем います. С предметом, например стулом, было бы あります.'],
+ [10,'complete','Я пью воду. Поставьте частицу прямого дополнения. 水（　）飲みます。','を','Пьём что? Воду. После объекта нужна を, хотя слышится «о». は выделила бы воду как тему.'],
+ [11,'complete','Еду на станцию на автобусе. 駅（　）バスで行きます。','に|へ','に обозначает пункт назначения, へ — направление. Оба подходят. Транспорт уже отмечен で.'],
+ [12,'complete','С девяти до пяти. 九時から五時（　）です。','まで','Начало отмечено から, конец — まで.'],
+ [13,'complete','Вчера прочитал книгу. Впишите окончание. 昨日本を読み（　）。','ました','После 読み прошедшее вежливое окончание — ました. ます не выражает прошлое.'],
+ [14,'complete','Тихая комната. 静か（　）部屋','な','Перед названием предмета после 静か нужна な. В конце фразы было бы 静かです.'],
+ [15,'complete','Я хочу поехать в Японию. 日本に行き（　）です。','たい','Чтобы выразить желание сделать что-то, замените ます на たい.'],
+ [16,'complete','Подождите здесь, пожалуйста. ここで待って（　）。','ください|下さい','После формы て добавьте ください. Писать это вспомогательное слово обычно принято каной.'],
+ [17,'complete','Читаю прямо сейчас. 今、本を読んで（　）。','います','Форма 読んで с います показывает действие в процессе.'],
+ [18,'complete','Можно открыть окно? 窓を開けて（　）いいですか。','も','Разрешение спрашивают по схеме て + も + いいですか.'],
+ [19,'complete','Предложите прогуляться. 一緒に散歩し（　）か。','ません|ましょう','ませんか — мягкое приглашение. ましょうか тоже возможно как предложение.'],
+ [20,'complete','Умею плавать. 泳ぐ（　）ができます。','こと','После словарной формы こと называет занятие. Затем ができます выражает умение.'],
+ [21,'complete','Дождь, но я пойду. 雨です（　）、行きます。','が|けど|けれど|けれども','が связывает противоположные мысли. から означало бы причину.'],
+ [22,'complete','Автобус дешевле поезда. バスは電車（　）安いです。','より','より ставят после ориентира сравнения — поезда.'],
+ [23,'complete','Встретимся перед станцией. 駅の前（　）会いましょう。','で','Встреча — действие, его место отмечаем で. В описании местонахождения пригодилось бы に.'],
+ [24,'complete','Ещё раз, пожалуйста. もう（　）お願いします。','一度|いちど|一回|いっかい','一度 и 一回 здесь означают один раз. もう добавляет значение «ещё».'],
+ [5,'change','Скажите вежливо «не студент» вместо 学生です.','学生じゃありません|がくせいじゃありません|学生ではありません|がくせいではありません|学生じゃないです|がくせいじゃないです|学生ではないです|がくせいではないです','После существительного замените です на じゃありません. Более официальный вариант — ではありません.'],
+ [10,'change','食べる → вежливо, утвердительно, не в прошлом.','食べます|たべます','У 食べる уберите る и добавьте ます.'],
+ [10,'change','飲みます → вежливое отрицание на ません.','飲みません|のみません','Основа 飲み остаётся. Замените только ます.'],
+ [13,'change','読みます → вежливое прошедшее.','読みました|よみました','Замените ます на ました.'],
+ [14,'change','高いです → вежливое прошедшее, утвердительно.','高かったです|たかかったです','Конечное い замените на かった перед です.'],
+ [16,'change','書く → форма て.','書いて|かいて','У 書く окончание く переходит в いて.'],
+ [16,'change','読む → форма て.','読んで|よんで','У глаголов на む получается んで. Не забудьте озвончение.'],
+ [16,'change','行く → форма て.','行って|いって','Это исключение. Вместо いて нужна маленькая っ и て.'],
+ [20,'change','泳ぐ → простая отрицательная форма, не в прошлом.','泳がない|およがない','ぐ меняется на が, затем добавляется ない.'],
+ [9,'repair','Исправьте глагол. 部屋に猫があります。','部屋に猫がいます|へやにねこがいます|部屋にねこがいます|へやに猫がいます','Кошка — животное. Замените あります на います.'],
+ [11,'repair','Исправьте частицу. 学校を行きます。','学校に行きます|学校へ行きます|がっこうにいきます|がっこうへいきます|学校にいきます|学校へいきます|がっこうに行きます|がっこうへ行きます','Школа здесь — куда идут. Вместо を выберите に для цели или へ для направления.'],
+ [13,'repair','Исправьте время. 昨日本を読みます。','昨日本を読みました|きのうほんをよみました|きのう本を読みました|昨日本をよみました','昨日 означает «вчера». В конце нужно прошедшее 読みました.'],
+ [16,'repair','Исправьте просьбу. ここで待ちてください。','ここで待ってください|ここでまってください','У 待つ окончание つ меняется на って, а не ちて.']
+];
+const composePrompts=[
+ [5,'Представьтесь. Скажите, чем занимаетесь.','私は学生です。'],
+ [8,'Спросите цену в магазине.','このパンはいくらですか。'],
+ [10,'Расскажите о своём утре.','毎朝七時に起きます。'],
+ [11,'Скажите, куда идёте с кем-то из семьи.','母と駅に行きます。'],
+ [15,'Назовите любимое занятие или музыку.','音楽が好きです。'],
+ [15,'Куда вы хотите поехать?','日本に行きたいです。'],
+ [19,'Расскажите о своих планах.','パンを買いに行きます。'],
+ [23,'Договоритесь о встрече.','明日十時に駅の前で会いましょう。'],
+ [24,'Сделайте заказ в кафе.','水をお願いします。']
+];
+function composeBank(){
+ const bank=composeRules.map(([unit,kind,prompt,answers,reason])=>({unit,kind,prompt,answers:answers.split('|'),reason}));
+ for(let unit=2;unit<=24;unit++){
+   const examples=notebookItems(unit).filter(a=>a.kind!=='Слово');
+   for(const a of examples){
+     const reason=n5Content.grammar[unit].flatMap(c=>c.examples).find(e=>e[0]===a.text)?.[3]||
+       (unit===10?'を отмечает объект, действие завершает фразу.':unit===5?'は ставят после темы, です завершает фразу.':'Прочитайте сочетание слева направо. Сравните размер знаков и длину гласных.');
+     const answers=[...new Set([a.text,a.kana])];
+     bank.push({...a,unit,kind:'dictate',prompt:'Прослушайте и напечатайте услышанное.',reason,answers});
+     if(!n5Practice.sentences.some(row=>syntaxText(row.parts)+'。'===a.text))
+       bank.push({...a,unit,kind:'produce',prompt:a.meaning,reason,answers:[...answers,...(translationOptions[a.text]||[])]});
+   }
+   for(const [n,prompt,text] of composePrompts)if(n===unit){
+     let sample=examples.find(a=>a.text===text);
+     if(!sample){
+       const [,reading,meaning,,key]=n5Content.grammar[unit].flatMap(c=>c.examples).find(e=>e[0]===text);
+       sample={text,reading,meaning,key,kana:n5KanaText(reading).replace(/\s/g,'')};
+     }
+     bank.push({...sample,unit,kind:'free',prompt,reason:'Сравните со своим вариантом. Проверьте частицы, форму сказуемого и вежливость. Грамматика свободного ответа автоматически не оценивается.'});
+   }
+ }
+ bank.forEach(t=>t.id=t.kind+'-'+t.unit+'-'+(t.text||t.prompt));
+ return bank;
+}
+   const translationOptions={
+     '駅へバスで行きます。':['バスで駅へ行きます','バスで駅に行きます','駅にバスで行きます'],
+     '母と駅に行きます。':['駅に母と行きます','母と駅へ行きます'],
+     '私は学生です。':['学生です','がくせいです'],
+     '水を飲みます。':['私は水を飲みます','わたしはみずをのみます'],
+     'パンを食べます。':['私はパンを食べます','わたしはパンをたべます'],
+     '昨日は休みでした。':['昨日休みでした'],
+     '一緒に散歩しませんか。':['一緒に散歩しませんか？']
+   };
+
+function imeAnswer(host,submit){
+ const input=document.createElement('textarea');
+ input.rows=2;input.lang='ja';input.autocomplete='off';input.spellcheck=false;
+ input.setAttribute('aria-label','Ответ по-японски');
+ let composing=false;
+ const notice=document.createElement('small');notice.role='status';
+ function check(){
+   if(composing||input.readOnly)return;
+   const value=input.value.trim().normalize('NFKC');
+   if(!/[ぁ-ヶ一-龯]/u.test(value)||/[a-zа-яё]/iu.test(value)){
+     notice.textContent='Введите ответ японскими знаками. Переключите клавиатуру на японский язык.';return;
+   }
+   input.readOnly=true;input.blur();send.disabled=true;notice.textContent='';submit(value);
+ }
+ const send=button('Проверить',check,'primary');
+ input.addEventListener('compositionstart',()=>{composing=true;send.disabled=true});
+ input.addEventListener('compositionend',()=>{composing=false;send.disabled=false});
+ input.onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229&&!e.shiftKey){e.preventDefault();check()}
+ };
+ const help=document.createElement('details');
+ help.innerHTML='<summary>Как включить японский ввод</summary><p>iPhone и iPad — Основные → Клавиатура → Клавиатуры. Android — Языки в настройках клавиатуры. Windows — Время и язык → Язык и регион. macOS — Клавиатура → Источники ввода.</p><p>Добавьте японский язык и выберите ввод ромадзи. Наберите слово латинскими клавишами. Пробел или список подсказок позволяет выбрать кандзи. Сначала подтвердите преобразование, затем проверьте ответ.</p>';
+ const box=document.createElement('div');box.className='ime-box';box.dataset.n5Own='';
+ box.append(input,send,notice,help);host.append(box);
+ function bringIntoView(){
+   if(document.activeElement===input&&send.getBoundingClientRect().bottom>(window.visualViewport?.height||innerHeight)-8)
+     send.scrollIntoView({block:'nearest'});
+ }
+ input.onfocus=()=>{window.visualViewport?.addEventListener('resize',bringIntoView);setTimeout(bringIntoView,250)};
+ input.onblur=()=>window.visualViewport?.removeEventListener('resize',bringIntoView);
+ return input;
+}
+function composeClean(s){return s.normalize('NFKC').replace(/[\s、。,.!?！？「」]/gu,'')}
+function difference(value,model){
+ const a=composeClean(value),b=composeClean(model);
+ let i=0;
+ while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;
+ return 'Первое отличие на месте '+(i+1)+' — у вас '+(a[i]?'«'+a[i]+'»':'конец фразы')+', в образце '+(b[i]?'«'+b[i]+'»':'конец фразы')+'. ';
+}
+function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
+ const store='kana-n5-composition-v1',results=localValue(store,{});
+ const pool=bank.filter(t=>t.kind===kind&&(!unit||unit===t.unit)&&(!level||level===(t.unit<=10?1:t.unit<=18?2:3)));
+ const list=onlyErrors?pool.filter(t=>results[t.id]==='review'):pool;
+ if(!list.length){status.textContent=onlyErrors?'Нет заданий для повторения.':'Измените сложность для этого формата.';return}
+ const select=document.createElement('select');select.ariaLabel='Задание практикума';
+ list.forEach((t,i)=>select.add(new Option('Урок '+t.unit+' · '+(i+1)+' из '+list.length,i)));
+ const learned=courseState.done;
+ const first=list.findIndex(t=>learned.includes(t.unit)&&results[t.id]!=='done');
+ select.selectedIndex=first<0?0:first;
+ function score(){status.textContent='Зачтено или сверено — '+pool.filter(t=>results[t.id]==='done').length+' из '+pool.length}
+ function show(){
+   stopSound();score();card.replaceChildren(select);
+   const item=list[select.selectedIndex],free=kind==='free';
+   const prompt=document.createElement('p');formatJapanese(prompt,item.prompt);prompt.dataset.n5Own='';
+   card.append(prompt);
+   if(kind==='dictate')card.insertAdjacentHTML('beforeend',listenButton(item.key,'Прослушать запись'));
+   const feedback=document.createElement('div');feedback.dataset.n5Own='';feedback.className='compose-feedback';feedback.role='status';
+   function remember(value){results[item.id]=value;persist(store,results);score()}
+   function advance(){
+     if(onlyErrors&&results[item.id]==='done'){
+       select.remove(select.selectedIndex);list.splice(list.indexOf(item),1);
+       if(!list.length){card.textContent='Все ответы сверены.';return}
+       if(select.selectedIndex<0)select.selectedIndex=0;
+     }else select.selectedIndex=(select.selectedIndex+1)%list.length;
+     show();card.scrollIntoView({block:'start'})
+   }
+   imeAnswer(card,value=>{
+     const accepted=item.answers?.some(a=>composeClean(a)===composeClean(value));
+     const heading=document.createElement('p');
+     const open=free||kind==='produce'||kind==='repair';
+     heading.className=accepted?'answer-ok':'answer-review';
+     heading.textContent=free?'Один из возможных примеров':accepted?'Верно.':(open?'Ваш вариант требует сверки. ':'Ответ отличается от образца. ')+difference(value,item.answers.find(a=>!/[一-龯]/.test(value)&&!/[一-龯]/.test(a))||item.answers[0]);
+     feedback.append(heading);
+     if(!free)remember(accepted?'done':'review');
+     const answer=document.createElement('b');answer.lang='ja';answer.textContent=item.text||item.answers[0]+(kind==='repair'?'。':'');feedback.append(answer);
+     if(item.reading){
+       if(item.kana!==item.text)el(feedback,'div',item.kana).lang='ja';
+       feedback.insertAdjacentHTML('beforeend',hepburnLine(item.reading)+transcriptionLine(item.reading,true));
+       if(kind!=='produce')el(feedback,'p',item.meaning,'meaning');
+       if(kind!=='dictate')feedback.insertAdjacentHTML('beforeend',listenButton(item.key,'Послушать пример'));
+     }
+     el(feedback,'p',item.reason);
+     if(kind==='produce'&&translationOptions[item.text])el(feedback,'p','Также подходит '+translationOptions[item.text][0]+'。');
+     if(!accepted)feedback.append(button('Ещё раз',()=>{remember('review');show();card.scrollIntoView({block:'start'})}));
+     if(open&&!free&&!accepted)feedback.append(button('Мой вариант подходит',()=>{remember('done');advance()}));
+     feedback.append(button(free?'Сверено · дальше':'Дальше',()=>{if(free)remember('done');advance()},'primary'));
+     feedback.scrollIntoView({block:'nearest'});
+   });
+   card.append(feedback);
+ }
+ select.onchange=show;show()
+}

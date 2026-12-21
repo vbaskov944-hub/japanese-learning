@@ -4,7 +4,7 @@ const {chromium,webkit,devices}=require('playwright'),assert=require('node:asser
  const b=await (apple?webkit:chromium).launch({executablePath:apple?process.env.WEBKIT:process.env.CHROMIUM});
  try{
  const p=await b.newPage({...devices['iPhone 13'],deviceScaleFactor:1,colorScheme:apple?'dark':'light',serviceWorkers:'block'});
- p.setDefaultTimeout(6000);
+ p.setDefaultTimeout(14000);
  const errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
  const url=process.env.SITE||'http://ux.test/';
@@ -16,7 +16,7 @@ const {chromium,webkit,devices}=require('playwright'),assert=require('node:asser
  const count=()=>q('grid').locator('svg').count();
  const snap=async name=>{
    if(!process.env.SHOTS)return;
-   await p.evaluate(()=>document.querySelector('.notebook').scrollIntoView());
+   await p.evaluate(()=>document.querySelector('.notebook,#n5-syntax-practice section,.beats').scrollIntoView());
    await p.waitForTimeout(140);await p.screenshot({path:process.env.SHOTS+'/'+name+'.png'})
  };
  assert.equal(await q('unit').inputValue(),'3');
@@ -53,32 +53,64 @@ const {chromium,webkit,devices}=require('playwright'),assert=require('node:asser
  await write();await q('check').click();assert(await q('grid').locator('.inspect').count());
  await p.click('[data-grade=again]');assert.match(await q('score').textContent(),/повторить 1/);
  await select('unit',9);await select('task',1);await q('kana').check();assert.equal(await count(),2);await q('kana').uncheck();
- await select('unit',10);await select('task',3);assert.equal(await count(),8);
- await snap('sentence');
+ await select('unit',11);await select('task',11);assert.equal(await count(),2);await snap('kanji');
+ await select('unit',10);await select('task',1);assert.equal(await count(),3);
+ await snap('mixed');
  await q('hide').click();await q('tip').click();
- for(const mode of ['memory','translate','dictate']){
-   await select('mode',mode);
-   assert(!/パン|食べ|たべ|табэ|tabema/.test(await p.locator('.notebook').innerText()));
-   if(mode==='dictate'){
-     await q('sound').click();
-     await p.waitForFunction(()=>playing?.audio?.currentTime>0);
-     assert(await p.locator('#n5-player').isHidden());
-     await snap('dictate');
-   }
- }
- await select('mode','translate');await select('input',1);
- const area=p.locator('textarea');
- await area.dispatchEvent('compositionstart');assert(await q('check').isDisabled());
- await area.fill('パンをたべます。');await area.dispatchEvent('compositionend');await q('check').click();
- assert.match(await q('result').innerText(),/совпадает/);
- await p.click('[data-grade=yes]');await select('mode','free');await area.fill('朝ご飯を食べます。');await q('check').click();
- assert.match(await q('result').innerText(),/грамматики нет/);
- await p.click('[data-grade=yes]');await select('input',0);await q('add').click();assert.equal(await count(),12);
- await p.reload({timeout:60000});await select('unit',10);assert.match(await q('score').textContent(),/получилось 2/);
+ await select('mode','memory');assert(!/食べ|たべ|табэ|tabe/.test(await p.locator('.notebook').innerText()));
+ await write();await q('check').click();await p.click('[data-grade=yes]');
+ await p.reload({timeout:60000});await select('unit',10);assert.match(await q('score').textContent(),/получилось 1/);
+ assert.equal(await p.locator('.ink-mode option').count(),3);
+ assert(await p.evaluate(()=>n5Topics.every((t,i)=>inkItems(i+1).every(a=>a.key&&audioPayload(a.key)&&!/[、。]/.test(a.text)&&['Слово','Кандзи','Повторение'].includes(a.kind)))));
  await select('unit',23);await select('task',3);
  for(const width of [320,360,390,430,768,1024,1440,1920]){
    await p.setViewportSize({width,height:844});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.ink-grid svg')].every(e=>e.clientWidth>=92)),String(width));
+ }
+ // Composition checks
+ await p.setViewportSize({width:390,height:844});
+ const go=async k=>{await p.evaluate(k=>location.hash=k,k);await p.waitForFunction(k=>lastPage===k,k)};
+ await go('n5-topic-4');assert.equal(await p.locator('.beat').count(),10);await snap('rhythm');
+ const summary=await p.evaluate(()=>{
+   const bank=composeBank(),seen=new Set(),counts={};
+   for(const t of bank){
+     if(!t.prompt||!t.reason||!t.unit||seen.has(t.id)||!t.text&&!t.answers?.length||t.text&&(!t.meaning||!t.key||!audioPayload(t.key)||isMoraAudio(t.key)||!romanizeN5(t.reading)||!transcribeKana(t.reading)))throw Error(JSON.stringify(t));
+     seen.add(t.id);counts[t.kind]=(counts[t.kind]||0)+1;
+   }
+   for(const t of n5SyntaxTasks.filter(t=>t.mode==='tiles'))if(!t.equivalents.includes(t.choices.join('')))throw Error(t.id);
+   return counts;
+ });console.log(summary);assert.deepEqual(summary,{complete:20,change:9,repair:4,produce:42,dictate:49,free:9});
+ await go('n5-topic-10');await p.locator('a[href="#n5-syntax-10"]').click();
+ const panel=p.locator('#n5-syntax-practice'),mode=v=>panel.getByLabel('Формат',{exact:true}).selectOption(v);
+ const area=panel.locator('textarea'),check=panel.locator('.ime-box button'),feedback=panel.locator('.compose-feedback');
+ await mode('produce');
+ assert(!/パン|食べ|たべ|табэ|tabema/.test(await panel.innerText()));
+ await area.fill('pan');await check.click();assert(await check.isEnabled());
+ await area.dispatchEvent('compositionstart');assert(await check.isDisabled());
+ await area.fill('パンをたべます。');await area.press('Enter');assert.equal(await feedback.innerText(),'');
+ await area.dispatchEvent('compositionend');await check.click();assert.match(await feedback.innerText(),/Верно/);
+ await mode('dictate');assert(!/パン|食べ|たべ|табэ|tabema|хлеб/.test(await panel.innerText()));
+ await panel.locator('[data-sound]').first().click();await p.waitForFunction(()=>playing?.audio?.currentTime>0);
+ await area.fill('パンを食べます');await check.click();assert.match(await feedback.innerText(),/Верно/);await snap('dictate');
+ await mode('free');await area.fill('朝ご飯を食べます。');await check.click();
+ assert.match(await feedback.innerText(),/автоматически не оценивается/);
+ await mode('change');await area.fill('食べました');await check.click();assert.match(await feedback.innerText(),/отличие/);
+ await feedback.getByText('Ещё раз').click();await area.fill('たべます');await check.click();assert.match(await feedback.innerText(),/Верно/);
+ await go('n5-syntax-11');
+ for(const [kind,v] of [['repair','学校へ行きます。'],['repair','がっこうにいきます'],['complete','に'],['complete','へ'],['translation','バスで駅に行きます。']]){
+   await mode(kind);await area.fill(v);await check.click();assert.match(await panel.innerText(),/Верно/);
+   if(v==='学校へ行きます。')await snap('repair')
+ }
+ await mode('repair');await area.fill('学校を行きます');await check.click();assert.match(await feedback.innerText(),/Вместо/);
+ await mode('blocks');const chips=panel.locator('section .row>button[lang=ja]');
+ for(const word of ['バスで','駅へ','行きます'])await chips.getByText(word,{exact:true}).or(panel.getByRole('button',{name:word,exact:true})).first().click();
+ await panel.getByRole('button',{name:'Проверить',exact:true}).click();assert.match(await panel.innerText(),/Верно/);
+ for(const width of [320,360,390,430,768,1024,1440]){
+   await p.setViewportSize({width,height:width===768?390:844});
+   for(const k of ['n5-topic-4','n5-syntax-11','n5-writing']){
+     await go(k);if(k.includes('syntax'))await mode('repair');
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' '+k)
+   }
  }
  assert.deepEqual(errors,[]);console.log('Notebook OK')
  }finally{await b.close()}

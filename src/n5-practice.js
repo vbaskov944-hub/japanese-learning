@@ -98,7 +98,17 @@ function n5SyntaxTask(kind,i){
        groups.slice(0,2).every(group=>!group.some(piece=>['の','から','まで','より'].includes(piece[1])))){
      alternate.push([...groups[1],...groups[0],...groups[2]]);
    }
-   if(kind==='translation'&&text.startsWith('私は'))alternate.push(parts.slice(2));
+   if(kind==='translation'){
+     if(text.startsWith('私は'))alternate.push(parts.slice(2));
+     for(const variant of [parts,...alternate]){
+       if(!text.includes('行き'))continue;
+       const pos=variant.findIndex(([,v],j)=>['に','へ'].includes(v)&&['駅','日本'].includes(variant[j-1]?.[1]));
+       if(pos>=0){
+         const particle=variant[pos][1]==='に'?'へ':'に';
+         alternate.push(variant.map((p,j)=>j===pos?['p',particle,particle]:p));
+       }
+     }
+   }
    const equivalents=[parts,...alternate].flatMap(item=>item.reduce((prefixes,[,w,k])=>
      prefixes.flatMap(p=>[...new Set([w,k])].map(v=>p+v)),['']));
    const wordOrder=kind==='words',blockOrder=kind==='blocks';
@@ -171,6 +181,10 @@ function openSyntaxPractice(unit){
    if(!unit||n5SyntaxTasks.some(task=>task.unit===unit&&task.id.startsWith(kind+'-')))selector.add(new Option(name,kind));
  }
  ['Все задания','Начальный N5','Основной N5','Продвинутый N5'].forEach((label,i)=>levels.add(new Option(label,i)));
+ const extra=composeBank();
+ for(const [kind,label] of Object.entries(composeKinds)){
+   if(extra.some(t=>t.kind===kind&&(!unit||unit===t.unit)))selector.add(new Option(label,kind));
+ }
  const errors=document.createElement('input');errors.type='checkbox';
  function labeled(text,control){
    const label=document.createElement('label');label.append(text+' ',control);
@@ -191,6 +205,9 @@ function openSyntaxPractice(unit){
  }
  function render(){
    stopSound();card.replaceChildren();
+   if(Object.hasOwn(composeKinds,selector.value)){
+     renderCompose(card,status,extra,unit,selector.value,errors.checked,+levels.value);return;
+   }
    const {pool,available}=choose(),done=pool.filter(task=>readSyntaxAttempt(task.id)?.correct).length;
    status.textContent='Решено: '+done+' из '+pool.length;
    if(!available.length){
@@ -211,6 +228,7 @@ function openSyntaxPractice(unit){
      feedback.replaceChildren();
      const header=document.createElement('p');header.dataset.n5Reveal='';header.className=valid?'answer-ok':'answer-review';
      header.textContent=(valid?'Верно. ':task.mode==='text'?'Ответ не совпал с вариантами проверки. ':'Пока неверно. ')+task.reason;
+     if(task.mode==='text'&&!valid)header.textContent+=' '+difference(value,task.answer)+' Другие переводы возможны.';
      feedback.append(header);
      const line=document.createElement('p');line.className='n5-analysis-line';line.lang='ja';line.dataset.n5Own='';
      if(task.parts)task.parts.forEach(([role,word],i)=>{
@@ -234,20 +252,18 @@ function openSyntaxPractice(unit){
        }
        feedback.append(legend);
      }
-     feedback.insertAdjacentHTML('beforeend','<div class="n5-cues">'+hepburnLine(task.kana)+studyPlay(studyEntry(task.text)?.[1],task.text)+'</div>');
+     feedback.insertAdjacentHTML('beforeend','<div class="n5-cues">'+hepburnLine(task.kana)+transcriptionLine(task.kana,true)+studyPlay(studyEntry(task.text)?.[1],task.text)+'</div>');
      if(task.translation){const meaning=document.createElement('p');meaning.className='meaning';meaning.textContent=task.translation;feedback.append(meaning)}
      for(const control of fields.querySelectorAll('button,select,input'))control.disabled=true;
      const next=button('Дальше',()=>{
        if(!errors.checked||!valid)index=(index+1)%available.length;
        render();
      },'primary');
+     if(!valid)feedback.append(button('Ещё раз',render));
      feedback.append(next);next.focus();
    }
    if(task.mode==='text'){
-     const input=document.createElement('input');input.type='text';input.lang='ja';input.autocomplete='off';
-     input.setAttribute('aria-label','Ответ по-японски');
-     input.onkeydown=event=>{if(event.key==='Enter'&&input.value.trim())verify(input.value)};
-     fields.append(input,button('Проверить',()=>{if(input.value.trim())verify(input.value)}));
+     imeAnswer(fields,verify);
    }else if(task.mode==='slots'){
      const controls=[];
      task.slots.forEach((value,i)=>{

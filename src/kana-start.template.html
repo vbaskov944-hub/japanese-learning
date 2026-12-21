@@ -3495,7 +3495,7 @@ function n5Grammar(n){
      '<dl>'+block('Когда используется',card.use)+(n===4?'<dd>'+moraGuide()+'</dd>':'')+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
      (card.forms?block('Формы',card.forms):'')+block('Типичная ошибка',card.mistake)+'</dl>'+
      '<h3>Примеры</h3>'+examples+'<div class="n5-grammar-quiz" data-grammar-quiz="'+index+'"></div></details>';
- }).join('')+(n>=5?'<p><a href="#n5-syntax-'+n+'">Ещё задания по грамматике этой темы</a></p>':'')+'</section>';
+ }).join('')+'</section>';
 }
 function openGrammarPractice(n){
  const cards=n5Content.grammar?.[n];
@@ -3837,6 +3837,12 @@ SOFTWARE.
  }
  if(isUnit){
    openWriting(unit);
+   if(unit>=2){
+     const link=document.createElement('a');
+     link.className='ink-link';link.href='#n5-syntax-'+unit;
+     link.textContent=unit<5?'Печатная практика · сочетания и диктант':'Ещё задания по грамматике этой темы';
+     $('practice').after(link);
+   }
    const notebookLink=document.createElement('a');
    notebookLink.href='#n5-writing';notebookLink.className='ink-link';
    notebookLink.textContent='Тетрадь · слова и кандзи →';
