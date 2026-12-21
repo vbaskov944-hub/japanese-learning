@@ -189,7 +189,11 @@ function replyBox(host,answers,done){
  const form=el(host,'form','','row reply-form'),input=el(form,'input');input.lang='ja';input.required=true;
  input.placeholder='Ответ по-японски';input.setAttribute('aria-label',input.placeholder);input.autocomplete='off';
  const b=el(form,'button','Проверить','primary');
- form.onsubmit=event=>{event.preventDefault();if(!input.value.trim()||b.disabled)return;
+ let composing=false;
+ input.oncompositionstart=()=>{composing=true;b.disabled=true};
+ input.oncompositionend=()=>{composing=false;b.disabled=false};
+ input.onkeydown=e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||composing))e.preventDefault()};
+ form.onsubmit=event=>{event.preventDefault();if(composing||!input.value.trim()||b.disabled)return;
   b.disabled=input.disabled=true;done(answers.some(s=>syntaxNormalize(s)===syntaxNormalize(input.value)))}
 }
 // The second question uses the other spoken example from the lesson's first rule.

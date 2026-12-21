@@ -71,8 +71,12 @@ function composeBank(){
  return bank;
 }
    const translationOptions={
+     'このホテルは高くないです。':['このホテルは高くありません'],
+     '日本に行きたいです。':['日本へ行きたいです'],
+     '今は三時です。':['今三時です'],
+     '母と駅に行きます。':['駅に母と行きます','母と駅へ行きます','駅へ母と行きます'],
+     '音楽が好きです。':['私は音楽が好きです'],
      '駅へバスで行きます。':['バスで駅へ行きます','バスで駅に行きます','駅にバスで行きます'],
-     '母と駅に行きます。':['駅に母と行きます','母と駅へ行きます'],
      '私は学生です。':['学生です','がくせいです'],
      '水を飲みます。':['私は水を飲みます','わたしはみずをのみます'],
      'パンを食べます。':['私はパンを食べます','わたしはパンをたべます'],
@@ -80,7 +84,52 @@ function composeBank(){
      '一緒に散歩しませんか。':['一緒に散歩しませんか？']
    };
 
-function imeAnswer(host,submit){
+// These readings apply only to the model phrases below. Never substitute kanji in student input.
+const modelReadings={
+ 私:'わたし',学生:'がくせい',会社員:'かいしゃいん',赤:'あか',傘:'かさ',靴:'くつ',犬:'いぬ',耳:'みみ',猫:'ねこ',目:'め',学校:'がっこう',大学:'だいがく',金:'かね',
+ 先生:'せんせい',何:'なん',午後:'ごご',午前:'ごぜん',三時:'さんじ',半:'はん',九時:'くじ',五分:'ごふん',五時:'ごじ',七時:'しちじ',十時:'じゅうじ',二冊:'にさつ',
+ 部屋:'へや',椅子:'いす',下:'した',食:'た',水:'みず',飲:'の',毎朝:'まいあさ',起:'お',駅:'えき',行:'い',母:'はは',土曜日:'どようび',昨日:'きのう',本:'ほん',読:'よ',
+ 休:'やす',新:'あたら',車:'くるま',高:'たか',音楽:'おんがく',好:'す',日本:'にほん',名前:'なまえ',書:'か',待:'ま',手:'て',洗:'あら',飯:'はん',今:'いま',
+ 写真:'しゃしん',撮:'と',窓:'まど',開:'あ',一緒:'いっしょ',散歩:'さんぽ',買:'か',今日:'きょう',魚:'さかな',寒:'さむ',家:'いえ',雨:'あめ',電車:'でんしゃ',
+ 安:'やす',明日:'あした',前:'まえ',会:'あ',北口:'きたぐち',一度:'いちど',願:'ねが',話:'はな'
+};
+const spellingModels={
+ 'あかいかさ。':'赤い傘。','あかいくつ。':'赤い靴。','いぬのみみ。':'犬の耳。','ねこのめ。':'猫の目。',
+ 'がっこうのほん。':'学校の本。','わたしのだいがく。':'私の大学。','わたしはかいしゃいんです。':'私は会社員です。','わたしのおかね。':'私のお金。'
+};
+const spellingTokens=new RegExp(Object.keys(modelReadings).sort((a,b)=>b.length-a.length).join('|'),'gu');
+function spellings(model){
+ const source=spellingModels[model]||model;
+ let values=[''],offset=0;
+ for(const match of source.matchAll(spellingTokens)){
+   const before=source.slice(offset,match.index),token=match[0];
+   values=values.flatMap(prefix=>[prefix+before+token,prefix+before+modelReadings[token]]);
+   offset=match.index+token.length;
+ }
+ return values.map(v=>v+source.slice(offset));
+}
+function answerMatches(item,value){
+ const typed=syntaxNormalize(value);
+ if(!typed)return false;
+ const translating=item.mode==='text'||item.kind==='produce';
+ const choices=new Set(item.equivalents||item.answers||[item.answer]);
+ if(translating)for(const alt of translationOptions[item.text]||[])choices.add(alt);
+ if(item.kind==='dictate'||translating||item.kind==='repair'){
+  for(const a of [...choices])for(const alt of spellings(a))choices.add(alt);
+ }
+ if(translating){
+  const firstPerson=/(?:^|\s)(?:я|мне)\s/i.test(item.translation||item.meaning||'');
+  for(const a of [...choices]){
+    if(/^(私|わたし)は/.test(a))choices.add(a.replace(/^(私|わたし)は/,''));
+    else if(firstPerson&&!/^(今日|きょう)は/.test(a)){
+     choices.add('私は'+a);choices.add('わたしは'+a)
+    }
+  }
+ }
+ return [...choices].some(a=>syntaxNormalize(a)===typed);
+}
+
+function imeAnswer(host,submit,ready=()=>true){
  const input=document.createElement('textarea');
  input.rows=2;input.lang='ja';input.autocomplete='off';input.spellcheck=false;
  input.setAttribute('aria-label','Ответ по-японски');
@@ -88,6 +137,7 @@ function imeAnswer(host,submit){
  const notice=document.createElement('small');notice.role='status';
  function check(){
    if(composing||input.readOnly)return;
+   if(!ready()){notice.textContent='Сначала прослушайте запись этого задания.';return}
    const value=input.value.trim().normalize('NFKC');
    if(!/[ぁ-ヶ一-龯]/u.test(value)||/[a-zа-яё]/iu.test(value)){
      notice.textContent='Введите ответ японскими знаками. Переключите клавиатуру на японский язык.';return;
@@ -112,9 +162,9 @@ function imeAnswer(host,submit){
  input.onblur=()=>window.visualViewport?.removeEventListener('resize',bringIntoView);
  return input;
 }
-function composeClean(s){return s.normalize('NFKC').replace(/[\s、。,.!?！？「」]/gu,'')}
 function difference(value,model){
- const a=composeClean(value),b=composeClean(model);
+ const a=syntaxNormalize(value),b=syntaxNormalize(model);
+ if(/[。.!?、,]/.test(a)&&!/[。.!?、,]/.test(b))return 'Проверьте границы слов. Точка завершает фразу, запятая не должна разрывать слово.';
  let i=0;
  while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;
  return 'Первое отличие на месте '+(i+1)+' — у вас '+(a[i]?'«'+a[i]+'»':'конец фразы')+', в образце '+(b[i]?'«'+b[i]+'»':'конец фразы')+'. ';
@@ -135,7 +185,11 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
    const item=list[select.selectedIndex],free=kind==='free';
    const prompt=document.createElement('p');formatJapanese(prompt,item.prompt);prompt.dataset.n5Own='';
    card.append(prompt);
-   if(kind==='dictate')card.insertAdjacentHTML('beforeend',listenButton(item.key,'Прослушать запись'));
+   let heard=kind!=='dictate';
+   if(!heard){
+     card.insertAdjacentHTML('beforeend',listenButton(item.key,'Прослушать запись'));
+     card.querySelector('[data-sound]').addEventListener('clipstarted',()=>{heard=true},{once:true});
+   }
    const feedback=document.createElement('div');feedback.dataset.n5Own='';feedback.className='compose-feedback';feedback.role='status';
    function remember(value){results[item.id]=value;persist(store,results);score()}
    function advance(){
@@ -147,7 +201,7 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
      show();card.scrollIntoView({block:'start'})
    }
    imeAnswer(card,value=>{
-     const accepted=item.answers?.some(a=>composeClean(a)===composeClean(value));
+     const accepted=!free&&answerMatches(item,value);
      const heading=document.createElement('p');
      const open=free||kind==='produce'||kind==='repair';
      heading.className=accepted?'answer-ok':'answer-review';
@@ -167,7 +221,7 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
      if(open&&!free&&!accepted)feedback.append(button('Мой вариант подходит',()=>{remember('done');advance()}));
      feedback.append(button(free?'Сверено · дальше':'Дальше',()=>{if(free)remember('done');advance()},'primary'));
      feedback.scrollIntoView({block:'nearest'});
-   });
+   },()=>heard);
    card.append(feedback);
  }
  select.onchange=show;show()

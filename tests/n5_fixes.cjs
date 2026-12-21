@@ -95,6 +95,64 @@ async function notebook(page){
  assert.equal(await p.locator('#n5-lex tbody tr').filter({hasText:'学校'}).count(),1);
  console.log('PASS 272 ink tasks × 2 themes, favorites, transcription search');await p.close()
 }
+async function answers(page){
+ const p=await page('n5-syntax-10');
+ const tested=await p.evaluate(()=>{
+  const byKind={},errors=[];
+  for(const item of [...n5SyntaxTasks,...composeBank()]){
+   const kind=item.kind||item.id.split('-')[0];
+   if(kind==='free')continue;
+   const good=item.answer||item.answers[0],alts=item.equivalents||item.answers||[good];
+   const accepted=[good,...alts,good.split('').join('　'),good.replace(/。$/,'')];
+   if(item.kind==='dictate'||item.kind==='produce')accepted.push(...spellings(item.text));
+   const stem=syntaxNormalize(good),bad=['','　','誤答',stem+'誤',stem.length>1?stem.slice(0,-1):'（　）'];
+   const error=accepted.find(a=>!answerMatches(item,a))??bad.find(a=>answerMatches(item,a));
+   if(error!==undefined)errors.push([item.id,error]);
+   byKind[kind]=(byKind[kind]||0)+1
+  }
+  return [byKind,errors]
+ });
+ assert.deepEqual(tested[1],[]);assert.equal(Object.keys(tested[0]).length,18);
+ assert.equal(Object.values(tested[0]).reduce((a,b)=>a+b),514);
+ const cases=await p.evaluate(()=>{
+   const bank=composeBank(),dict=bank.find(t=>t.kind==='dictate'&&t.text==='駅へバスで行きます。');
+   const translate=n5SyntaxTasks.find(t=>t.id==='translation-9');
+   const rows=[
+    [dict,['駅へバスでいきます。','えきへﾊﾞｽで行きます','駅 へ バス で 行きます'],['駅にバスで行きます','駅へバスで','駅へバスに行きます']],
+    [translate,['私はバスで駅に行きます。','バスでえきへいきます','駅へバスで行きます'],['駅をバスで行きます','駅へ行きます','バスに駅で行きます']],
+    [bank.find(t=>t.kind==='repair'&&t.unit===11),['学校に行きます','がっこうへいきます'],['学校を行きます','学校へ']],
+    [bank.find(t=>t.kind==='produce'&&t.text==='パンを食べます。'),['私はパンを食べます。','ﾊﾟﾝ を たべます'],['パンは私を食べます','私はパン食べます']],
+    [bank.find(t=>t.kind==='change'&&t.unit===16),['書いて','かいて'],['書きて','書い']],
+    [bank.find(t=>t.kind==='complete'&&t.unit===19),['ません','ましょう'],['ませんでした','ましょ']],
+   ];
+   return rows.map(([t,yes,no])=>yes.every(v=>answerMatches(t,v))&&no.every(v=>!answerMatches(t,v)))
+ });
+ assert(cases.every(Boolean),JSON.stringify(cases));
+ await mode(p,'translation');await type(p,'私は水を飲みます。');
+ assert.equal(await p.locator('.answer-ok').count(),1);assert.equal(await p.evaluate(()=>daily['syntax:translation-7'].fail),0);
+ await snap(p,'translation','.answer-ok');
+ await go(p,'n5-syntax-5');await mode(p,'translation');await type(p,'私は、学。生で、す。');
+ assert.match(await p.locator('.answer-review').innerText(),/границы/);
+ await snap(p,'punctuation','.answer-review');
+ await go(p,'n5-syntax-11');await mode(p,'dictate');await type(p,'駅へバスでいきます。');
+ assert.equal(await p.locator('.answer-ok').count(),0);
+ assert.match(await p.locator('.ime-box small').innerText(),/прослушайте/);
+ await snap(p,'before-audio','.ime-box');
+ await p.locator('#n5-syntax-practice [data-sound]').first().click();
+ await p.waitForFunction(()=>playing?.audio.currentTime>0);
+ await p.locator('textarea').press('Enter');assert.equal(await p.locator('.answer-ok').count(),1);
+ await snap(p,'dictation','.answer-ok');
+ await p.locator('.compose-feedback .primary').click();await type(p,'母と駅に行きます。');
+ assert.match(await p.locator('.ime-box small').innerText(),/прослушайте/);
+ await mode(p,'repair');await p.locator('textarea').dispatchEvent('compositionstart');
+ await p.locator('textarea').fill('学校へ行きます');await p.locator('textarea').press('Enter');
+ assert(await p.locator('.ime-box button').isDisabled());await p.locator('textarea').dispatchEvent('compositionend');
+ await p.locator('textarea').press('Enter');assert.equal(await p.locator('.answer-ok').count(),1);
+ await go(p,'n5-syntax-10');await mode(p,'free');await type(p,'あ');
+ assert.equal(await p.locator('.answer-ok').count(),0);
+ assert.match(await p.locator('.compose-feedback').innerText(),/автоматически не оценивается/);
+ console.log('PASS 514 objective items, six contrast sets, SRS, punctuation, audio gate, IME and self-check');await p.close()
+}
 (async()=>{
  const apple=!!process.env.APPLE,b=await (apple?webkit:chromium).launch({executablePath:apple?process.env.WEBKIT:process.env.CHROMIUM});
  try{
@@ -106,6 +164,6 @@ async function notebook(page){
     return r.fulfill({path:path.join(__dirname,'../_site',f)})});
    await p.goto(url+'#'+k);return p
   };
-  await storage(page);await notebook(page);
+  await answers(page);await storage(page);await notebook(page);
  }finally{await b.close()}
 })().catch(err=>{console.error(err.stack?.slice(0,800));process.exitCode=1})

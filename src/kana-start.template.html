@@ -250,6 +250,9 @@ function speak(reading,control){
  audio.preservesPitch=true;audio.webkitPreservesPitch=true;audio.defaultPlaybackRate=rate;
  audio.playbackRate=rate;
  playing={audio,control,reading};
+ if(control)audio.addEventListener('playing',()=>{
+   if(playing?.audio===audio)control.dispatchEvent(new Event('clipstarted'))
+ },{once:true});
  if(withPlayer){
    n5Player.querySelector('[data-speed]').value=String(n5PlaybackRate);
    for(const event of ['play','pause','ended','loadedmetadata','durationchange','timeupdate','seeked']){

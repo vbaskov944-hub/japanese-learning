@@ -26,7 +26,9 @@ const caseReasons={
  より:'より вводит ориентир сравнения.',
 };
 function syntaxNormalize(text){
- return normalizeKana(text.normalize('NFKC')).replace(/[\s\p{Punctuation}]/gu,'');
+ // A final mark is optional. Interior sentence breaks and broken words stay significant.
+ return normalizeKana(text).replace(/\s/gu,'').replace(/[。.!?]$/u,'')
+   .replace(/(は|も|を|へ|と|が|で|に|から|昨日|きのう|今日|きょう|明日|あした|今|いま|って)[、,](?=[ぁ-ゖ一-龯])/gu,'$1');
 }
 function syntaxKana(parts){
  return parts.map(([role,,kana])=>role==='p'&&['は','へ','を'].includes(kana)?'['+kana+']':kana).join(' ');
@@ -222,13 +224,13 @@ function openSyntaxPractice(unit){
    const feedback=document.createElement('section');feedback.setAttribute('aria-live','polite');
    card.append(title,prompt,fields,feedback);
    function verify(value){
-     const valid=(task.equivalents||[task.answer]).some(answer=>syntaxNormalize(answer)===syntaxNormalize(value));
+     const valid=answerMatches(task,value);
      recordCourseValue('syntax:'+task.id,{correct:valid});schedule('syntax:'+task.id,task.unit,valid);
      status.textContent='Решено: '+pool.filter(item=>readSyntaxAttempt(item.id)?.correct).length+' из '+pool.length;
      feedback.replaceChildren();
-     const header=document.createElement('p');header.dataset.n5Reveal='';header.className=valid?'answer-ok':'answer-review';
+     const header=document.createElement('p');header.dataset.n5Reveal='';header.dataset.n5Own='';header.className=valid?'answer-ok':'answer-review';
      header.textContent=(valid?'Верно. ':task.mode==='text'?'Ответ не совпал с вариантами проверки. ':'Пока неверно. ')+task.reason;
-     if(task.mode==='text'&&!valid)header.textContent+=' '+difference(value,task.answer)+' Другие переводы возможны.';
+     if(task.mode==='text'&&!valid)header.textContent+=' '+difference(value,task.answer)+' Другие переводы возможны. Здесь проверяются изученные конструкции.';
      feedback.append(header);
      const line=document.createElement('p');line.className='n5-analysis-line';line.lang='ja';line.dataset.n5Own='';
      if(task.parts)task.parts.forEach(([role,word],i)=>{
