@@ -23,7 +23,8 @@ const path=require('node:path');
   assert.equal(await header.innerText(),'Верно. В конце か превращает вежливое утверждение в вопрос.');
   assert.equal(await header.locator('button,small').count(),0);
   assert.equal(await practice.locator('.n5-analysis-line').textContent(),'田中さんは先生ですか。');
-  assert.match(await practice.locator('.n5-cues:not([data-prose-cues]) small').textContent(),/ka\.$/);
+  assert.match(await practice.locator('.n5-cues:not([data-prose-cues]) small.n5-romaji').textContent(),/ka\.$/);
+  assert.match(await practice.locator('.n5-cues:not([data-prose-cues]) small.n5-transcription').textContent(),/ва сэнсэй дэс ка/);
   await practice.locator('.n5-cues:not([data-prose-cues]) button').click();
   await page.waitForFunction(()=>playing?.audio?.currentTime>0);
   assert(await page.evaluate(()=>n5SyntaxTasks.filter(t=>t.id.startsWith('question-')).every(t=>
