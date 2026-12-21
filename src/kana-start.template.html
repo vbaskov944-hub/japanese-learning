@@ -3837,6 +3837,11 @@ SOFTWARE.
  }
  if(isUnit){
    openWriting(unit);
+   const notebookLink=document.createElement('a');
+   notebookLink.href='#n5-writing';notebookLink.className='ink-link';
+   notebookLink.textContent='Тетрадь · писать целиком →';
+   notebookLink.onclick=()=>{notebookLesson=unit};
+   $('unit-writing').querySelector('h2').after(notebookLink);
    const nav=catalog.querySelector('nav');nav.classList.add('n5-unit-nav');
    if(unit===1)nav.insertAdjacentHTML('beforebegin','<p class="note" data-n5-own>Сначала послушай пять гласных. Затем обведи знаки в разделе «Письмо» и проверь себя в «Заданиях». Повторение появится на странице «Сегодня».</p>');
    for(const [id,label] of [['n5-grammar','Грамматика'],['n5-words','Слова темы']]){
@@ -3894,6 +3899,7 @@ SOFTWARE.
  if(page==='n5-final')examView();
  const dest=$('daily-content');
  if(dest){
+   if(page==='n5-writing')openNotebook(dest);
    if(page==='n5-practice')dest.innerHTML=practiceHub();
    if(page==='n5-queue'||page==='n5-errors')reviewQueue(dest,page==='n5-errors');
    if(page==='n5-guide')n5Guide(dest);

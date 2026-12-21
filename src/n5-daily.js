@@ -102,6 +102,7 @@ function today(){
  return homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due})
 }
 const n5Pages={
+ 'n5-writing':'Тетрадь',
  'n5-settings':'Настройки',
  'n5-practice':'Практика','n5-queue':'Повторение','n5-errors':'Ошибки','n5-lab':'Разговоры и чтение',
  'n5-guide':'Справочник','n5-backup':'Прогресс и копия','n5-history':'История экзаменов','n5-bridge':'Практика конструкций'
@@ -111,7 +112,7 @@ function routeName(page){
  (page.startsWith('n5-review-')?'Контрольная · '+page.slice(10):page.startsWith('n5-syntax')?'Грамматический практикум':'Курс N5');
 }
 function practiceHub(){
- return menu([['n5-queue','Коллекция и повторение · '+dueItems().length],['n5-errors','Работа над ошибками'],['n5-syntax','Грамматический практикум'],['n5-bridge','От звуков к конструкциям'],['n5-lab','Аудирование, диалоги и диктанты'],['lesson1','Первые гласные · письмо'],...checkpoints.map(n=>['n5-review-'+n,'Контрольная · '+(n-5)+'–'+n]),['n5-final','Пробные экзамены'],['n5-history','Результаты экзаменов']])
+ return menu([['n5-queue','Коллекция и повторение · '+dueItems().length],['n5-errors','Работа над ошибками'],['n5-syntax','Грамматический практикум'],['n5-bridge','От звуков к конструкциям'],['n5-lab','Аудирование, диалоги и диктанты'],['n5-writing','Письмо · слова и предложения'],['lesson1','Первые гласные · письмо'],...checkpoints.map(n=>['n5-review-'+n,'Контрольная · '+(n-5)+'–'+n]),['n5-final','Пробные экзамены'],['n5-history','Результаты экзаменов']])
 }
 let resumeNow=false,planPractice=false;
 function rememberPoint(){
