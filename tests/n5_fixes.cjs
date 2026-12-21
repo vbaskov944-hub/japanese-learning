@@ -20,6 +20,11 @@ async function storage(page){
   await go(p,'n5-topic-'+n);assert((await cues()).some(a=>a[1]===key&&a[2]===rom),key)
  }
  assert.deepEqual(await p.evaluate(()=>['は','へ','を'].map(k=>studyEntry(k)[1])),['は','へ','を']);
+ await go(p,'n5-topic-4');
+ const guide=await p.locator('#n5-grammar').innerText();
+ assert(!guide.includes('меняют звук предыдущего знака на'));
+ for(const term of ['одну мору','два хлопка','Отдельного «и» нет','второй счёт','продолжай тот же гласный'])assert(guide.includes(term),term);
+ assert.equal(await p.locator('.beat').count(),10);await snap(p,'mora','#n5-grammar');
  await go(p,'n5-topic-1');await p.locator('#practice .menu button').first().click();
  await go(p,'n5-writing');await p.locator('.ink-unit').selectOption('7');
  await p.locator('.ink-grid svg').first().tap();await p.locator('.ink-check').click();await p.locator('[data-grade=yes]').click();

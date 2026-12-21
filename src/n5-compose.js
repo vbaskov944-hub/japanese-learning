@@ -1,5 +1,5 @@
 // Additional formats share the practice page but never insert items into the SRS bank.
-const composeKinds={complete:'Впиши пропуск',change:'Измени форму',repair:'Исправь фразу',produce:'Перевод по теме',dictate:'Печатный диктант',free:'Своя фраза'};
+const composeKinds={complete:'Впиши пропуск',change:'Измени форму',repair:'Исправь фразу',produce:'Перевод по теме · со сверкой',dictate:'Печатный диктант',free:'Своя фраза'};
 const composeRules=[
  [5,'complete','Я студент. 私（　）学生です。','は','Укажите тему. После 私 ставим は. Частица читается «ва». が выделила бы именно меня.'],
  [6,'complete','Это фотоаппарат? これはカメラです（　）。','か','Вопрос задаёт конечная частица か. После неё в таком вопросе пишут 。'],

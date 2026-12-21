@@ -1,7 +1,7 @@
 const syntaxKinds={
  roles:'Части предложения',particle:'Выбор частицы',function:'Функция частицы',
  words:'Порядок слов',blocks:'Составление из блоков',particles:'Расстановка частиц',
- gap:'Заполнение пропусков',fix:'Исправление ошибок',translation:'Перевод на японский',
+ gap:'Заполнение пропусков',fix:'Исправление ошибок',translation:'Перевод на японский · с повторением',
  question:'Утверждение → вопрос',negative:'Утверждение → отрицание',
  time:'Время сказуемого',form:'Форма глагола или прилагательного',
 };
@@ -28,7 +28,7 @@ const caseReasons={
 function syntaxNormalize(text){
  // A final mark is optional. Interior sentence breaks and broken words stay significant.
  return normalizeKana(text).replace(/\s/gu,'').replace(/[。.!?]$/u,'')
-   .replace(/(は|も|を|へ|と|が|で|に|から|昨日|きのう|今日|きょう|明日|あした|今|いま|って)[、,](?=[ぁ-ゖ一-龯])/gu,'$1');
+   .replace(/(は|を|へ|ですか|ですが|から|昨日|きのう|今日|きょう|明日|あした|今|いま|って|電車と|でんしゃと|駅で|駅に|時に|場所で|母と|ははと)[、,](?=[ぁ-ゖ一-龯])/gu,'$1');
 }
 function syntaxKana(parts){
  return parts.map(([role,,kana])=>role==='p'&&['は','へ','を'].includes(kana)?'['+kana+']':kana).join(' ');

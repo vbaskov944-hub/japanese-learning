@@ -104,7 +104,7 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  ${plan.replace(/ · (\d+ мин)<\/a>/g,"<small>$1</small></a>")}</article>
  <article class="summary"><h2>Прогресс N5</h2><div class="meter-row">
  <div class="meter" style="--pct:${done/24*100}%"><strong>${Math.round(done/24*100)}%</strong></div>
- <div>Пройдено <b>${done} из 24</b><br>Освоено <b>${ready}</b></div></div>
+ <div>Завершено тем <b>${done} из 24</b><br>Освоено <b>${ready}</b></div></div>
  ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
  <a href="#n5-queue">${icon('repeat')}К повторению <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
@@ -180,7 +180,7 @@ function tidyPage(page,unit,restore){
  }
  if(page==='n5-backup'){
   const dest=$('daily-content');
-  dest.insertAdjacentHTML('afterbegin','<h2>Пройдено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
+  dest.insertAdjacentHTML('afterbegin','<h2>Тем с завершённым тестом · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
  }
  if(page==='n5-lexicon'){
   const list=$('n5-lex').querySelector('tbody');
