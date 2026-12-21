@@ -103,7 +103,7 @@ function addStudyHints(root){
  for(const node of nodes){
    const fragment=document.createDocumentFragment(),value=node.nodeValue;
    const prose=node.parentElement.closest('p,li,summary,dd,td,h1,h2,h3,label')||node.parentElement;
-   const mixed=/[а-яё]/i.test(prose.textContent)&&!prose.closest('[lang="ja-Latn"]');
+   const mixed=(prose.matches('dd[data-n5-prose]')||/[а-яё]/i.test(prose.textContent))&&!prose.closest('[lang="ja-Latn"]');
    let offset=0;
    for(const match of value.matchAll(n5Japanese)){
      const text=match[0];
@@ -137,7 +137,11 @@ function addStudyHints(root){
            reveal.setAttribute('aria-expanded','false');cues.after(reveal)
          }
        }
-       if(![...cues.children].some(el=>el.firstChild.textContent===text))cues.append(wrapper);
+       const same=[...cues.children].find(el=>el.querySelector('[data-sound]')?.dataset.sound===key&&key);
+       if(same){
+         const label=same.firstChild;
+         if(!label.textContent.split(' · ').includes(text))label.textContent+=' · '+text;
+       }else if(![...cues.children].some(el=>el.firstChild.textContent===text))cues.append(wrapper);
      }
      fragment.append(value.slice(offset,match.index),inline);
      offset=match.index+text.length;

@@ -117,6 +117,18 @@ n5Player.innerHTML='<div class="row"><button type="button" data-media="toggle">�
 document.querySelector('main').append(n5Player);
 const playerToggle=n5Player.querySelector('[data-media="toggle"]');
 for(const b of n5Player.querySelectorAll('button'))b.setAttribute('aria-label',b.textContent);
+const fold=document.createElement('button');
+fold.type='button';
+fold.className='fold-player';
+function foldPlayer(value){
+ n5Player.classList.toggle('folded',value);
+ fold.setAttribute('aria-expanded',String(!value));
+ fold.setAttribute('aria-label',value?'Развернуть плеер':'Свернуть плеер');
+ fold.textContent=value?'⌃':'⌄';
+}
+foldPlayer(false);
+fold.onclick=()=>foldPlayer(!n5Player.classList.contains('folded'));
+n5Player.querySelector('.row').append(fold);
 const playerSeek=n5Player.querySelector('input');
 const playerTime=n5Player.querySelector('output');
 function mediaTime(seconds){
@@ -470,7 +482,10 @@ function listenButton(reading,description,spokenLabel){
  const text=description?'▶ '+description:soundLabel(reading);
  const label=spokenLabel||description||(text==='▶'?'Послушать '+reading:
    isMoraAudio(reading)&&text==='▶ По морам'?'Послушать '+reading+' по морам':text.slice(2));
- return '<button class="audio-key listen" data-sound="'+reading+'" aria-pressed="false" aria-label="'+n5Text(label)+'">'+text+'</button>';
+ const compact=text==='▶'||description==='Прослушать пример';
+ return '<button class="audio-key listen'+(compact?' compact-sound':'')+'" data-sound="'+reading+'" aria-pressed="false" aria-label="'+n5Text(label)+'" title="'+n5Text(label)+'">'+
+  '<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>'+
+  (compact?'':n5Text(text.slice(2)))+'</button>';
 }
 document.querySelector('main').addEventListener('click',event=>{const key=event.target.closest('button[data-sound]');if(key&&!key.closest('#lesson button:not(.audio-key)'))speak(key.dataset.sound,key)});
 const practiceSets={
@@ -3051,11 +3066,11 @@ function openLexicon(){
      const row=list.insertRow();
      const jp=row.insertCell();jp.dataset.n5Own='';
      jp.innerHTML='<b lang="ja">'+n5Text(word)+'</b>'+(word===reading?'':'<small lang="ja" class="kana-reading">'+n5Text(reading)+'</small>')+
-       hepburnLine(reading)+transcriptionLine(reading);
+       '<span class="readings">'+hepburnLine(reading)+transcriptionLine(reading)+'</span>';
      const cell=row.insertCell();cell.className='n5-speaking-cell';el(cell,'span',meaning,'meaning');
      const wordKey=lexiconKey([word,reading]);
      const key=n5Support.words[wordKey];
-     cell.insertAdjacentHTML('beforeend',studyPlay(key,word));
+     jp.insertAdjacentHTML('beforeend',studyPlay(key,word));
      lexExtras(cell,entry);
      const card=daily['word:'+courseLexicon.indexOf(entry)];
      if(card)el(jp,'small',card.fail?'Закрепить':card.due<=Date.now()?'Пора повторить':'В изучении','word-state');
@@ -3271,11 +3286,18 @@ function kanaStrip(n){
  });
  return '<article class="kana-strip" data-n5-own><h2>Прочитай, затем послушай</h2><label class="recall-switch"><input type="checkbox"> Скрыть чтения для самопроверки</label>'+(n===1?'':'<p>За один подход возьми один ряд. Прочитай его, послушай знаки и проверь себя внизу ряда.</p>')+groups.join('')+'</article>';
 }
+// Explicitly voiced rows own their text so the prose enhancer cannot add another player.
+function wordLine(word,kana,reading,meaning,sound,ru=transcriptionLine(reading)){
+ return '<div class="word-entry" data-n5-own><span><b lang="ja">'+n5Text(word)+'</b>'+kana+
+  '<span class="readings">'+hepburnLine(reading)+ru+'</span><span class="meaning">'+n5Text(meaning)+'</span></span>'+sound+'</div>'
+}
+function writtenReading(text){
+ return '<small lang="ja" class="kana-reading">'+n5Text(text)+'</small>'
+}
 function readingPanel(cards){
  if(!cards)return '';
  return '<article><h2>Учимся читать кандзи</h2><p>Прочитай слово с подсказкой. Закрой чтение рукой и попробуй ещё раз.</p>'+
- cards.map(([w,r,m])=>'<p data-n5-own><b lang="ja">'+w+'</b> · <span lang="ja">'+r+'</span> · '+m+' '+
-   (clips[r]?listenButton(r):'')+hepburnLine(r)+transcriptionLine(r)+'</p>').join('')+'</article>';
+ cards.map(([w,r,m])=>wordLine(w,w===r?'':writtenReading(r),r,m,clips[r]?listenButton(r):'')).join('')+'</article>';
 }
 
 function courseMenu(){
@@ -3452,11 +3474,10 @@ function n5Words(n){
    const listen=audioPayload(reading)?listenButton(reading):'';
    const text=n5KanaText(example);
    const exampleKey=audio||studyEntry(text)?.[1];
-   return '<div class="n5-word"><div class="word-entry" data-n5-own><span><b lang="ja">'+n5Text(word)+'</b>'+kana+
-     hepburnLine(reading)+transcriptionLine(reading)+'<span>'+n5Text(meaning)+'</span></span>'+listen+'</div>'+
-     '<details><summary data-n5-own>Пример <span lang="ja">'+n5Text(word)+'</span></summary><p data-n5-own lang="ja">'+n5Text(text)+'</p>'+
+   return '<div class="n5-word">'+wordLine(word,kana,reading,meaning,listen)+
+     '<details><summary data-n5-own aria-label="Пример · '+n5Text(word)+'">Пример</summary><div class="spoken-example" data-n5-own><p lang="ja">'+n5Text(text)+'</p>'+
      hepburnLine(example)+transcriptionLine(example,true)+'<p class="meaning">'+n5Text(translation)+'</p>'+(note?'<p class="note">'+n5Text(note)+'</p>':'')+
-     (exampleKey&&audioPayload(exampleKey)?listenButton(exampleKey,'Прослушать пример'):'')+'</details></div>';
+     (exampleKey&&audioPayload(exampleKey)?listenButton(exampleKey,'Прослушать пример'):'')+'</div></details></div>';
  }).join('');
 }
 function n5Grammar(n){
@@ -3465,7 +3486,7 @@ function n5Grammar(n){
  const label=n<=4?'Чтение и произношение':'Грамматика';
  return '<section id="n5-grammar"><h2>'+label+'</h2>'+cards.map((card,index)=>{
    const examples=card.examples.map(([written,reading,meaning,note,audio])=>
-     '<div class="n5-grammar-example"><p class="jp-example" data-n5-own lang="ja">'+n5Text(written)+'</p>'+
+     '<div class="n5-grammar-example spoken-example"><p class="jp-example" data-n5-own lang="ja">'+n5Text(written)+'</p>'+
      (n5KanaText(reading).replace(/\s/g,'')===written.replace(/\s/g,'')?'':'<p class="note" data-n5-own lang="ja">'+n5Text(n5KanaText(reading))+'</p>')+
      hepburnLine(reading)+transcriptionLine(reading,true)+'<p class="meaning">'+n5Text(meaning)+'</p><p class="note" data-n5-prose>'+n5Text(note)+'</p>'+
      (n5Speech[audio]?listenButton(audio,'Прослушать пример'):'')+'</div>').join('');
@@ -3501,6 +3522,7 @@ function openGrammarPractice(n){
      const listening=quiz.kind==='listen';
      const reason=!correct&&listening?quiz.retry:quiz.reason;
      if(correct)feedback.dataset.n5Reveal='';
+     feedback.className=correct?'answer-ok':'answer-review';
      formatJapanese(feedback,(correct?'Верно. ':'Попробуй ещё раз. ')+reason);
      if(correct&&listening){
        const [japanese,reading,meaning]=quiz.transcript;
@@ -3511,6 +3533,7 @@ function openGrammarPractice(n){
    if(quiz.kind!=='order'){
      for(const i of order){
        const choice=button('',()=>{
+         choice.classList.add(i===0?'right-choice':'wrong-choice');
          explain(i===0);
          if(i===0){
            for(const child of options.children)child.disabled=true;
@@ -3559,14 +3582,14 @@ function courseLesson(n){
 
  const links=n<=6?menu(n===1?[['lesson1','Письмо пальцем · первые гласные'],['hiragana','Таблица хираганы']]:[[n===6?'katakana':'hiragana','Послушать знаки в таблице']]):'';
  const firstExchange=n===1||n===2?'<article><h2>На слух · '+(n===1?'поздоровайся':'поблагодари')+'</h2><p>'+(n===1?'Ты входишь днём в класс. Послушай приветствие и ответь тем же.':'Тебе передали карандаш. Послушай и поблагодари собеседника.')+'</p>'+listenButton(n===1?'こんにちは':'ありがとう')+'</article>':'';
- const expressions=n===5||n===24?'<article><h2>Послушай и повтори</h2>'+greetings.slice(n===5?0:3,n===5?3:6).map(([reading,meaning])=>'<p lang="ja">'+listenButton(reading)+' '+reading+' <small lang="ru">'+meaning+'</small></p>').join('')+'</article>':'';
+ const expressions=n===5||n===24?'<article><h2>Послушай и повтори</h2>'+greetings.slice(n===5?0:3,n===5?3:6).map(([reading,meaning])=>wordLine(reading,'',reading,meaning,listenButton(reading),'')).join('')+'</article>':'';
  const example=topic.example;
  const hasKanji=/[一-龯]/.test(example[0]);
  const grammar=n5Grammar(n);
  const rule=grammar?'<details><summary>Краткая памятка</summary><p data-n5-prose>'+topic.rule+'</p></details>':'<p data-n5-prose>'+topic.rule+'</p>';
  const parts='n5-parts-'+n;
  const playback='<div class="row">'+listenButton('example-'+n)+(n5Speech[parts]?listenButton(parts):'')+'</div>';
- return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example" data-n5-own>'+(hasKanji?example[1]:example[0])+'</p>'+hepburnLine(n5ExampleReadings[n-1])+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p class="meaning">'+example[2]+'</p>'+(hasKanji?'<p lang="ja" data-n5-own>'+example[0]+'</p>'+hepburnLine(n5ExampleReadings[n-1]):'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
+ return '<nav aria-label="Разделы урока"><button data-jump="unit-study">Материал</button><button data-jump="unit-writing">Письмо</button><button data-jump="practice">Задания</button></nav><section id="unit-study" aria-label="Материал урока">'+kanaStrip(n)+firstExchange+grammar+'<article>'+rule+'<p lang="ja" class="jp-example" data-n5-own>'+(hasKanji?example[1]:example[0])+'</p>'+hepburnLine(n5ExampleReadings[n-1])+transcriptionLine(n5ExampleReadings[n-1],true)+playback+'<details><summary>Перевод'+(hasKanji?' и запись с кандзи':'')+'</summary><p class="meaning">'+example[2]+'</p>'+(hasKanji?'<p lang="ja" data-n5-own>'+example[0]+'</p>':'')+'</details><p data-n5-prose>'+topic.extra+'</p></article>'+expressions+links+
  '<article id="n5-words"><h2>Слова темы</h2>'+n5Words(n)+'</article>'+readingPanel(topic.readings)+'</section><article id="unit-writing"><h2>Письмо пальцем</h2><label>Что написать <select style="max-width:100%"></select></label><p class="write-prompt"></p><svg class="sheet" viewBox="0 0 109 109" aria-label="Поле для письма"><g></g><g></g></svg><div role="status"></div><div class="row"></div><details><summary>Образцы черт</summary><p>Траектории из <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © Ulrich Apel и участники, встроены в HTML по <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Цифра обозначает начало черты.</p></details></article><article id="practice"></article>';
 }
 const checkpoints=[6,12,18,24];
@@ -3787,10 +3810,10 @@ SOFTWARE.
  }else if(page==='tables'){title='Таблицы';body=menu([['hiragana','Хирагана'],['katakana','Катакана'],['kanji','Кандзи']]);parent='home';back='Главная'}
  else if(['hiragana','katakana','kanji'].includes(page)){
    parent='tables';back='Все таблицы';title={hiragana:'Хирагана',katakana:'Катакана',kanji:'Первые кандзи'}[page];
-   body=page==='kanji'?'<table><thead><tr><th>Знак</th><th>Чтение в слове</th><th>Перевод</th><th>Звук</th></tr></thead><tbody>'+vocabulary.map(([k,r,t])=>'<tr><td lang="ja">'+k+'</td><td>'+r+'<small>'+transcription[r]+'</small></td><td>'+t+'</td><td>'+listenButton(r)+'</td></tr>').join('')+'</tbody></table>':kanaTable(page==='katakana');
+   body=page==='kanji'?'<article class="first-kanji">'+vocabulary.map(([k,r,t])=>wordLine(k,writtenReading(r),r,t,listenButton(r),'<small class="n5-transcription" lang="ru">'+transcription[r]+'</small>')).join('')+'</article>':kanaTable(page==='katakana');
  }else if(page==='words'){
    title='Словарь';parent='home';back='Главная';
-   body='<article><h2>Первые слова</h2><p><a href="#n5-lexicon">Открыть весь словарь N5</a></p>'+vocabulary.map(([k,r,t])=>'<div class="word-entry"><span><b lang="ja">'+k+' · '+r+'</b><br><span>'+transcription[r]+' · '+t+'</span></span>'+listenButton(r)+'</div>').join('')+'</article>';
+   body='<article><h2>Первые слова</h2><p><a href="#n5-lexicon">Открыть весь словарь N5</a></p>'+vocabulary.map(([k,r,t])=>wordLine(k,writtenReading(r),r,t,listenButton(r),'<small class="n5-transcription" lang="ru">'+transcription[r]+'</small>')).join('')+'</article>';
  }else body=menu([['levels','Изучение'],['tables','Таблицы'],['words','Словарь']]);
  const cached=isUnit&&openUnit?.id===unit&&openUnit.nodes;
  const enlarged=(isN5Route(page)||page==='N5')&&page!=='n5-final'&&prefs.size>100;

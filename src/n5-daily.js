@@ -160,7 +160,7 @@ function choose(host,values,onchange,selected){
  s.onchange=()=>onchange(s.value);return s
 }
 function exampleLine(host,row,key){
- const line=el(host,'div','','lab-example');line.dataset.n5Own='';
+ const line=el(host,'div','','lab-example spoken-example');line.dataset.n5Own='';
  const jp=el(line,'p',row[0],'jp-example');jp.lang='ja';
  if(row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1])).lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
@@ -172,7 +172,7 @@ function exampleLine(host,row,key){
  }
 }
 function optionsIn(host,choices,correct,done){
- const group=el(host,'div','','row');
+ const group=el(host,'div','','row option-set');
  const order=optionOrder(choices);
  for(const i of order)act(group,choices[i],()=>{
   for(const b of group.children)b.disabled=true;
@@ -182,7 +182,7 @@ function optionsIn(host,choices,correct,done){
  })
 }
 function replyBox(host,answers,done){
- const form=el(host,'form','','row'),input=el(form,'input');input.lang='ja';input.required=true;
+ const form=el(host,'form','','row reply-form'),input=el(form,'input');input.lang='ja';input.required=true;
  input.placeholder='Ответ по-японски';input.setAttribute('aria-label',input.placeholder);input.autocomplete='off';
  const b=el(form,'button','Проверить','primary');
  form.onsubmit=event=>{event.preventDefault();if(!input.value.trim()||b.disabled)return;
@@ -273,7 +273,7 @@ function reviewQueue(panel,errors){
   const title=el(where,'h2',reviewLabels[id.split(':')[0]]+' · '+(index+1)+' из '+items.length);
   title.tabIndex=-1;title.focus({preventScroll:true});
   const gauge=el(where,'progress');gauge.max=items.length;gauge.value=index;gauge.setAttribute('aria-label','Повторено');
-  el(where,'p',card.prompt);
+  el(where,'p',card.prompt,'review-prompt');
   if(card.sound)where.insertAdjacentHTML('beforeend',listenButton(card.sound,'Прослушать'));
   const box=el(where,'div');let assisted=false;
   function result(ok,selected){

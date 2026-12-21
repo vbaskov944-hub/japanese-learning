@@ -209,7 +209,7 @@ function openSyntaxPractice(unit){
      recordCourseValue('syntax:'+task.id,{correct:valid});schedule('syntax:'+task.id,task.unit,valid);
      status.textContent='Решено: '+pool.filter(item=>readSyntaxAttempt(item.id)?.correct).length+' из '+pool.length;
      feedback.replaceChildren();
-     const header=document.createElement('p');header.dataset.n5Reveal='';
+     const header=document.createElement('p');header.dataset.n5Reveal='';header.className=valid?'answer-ok':'answer-review';
      header.textContent=(valid?'Верно. ':task.mode==='text'?'Ответ не совпал с вариантами проверки. ':'Пока неверно. ')+task.reason;
      feedback.append(header);
      const line=document.createElement('p');line.className='n5-analysis-line';line.lang='ja';line.dataset.n5Own='';
@@ -235,7 +235,7 @@ function openSyntaxPractice(unit){
        feedback.append(legend);
      }
      feedback.insertAdjacentHTML('beforeend','<div class="n5-cues">'+hepburnLine(task.kana)+studyPlay(studyEntry(task.text)?.[1],task.text)+'</div>');
-     if(task.translation){const meaning=document.createElement('p');meaning.textContent=task.translation;feedback.append(meaning)}
+     if(task.translation){const meaning=document.createElement('p');meaning.className='meaning';meaning.textContent=task.translation;feedback.append(meaning)}
      for(const control of fields.querySelectorAll('button,select,input'))control.disabled=true;
      const next=button('Дальше',()=>{
        if(!errors.checked||!valid)index=(index+1)%available.length;

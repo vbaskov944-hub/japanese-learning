@@ -85,7 +85,7 @@ function lexExtras(cell,row){
   d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.lab-example'))exampleLine(d,...extra)})
  }
  if(form){
-  const d=el(cell,'details');d.dataset.n5Own='';el(d,'summary','Формы глагола');
+  const d=el(cell,'details','','verb-forms');d.dataset.n5Own='';el(d,'summary','Формы глагола');
   el(d,'p',form[0]);
   if(row[0]==='行く'&&row[1]==='ゆく')el(d,'p','Книжный вариант. В разговоре чаще いく. Формы て и た читаются いって и いった.');
   const labels=['Словарная форма','Вежливо','Форма て','Отрицание','Прошедшее'];
