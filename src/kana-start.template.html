@@ -146,7 +146,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{
 }).observe(n5Player);
 function playerVisibility(ended,control){
  clearTimeout(hidePlayerTimer);
- n5Player.hidden=!!control?.matches('.kana-key');
+ n5Player.hidden=!!control?.matches('.kana-key,.ink-sound');
  if(ended)hidePlayerTimer=setTimeout(()=>{n5Player.hidden=true},700);
 }
 function updatePlayer(audio){

@@ -536,3 +536,6 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:100px}
 .app #catalog .notebook .ink-actions button{margin:0;font-size:.86rem;padding-inline:6px}
 .app #catalog .notebook .ink-sound{margin:4px 0}
 .app #catalog .notebook .ink-model text:not([lang]){font-size:13px;font-weight:600}
+.app #catalog .notebook .ink-sound[aria-pressed=true] svg{display:none}
+.app #catalog .notebook .ink-sound[aria-pressed=true]{font-size:0;min-width:118px}
+.app #catalog .notebook .ink-sound[aria-pressed=true]:before{content:'Ⅱ  Пауза';font:600 15px system-ui}

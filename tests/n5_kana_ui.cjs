@@ -62,6 +62,8 @@ const fs=require('node:fs'),http=require('node:http');
    await p.waitForFunction(()=>playing?.audio?.currentTime>0);
    await p.waitForFunction(()=>!n5Player.hidden&&playing.control.getBoundingClientRect().bottom<=n5Player.getBoundingClientRect().top);
    await p.locator('[data-media=toggle]').click();await p.waitForFunction(()=>playing.audio.paused);
+   await p.locator('.fold-player').click();assert(await p.locator('[data-media=restart]').isHidden());
+   await p.locator('.fold-player').click();assert(await p.locator('[data-media=restart]').isVisible());
    await p.locator('[data-media=restart]').click();await p.waitForFunction(()=>!playing.audio.paused);
    await p.locator('[data-media=stop]').click();assert(await p.locator('#n5-player').isHidden());
    assert.deepEqual(errors,[]);console.log(engine.name(),'audio OK')

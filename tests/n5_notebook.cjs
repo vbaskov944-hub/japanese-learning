@@ -62,6 +62,7 @@ const {chromium,webkit,devices}=require('playwright'),assert=require('node:asser
    if(mode==='dictate'){
      await q('sound').click();
      await p.waitForFunction(()=>playing?.audio?.currentTime>0);
+     assert(await p.locator('#n5-player').isHidden());
      await snap('dictate');
    }
  }
