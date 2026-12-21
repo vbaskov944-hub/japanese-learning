@@ -544,3 +544,4 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:100px}
 .beat:nth-of-type(even){border-bottom:1px solid var(--line);margin-bottom:6px}
 .beat b{display:flex;align-items:center;font-size:.55rem;color:var(--sub)}
 .beat b span{background:var(--neutral);border-radius:8px;display:inline-grid;place-items:center;min-width:1.62em;min-height:1.8em;font-size:1.22rem;color:var(--ink)}
+.notebook .ink-head{grid-template-columns:1fr}
