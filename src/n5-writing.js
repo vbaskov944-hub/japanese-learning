@@ -51,6 +51,8 @@ function writingSheet(root,target,trace){
  const grid=root.querySelector('.ink-grid'),info=root.querySelector('.ink-info');
  const undo=root.querySelector('.ink-undo'),erase=root.querySelector('.ink-erase'),clear=root.querySelector('.ink-clear');
  const numbered=root.querySelector('.ink-numbers');
+ const missing=[...target].filter(ch=>!writeModels[ch]);
+ const note=root.querySelector('.ink-model-note');
  function update(){
    undo.disabled=clear.disabled=!!active||!history.length;
    erase.disabled=!!active||!cells[selected].lines.length;
@@ -58,12 +60,15 @@ function writingSheet(root,target,trace){
    cells.forEach(({pad},i)=>pad.classList.toggle('chosen',selected===i));
  }
  function guide(){
+   numbered.parentElement.hidden=!trace||missing.length===cells.length;
+   note.hidden=!trace||!missing.length;
+   note.textContent=note.hidden?'':'Для '+[...new Set(missing)].join('、')+' показана печатная форма без порядка черт.';
    cells.forEach(({model,ch})=>{
      model.replaceChildren();
      if(!trace)return;
      const refs=writeModels[ch];
      if(!refs){
-       const glyph=svg('text',{x:5,y:88,'font-size':98,fill:'currentColor',lang:'ja'});
+       const glyph=svg('text',{x:54.5,y:89,'text-anchor':'middle',fill:'currentColor',lang:'ja'});
        glyph.textContent=ch;model.append(glyph);return;
      }
      refs.forEach((d,i)=>{
@@ -169,7 +174,7 @@ function openNotebook(root){
      (visible?'':'<p>'+n5Text(item.meaning)+'</p>')+
      sound()+
      (hasKana?'<label><input type="checkbox" class="ink-kana" '+(kana?'checked':'')+'> Писать каной</label>':'')+'</div>'+
-      '<div class="ink-grid"></div><small class="ink-info"></small>'+fields+
+      '<small class="ink-model-note" hidden></small><div class="ink-grid"></div><small class="ink-info"></small>'+fields+
      '<div class="ink-actions"><button class="primary ink-check">Проверить</button>'+
      (visible?'<button class="ink-hide">Скрыть образец</button>':'')+
      '<button class="ink-tip">Подсказка</button></div><div role="status" class="ink-result"></div>'+

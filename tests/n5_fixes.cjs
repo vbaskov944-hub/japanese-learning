@@ -62,6 +62,39 @@ async function storage(page){
  assert.deepEqual(cases,[true,true,true,true,true,1]);
  console.log('PASS contextual keys, actual export/import, full storage equality, legacy, malformed, rollback and quota');await p.close();await q.close()
 }
+async function notebook(page){
+ const p=await page('n5-writing');
+ for(const theme of ['light','dark']){
+  await p.emulateMedia({colorScheme:theme});await p.locator('.ink-unit').selectOption('7');
+  assert.equal(await p.locator('.ink-numbers').isVisible(),false);
+  assert.match(await p.locator('.ink-model-note').innerText(),/без порядка/);
+  await snap(p,'time-'+theme,'.ink-head');
+  const results=await p.evaluate(()=>{
+   const change=(selector,v)=>{const a=document.querySelector(selector);a.value=v;a.onchange({target:a})};
+   let tasks=0,mixed=0,unmodeled=0;
+   for(let i=1;i<=24;i++){
+    change('.ink-unit',i);
+    for(const [j,item] of inkItems(i).entries()){
+     change('.ink-task',j);tasks++;
+     const grid=document.querySelector('.ink-grid'),fallback=[...grid.querySelectorAll('text[lang]')];
+     const hasOrder=!!grid.querySelector('path');
+     if(fallback.length)hasOrder?mixed++:unmodeled++;
+     if(grid.childElementCount!==[...item.text].length||!!document.querySelector('.ink-numbers').offsetWidth!==hasOrder||
+        fallback.some(a=>{let r=a.getBBox();return r.width<65||r.height<65||r.x<0||r.x+r.width>110||parseFloat(getComputedStyle(a).opacity)<.4}))
+       return [item.text,fallback.map(a=>[a.getBBox().x,a.getBBox().width])];
+    }
+   }return [tasks,mixed,unmodeled]
+  });
+  assert.deepEqual(results,[272,63,61])
+ }
+ await go(p,'n5-topic-1');await p.locator('#practice .menu button').first().click();await go(p,'n5-queue');
+ const pick=p.getByLabel('Показать карточки');await pick.selectOption('all');await p.getByText('☆ В избранное',{exact:true}).click();
+ await pick.selectOption('star');await p.getByText('★ В избранном',{exact:true}).click();
+ assert.equal(await p.locator('.review-prompt').count(),0);assert(await pick.evaluate(e=>document.activeElement===e));
+ await snap(p,'star-cleared','main');await go(p,'n5-lexicon');await p.getByRole('searchbox').fill('гакко:');
+ assert.equal(await p.locator('#n5-lex tbody tr').filter({hasText:'学校'}).count(),1);
+ console.log('PASS 272 ink tasks × 2 themes, favorites, transcription search');await p.close()
+}
 (async()=>{
  const apple=!!process.env.APPLE,b=await (apple?webkit:chromium).launch({executablePath:apple?process.env.WEBKIT:process.env.CHROMIUM});
  try{
@@ -73,6 +106,6 @@ async function storage(page){
     return r.fulfill({path:path.join(__dirname,'../_site',f)})});
    await p.goto(url+'#'+k);return p
   };
-  await storage(page);
+  await storage(page);await notebook(page);
  }finally{await b.close()}
 })().catch(err=>{console.error(err.stack?.slice(0,800));process.exitCode=1})

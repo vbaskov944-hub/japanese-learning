@@ -322,8 +322,14 @@ function reviewQueue(panel,errors){
    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));
    act(box,'Вспомнил',()=>result(true));act(box,'Нужно повторить',()=>result(false))
   });
-  const star=act(where,a.star?'★ В избранном':'☆ В избранное',()=>{a.star=!a.star;saveDaily();star.textContent=a.star?'★ В избранном':'☆ В избранное'});
-  el(where,'p','Проверок · '+a.h.length+' · '+(a.fail?'закрепить':a.step?'интервал '+intervals[a.step-1]+' дн.':'новая'),'note');
+  const star=act(where,a.star?'★ В избранном':'☆ В избранное',()=>{
+   a.star=!a.star;saveDaily();
+   if(filter==='star'&&!a.star){
+    items.splice(index,1);index=Math.min(index,Math.max(0,items.length-1));render();
+    if(!items.length)picker.focus();
+   }else star.textContent=a.star?'★ В избранном':'☆ В избранное'
+  });
+  el(where,'p','Проверок · '+(a.h.length===40?'40+':a.h.length)+' · '+(a.fail?'закрепить':a.step?'интервал '+intervals[a.step-1]+' дн.':'новая'),'note');
  }
  reset()
 }

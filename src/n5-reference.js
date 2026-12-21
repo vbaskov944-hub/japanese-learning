@@ -61,7 +61,8 @@ function matchWord(row,query,theme){
  if(theme&&!aliases.some(r=>themeWords[theme]?.has(lexiconKey(r))))return false;
  if(!query)return true;
  if(/[a-zāīōūē]/i.test(query))return romanKey(romanizeN5(row[1])).includes(romanKey(query));
- return aliases.some(r=>normalizeKana(r.join(' ')).includes(query))||row[2].toLowerCase().includes(({школу:'школа',школы:'школа',воды:'вода',книгу:'книга'})[query]||'\0')
+ return aliases.some(r=>normalizeKana(r.join(' ')).includes(query)||
+   (/[а-яё]/i.test(query)&&transcribeKana(r[1]).toLowerCase()===query))||row[2].toLowerCase().includes(({школу:'школа',школы:'школа',воды:'вода',книгу:'книга'})[query]||'\0')
 }
 const ichidan=new Set('片付ける 出かける 起きる 食べる 寝る 見る 開ける 出る 答える 上げる あびる 生まれる 教える 覚える 降りる かける 借りる 消える 着る 閉める 締める 疲れる つける 勤める できる 並べる 晴れる 見せる 忘れる 入れる 居る'.split(' '));
 const godan=new Set('飲む 行く 帰る 読む 書く 聞く 待つ 話す 出す 持つ 貸す 撮る 入る 買う 会う 泳ぐ 遊ぶ 作る 走る 降る 言う 分かる 開く ある 歩く 歌う 売る 押す 終わる 返す かかる 切る 曇る 消す 困る 咲く 差す 死ぬ 閉まる 知る 吸う 住む 座る 立つ 頼む 違う 使う 着く 飛ぶ 止まる 取る 鳴く 無くす 習う 並ぶ なる 脱ぐ 登る 乗る はく 始まる 働く 貼る 引く 弾く 吹く 曲がる 磨く 休む やる 呼ぶ 渡す 渡る 洗う 要る 置く'.split(' '));
