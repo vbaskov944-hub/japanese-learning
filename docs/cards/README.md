@@ -1,3 +1,5 @@
+> Архив предыдущей версии. [Актуальные режимы письма и снимки интерфейса](../n5-input/README.md).
+
 # Тетрадь и карточки N5
 
 [Открыть тетрадь](https://vbaskov944-hub.github.io/japanese-learning/#n5-writing) · [Урок 3](https://vbaskov944-hub.github.io/japanese-learning/#n5-topic-3)

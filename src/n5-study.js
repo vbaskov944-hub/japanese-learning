@@ -235,7 +235,7 @@ function moraGuide(){
   ['ね こ','кошка'],['が っ こ う','школа']
  ];
  return '<div class="beats" data-n5-own><h3>Одна клетка — один хлопок</h3>'+
- '<p lang="ja">や → ゃ　ゆ → ゅ　よ → ょ　つ → っ</p>'+
+ '<p lang="ja"><span>や → ゃ</span><span>ゆ → ゅ</span><span>よ → ょ</span><span>つ → っ</span></p>'+
  rows.map(([pattern,meaning])=>{
    const units=pattern.split(' '),word=units.join('');
    const key=audioPayload(word)?word:studyEntry(word)?.[1];
