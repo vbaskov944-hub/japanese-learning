@@ -4,13 +4,26 @@ const cacheName = prefix + 'n5-v1.0-12';
 const resources = ['kana-start.html', 'kana.webmanifest', 'kana-icon.png']
   .map(name => new URL(name, self.registration.scope).href);
 
+// A transient gateway failure should not abort an entire offline download.
+async function installAsset(url) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url, {cache:attempt ? 'reload' : 'no-cache'});
+      if (attempt === 2 || ![408, 500, 502, 503, 504].includes(response.status)) return response;
+    } catch (error) {
+      if (attempt === 2) throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 600 * (attempt + 1)));
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     try {
       const [documentUrl, ...assets] = resources;
       for (const url of [...assets, documentUrl]) {
-        const response = await fetch(url, {cache:'no-cache'});
+        const response = await installAsset(url);
         if (!response.ok) throw new Error('Offline resource unavailable: ' + url);
         const pack = url.match(/speech-([a-f0-9]{16})[.]json$/);
         if (pack) {

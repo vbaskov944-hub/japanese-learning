@@ -2,9 +2,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
 (async()=>{
  const base='/japanese-learning/';
  const types={'json':'application/json','html':'text/html; charset=utf-8','js':'application/javascript','webmanifest':'application/manifest+json','png':'image/png'};
+ let attempts=0;
+ const pack=fs.readdirSync('_site').find(n=>n.startsWith('speech-'));
  const server=http.createServer((req,res)=>{
   const name=req.url.slice(base.length)||'index.html';
   if(!req.url.startsWith(base)||!fs.readdirSync('_site').includes(name))return res.writeHead(404).end();
+  if(name===pack&&++attempts===1)return res.writeHead(503).end();
   res.setHeader('content-type',types[name.split('.').pop()]);fs.createReadStream('_site/'+name).pipe(res)
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -43,6 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
   await p.locator('input[type=file]').setInputFiles({name:'old.json',mimeType:'application/json',buffer:file});
   await Promise.all([p.waitForEvent('load'),p.getByText('Подтвердить замену',{exact:true}).click()]);
   assert.deepEqual(await p.evaluate(()=>snapshot().records),JSON.parse(file).records);
-  assert.deepEqual(errors,[]);console.log('PASS project path, scope, icons, offline reload, audio, lesson and backup import')
+  assert.deepEqual(errors,[]);assert(attempts>=2);console.log('PASS transient 503 retry');
+  console.log('PASS project path, scope, icons, offline reload, audio, lesson and backup import')
  } finally{await browser.close();server.close()}
 })().catch(err=>{console.error(err.message.slice(0,350));process.exitCode=1})
