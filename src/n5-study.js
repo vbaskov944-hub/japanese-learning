@@ -225,3 +225,22 @@ function speakSystem(reading,control){
  playing=state;startSystemPlayback(state);
  return true;
 }
+
+function moraGuide(){
+ const rows=[
+  ['き や','два отдельных звука'],['きゃ','один слитный звук'],
+  ['き て','приди'],['き っ て','почтовая марка'],
+  ['お ば さ ん','тётя'],['お ば あ さ ん','бабушка'],
+  ['きょ','короткое «о»'],['きょ う','сегодня'],
+  ['ね こ','кошка'],['が っ こ う','школа']
+ ];
+ return '<div class="beats" data-n5-own><h3>Одна клетка — один хлопок</h3>'+
+ '<p lang="ja">や → ゃ　ゆ → ゅ　よ → ょ　つ → っ</p>'+
+ rows.map(([pattern,meaning])=>{
+   const units=pattern.split(' '),word=units.join('');
+   const key=audioPayload(word)?word:studyEntry(word)?.[1];
+   const sound=key&&audioPayload(key)&&!isMoraAudio(key)?listenButton(key,undefined,'Послушать '+word):'';
+   return '<div class="beat"><div><b lang="ja" aria-label="'+word+'">'+units.map(x=>'<span>'+x+'</span>').join('・')+'</b>'+
+     '<span class="readings">'+hepburnLine(word)+transcriptionLine(word)+'</span><small>'+units.length+' '+(['','мора','моры','моры','моры','мор'][units.length])+' · '+meaning+'</small></div>'+sound+'</div>'
+ }).join('')+'</div>';
+}

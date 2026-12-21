@@ -3492,7 +3492,7 @@ function n5Grammar(n){
      (n5Speech[audio]?listenButton(audio,'Прослушать пример'):'')+'</div>').join('');
    const block=(title,text)=>'<dt class="'+(title==='Формула'?'formula':title==='Типичная ошибка'?'pitfall':'')+'">'+title+'</dt><dd data-n5-prose>'+n5Text(text)+'</dd>';
    return '<details class="n5-grammar-card"'+(index===0?' open':'')+'><summary>'+n5Text(card.title)+'</summary>'+
-     '<dl>'+block('Когда используется',card.use)+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
+     '<dl>'+block('Когда используется',card.use)+(n===4?'<dd>'+moraGuide()+'</dd>':'')+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
      (card.forms?block('Формы',card.forms):'')+block('Типичная ошибка',card.mistake)+'</dl>'+
      '<h3>Примеры</h3>'+examples+'<div class="n5-grammar-quiz" data-grammar-quiz="'+index+'"></div></details>';
  }).join('')+(n>=5?'<p><a href="#n5-syntax-'+n+'">Ещё задания по грамматике этой темы</a></p>':'')+'</section>';

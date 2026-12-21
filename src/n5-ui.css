@@ -539,3 +539,8 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:100px}
 .app #catalog .notebook .ink-sound[aria-pressed=true] svg{display:none}
 .app #catalog .notebook .ink-sound[aria-pressed=true]{font-size:0;min-width:118px}
 .app #catalog .notebook .ink-sound[aria-pressed=true]:before{content:'Ⅱ  Пауза';font:600 15px system-ui}
+.app #catalog .beats>p{font-size:1.26rem}
+.beat{display:flex;align-items:center;justify-content:space-between;padding:6px 0;gap:4px;flex-wrap:wrap}
+.beat:nth-of-type(even){border-bottom:1px solid var(--line);margin-bottom:6px}
+.beat b{display:flex;align-items:center;font-size:.55rem;color:var(--sub)}
+.beat b span{background:var(--neutral);border-radius:8px;display:inline-grid;place-items:center;min-width:1.62em;min-height:1.8em;font-size:1.22rem;color:var(--ink)}
