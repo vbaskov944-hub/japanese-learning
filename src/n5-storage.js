@@ -1,9 +1,18 @@
 const historyKey='kana-n5-results-v2';
-const appKeys=[key,courseKey,romajiKey,n5TranscriptionKey,prefsKey,dailyKey,historyKey];
-function backupKeys(){return [...new Set([...Object.keys(localStorage),...Array.from(sessionProgress.keys(),k=>progressPrefix+k)])].filter(k=>appKeys.includes(k)||k.startsWith(progressPrefix))}
+const notebookKey='kana-n5-notebook-v1',compositionKey='kana-n5-composition-v1',appearanceKey='kana-n5-display-v1';
+const optionalKeys=[notebookKey,compositionKey,appearanceKey];
+const appKeys=[key,courseKey,romajiKey,n5TranscriptionKey,prefsKey,dailyKey,historyKey,...optionalKeys];
+function backupKeys(){
+ return [...new Set([...Object.keys(localStorage),...pendingWrites.keys(),...Array.from(sessionProgress.keys(),k=>progressPrefix+k)])]
+  .filter(k=>appKeys.includes(k)||k.startsWith(progressPrefix))
+}
 function snapshot(){
  const records={};
- for(const k of backupKeys())records[k]=k.startsWith(progressPrefix)&&sessionProgress.has(k.slice(progressPrefix.length))?sessionProgress.get(k.slice(progressPrefix.length)):JSON.parse(localStorage.getItem(k));
+ for(const k of backupKeys()){
+  const sub=k.slice(progressPrefix.length);
+  records[k]=k.startsWith(progressPrefix)&&sessionProgress.has(sub)?sessionProgress.get(sub):
+    JSON.parse(pendingWrites.get(k)??localStorage.getItem(k));
+ }
  return {app:'kana-n5',version:2,saved:Date.now(),count:Object.keys(records).length,records}
 }
 function validExamRecord(x){
@@ -35,11 +44,23 @@ function validPrefs(v){
  return (!v.last||typeof page==='string'&&/^(lesson1|n5-(?:topic-(?:[1-9]|1\d|2[0-4])|review-(?:6|12|18|24)|lab|bridge|syntax(?:-\d{1,2})?))$/.test(page)&&
   (!v.last.open||Array.isArray(v.last.open)&&v.last.open.every(Number.isInteger))&&(!v.last.y||Number.isFinite(v.last.y)))&&
  [undefined,100,125,150,200].includes(v.size)&&[undefined,1,.8].includes(v.speed)&&[undefined,...sessions].includes(v.minutes)&&
- [v.query,v.guide,v.theme].every(x=>x===undefined||typeof x==='string')&&(!v.syntax||Object.hasOwn(syntaxKinds,v.syntax.kind)&&Number.isInteger(v.syntax.index)&&v.syntax.index>=0&&['0','1','2','3'].includes(v.syntax.level))&&
+ [v.query,v.guide,v.theme].every(x=>x===undefined||typeof x==='string')&&(!v.syntax||(Object.hasOwn(syntaxKinds,v.syntax.kind)||Object.hasOwn(composeKinds,v.syntax.kind))&&Number.isInteger(v.syntax.index)&&v.syntax.index>=0&&['0','1','2','3'].includes(v.syntax.level))&&
  (v.scene===undefined||Number.isInteger(v.scene)&&v.scene>=0&&v.scene<lab.scenes.length+lab.stories.length)&&[undefined,0,1].includes(v.part)&&
  (v.bridge===undefined||Number.isInteger(v.bridge)&&v.bridge%2===0&&!!lab.bridge[v.bridge])
 }
+function plainRecord(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
 function recordOK(k,v){
+ if(k===notebookKey)return plainRecord(v)&&Object.entries(v).every(([unit,row])=>
+   /^([1-9]|1[0-9]|2[0-4])$/.test(unit)&&plainRecord(row)&&Object.entries(row).every(([grade,n])=>
+    ['yes','again'].includes(grade)&&Number.isSafeInteger(n)&&n>=0));
+ if(k===compositionKey){
+   const ids=new Set(composeBank().map(t=>t.id));
+   return plainRecord(v)&&Object.entries(v).every(([id,result])=>ids.has(id)&&['done','review'].includes(result))
+ }
+ if(k===appearanceKey)return plainRecord(v)&&['dark','light','auto'].includes(v.theme)&&
+   [100,120,140,160].includes(Number(v.japan))&&Object.keys(v).every(k=>
+     ['theme','japan'].includes(k)||['translation','furigana'].includes(k)&&typeof v[k]==='boolean');
+
  if(k===prefsKey)return validPrefs(v);
  if(k===dailyKey)return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,a])=>validCard(id,a));
  if(k===historyKey)return Array.isArray(v)&&v.every(e=>e&&e.finished&&validExamRecord(e)&&Number.isFinite(e.saved));
@@ -64,10 +85,14 @@ function restoreBackup(data){
  const incoming=validateBackup(data),old=new Map(backupKeys().map(k=>[k,localStorage.getItem(k)]));
  try{
   for(const [k,v] of Object.entries(incoming))localStorage.setItem(k,JSON.stringify(v));
-  for(const k of old.keys())if(!Object.hasOwn(incoming,k))localStorage.removeItem(k)
+  // Older v2 backups could not contain the notebook, composition or display keys.
+  for(const k of old.keys())if(!Object.hasOwn(incoming,k)&&!optionalKeys.includes(k))localStorage.removeItem(k);
+  pendingWrites.clear();sessionProgress.clear()
  }catch(err){
-  for(const k of Object.keys(incoming))if(!old.has(k))localStorage.removeItem(k);
-  for(const [k,v] of old)if(v!==null)localStorage.setItem(k,v);
+  // Release space taken by new/expanded records first. Never rewrite unchanged keys.
+  const changed=Object.keys(incoming).filter(k=>localStorage.getItem(k)!==(old.get(k)??null));
+  for(const k of changed)localStorage.removeItem(k);
+  for(const k of changed)if(old.get(k)!=null)localStorage.setItem(k,old.get(k));
   throw err
  }
 }

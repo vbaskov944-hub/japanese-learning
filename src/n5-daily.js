@@ -2,12 +2,15 @@
 const lab=/*__LAB__*/;
 const prefsKey='kana-n5-settings-v2', dailyKey='kana-n5-daily-v2';
 const localProblem=()=>{$('warn').textContent='Часть данных не удалось прочитать. Проверьте резервную копию. Остальные записи доступны.'};
+const pendingWrites=new Map();
 function localValue(k,fallback){
+ if(pendingWrites.has(k))return JSON.parse(pendingWrites.get(k));
  try{return JSON.parse(localStorage.getItem(k))??fallback}catch{localProblem();return fallback}
 }
 function persist(k,v){
- try{localStorage.setItem(k,JSON.stringify(v));return true}
- catch{$('warn').textContent='Нет места для сохранения. Сделайте резервную копию до закрытия страницы.';return false}
+ const json=JSON.stringify(v);
+ try{localStorage.setItem(k,json);pendingWrites.delete(k);return true}
+ catch{pendingWrites.set(k,json);$('warn').textContent='Нет места для сохранения. Последние изменения пока в памяти. Скачайте копию JSON до закрытия страницы.';return false}
 }
 const prefs={...localValue(prefsKey,{})}, daily={...localValue(dailyKey,{})};
 function setPref(k,v){prefs[k]=v;persist(prefsKey,prefs)}
@@ -58,7 +61,7 @@ function migrateDaily(){
  }
  for(const task of n5SyntaxTasks)if(readSyntaxAttempt(task.id)?.correct===false)schedule('syntax:'+task.id,task.unit,false);
  for(const [i,due] of Object.entries(state.due))if(signs[i])daily['write:1:'+i]??={n:1,h:[],step:0,due};
- if(saveMigration())setPref('version',2)
+ saveMigration();setPref('version',2)
 }
 function saveMigration(){return persist(dailyKey,daily)}
 const reviewLabels={word:'Слова',write:'Письмо',grammar:'Грамматика',lesson:'Урок',syntax:'Практикум',transfer:'Новый пример',bridge:'Конструкция',stories:'Чтение',dictation:'Диктант',scene:'Диалоги'};

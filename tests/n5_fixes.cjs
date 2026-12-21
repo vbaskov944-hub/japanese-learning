@@ -1,0 +1,78 @@
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const url='https://n5.test/japanese-learning/',shots=process.env.N5_SHOTS;
+async function snap(p,name,selector){
+ if(!shots)return;
+ await p.locator(selector).first().evaluate(e=>scrollBy(0,e.getBoundingClientRect().top-105));
+ await p.screenshot({path:path.join(shots,name+'.png')})
+}
+async function go(p,k){await p.evaluate(k=>location.hash=k,k);await p.waitForFunction(k=>lastPage===k,k)}
+const mode=(p,v)=>p.getByLabel('Формат',{exact:true}).selectOption(v);
+async function type(p,v){await p.locator('textarea').fill(v);await p.locator('.ime-box button').click()}
+async function storage(page){
+ const p=await page('n5-topic-3');
+ const cues=()=>p.locator('#n5-grammar .n5-hint').evaluateAll(nodes=>nodes.map(el=>[el.innerText,el.querySelector('[data-sound]')?.dataset.sound,el.querySelector('.n5-romaji')?.textContent]));
+ await p.locator('#n5-grammar .prose-toggle').first().click();
+ assert.equal((await cues()).filter(a=>a[1]==='は'&&a[2]==='ha').length,2);
+ await p.locator('#n5-grammar button[data-sound="は"]').first().click();
+ await p.waitForFunction(()=>playing?.reading==='は'&&playing.audio.currentTime>0);
+ await snap(p,'kana-ha','#n5-grammar');
+ for(let [n,key,rom]of [[5,'わ','wa'],[11,'え','e'],[10,'お','o']]){
+  await go(p,'n5-topic-'+n);assert((await cues()).some(a=>a[1]===key&&a[2]===rom),key)
+ }
+ assert.deepEqual(await p.evaluate(()=>['は','へ','を'].map(k=>studyEntry(k)[1])),['は','へ','を']);
+ await go(p,'n5-topic-1');await p.locator('#practice .menu button').first().click();
+ await go(p,'n5-writing');await p.locator('.ink-unit').selectOption('7');
+ await p.locator('.ink-grid svg').first().tap();await p.locator('.ink-check').click();await p.locator('[data-grade=yes]').click();
+ await go(p,'n5-syntax-11');await mode(p,'complete');await type(p,'へ');
+ await go(p,'n5-backup');
+ await p.evaluate(()=>{
+  persist(appearanceKey,{japan:'120',theme:'dark',translation:false,furigana:true});
+  setPref('minutes',30);
+  const e={order:2,form:1,id:'saved',section:2,cursor:66,finished:true,heard:true,deadline:null,answers:mockForms[1].map(t=>t.answer)};
+  recordCourseValue('exam',e);persist(historyKey,[{...e,saved:Date.now()}])
+ });
+ const raw=p=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('kana-')).map(k=>[k,JSON.parse(localStorage[k])])));
+ const expected=await raw(p);
+ const [download]=await Promise.all([p.waitForEvent('download',{timeout:7000}),p.getByText('Скачать копию JSON',{exact:true}).click()]);
+ const file=fs.readFileSync(await download.path()),data=JSON.parse(file);
+ assert.deepEqual(data.records,expected);assert(expected['kana-n5-notebook-v1'][7].yes);
+ const q=await page('n5-backup');
+ await q.locator('input[type=file]').setInputFiles({name:'copy.json',mimeType:'application/json',buffer:file});
+ await Promise.all([q.waitForEvent('load'),q.getByText('Подтвердить замену',{exact:true}).click()]);
+ assert.deepEqual(await raw(q),expected);
+ await go(q,'n5-syntax-11');await mode(q,'complete');assert.match(await q.locator('#n5-syntax-practice').innerText(),/сверено — 1 из 1/);
+ await snap(q,'restored','#n5-syntax-practice');
+ const cases=await q.evaluate(()=>{
+  const same=()=>JSON.stringify(Object.entries(localStorage).sort());
+  const old=snapshot();for(const k of optionalKeys)delete old.records[k];old.count=Object.keys(old.records).length;
+  restoreBackup(old);const retained=optionalKeys.every(k=>localStorage.getItem(k)!==null);
+  const orig=same(),invalid=[];
+  for(const [k,v]of [[compositionKey,{bad:'done'}],[notebookKey,{7:{yes:-1}}],[appearanceKey,{theme:1}]]){
+   const bad=snapshot();bad.records[k]=v;try{restoreBackup(bad);invalid.push(false)}catch{invalid.push(orig===same())}
+  }
+  const fresh=snapshot();fresh.records[prefsKey].minutes=60;
+  const set=Storage.prototype.setItem;let calls=0,rollback=false;
+  Storage.prototype.setItem=function(k,v){if(++calls===fresh.count)throw new DOMException('Full','QuotaExceededError');set.call(this,k,v)};
+  try{restoreBackup(fresh)}catch{rollback=orig===same()}
+  Storage.prototype.setItem=()=>{throw new DOMException('Full','QuotaExceededError')};
+  schedule('lesson:2:0',2,true);const emergency=validateBackup(snapshot())[dailyKey]['lesson:2:0']?.step;
+  Storage.prototype.setItem=set;
+  return [retained,...invalid,rollback,emergency]
+ });
+ assert.deepEqual(cases,[true,true,true,true,true,1]);
+ console.log('PASS contextual keys, actual export/import, full storage equality, legacy, malformed, rollback and quota');await p.close();await q.close()
+}
+(async()=>{
+ const apple=!!process.env.APPLE,b=await (apple?webkit:chromium).launch({executablePath:apple?process.env.WEBKIT:process.env.CHROMIUM});
+ try{
+  const page=async k=>{
+   const p=await b.newPage({viewport:{width:375,height:812},hasTouch:true,isMobile:true,serviceWorkers:'block'});p.setDefaultTimeout(12000);
+   p.on('pageerror',err=>{throw err});
+   await p.route('**/*',r=>{let f=path.basename(new URL(r.request().url()).pathname);
+    if(f==='japanese-learning')f='index.html';
+    return r.fulfill({path:path.join(__dirname,'../_site',f)})});
+   await p.goto(url+'#'+k);return p
+  };
+  await storage(page);
+ }finally{await b.close()}
+})().catch(err=>{console.error(err.stack?.slice(0,800));process.exitCode=1})

@@ -122,7 +122,7 @@ function n5Guide(panel){
   let found=0;
   for(const [u,cards] of Object.entries(n5Content.grammar))cards.forEach((card,i)=>{
    if(q&&!normalizeKana([card.title,card.formula,card.analysis,card.use,card.forms,card.mistake,...card.examples.map(e=>e[0]),topicsById(+u)].join(' ')).includes(q))return;
-   const d=el(results,'details');found++;el(d,'summary',u+' · '+card.title);el(d,'p',card.use);el(d,'p',card.formula);
+   const d=el(results,'details');d.dataset.kanaRole=+u<=4?'letter':'particle';found++;el(d,'summary',u+' · '+card.title);el(d,'p',card.use);el(d,'p',card.formula);
    exampleLine(d,card.examples[0],card.examples[0][4]);
    jump(d,unitId(+u),'К правилу и упражнению').onclick=()=>{openCard=[+u,i]}
   });

@@ -3484,7 +3484,7 @@ function n5Grammar(n){
  const cards=n5Content.grammar?.[n];
  if(!cards)return '';
  const label=n<=4?'Чтение и произношение':'Грамматика';
- return '<section id="n5-grammar"><h2>'+label+'</h2>'+cards.map((card,index)=>{
+ return '<section id="n5-grammar" data-kana-role="'+(n<=4?'letter':'particle')+'"><h2>'+label+'</h2>'+cards.map((card,index)=>{
    const examples=card.examples.map(([written,reading,meaning,note,audio])=>
      '<div class="n5-grammar-example spoken-example"><p class="jp-example" data-n5-own lang="ja">'+n5Text(written)+'</p>'+
      (n5KanaText(reading).replace(/\s/g,'')===written.replace(/\s/g,'')?'':'<p class="note" data-n5-own lang="ja">'+n5Text(n5KanaText(reading))+'</p>')+
@@ -3958,6 +3958,7 @@ if(location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.h
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',event=>{
+ if(pendingWrites.has(event.key))return;
  if(event.key===dailyKey||event.key===prefsKey){
    const target=event.key===dailyKey?daily:prefs;
    const updated=localValue(event.key,{});

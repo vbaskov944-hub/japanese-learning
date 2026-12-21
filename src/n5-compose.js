@@ -120,7 +120,7 @@ function difference(value,model){
  return 'Первое отличие на месте '+(i+1)+' — у вас '+(a[i]?'«'+a[i]+'»':'конец фразы')+', в образце '+(b[i]?'«'+b[i]+'»':'конец фразы')+'. ';
 }
 function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
- const store='kana-n5-composition-v1',results=localValue(store,{});
+ const store=compositionKey,results=localValue(store,{});
  const pool=bank.filter(t=>t.kind===kind&&(!unit||unit===t.unit)&&(!level||level===(t.unit<=10?1:t.unit<=18?2:3)));
  const list=onlyErrors?pool.filter(t=>results[t.id]==='review'):pool;
  if(!list.length){status.textContent=onlyErrors?'Нет заданий для повторения.':'Измените сложность для этого формата.';return}

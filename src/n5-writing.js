@@ -138,7 +138,7 @@ function writingSheet(root,target,trace){
 }
 let notebookLesson;
 function openNotebook(root){
- const key='kana-n5-notebook-v1';
+ const key=notebookKey;
  const stats=localValue(key,{});
  const learned=courseState.done;
  let unit=notebookLesson||Math.max(1,...learned),index=0,mode='trace',kana=false;

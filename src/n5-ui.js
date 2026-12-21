@@ -23,7 +23,7 @@ const uiLinks=[
  ['n5-lab','Аудирование','sound'],['n5-final','Экзамены','exam'],['n5-backup','Прогресс','progress'],['n5-settings','Настройки','settings']
 ];
 const uiLink=([route,label,key])=>'<a href="#'+route+'">'+icon(key)+'<span>'+label+'</span></a>';
-const appearanceKey='kana-n5-display-v1',displayPrefs={theme:'auto',japan:100,...localValue(appearanceKey,{})};
+const displayPrefs={theme:'auto',japan:100,...localValue(appearanceKey,{})};
 const uiDark=matchMedia('(prefers-color-scheme: dark)');
 function applyDisplay(){
  const dark=displayPrefs.theme==='dark'||(displayPrefs.theme==='auto'&&uiDark.matches);

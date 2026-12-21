@@ -108,7 +108,7 @@ function addStudyHints(root){
    for(const match of value.matchAll(n5Japanese)){
      const text=match[0];
      const particle=['は','へ','を'].includes(text)&&(
-       !!prose.closest('#n5-grammar,#n5-syntax-practice')||
+       !!prose.closest('[data-kana-role=particle],#n5-syntax-practice')||
        /частиц[аыеу]\s*«?\s*$/iu.test(prose.textContent.slice(0,prose.textContent.indexOf(text)))
      )&&!/букв[ау]|знак (?:каны|хираганы)/iu.test(prose.textContent);
      const entry=particle?['['+text+']',({は:'わ',へ:'え',を:'お'})[text]]:studyEntry(text);
