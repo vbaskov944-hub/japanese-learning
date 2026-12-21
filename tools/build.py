@@ -124,7 +124,7 @@ def make_html(require_complete=False, audio_folder=None):
             .replace(b"/*__N5_SUPPORT_AUDIO__*/", pack_audio(packed_support))
             .replace(b"/*__N5_MOCK__*/", (ROOT / "src/n5-exam.js").read_bytes().replace(b"/*__N5_FORMS__*/", packed(forms)))
             .replace(b"/*__N5_PRACTICE__*/", packed(load_practice()))
-            .replace(b"/*__N5_STUDY_JS__*/", (ROOT / "src/n5-study.js").read_bytes()+b"\n"+(ROOT / "src/n5-practice.js").read_bytes()))
+            .replace(b"/*__N5_STUDY_JS__*/", (ROOT / "src/n5-study.js").read_bytes()+b"\n"+(ROOT / "src/n5-practice.js").read_bytes()+b"\n"+(ROOT / "src/n5-writing.js").read_bytes()))
 
 
 def make_zip(html):
