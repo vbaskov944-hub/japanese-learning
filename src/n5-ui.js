@@ -237,6 +237,12 @@ function tidyPage(page,unit,restore){
   toggle.setAttribute('aria-label','Настройки текста');
   toggle.innerHTML=icon('settings')+'Текст';
   speed.firstElementChild.after(toggle);
+  if(unit||['n5-lexicon','words','kanji','n5-writing'].includes(page)){
+   const label=el(speed,'label','','note'),check=el(label,'input');
+   label.append(' Чтение кандзи и фуригана');
+   check.type='checkbox';check.checked=displayPrefs.furigana!==false;
+   check.onchange=()=>{displayPrefs.furigana=check.checked;persist(appearanceKey,displayPrefs);applyDisplay()}
+  }
  }
  if(page==='n5-final'&&!courseState.exam){
   const host=$('n5-exam'),label=host.querySelector(':scope>label');
@@ -265,7 +271,11 @@ function tidyPage(page,unit,restore){
    search.addEventListener('input',refresh);refresh()
   }
  }
- if(unit)lessonSteps();
+ if(unit){
+  lessonSteps();
+  const words=$('n5-words');
+  if(words)el(words.querySelector('h2'),'small',String(words.querySelectorAll('.n5-word').length),'word-count')
+ }
  if(page==='N5'){
   const resume=$('course-resume').querySelector('a');
   const intro=resume.closest('article');
@@ -292,10 +302,13 @@ function tidyPage(page,unit,restore){
  }
  if(page==='n5-lexicon'){
   $('lex-reset').title='Очистить запрос и сбросить тему';
-  const list=$('n5-lex').querySelector('tbody');
+  const lex=$('n5-lex');
+  const list=lex.querySelector('tbody');
+  lex.querySelector('details summary').textContent='По кандзи';
+  lex.querySelector('details summary').setAttribute('aria-label','Посмотреть слова с кандзи');
   list.addEventListener('toggle',e=>{
    const d=e.target;
-   if(d.open&&d.parentElement.matches('td'))for(const other of d.parentElement.querySelectorAll(':scope>details'))if(other!==d)other.open=false
+   if(d.open&&d.parentElement.matches('.word-fold'))for(const other of d.parentElement.querySelectorAll(':scope>details'))if(other!==d)other.open=false
   },true)
  }
  if(returning&&!restore&&!openCard&&backPlaces.has(page)&&!['home','n5-final'].includes(page))scrollTo(0,backPlaces.get(page));

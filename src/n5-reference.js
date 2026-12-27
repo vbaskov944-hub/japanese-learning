@@ -77,16 +77,19 @@ function verbForms(word){
  }
  return forms
 }
-function lexExtras(cell,row){
+function lexExtras(cell,row,copy){
  const id='word:'+courseLexicon.indexOf(row),unit=n5Topics.findIndex(t=>t.words.some(([w,r])=>aliasRows.get(row).some(x=>x[0]===w&&x[1]===r)))+1;
  const form=verbForms(row[0]),extra=contextFor(row);
+ const fold=el(cell,'details','','word-fold lex-example');
+ const title=el(fold,'summary');
+ title.innerHTML=copy+'<span class="word-more">'+(extra?'Пример':'Подробнее')+'</span>';
  if(extra){
-  const d=el(cell,'details','','lex-example');d.dataset.n5Own='';el(d,'summary','Пример');
+  const d=el(fold,'div','','word-context');
   // Keep the 30-row search light. Only build the expanded context when requested.
-  d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('.lab-example'))exampleLine(d,...extra)})
+  fold.addEventListener('toggle',()=>{if(fold.open&&!d.firstChild)exampleLine(d,...extra)})
  }
  if(form){
-  const d=el(cell,'details','','verb-forms');d.dataset.n5Own='';el(d,'summary','Формы глагола');
+  const d=el(fold,'details','','verb-forms');d.dataset.n5Own='';el(d,'summary','Формы глагола');
   el(d,'p',form[0]);
   if(row[0]==='行く'&&row[1]==='ゆく')el(d,'p','Книжный вариант. В разговоре чаще いく. Формы て и た читаются いって и いった.');
   const labels=['Словарная форма','Вежливо','Форма て','Отрицание','Прошедшее'];
@@ -96,7 +99,7 @@ function lexExtras(cell,row){
 
  const glyphs=[...row[0]].filter(ch=>/\p{Script=Han}/u.test(ch));
  if(glyphs.length||unit){
-   const links=el(cell,'details');links.dataset.n5Own='';el(links,'summary','Связи');
+   const links=el(fold,'details');links.dataset.n5Own='';el(links,'summary','Связи');
    if(unit)jump(links,unitId(unit),'Тема '+unit);
    for(const ch of new Set(glyphs))act(links,'Другие слова с '+ch,()=>{
      const field=$('n5-lex').querySelector('input');$('lex-theme').value='';field.value=ch;field.oninput();field.focus()
@@ -105,8 +108,16 @@ function lexExtras(cell,row){
  }
  const b=act(cell,daily[id]?.star?'★ В коллекции':'☆ На повторение',()=>{
   if(!daily[id])schedule(id,unit,null);
-  daily[id].star=!daily[id].star;saveDaily();b.textContent=daily[id].star?'★ В коллекции':'☆ На повторение'
- },'inline-word');
+  daily[id].star=!daily[id].star;saveDaily();refresh()
+ },'word-star');
+ function refresh(){
+  const selected=!!daily[id]?.star;
+  b.setAttribute('aria-pressed',String(selected));
+  b.title=selected?'Убрать из избранного':'Добавить на повторение';
+  b.setAttribute('aria-label',b.title+' · '+row[0]);
+  b.textContent=selected?'★ В коллекции':'☆ На повторение'
+ }
+ refresh()
 }
 function n5Guide(panel){
  const search=el(panel,'input');search.type='search';search.autocomplete='off';search.placeholder='Слово, перевод, форма или смысл';search.setAttribute('aria-label','Поиск по курсу');search.value=prefs.guide||'';

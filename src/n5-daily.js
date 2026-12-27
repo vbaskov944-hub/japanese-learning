@@ -176,13 +176,18 @@ function choose(host,values,onchange,selected){
 function exampleLine(host,row,key){
  const line=el(host,'div','','lab-example spoken-example');line.dataset.n5Own='';
  const jp=el(line,'p',row[0],'jp-example');jp.lang='ja';
- if(row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1])).lang='ja';
+ if(/\p{Script=Han}/u.test(row[0])&&row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1]),'context-kana').lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
  el(line,'p',row[2],'meaning');
  const words=wordsIn(row[0],row[1]);
  if(words.length){
   const d=el(line,'details');el(d,'summary','Слова в контексте');
-  words.forEach(entry=>{const [w,k,m]=entry;const b=act(d,w+' · '+k+' — '+m,()=>speak(n5Support.words[lexiconKey(entry)],b));b.className='inline-word'})
+  words.forEach(entry=>{
+   const [w,k,m]=entry;
+   const b=act(d,w,()=>speak(n5Support.words[lexiconKey(entry)],b),'inline-word');
+   if(/\p{Script=Han}/u.test(w)&&w!==k)el(b,'span',' · '+k,'context-kana').lang='ja';
+   el(b,'span',' — '+m,'meaning')
+  })
  }
 }
 function optionsIn(host,choices,correct,done){
