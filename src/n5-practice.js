@@ -305,7 +305,7 @@ function openSyntaxPractice(unit){
      }
    }
  }
- if(resumeNow&&prefs.syntax?.unit===unit){
+ if((resumeNow||returning)&&prefs.syntax?.unit===unit&&[...selector.options].some(o=>o.value===prefs.syntax.kind)){
   const pos=prefs.syntax;selector.value=pos.kind;levels.value=pos.level;errors.checked=pos.errors;index=pos.index
  }
  for(const control of [selector,levels,errors])control.onchange=()=>{index=0;render()};

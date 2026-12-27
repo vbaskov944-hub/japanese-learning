@@ -22,6 +22,19 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   assert(await p.locator('#catalog [data-audio-speed]').isHidden());
   await p.locator('.practice-list a[href="#n5-writing"]').click();await p.locator('.ink-unit').selectOption('7');
   console.log('PASS navigation, visible shortcuts, search reset, course and practice');
+  await go('n5-syntax-11');
+  const mode=p.getByLabel('Формат',{exact:true});
+  await mode.selectOption('dictate');
+  const item=p.getByLabel('Задание практикума');
+  await item.selectOption({index:1});
+  await p.locator('#daily-nav a[href="#home"]:visible').click();await p.locator('.daily-start').click();
+  await p.waitForSelector('#n5-syntax-practice');
+  assert.equal(await mode.inputValue(),'dictate');
+  assert.equal(await item.inputValue(),'1');
+  await p.locator('textarea').fill('駅へバスで行きます。');
+  await p.locator('.ime-box button').click();
+  assert.match(await p.locator('.ime-box small').innerText(),/прослушайте/);
+  console.log('PASS resume at dictation 2 with playback still required');
   assert.deepEqual(errors,[]);
  }finally{await b.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

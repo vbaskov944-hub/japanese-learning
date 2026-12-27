@@ -183,10 +183,13 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
  list.forEach((t,i)=>select.add(new Option('Урок '+t.unit+' · '+(i+1)+' из '+list.length,i)));
  const learned=courseState.done;
  const first=list.findIndex(t=>learned.includes(t.unit)&&results[t.id]!=='done');
- select.selectedIndex=first<0?0:first;
+ const position=(resumeNow||returning)&&prefs.syntax;
+ select.selectedIndex=position?.unit===unit&&position.kind===kind&&position.index<list.length
+   ?position.index:Math.max(0,first);
  function score(){status.textContent='Зачтено или сверено — '+pool.filter(t=>results[t.id]==='done').length+' из '+pool.length}
  function show(){
    stopSound();score();card.replaceChildren(select);
+   setPref('syntax',{unit,kind,index:select.selectedIndex,level:String(level),errors:onlyErrors});
    const item=list[select.selectedIndex],free=kind==='free';
    const prompt=document.createElement('p');formatJapanese(prompt,item.prompt);prompt.dataset.n5Own='';
    card.append(prompt);
