@@ -35,7 +35,7 @@ function applyDisplay(){
  root.style.setProperty('--jp',Number(displayPrefs.japan)/100||1);
  $('theme-switch').innerHTML=icon(dark?'sun':'moon');
  $('theme-switch').setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');
- document.querySelector('meta[name=theme-color]').content=dark?'#141c28':'#f6f6f3';
+ document.querySelector('meta[name=theme-color]').content=dark?'#17232b':'#f6f1e7';
 }
 function displaySettings(host){
  const select=(title,field,items)=>{
@@ -78,6 +78,8 @@ function createFrame(){
  uiDark.addEventListener('change',applyDisplay);applyDisplay();
 }
 function frame(page,unit,inExam){
+ document.body.classList.remove('study-focus');
+ const focus=document.querySelector('.focus-mode input');if(focus)focus.checked=false;
  const on=page==='home'||page==='N5'||isN5Route(page)||['lesson1','tables','hiragana','katakana','kanji','words','levels'].includes(page);
  if(on)markPage(page);
  document.body.classList.toggle('app',on);
@@ -130,6 +132,11 @@ function lessonSteps(){
   b.setAttribute('aria-description','Этап '+(i+1)+' из 3');
   if(i)act(blocks[i-1],'Далее · '+b.textContent,()=>b.click(),'next-step')
  });
+ const focus=el(bar,'label','','focus-mode');
+ focus.title='Режим концентрации';
+ focus.innerHTML='<input type="checkbox" aria-label="Режим концентрации">'+
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg>';
+ focus.onchange=()=>document.body.classList.toggle('study-focus',focus.firstChild.checked);
  const quick=el($('unit-study'),'div','','quick-rule');
  const grammar=bar.querySelector('a');
  const section=$('n5-grammar');
@@ -170,9 +177,43 @@ function markPage(page){
   if(history.state?.uiPage!==page)history.replaceState({...history.state,uiPage:page},'')
  }catch{/* Some embedded browsers restrict history updates. Keep the lesson usable. */}
 }
+// Count the existing due dates by local calendar day. Missed cards are available now.
+function reviewWeek(){
+ const dates=Array.from({length:8},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+ const counts=Array(7).fill(0);
+ for(const card of Object.values(daily)){
+  const day=dates.findIndex((date,i)=>i>0&&card.due<date);
+  if(day>0)counts[day-1]++
+ }
+ const peak=Math.max(...counts);
+ if(!peak)return '';
+ return '<section class="week"><h2>Повторения на неделю</h2><ol>'+counts.map((n,i)=>{
+  const d=dates[i];
+  return '<li><time title="'+d.toLocaleDateString('ru-RU')+'">'+d.toLocaleDateString('ru-RU',{weekday:'short'})+'</time>'+
+   '<i aria-hidden="true" style="height:'+Math.round(n/peak*40)+'px"></i><b>'+n+'</b></li>'
+ }).join('')+'</ol><p class="note">Сегодня учтены и пропущенные карточки. После занятия расписание изменится.</p></section>'
+}
+function alphabetTools(root,page){
+ if(page==='tables'){
+  const previews=['あ','ア','字'];
+  for(const [i,a] of [...root.querySelectorAll('.menu a')].entries()){
+   const sample=document.createElement('span');
+   sample.lang='ja';sample.setAttribute('aria-hidden','true');
+   sample.textContent=previews[i];a.prepend(sample)
+  }
+  return
+ }
+ const other=page==='katakana'?'hiragana':'katakana';
+ const row=document.createElement('div');row.className='script-switch';row.dataset.n5Own='';
+ row.innerHTML='<label><input type="checkbox"> Скрыть чтения</label><a href="#'+other+'">'+(other==='katakana'?'Катакана':'Хирагана')+' →</a>';
+ const table=root.querySelector('table');
+ table.before(row);
+ row.onchange=()=>table.classList.toggle('recall-table',row.querySelector('input').checked)
+}
 function tidyPage(page,unit,restore){
  if(!document.body.classList.contains('app')){returning=false;return}
  const root=page==='lesson1'?$('lesson'):$('catalog');
+ if(['tables','hiragana','katakana'].includes(page))alphabetTools(root,page);
  const speed=root.querySelector('[data-audio-speed]');
  if(speed&&['N5','n5-practice','n5-backup','n5-history'].includes(page))speed.hidden=true;
  if(speed&&page!=='n5-settings'&&!speed.querySelector('.reading-toggle')){
@@ -227,12 +268,15 @@ function tidyPage(page,unit,restore){
    const state=lessonStatus(number);
    const label=el(a,'small',dailyStates[state]);
    a.dataset.status=state;
-   label.className='lesson-status'
+   label.className='lesson-status';
+   const node=document.createElement('span');node.className='station';
+   const title=a.firstChild,match=title.textContent.match(/^(?:✓ )?\d+\. /);
+   if(match){node.textContent=match[0].trim();title.textContent=title.textContent.slice(match[0].length);a.prepend(node)}
   }
  }
  if(page==='n5-backup'){
   const dest=$('daily-content');
-  dest.insertAdjacentHTML('afterbegin','<h2>Завершено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
+  dest.insertAdjacentHTML('afterbegin','<h2>Завершено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+reviewWeek()+progressOverview())
  }
  if(page==='n5-lexicon'){
   $('lex-reset').title='Очистить запрос и сбросить тему';
