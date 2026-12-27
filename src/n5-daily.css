@@ -25,7 +25,7 @@
 #catalog [data-grammar-quiz],#catalog :is(article,section,details){scroll-margin-top:78px}
 #catalog .row[data-audio-speed]{margin-bottom:10px}
 #catalog.n5-size :is(.jp-example,.n5-analysis-line){font-size:1.35em}
-#catalog.n5-size :is(.n5-grammar-card,.n5-grammar-card p,#n5-lex td,#n5-lex small,.n5-word,.n5-word small,button:not(.listen),input:not([type=checkbox]),select){font-size:inherit}
+#catalog.n5-size :is(.n5-grammar-card,.n5-grammar-card p,#n5-lex td,#n5-lex small,.n5-word,.n5-word small,button:not(.listen),input:not([type=checkbox]),select:not([data-speed])){font-size:inherit}
 #catalog.n5-size table{table-layout:fixed;width:100%}
 #catalog.n5-size :is(.n5-word,.n5-speaking-cell,td){overflow-wrap:anywhere}
 #catalog.n5-size .n5-word{grid-template-columns:minmax(0,1fr)}

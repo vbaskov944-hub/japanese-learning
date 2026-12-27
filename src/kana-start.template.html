@@ -3827,6 +3827,8 @@ SOFTWARE.
     catalog.querySelector('[data-speed]').value=String(n5PlaybackRate);
    catalog.querySelector('[data-transcription-toggle]').checked=!document.documentElement.classList.contains('hide-n5-transcription');
    catalog.querySelector('[data-romaji-toggle]').checked=romajiVisible();
+   const furigana=catalog.querySelector('[data-furigana-toggle]');
+   if(furigana)furigana.checked=displayPrefs.furigana!==false;
    document.title=title+' · Кана';scrollTo(0,openUnit.scroll);updateStep();returning=false;
    const fromTable=['hiragana','katakana','lesson1'].includes(previousPage);
    if(fromTable)catalog.querySelector('a[href="#'+previousPage+'"]')?.focus({preventScroll:true});

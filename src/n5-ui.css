@@ -186,7 +186,7 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app .sheet{color-scheme:light}
 .app .sheet path{opacity:1}
 .hide-n5-transcription .app :is(.kana-key>small[lang=ru],#unit-study>article>.row button[data-sound]>small:not(.n5-romaji),#catalog>table td:nth-child(2)>small:not(.n5-romaji),.n5-transcription){display:none!important}
-.no-translation .app #catalog :is(.meaning,.word-entry>span>span:last-child,#unit-study>article p[lang=ja]>small[lang=ru]){display:none}
+.no-translation .app #catalog :is(.meaning,#unit-study>article p[lang=ja]>small[lang=ru]){display:none}
 .no-translation .app[data-view=kanji] tr>:nth-child(3){display:none}
 .no-furigana .app #catalog :is(rt,.kana-reading):not(#n5-exam *){display:none}
 .app #catalog .n5-unit-nav{position:sticky;inset:auto;top:env(safe-area-inset-top);width:100%;margin:12px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--bg);padding:8px 0;z-index:4;counter-reset:stage}
@@ -224,7 +224,6 @@ main>header>:is(.brand,.date,button,a:last-child),#daily-nav .brand,#daily-nav #
 .app #n5-lex tbody tr{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-top:1px solid var(--line);padding:18px 0;gap:12px}
 .app #n5-lex tbody td{display:block;width:auto;border:0;text-align:left;padding:0}
 .app #n5-lex .n5-speaking-cell{display:flex;gap:0 12px;align-items:center;flex-wrap:wrap}
-.app #n5-lex td .meaning{flex-basis:100%}
 .app #n5-lex td .listen{margin:0}
 .app #n5-lex td details{border:none;margin:0;box-shadow:none;padding:0;font-size:.92em}
 .app #n5-lex td details[open]{flex-basis:100%}
@@ -985,7 +984,11 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 .app #catalog #n5-lex tbody:has(>tr:only-child){max-width:42em}
 .app #catalog article:has(>.word-entry)>:not(.word-entry),.app #catalog #n5-words h2{grid-column:1/-1;margin:0}
 .app #catalog #n5-words h2{display:flex;align-items:center;gap:10px;font:700 1.4em var(--book)}
-.word-count{font:500 15px system-ui}
+.word-count,.word-tip{font:500 .92rem/1.35 system-ui;color:var(--sub)}
+.word-tip{margin-left:auto;font-weight:400}
+.app #catalog #n5-words h2{flex-wrap:wrap}
+#n5-lex #lex-reset:not([hidden])+.word-tip{display:none}
+.app #catalog #n5-lex .word-copy .word-title b[lang=ja]{font-size:calc(1.55em * var(--jp))}
 .app #catalog #n5-lex tbody tr{display:block;border:0;margin:0;padding:0;min-width:0}
 .app #catalog #n5-lex tbody .lex-card,.app #catalog #n5-words .n5-word,.app #catalog .word-entry{
  display:block;position:relative;min-width:0;margin:0;padding:0;border:1px solid var(--line);border-radius:9px;
@@ -999,7 +1002,7 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 .app #catalog :is(.lex-card,.n5-word,.word-entry)>.listen.compact-sound[aria-pressed=true]{background:var(--seal);color:white}
 .app #catalog :is(.lex-card,.n5-word,.word-entry)>.listen:not(.compact-sound){margin:10px 12px 0;max-width:calc(100% - 24px)}
 .app #catalog :is(.lex-card,.n5-word,.word-entry):not(:has(>.compact-sound)){--inset:14px}
-.app #catalog #n5-lex tbody .word-fold,.app #catalog #n5-words .word-fold{margin:0;padding:0;background:none}
+.app #catalog #n5-lex tbody .word-fold,.app #catalog #n5-words .word-fold{margin:0;padding:0;background:none;font-size:1em}
 .app #catalog #n5-lex .word-fold>summary,.app #catalog #n5-words .word-fold>summary,.app #catalog .word-entry>.word-copy{
  display:block;width:100%;padding:10px 12px 12px var(--inset);min-height:66px;margin:0;line-height:1.35;
  font-size:1em;font-weight:400;color:var(--ink);cursor:pointer
@@ -1015,7 +1018,7 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 .app #catalog .word-title{align-items:center;min-height:42px}
 .app #catalog .word-copy .word-title b[lang=ja],.app #catalog #n5-lex td .word-title b[lang=ja]{
  font:600 calc(1.72em * var(--jp))/1.32 "Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP","Meiryo",sans-serif;
- color:var(--ink);letter-spacing:.015em;word-break:normal;line-break:strict
+ color:var(--ink);letter-spacing:.015em;word-break:normal;text-wrap:balance;line-break:strict
 }
 .app #catalog .word-copy .word-title .kana-reading,.app #catalog #n5-lex .word-title .kana-reading{
  margin:0;color:var(--red);font-size:calc(1.04em * var(--jp));font-weight:500;line-height:1.45
@@ -1035,8 +1038,8 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 }
 .app #catalog .word-more:before{content:'';border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:7px;height:7px}
 .app #catalog .word-fold[open]>summary .word-more:before{transform:rotate(225deg)}
-.app #catalog #n5-lex .word-more{top:55px;right:20px}
-.app #catalog #n5-lex .word-star{
+.app #catalog #n5-lex .word-more{top:47px;right:20px}
+.app #catalog.n5-size #n5-lex .word-star,.app #catalog #n5-lex .word-star{
  display:grid;place-items:center;position:absolute;top:2px;right:5px;width:44px;height:44px;font-size:0;line-height:1;
  padding:0;margin:0;border:none;background:none;box-shadow:none;color:var(--sub)
 }
@@ -1063,3 +1066,12 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 }
 .app #catalog.n5-size #n5-lex>:is(p,details){grid-column:1/-1}
 .app #catalog.n5-size #n5-lex>details{margin-top:8px}
+/* At large text scales use the whole measure below the audio and collection controls. */
+.app #catalog.n5-size :is(.lex-card,.n5-word,.word-entry){container:word / inline-size}
+@container word (max-width:12em){
+ .app #catalog #n5-lex .word-fold>summary,.app #catalog #n5-words .word-fold>summary,
+ .app #catalog .word-entry>.word-copy{padding:59px 10px 12px}
+ .app #catalog #n5-lex .word-more{top:18px;right:64px}
+ .app #catalog #n5-lex .word-star{top:8px}
+ .app #catalog .word-title,.app #catalog .word-caption{row-gap:6px}
+}

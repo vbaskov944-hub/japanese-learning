@@ -240,7 +240,7 @@ function tidyPage(page,unit,restore){
   if(unit||['n5-lexicon','words','kanji','n5-writing'].includes(page)){
    const label=el(speed,'label','','note'),check=el(label,'input');
    label.append(' Чтение кандзи и фуригана');
-   check.type='checkbox';check.checked=displayPrefs.furigana!==false;
+   check.type='checkbox';check.dataset.furiganaToggle='';check.checked=displayPrefs.furigana!==false;
    check.onchange=()=>{displayPrefs.furigana=check.checked;persist(appearanceKey,displayPrefs);applyDisplay()}
   }
  }
@@ -274,7 +274,11 @@ function tidyPage(page,unit,restore){
  if(unit){
   lessonSteps();
   const words=$('n5-words');
-  if(words)el(words.querySelector('h2'),'small',String(words.querySelectorAll('.n5-word').length),'word-count')
+  if(words){
+   const heading=words.querySelector('h2');
+   el(heading,'small',String(words.querySelectorAll('.n5-word').length),'word-count');
+   el(heading,'small','Нажми для примера','word-tip')
+  }
  }
  if(page==='N5'){
   const resume=$('course-resume').querySelector('a');
@@ -304,6 +308,7 @@ function tidyPage(page,unit,restore){
   $('lex-reset').title='Очистить запрос и сбросить тему';
   const lex=$('n5-lex');
   const list=lex.querySelector('tbody');
+  el($('lex-reset').parentElement,'span','Нажми на слово для примера','word-tip');
   lex.querySelector('details summary').textContent='По кандзи';
   lex.querySelector('details summary').setAttribute('aria-label','Посмотреть слова с кандзи');
   list.addEventListener('toggle',e=>{
