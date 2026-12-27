@@ -180,12 +180,12 @@ function openSyntaxPractice(unit){
  const panel=$('n5-syntax-practice');
  const selector=document.createElement('select'),levels=document.createElement('select');
  for(const [kind,name] of Object.entries(syntaxKinds)){
-   if(!unit||n5SyntaxTasks.some(task=>task.unit===unit&&task.id.startsWith(kind+'-')))selector.add(new Option(name,kind));
+   if(!unit||n5SyntaxTasks.some(task=>task.unit===unit&&task.id.startsWith(kind+'-')))selector.add(new Option(({translation:'Перевод с повторением',form:'Форма слова'})[kind]||name,kind));
  }
  ['Все задания','Начальный N5','Основной N5','Продвинутый N5'].forEach((label,i)=>levels.add(new Option(label,i)));
  const extra=composeBank();
  for(const [kind,label] of Object.entries(composeKinds)){
-   if(extra.some(t=>t.kind===kind&&(!unit||unit===t.unit)))selector.add(new Option(label,kind));
+   if(extra.some(t=>t.kind===kind&&(!unit||unit===t.unit)))selector.add(new Option(kind==='produce'?'Перевод со сверкой':label,kind));
  }
  const errors=document.createElement('input');errors.type='checkbox';
  function labeled(text,control){

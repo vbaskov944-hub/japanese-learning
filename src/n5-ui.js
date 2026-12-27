@@ -134,8 +134,8 @@ function lessonSteps(){
  const grammar=bar.querySelector('a');
  const section=$('n5-grammar');
  if(grammar&&section){
-  grammar.textContent=section.querySelector('h2').textContent==='Грамматика'?'Правила':'Произношение';
-  act(quick,'Самопроверка',()=>{
+  grammar.textContent=section.querySelector('h2').textContent==='Грамматика'?'Правила':'Звуки';
+  act(quick,'Проверить себя',()=>{
    const quiz=section.querySelector('details[open] [data-grammar-quiz]')||section.querySelector('[data-grammar-quiz]');
    if(!quiz)return;
    quiz.closest('details').open=true;
@@ -235,6 +235,7 @@ function tidyPage(page,unit,restore){
   dest.insertAdjacentHTML('afterbegin','<h2>Завершено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
  }
  if(page==='n5-lexicon'){
+  $('lex-reset').title='Очистить запрос и сбросить тему';
   const list=$('n5-lex').querySelector('tbody');
   list.addEventListener('toggle',e=>{
    const d=e.target;
