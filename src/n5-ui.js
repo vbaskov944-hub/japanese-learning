@@ -131,7 +131,18 @@ function lessonSteps(){
   if(i)act(blocks[i-1],'Далее · '+b.textContent,()=>b.click(),'next-step')
  });
  const quick=el($('unit-study'),'div','','quick-rule');
- quick.append(...bar.querySelectorAll('a'));
+ const grammar=bar.querySelector('a');
+ const section=$('n5-grammar');
+ if(grammar&&section){
+  grammar.textContent=section.querySelector('h2').textContent==='Грамматика'?'Правила':'Произношение';
+  act(quick,'Самопроверка',()=>{
+   const quiz=section.querySelector('details[open] [data-grammar-quiz]')||section.querySelector('[data-grammar-quiz]');
+   if(!quiz)return;
+   quiz.closest('details').open=true;
+   quiz.tabIndex=-1;quiz.focus({preventScroll:true});quiz.scrollIntoView({block:'start'})
+  },'quiz-jump');
+ }
+ quick.prepend(...bar.querySelectorAll('a'));
  $('unit-study').prepend(quick);
  updateStep()
 }
@@ -174,6 +185,20 @@ function tidyPage(page,unit,restore){
   toggle.innerHTML=icon('settings')+'Текст';
   speed.firstElementChild.after(toggle);
  }
+ if(page==='n5-final'&&!courseState.exam){
+  const host=$('n5-exam'),label=host.querySelector(':scope>label');
+  if(label){
+   const options=el(host,'details','','exam-notes');
+   el(options,'summary','Баллы и режимы аудирования');
+   const note=label.nextElementSibling;
+   options.append(label.previousElementSibling,note);
+   label.after(options);
+   label.querySelector('input').addEventListener('change',e=>{if(e.target.checked)options.open=true});
+   const history=host.querySelector('a[href="#n5-history"]');
+   const choices=host.querySelectorAll(':scope>button');
+   if(history&&choices.length)choices[choices.length-1].after(history)
+  }
+ }
  if(page==='n5-guide'){
   const search=root.querySelector('input[type=search]');
   if(search){
@@ -207,7 +232,7 @@ function tidyPage(page,unit,restore){
  }
  if(page==='n5-backup'){
   const dest=$('daily-content');
-  dest.insertAdjacentHTML('afterbegin','<h2>Тем с завершённым тестом · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
+  dest.insertAdjacentHTML('afterbegin','<h2>Завершено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+progressOverview())
  }
  if(page==='n5-lexicon'){
   const list=$('n5-lex').querySelector('tbody');

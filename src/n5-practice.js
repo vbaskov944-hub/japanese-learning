@@ -260,9 +260,11 @@ function openSyntaxPractice(unit){
      const next=button('Дальше',()=>{
        if(!errors.checked||!valid)index=(index+1)%available.length;
        render();
+       card.scrollIntoView({block:'nearest'});
      },'primary');
      if(!valid)feedback.append(button('Ещё раз',render));
-     feedback.append(next);next.focus();
+     feedback.append(next);next.focus({preventScroll:true});
+     feedback.scrollIntoView({block:'nearest'});
    }
    if(task.mode==='text'){
      imeAnswer(fields,verify);

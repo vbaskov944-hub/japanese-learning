@@ -154,12 +154,17 @@ function imeAnswer(host,submit,ready=()=>true){
  help.innerHTML='<summary>Как включить японский ввод</summary><p>iPhone и iPad — Основные → Клавиатура → Клавиатуры. Android — Языки в настройках клавиатуры. Windows — Время и язык → Язык и регион. macOS — Клавиатура → Источники ввода.</p><p>Добавьте японский язык и выберите ввод ромадзи. Наберите слово латинскими клавишами. Пробел или список подсказок позволяет выбрать кандзи. Сначала подтвердите преобразование, затем проверьте ответ.</p>';
  const box=document.createElement('div');box.className='ime-box';box.dataset.n5Own='';
  box.append(input,send,notice,help);host.append(box);
+ // The visual viewport may be smaller and vertically offset while an IME is open.
+ const viewport=window.visualViewport;
  function bringIntoView(){
-   if(document.activeElement===input&&send.getBoundingClientRect().bottom>(window.visualViewport?.height||innerHeight)-8)
-     send.scrollIntoView({block:'nearest'});
+   if(document.activeElement!==input)return;
+   const field=input.getBoundingClientRect(),button=send.getBoundingClientRect();
+   const top=(viewport?.offsetTop||0)+12,bottom=top+(viewport?.height||innerHeight)-24;
+   const low=Math.max(field.bottom,button.bottom)-bottom,high=Math.min(field.top,button.top)-top;
+   if(low>0||high<0)scrollBy(0,low>0?Math.min(low,high):high)
  }
- input.onfocus=()=>{window.visualViewport?.addEventListener('resize',bringIntoView);setTimeout(bringIntoView,250)};
- input.onblur=()=>window.visualViewport?.removeEventListener('resize',bringIntoView);
+ input.onfocus=()=>{viewport?.addEventListener('resize',bringIntoView);setTimeout(bringIntoView,250)};
+ input.onblur=()=>viewport?.removeEventListener('resize',bringIntoView);
  return input;
 }
 function difference(value,model){
