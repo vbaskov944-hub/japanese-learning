@@ -811,7 +811,7 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
  font-family:var(--book);font-weight:bold;letter-spacing:-.02em
 }
 .app:not([data-view=home],.testing) #catalog>h1,.app #lesson>h1{
- padding:5px 0 10px;border-bottom:1px solid var(--line);line-height:1.16;text-wrap:balance;overflow-wrap:anywhere
+ padding:5px 0 10px;border-bottom:1px solid var(--line);line-height:1.16;text-wrap:pretty;overflow-wrap:anywhere
 }
 .app:not([data-view=home],.testing) #catalog>h1{
  font-size:clamp(26px,3vw,36px);position:relative
@@ -830,7 +830,7 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 .app #daily-nav a:hover,.app #daily-nav button:hover{background:#ffffff1a;color:white}
 @media(min-width:901px){
  .app #daily-nav:not([hidden]){background-image:var(--tide);background-repeat:repeat-x;background-position:bottom;padding-bottom:30px}
- .app #daily-nav .brand{font-size:clamp(16px,1.35vw,20px)}
+ .app #daily-nav .brand{font-size:clamp(15px,1.22vw,17px)}
  .app main>header{height:74px}
 }
 @media(max-width:900px){
@@ -861,10 +861,10 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 .app #catalog .course-track i.complete{background:var(--matcha)}
 @media(max-width:700px){
  .app #catalog .hero-copy h2{font-size:clamp(28px,7.8vw,33px);margin-block:8px 12px}
- .app #catalog .hero-copy{padding:14px 14px min(21vw,102px)}
+ .app #catalog .hero-copy{padding:14px 14px min(28vw,142px)}
  .app #catalog .hero .fuji{height:min(31vw,150px)}
  .app #catalog .dashboard{gap:10px}
- .app #catalog .dashboard .summary{grid-row:3;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:8px 12px 0}
+ .app #catalog .dashboard .summary{grid-row:3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:12px;padding:8px 12px 0}
  .dashboard .summary :is(h2,.course-track,.course-totals,p){grid-column:1/-1}
  .app #catalog .dashboard .summary h2{font-size:18px;margin:0}
  .app #catalog .summary .course-track{margin:6px 0}
@@ -940,3 +940,19 @@ html:has(.app #n5-player:not([hidden])){scroll-padding-bottom:114px}
 .week li:first-child i{background:var(--red)}
 .app #catalog #n5-exam:has(.exam-notes)>h2+p{background:var(--binding) var(--tide) left bottom repeat-x;color:white;padding:13px 15px 19px;font:700 1.3em var(--book);border-radius:4px}
 .app #catalog #n5-exam:has(.exam-notes)>button{background:var(--seal);color:white}
+.app:not(.testing) #catalog>h1:has(.lesson-number){
+ display:flex;align-items:center;gap:12px;line-height:1.2
+}
+.app:not(.testing) #catalog>h1:has(.lesson-number):before{content:none}
+.lesson-number{flex:none;padding:6px;min-width:38px;text-align:center;background:var(--seal);color:#fffaf0;border-radius:3px;font:700 20px/1.26 var(--book)}
+.app #catalog .n5-unit-nav button[aria-current=step]:before{background:none;color:var(--gold);border-color:var(--gold)}
+.app #catalog .practice-list a:hover{color:var(--red)}
+.app #catalog .notebook .ink-head{border-bottom-color:var(--line)}
+.app #catalog .week{padding:10px 0;border-block:1px solid var(--line);margin-block:14px}
+.app #catalog .week li{margin:0}
+.app #catalog .week h2{margin-block:0}
+.app #catalog .summary>a b{font-variant-numeric:tabular-nums}
+@media(max-width:359px){
+ .app #catalog .summary>a .ui-icon{display:none}
+ .app #catalog .n5-unit-nav button{padding-inline:1px}
+}

@@ -79,7 +79,8 @@ function createFrame(){
 }
 function frame(page,unit,inExam){
  document.body.classList.remove('study-focus');
- const focus=document.querySelector('.focus-mode input');if(focus)focus.checked=false;
+ const focus=document.querySelector('.focus-mode input');
+ if(focus)focus.checked=false;
  const on=page==='home'||page==='N5'||isN5Route(page)||['lesson1','tables','hiragana','katakana','kanji','words','levels'].includes(page);
  if(on)markPage(page);
  document.body.classList.toggle('app',on);
@@ -112,7 +113,7 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  <div class="course-track" aria-hidden="true">${n5Topics.map((_,i)=>'<i class="'+(courseState.done.includes(i+1)?'complete':'')+'"></i>').join('')}</div>
  <div class="course-totals"><span>Завершено <b>${done} из 24</b></span><span>Освоено <b>${ready}</b></span></div>
  ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
- <a href="#n5-queue">${icon('repeat')}К повторению <b>${due.length}</b></a>
+ <a href="#n5-queue">${icon('repeat')}Повторить <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
  ${weak.length?'<p class="weak">Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'</p>':''}
  </article>
@@ -123,6 +124,12 @@ createFrame();
 
 // Keep anchors, exercises and writing surfaces mounted while moving between steps.
 function lessonSteps(){
+ const title=$('catalog').querySelector('h1');
+ const number=title.textContent.match(/^\d+\. /);
+ if(number){
+  const stamp=document.createElement('span');stamp.className='lesson-number';
+  stamp.textContent=number[0];title.firstChild.deleteData(0,number[0].length);title.prepend(stamp)
+ }
  const bar=document.querySelector('.n5-unit-nav');
  const blocks=[$('unit-study'),$('unit-writing'),$('practice')];
  const buttons=[...bar.querySelectorAll('button')];
@@ -136,7 +143,11 @@ function lessonSteps(){
  focus.title='Режим концентрации';
  focus.innerHTML='<input type="checkbox" aria-label="Режим концентрации">'+
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg>';
- focus.onchange=()=>document.body.classList.toggle('study-focus',focus.firstChild.checked);
+ focus.onchange=()=>{
+  const top=bar.getBoundingClientRect().top;
+  document.body.classList.toggle('study-focus',focus.firstChild.checked);
+  if(top>2)scrollBy(0,bar.getBoundingClientRect().top-top)
+ };
  const quick=el($('unit-study'),'div','','quick-rule');
  const grammar=bar.querySelector('a');
  const section=$('n5-grammar');
@@ -179,7 +190,8 @@ function markPage(page){
 }
 // Count the existing due dates by local calendar day. Missed cards are available now.
 function reviewWeek(){
- const dates=Array.from({length:8},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+ const now=new Date();
+ const dates=Array.from({length:8},(_,i)=>{const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
  const counts=Array(7).fill(0);
  for(const card of Object.values(daily)){
   const day=dates.findIndex((date,i)=>i>0&&card.due<date);
@@ -271,7 +283,7 @@ function tidyPage(page,unit,restore){
    label.className='lesson-status';
    const node=document.createElement('span');node.className='station';
    const title=a.firstChild,match=title.textContent.match(/^(?:✓ )?\d+\. /);
-   if(match){node.textContent=match[0].trim();title.textContent=title.textContent.slice(match[0].length);a.prepend(node)}
+   if(match){node.textContent=match[0];title.textContent=title.textContent.slice(match[0].length);a.prepend(node)}
   }
  }
  if(page==='n5-backup'){
