@@ -115,7 +115,17 @@ function routeName(page){
  (page.startsWith('n5-review-')?'Контрольная · '+page.slice(10):page.startsWith('n5-syntax')?'Грамматический практикум':'Курс N5');
 }
 function practiceHub(){
- return menu([['n5-queue','Коллекция и повторение · '+dueItems().length],['n5-errors','Работа над ошибками'],['n5-syntax','Предложения · грамматика и диктанты'],['n5-bridge','От звуков к конструкциям'],['n5-lab','Аудирование, диалоги и диктанты'],['n5-writing','Тетрадь · слова и кандзи'],['lesson1','Первые гласные · письмо'],...checkpoints.map(n=>['n5-review-'+n,'Контрольная · '+(n-5)+'–'+n]),['n5-final','Пробные экзамены'],['n5-history','Результаты экзаменов']])
+ const group=(title,rows)=>'<h2>'+title+'</h2><div class="practice-list">'+rows.map(uiLink).join('')+'</div>';
+ return group('Тренажёры',[
+  ['n5-syntax','Предложения и диктанты','practice'],['n5-writing','Тетрадь · слова и кандзи','pen'],
+  ['n5-lab','Диалоги, аудирование и чтение','sound'],['n5-bridge','От звуков к конструкциям','grammar'],
+  ['lesson1','Первые гласные · письмо','あ']
+ ])+group('Закрепление',[
+  ['n5-errors','Работа над ошибками','target'],['n5-queue','Коллекция и повторение · '+dueItems().length,'repeat']
+ ])+group('Проверка знаний',[
+  ['n5-final','Пробные экзамены','exam'],['n5-history','Результаты экзаменов','progress'],
+  ...checkpoints.map(n=>['n5-review-'+n,'Контрольная · темы '+(n-5)+'–'+n,'book'])
+ ])
 }
 let resumeNow=false,planPractice=false;
 function rememberPoint(){

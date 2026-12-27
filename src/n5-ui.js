@@ -1,5 +1,6 @@
 // Presentation only. Study state and audio still belong to the existing modules.
 const uiIcons={
+ pen:'M4 20h16M6 17l1-5L17 2l4 4L11 16zM14 5l4 4',
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
  practice:'m14 5 5 5m-16 11 5-1L21 7l-4-4L4 16zM12 21h9',
@@ -18,7 +19,7 @@ function icon(k){
  return uiIcons[k]?'<svg aria-hidden="true" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+uiIcons[k]+'"/></svg>':'<b class="ui-icon" aria-hidden="true">'+k+'</b>'
 }
 const uiLinks=[
- ['home','Сегодня','home'],['N5','Обучение','book'],['n5-practice','Практика','practice'],['n5-queue','Повторение','repeat'],
+ ['home','Сегодня','home'],['N5','Курс N5','book'],['n5-practice','Практика','practice'],['n5-queue','Повторение','repeat'],
  ['tables','Азбука','あ'],['n5-guide','Грамматика','grammar'],['n5-lexicon','Словарь','words'],['kanji','Кандзи','字'],
  ['n5-lab','Аудирование','sound'],['n5-final','Экзамены','exam'],['n5-backup','Прогресс','progress'],['n5-settings','Настройки','settings']
 ];
@@ -34,7 +35,7 @@ function applyDisplay(){
  root.style.setProperty('--jp',Number(displayPrefs.japan)/100||1);
  $('theme-switch').innerHTML=icon(dark?'sun':'moon');
  $('theme-switch').setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');
- document.querySelector('meta[name=theme-color]').content=dark?'#182220':'#f8f8f4';
+ document.querySelector('meta[name=theme-color]').content=dark?'#141c28':'#f6f6f3';
 }
 function displaySettings(host){
  const select=(title,field,items)=>{
@@ -83,7 +84,7 @@ function frame(page,unit,inExam){
  document.body.dataset.view=page;
  document.body.classList.toggle('testing',!!inExam);
  const nav=$('daily-nav');nav.hidden=!on||!!inExam;
- const active=unit||page==='lesson1'?'N5':['hiragana','katakana'].includes(page)?'tables':page==='words'?'n5-lexicon':page==='n5-errors'?'n5-queue':uiLinks.some(l=>l[0]===page)?page:'n5-practice';
+ const active=unit||page==='lesson1'?'N5':['hiragana','katakana'].includes(page)?'tables':page==='n5-history'?'n5-final':page==='words'?'n5-lexicon':page==='n5-errors'?'n5-queue':uiLinks.some(l=>l[0]===page)?page:'n5-practice';
  document.querySelector('header .date').innerHTML=icon('calendar')+new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
  for(const a of document.querySelectorAll('#daily-nav a:not(.brand),#ui-sheet a'))a.setAttribute('aria-current',a.hash==='#'+active?'page':'false');
  $('ui-more').setAttribute('aria-current',uiLinks.slice(4).some(l=>l[0]===active)?'page':'false');
@@ -99,19 +100,21 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  <div class="hero">/*__ART__*/<div class="hero-copy"><div class="eyebrow"><b>JLPT N5</b> ${n5Text(step)}</div>
  <h2>${n5Text(heading)}</h2><a class="daily-start" data-continue href="#${target}">${action}${icon('arrow')}</a>
  ${finished?'<a class="result-link" data-continue href="#'+current+'">Результат темы '+lastUnit+'</a>':''}</div></div>
+ <nav class="toolbelt" aria-label="Быстрый доступ">
+ ${[uiLinks[6],['n5-writing','Письмо','pen'],['n5-lab','Диалоги','sound'],uiLinks[5]].map(uiLink).join('')}
+ </nav>
  <article class="agenda"><h2>План на сегодня</h2>
- <div class="durations">${sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')}</div>
+ <div class="durations" role="group" aria-label="Время занятия">${sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')}</div>
  ${plan.replace(/ · (\d+ мин)<\/a>/g,"<small>$1</small></a>")}</article>
- <article class="summary"><h2>Прогресс N5</h2><div class="meter-row">
- <div class="meter" style="--pct:${done/24*100}%"><strong>${Math.round(done/24*100)}%</strong></div>
- <div>Завершено тем <b>${done} из 24</b><br>Освоено <b>${ready}</b></div></div>
+ <article class="summary"><h2><a href="#n5-backup">Прогресс N5${icon('arrow')}</a></h2>
+ <div class="course-track" aria-hidden="true">${n5Topics.map((_,i)=>'<i class="'+(courseState.done.includes(i+1)?'complete':'')+'"></i>').join('')}</div>
+ <div class="course-totals"><span>Завершено <b>${done} из 24</b></span><span>Освоено <b>${ready}</b></span></div>
  ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
  <a href="#n5-queue">${icon('repeat')}К повторению <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
- ${weak.length?'<p>Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'</p>':''}
- ${progressOverview()}</article>
- <section class="shortcuts"><h2>Быстрый доступ</h2><div>${[4,6,8,2].map(i=>uiLink(uiLinks[i])).join('')}</div></section>
- <div class="links"><a href="#levels">Изучение</a><a href="#tables">Таблицы</a><a href="#n5-backup">Прогресс и копия</a><a href="#n5-backup">Перенести прогресс из HTML</a></div>
+ ${weak.length?'<p class="weak">Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'</p>':''}
+ </article>
+ <div class="links"><a href="#levels">Все уровни</a><a href="#n5-backup">Перенос и резервная копия</a></div>
  </section>`
 }
 createFrame();
@@ -160,6 +163,7 @@ function tidyPage(page,unit,restore){
  if(!document.body.classList.contains('app')){returning=false;return}
  const root=page==='lesson1'?$('lesson'):$('catalog');
  const speed=root.querySelector('[data-audio-speed]');
+ if(speed&&['N5','n5-practice','n5-backup','n5-history'].includes(page))speed.hidden=true;
  if(speed&&page!=='n5-settings'&&!speed.querySelector('.reading-toggle')){
   const toggle=act(speed,'Текст',()=>{
    const open=speed.classList.toggle('expanded');
@@ -170,11 +174,34 @@ function tidyPage(page,unit,restore){
   toggle.innerHTML=icon('settings')+'Текст';
   speed.firstElementChild.after(toggle);
  }
+ if(page==='n5-guide'){
+  const search=root.querySelector('input[type=search]');
+  if(search){
+   const wrap=document.createElement('span');wrap.className='search-box';
+   search.before(wrap);wrap.append(search);
+   const clear=act(wrap,'Сбросить поиск',()=>{
+    search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));search.focus()
+   },'clear-query');
+   clear.setAttribute('aria-label','Сбросить поиск');clear.innerHTML=icon('close');
+   const refresh=()=>clear.hidden=!search.value;
+   search.addEventListener('input',refresh);refresh()
+  }
+ }
  if(unit)lessonSteps();
  if(page==='N5'){
+  const resume=$('course-resume').querySelector('a');
+  const intro=resume.closest('article');
+  const help=el(intro,'details');el(help,'summary','Как заниматься на курсе');
+  help.append(intro.querySelector('p'));
+  intro.querySelector('h2').remove();
+  intro.classList.add('course-intro');
+  const current=$('catalog').querySelector('h2+.menu a[href="'+resume.hash+'"]');
+  current?.setAttribute('aria-current','location');
   for(const a of document.querySelectorAll('#catalog>h2+.menu a[href^="#n5-topic-"]')){
    const number=Number(a.hash.split('-').pop());
-   const label=el(a,'small',dailyStates[lessonStatus(number)]);
+   const state=lessonStatus(number);
+   const label=el(a,'small',dailyStates[state]);
+   a.dataset.status=state;
    label.className='lesson-status'
   }
  }
