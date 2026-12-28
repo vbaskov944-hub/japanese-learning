@@ -265,6 +265,7 @@ function makeInteractive(span,part,context){
  span.classList.add('reader-token');
  span.dataset.role=part.name;span.tabIndex=0;
  span.setAttribute('role','button');span.setAttribute('aria-haspopup','dialog');
+ span.setAttribute('aria-label','Разобрать · '+span.textContent);
  span.onclick=()=>showPart(part,context);
  span.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();span.click()}}
 }

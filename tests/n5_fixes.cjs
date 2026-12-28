@@ -32,6 +32,7 @@ async function storage(page){
  await go(p,'n5-backup');
  await p.evaluate(()=>{
   persist(appearanceKey,{japan:'120',theme:'dark',translation:false,furigana:true});
+  persist(libraryKey,{'word:0':{note:'Моя заметка',lists:['Приветствия']}});
   setPref('minutes',30);
   const e={order:2,form:1,id:'saved',section:2,cursor:66,finished:true,heard:true,deadline:null,answers:mockForms[1].map(t=>t.answer)};
   recordCourseValue('exam',e);persist(historyKey,[{...e,saved:Date.now()}])
@@ -52,7 +53,7 @@ async function storage(page){
   const old=snapshot();for(const k of optionalKeys)delete old.records[k];old.count=Object.keys(old.records).length;
   restoreBackup(old);const retained=optionalKeys.every(k=>localStorage.getItem(k)!==null);
   const orig=same(),invalid=[];
-  for(const [k,v]of [[compositionKey,{bad:'done'}],[notebookKey,{7:{yes:-1}}],[appearanceKey,{theme:1}]]){
+  for(const [k,v]of [[compositionKey,{bad:'done'}],[notebookKey,{7:{yes:-1}}],[appearanceKey,{theme:1}],[libraryKey,{'word:0':{note:'test',lists:[4]}}]]){
    const bad=snapshot();bad.records[k]=v;try{restoreBackup(bad);invalid.push(false)}catch{invalid.push(orig===same())}
   }
   const fresh=snapshot();fresh.records[prefsKey].minutes=60;
@@ -64,7 +65,7 @@ async function storage(page){
   Storage.prototype.setItem=set;
   return [retained,...invalid,rollback,emergency]
  });
- assert.deepEqual(cases,[true,true,true,true,true,1]);
+ assert.deepEqual(cases,[true,true,true,true,true,true,1]);
  console.log('PASS contextual keys, actual export/import, full storage equality, legacy, malformed, rollback and quota');await p.close();await q.close()
 }
 async function notebook(page){

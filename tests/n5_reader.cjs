@@ -64,6 +64,11 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await p.locator('.personal-edit').click();await sheet.locator('input[type=checkbox]').uncheck();
   await sheet.locator('textarea').fill('');await sheet.getByText('Сохранить').click();
   assert.equal(await p.locator('.lex-card').count(),30);
+  await go('n5-bridge');await p.getByRole('button',{name:'行く',exact:true}).click();
+  assert(await p.locator('#daily-content input').isVisible());
+  await go('N5');assert.equal(await p.locator('.journey button').count(),5);
+  await p.locator('.journey button').last().click();assert(await p.locator('h2:focus').count());
+  assert.equal(await p.locator('.stroke-replay:visible').count(),0);
   assert.deepEqual(errors,[]);console.log('PASS',stats);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

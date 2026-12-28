@@ -374,3 +374,20 @@ function strokeReplay(control,getPaths){
  control.after(b);
  return b
 }
+
+// A blur triggered by pressing a result must not place the bottom navigation
+// under the finger before the click is dispatched (notably mobile WebKit).
+let pendingNavTap=null;
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||!matchMedia('(max-width:900px)').matches||
+    !document.activeElement?.matches('#catalog input:is([type=search],[type=text],:not([type])),.ime-box textarea')||
+    !e.target.closest('#catalog'))return;
+ pendingNavTap=e.pointerId;
+ document.body.classList.add('finishing-input')
+},true);
+function releaseNav(e){
+ if(pendingNavTap===null||e.pointerId!=null&&pendingNavTap!==e.pointerId)return;
+ pendingNavTap=null;
+ requestAnimationFrame(()=>{if(pendingNavTap===null)document.body.classList.remove('finishing-input')})
+}
+for(const type of ['pointerup','pointercancel','blur'])window.addEventListener(type,releaseNav,type!=='blur');

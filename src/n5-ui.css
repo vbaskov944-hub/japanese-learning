@@ -1202,3 +1202,9 @@ html:has(.reader-sheet[open]){overflow:hidden}
 .app #catalog .word-actions button[aria-pressed=true]{color:var(--red)}
 .app #catalog .reader-token:not([data-role=""]) {text-wrap:balance}
 .app #catalog .reader-token[data-role=""]{text-decoration-style:dotted}
+@media(max-width:900px){
+ .app.finishing-input #daily-nav:not([hidden]){display:none}
+ .app.finishing-input #n5-player{visibility:hidden}
+}
+.app .reader-sheet [lang=ja]{line-break:strict}
+.app #catalog .spoken-example .jp-example{text-wrap:pretty;line-break:strict}
