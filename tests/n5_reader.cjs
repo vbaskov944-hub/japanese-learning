@@ -49,6 +49,11 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   const sheet=p.locator('.reader-sheet');
   assert.match(await sheet.innerText(),/тему/);
   assert.equal(await sheet.locator('button[data-sound]').getAttribute('data-sound'),'わ');
+  await sheet.getByLabel('Следующий фрагмент').tap();
+  assert.match(await sheet.locator('h2').innerText(),/学生/);
+  assert.equal(await sheet.locator('.reader-context mark').innerText(),'学生');
+  await p.keyboard.press('ArrowLeft');
+  assert.equal(await sheet.locator('.reader-context mark').innerText(),'は');
   await p.keyboard.press('Escape');await sheet.waitFor({state:'detached'});
   await token.press('Enter');await sheet.locator('.reader-close').tap();
   await go('n5-lab');assert.equal(await p.locator('.reader-token').count(),0);

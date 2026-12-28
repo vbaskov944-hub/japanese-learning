@@ -246,15 +246,35 @@ function readerSheet(fill){
  sheet.onclick=e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
  fill(sheet);sheet.showModal()
 }
-function showPart(part,context){
+const tokenParts=new WeakMap();
+function showPart(part,context,source){
  readerSheet(sheet=>{
+  const tokens=source?[...source.parentNode.querySelectorAll('.reader-token')].filter(x=>tokenParts.has(x)):[];
+  let at=tokens.indexOf(source);
+  const close=sheet.firstElementChild;
+  function show(part,focus){
+   sheet.replaceChildren(close);
+   if(at>=0&&tokens.length>1){
+    const steps=el(sheet,'div','','reader-steps');
+    function step(delta){
+     if(!tokens[at+delta])return;
+     at+=delta;stopSound();show(tokenParts.get(tokens[at]),delta)
+    }
+    const back=act(steps,'‹',()=>step(-1)),count=el(steps,'span',(at+1)+' / '+tokens.length),next=act(steps,'›',()=>step(1));
+    back.setAttribute('aria-label','Предыдущий фрагмент');next.setAttribute('aria-label','Следующий фрагмент');
+    back.disabled=at===0;next.disabled=at===tokens.length-1;
+    sheet.onkeydown=e=>{
+     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+    };
+    if(focus)(focus===1&&!next.disabled||back.disabled?next:back).focus({preventScroll:true})
+   }
   const {w,reading,meaning,name,pos,sound,rule,unit}=part;
-  const title=el(sheet,'h2',w);title.lang='ja';title.id='reader-title';
+  const title=el(sheet,'h2',w);title.lang='ja';title.id='reader-title';title.setAttribute('aria-live','polite');
   if(sound&&audioPayload(sound))title.insertAdjacentHTML('beforeend',studyPlay(sound,w));
   const line=el(sheet,'div','','reader-sound');
   if(w!==reading)el(line,'span',reading,'kana-reading').lang='ja';
   line.insertAdjacentHTML('beforeend',hepburnLine(reading)+transcriptionLine(reading));
-  const labels=[...new Set([name==='h'?'':pos,readerRoles[name]].filter(Boolean))];
+  const labels=[...new Set([name==='h'||name==='v'||name==='j'?'':pos,readerRoles[name]].filter(Boolean))];
   if(labels.length)el(sheet,'b',labels.join(' · '),'role-name '+name);
   if(meaning)el(sheet,'h3',meaning,'gloss');
   if(part.base&&part.base!==w){
@@ -263,7 +283,17 @@ function showPart(part,context){
   }
   if(rule)el(sheet,'p',rule);
   if(part.order)el(sheet,'p',part.order,'reader-order');
-  if(context)el(sheet,'p',context,'reader-context');
+  if(context){
+   const example=el(sheet,'div','','reader-context');
+   if(at>=0&&tokens.length>1){
+    const original=el(example,'div');original.lang='ja';
+    for(const node of source.parentNode.childNodes){
+     if(node===tokens[at])el(original,'mark',node.textContent);
+     else original.append(node.textContent)
+    }
+   }
+   el(example,'span',context,'meaning')
+  }
   if(unit)jump(sheet,unitId(unit),'Урок '+unit+' · '+topicsById(unit)).onclick=()=>{
    sheet.close();
    if(lastPage===unitId(unit))$('n5-grammar')?.scrollIntoView({block:'start'})
@@ -279,6 +309,9 @@ function showPart(part,context){
     const search=$('n5-lex').querySelector('input');$('lex-theme').value='';search.value=part.entry[0];search.oninput();search.focus()
    }else location.hash='n5-lexicon'
   },'lookup')
+   sheet.scrollTop=0
+  }
+  show(part)
  })
 }
 function makeInteractive(span,part,context){
@@ -286,7 +319,8 @@ function makeInteractive(span,part,context){
  span.dataset.role=part.name;span.tabIndex=0;
  span.setAttribute('role','button');span.setAttribute('aria-haspopup','dialog');
  span.setAttribute('aria-label','Разобрать · '+span.textContent);
- span.onclick=()=>showPart(part,context);
+ tokenParts.set(span,part);
+ span.onclick=()=>showPart(part,context,span);
  span.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();span.click()}}
 }
 // A word match alone cannot establish grammatical function. Require a unique
