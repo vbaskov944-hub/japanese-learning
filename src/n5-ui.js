@@ -109,9 +109,8 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  <article class="agenda"><h2>План на сегодня</h2>
  <div class="durations" role="group" aria-label="Время занятия">${sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')}</div>
  ${plan.replace(/ · (\d+ мин)<\/a>/g,"<small>$1</small></a>")}</article>
- <article class="summary"><h2><a href="#n5-backup">Прогресс N5${icon('arrow')}</a></h2>
- <div class="course-track" aria-hidden="true">${n5Topics.map((_,i)=>'<i class="'+(courseState.done.includes(i+1)?'complete':'')+'"></i>').join('')}</div>
- <div class="course-totals"><span>Завершено <b>${done} из 24</b></span><span>Освоено <b>${ready}</b></span></div>
+ <article class="summary"><h2><a href="#n5-backup"><span class="dial" style="--pct:${done/24*100}%" aria-hidden="true"><b>${Math.round(done/24*100)}%</b></span>
+ <span>Прогресс N5<small>Уроки · ${done} из 24 &nbsp; Освоено · ${ready}</small></span>${icon('arrow')}</a></h2>
  ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
  <a href="#n5-queue">${icon('repeat')}Повторить <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
@@ -300,6 +299,7 @@ function tidyPage(page,unit,restore){
    const title=a.firstChild,match=title.textContent.match(/^(?:✓ )?\d+\. /);
    if(match){node.textContent=match[0];title.textContent=title.textContent.slice(match[0].length);a.prepend(node)}
   }
+  chapterMap(intro)
  }
  if(page==='n5-backup'){
   const dest=$('daily-content');
@@ -329,3 +329,48 @@ document.addEventListener('keydown',event=>{
  if(rect.top<0||rect.bottom>innerHeight-72)return;
  event.preventDefault();option.click()
 });
+
+// Five stops link to the existing chapter headings. No lesson is gated.
+function chapterMap(intro){
+ const headings=[...$('catalog').querySelectorAll(':scope>h2:has(+.menu a[data-status])')];
+ if(headings.length!==5)return;
+ const map=el(intro,'div','','journey');map.dataset.n5Own='';
+ map.innerHTML=`<svg viewBox="0 0 360 82" aria-hidden="true">
+ <circle cx="267" cy="27" r="20" fill="#db724f"/>
+ <path fill="#dec99b" d="M0 50L54 22 96 48 136 32 181 49 216 27 231 30 277 53 323 27 360 38V82H0Z"/>
+ <path fill="#879783" d="M0 31L33 41 59 34 139 63 195 37 237 56 322 34 360 30V82H0Z"/>
+ <path fill="#385a60" d="M0 43Q38 41 71 52T148 60L226 48 260 55 360 38V82H0Z"/>
+ <path fill="#203b50" d="M0 60L39 49 75 55 99 68 180 53 221 52 288 66 360 45V82H0Z"/>
+ <g stroke="#993b2b" stroke-width="4" fill="none"><path d="M32 58l3-36m30 36-4-36M25 29h46M48 18v12"/>
+ <path stroke-width="6" d="M22 17Q48 21 74 17"/><path stroke="#283e56" stroke-width="3" d="M18 13Q48 17 78 13"/></g>
+ <path fill="#253b43" d="M283 47l25-13 25 13h-7v9h-34v-9Zm7-11 18-12 18 12H290Zm3-10 15-10 15 10h-30Zm14-11 1-13 2 13Z"/>
+ <path fill="none" stroke="#f4d293" stroke-width="1.5" stroke-dasharray="4 3" d="M3 73C64 28 79 81 129 62S202 79 242 64 319 51 358 67"/>
+ <g fill="#f3d9ac"><circle cx="36" cy="58" r="3"/><circle cx="108" cy="66" r="3"/><circle cx="180" cy="64" r="3"/><circle cx="252" cy="61" r="3"/><circle cx="324" cy="58" r="3"/></g>
+ </svg>`;
+ const stops=el(map,'div');
+ headings.forEach((h,i)=>{
+  const entries=h.nextElementSibling.querySelectorAll('a[data-status]');
+  const b=act(stops,['1–4','5–6','7–12','13–20','21–24'][i],()=>{
+   h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start'})
+  });
+  const title=h.textContent;
+  b.title=title;b.setAttribute('aria-label',b.textContent+' · '+title);
+  if([...entries].some(a=>a.hasAttribute('aria-current')))b.setAttribute('aria-current','location');
+  el(h,'small',[...entries].filter(a=>courseState.done.includes(Number(a.hash.split('-').pop()))).length+' / '+entries.length)
+ });
+ $('course-resume').after(map)
+}
+function strokeReplay(control,getPaths){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+ const b=button('Показать штрихи',()=>{
+  let t=0;
+  for(const path of getPaths()){
+   path.getAnimations().forEach(a=>a.cancel());
+   const length=path.getTotalLength(),duration=Math.max(150,Math.min(450,length*5));
+   path.animate([{strokeDasharray:length+'px',strokeDashoffset:length+'px',stroke:'var(--red)'},{strokeDasharray:length+'px',strokeDashoffset:'0px',stroke:'var(--red)'}],{duration,delay:t,fill:'backwards',easing:'ease-out'});
+   t+=duration+62
+  }
+ },'stroke-replay');
+ control.after(b);
+ return b
+}

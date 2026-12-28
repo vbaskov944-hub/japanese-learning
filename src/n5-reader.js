@@ -42,6 +42,28 @@ const particleContexts={
 };
 // role:spelling:reading:meaning:explanation. Underscores are spaces in the Russian gloss.
 const extraLines=`
+7 a:午後:ごご:после_полудня a:一時:いちじ:час p:に::в:Точное_время_встречи. v:会いましょう:あいましょう:давайте_встретимся
+7 t:いま::сейчас p:は n:さんじ::три_часа l:はん::половина:半_после_времени_добавляет_тридцать_минут. c:です
+7 a:朝:あさ:утром a:六時半:ろくじはん:полседьмого p:に::в:Точное_время_подъёма. v:起きます:おきます
+8 l:さんびゃく::триста l:えん::иен:Название_валюты_стоит_после_суммы. c:です
+5 n:せんせい::преподаватель c:です p:か
+6 d:わたし::я p:の n:ノート::тетрадь c:です
+7 d:ことし::этот_год p:の l:なつ::лето
+8 l:ひゃく::сто l:えん::иен c:です
+8 l:せん::тысяча l:えん::иен c:です
+8 l:いちまん::десять_тысяч l:えん::иен c:です
+10 a:しちじ::семь_часов p:に::в:Время_действия. v:おきます::встаю
+10 a:よる::вечером a:じゅうじ::десять_часов p:に::в:Время_действия. v:ねます::ложусь_спать
+9 s:ちち::мой_отец p:が v:きます::придёт
+11 a:いえ::дом p:に::домой:Цель_движения. v:かえります::возвращаюсь
+14 d:しずかな::тихая n:へや::комната c:です
+14 d:ゆうめいな::известный n:えいが::фильм c:です
+15 l:うた::песни p:が::что_нравится:Обозначает_предмет_предпочтения. j:すきです::нравятся p:か
+20 a:きのう::вчера 、 a:こうえん::парк p:で v:あそんだ::играл
+20 t:きのう::вчера p:は v:はしらなかった::не_бегал
+21 a:あした::завтра 、 s:あめ::дождь p:が v:ふります::пойдёт
+22 a:あさ::утром a:はやく::рано:Форма_早く_от_早い_уточняет_действие. v:おきます::встаю
+23 d:えき::станция p:の a:きたぐち::северный_выход p:で v:あいましょう::давайте_встретимся
 5 n:カナダ::Канада c:です
 8 t:りんご::яблоки p:は q:いくつ::сколько f:にします::возьмёте:При_выборе_варианта_используют_にする. p:か
 8 a:三つ:みっつ:три_штуки f:ください::дайте,_пожалуйста
@@ -183,12 +205,12 @@ for(const row of visibleWords){
 const cleanReading=k=>normalizeKana(n5KanaText(k)).replace(/[\s。、！？]/g,'');
 const asParticle=(role,w)=>role==='p'&&['は','へ','を'].includes(w);
 const posGroups={
- 'Местоимение':'私 彼 彼女 あなた これ 何 それ あれ どれ ここ そこ あそこ どこ どちら',
- 'Союз':'でも だから','Числительное':'二十三','Междометие':'ええ はい いいえ','Указательное слово':'この その あの どの',
- 'Существительное':'学生 先生 田中さん カメラ 家 本 水 名前 部屋 魚 写真 日本語 日本 猫 椅子 台所 学校 図書館 休み 手 バス 駅 電車 友達 公園 空 港 北口 銀行 母 アンナ 韓国 ロシア お国 映画 車 ホテル 教室 学校 庭 雨 後ろ 前 コーヒー タクシー 大学 窓 宿題 道 会社員 カナダ りんご 紙 ペン かばん 郵便局 銀行 お飲み物 朝ご飯 空港 右 左 ドア 肉 中 人 店 下 音楽 電話 自転車 パン カレー ご飯 お茶 机 父 子供 兄 姉 会社 仕事',
- 'Глагольная форма':'持って 歩いて 洗って 買った 来る 遊び 降ったら 話す','Слово времени':'今 今日 明日 午後三時半 昨日 七時 三時 去年 土曜日 日曜日 毎朝 十時 朝 何時 六時 九時 午前九時 午後五時 火曜日 四月 午前九時五分 とき',
- 'Прилагательное':'温かい 大丈夫です いいです 忙しいです 広くて 新しい 静かな 静か 安いです 高いです 新しいです 寒いです 好きです 高くないです 欲しいです 長いです',
- 'Счётное выражение':'二冊 三つ 二つ 二本','Наречие':'ゆっくり あまり 一番 一緒に もう一度','Основа глагола':'買い'
+ 'Местоимение':'私 わたし 彼 彼女 あなた これ 何 それ あれ どれ ここ そこ あそこ どこ どちら',
+ 'Союз':'でも だから','Числительное':'さんびゃく ひゃく せん いちまん いくつ 二十三','Междометие':'ええ はい いいえ','Указательное слово':'この その あの どの',
+ 'Существительное':'学生 先生 せんせい 田中さん ノート なつ えん ちち いえ へや えいが うた こうえん あめ えき きたぐち カメラ 家 本 水 名前 部屋 魚 写真 日本語 日本 猫 椅子 台所 学校 図書館 休み 手 バス 駅 電車 友達 公園 空 港 北口 銀行 母 アンナ 韓国 ロシア お国 映画 車 ホテル 教室 学校 庭 雨 後ろ 前 コーヒー タクシー 大学 窓 宿題 道 会社員 カナダ りんご 紙 ペン かばん 郵便局 銀行 お飲み物 朝ご飯 空港 右 左 ドア 肉 中 人 店 下 音楽 電話 自転車 パン カレー ご飯 お茶 机 父 子供 兄 姉 会社 仕事',
+ 'Глагольная форма':'持って 歩いて 洗って 買った 来る 遊び 降ったら 話す','Слово времени':'今 午後 一時 六時半 いま さんじ はん ことし しちじ よる じゅうじ きのう あした あさ 今日 明日 午後三時半 昨日 七時 三時 去年 土曜日 日曜日 毎朝 十時 朝 何時 六時 九時 午前九時 午後五時 火曜日 四月 午前九時五分 とき',
+ 'Прилагательное':'しずかな ゆうめいな すきです 温かい 大丈夫です いいです 忙しいです 広くて 新しい 静かな 静か 安いです 高いです 新しいです 寒いです 好きです 高くないです 欲しいです 長いです',
+ 'Счётное выражение':'二冊 三つ 二つ 二本','Наречие':'はやく いくら ゆっくり あまり 一番 一緒に もう一度','Основа глагола':'買い'
 };
 const partNames=new Map(Object.entries(posGroups).flatMap(([name,s])=>s.split(' ').map(w=>[w,name])));
 function readerPart(parts,i,unit){
@@ -221,7 +243,7 @@ function showPart(part,context){
   const line=el(sheet,'div','','reader-sound');
   if(w!==reading)el(line,'span',reading,'kana-reading').lang='ja';
   line.insertAdjacentHTML('beforeend',hepburnLine(reading)+transcriptionLine(reading));
-  const labels=[...new Set([pos,readerRoles[name]].filter(Boolean))];
+  const labels=[...new Set([name==='h'?'':pos,readerRoles[name]].filter(Boolean))];
   if(labels.length)el(sheet,'b',labels.join(' · '),'role-name '+name);
   if(meaning)el(sheet,'h3',meaning,'gloss');
   if(rule)el(sheet,'p',rule);
@@ -230,6 +252,7 @@ function showPart(part,context){
    sheet.close();
    if(lastPage===unitId(unit))$('n5-grammar')?.scrollIntoView({block:'start'})
   };
+  if(!unit)jump(sheet,'n5-guide','Поиск в справочнике').onclick=()=>{setPref('guide',w);sheet.close()};
   if(part.entry)act(sheet,'Открыть в словаре',()=>{
    sheet.close();setPref('query',w);setPref('theme','');
    if(lastPage==='n5-lexicon'){
@@ -247,8 +270,18 @@ function makeInteractive(span,part,context){
 }
 // A word match alone cannot establish grammatical function. Require a unique
 // spelling and a separate matching reading token. Never split inside kanji.
-function wordSpans(text,kana){
+function wordSpans(text,kana,headword){
  const result=[],tokens=kana.split(/[ 、。！？]+/);
+ // Some lesson examples deliberately use only kana. Align the linked
+ // headword with a whole token, including when its dictionary form uses kanji.
+ if(headword&&text===n5KanaText(kana)){
+  const [w,k]=headword;
+  const matches=[...text.matchAll(/[^ 、。！？]+/gu)].filter(m=>normalizeKana(m[0])===normalizeKana(k));
+  if(matches.length===1){
+   const m=matches[0];
+   result.push([m.index,m.index+m[0].length,['',w,k,headword[2]]])
+  }
+ }
  for(const [w,k] of wordsIn(text,kana)){
   const start=text.indexOf(w),end=start+w.length;
   if(start<0||start!==text.lastIndexOf(w)||tokens.filter(t=>cleanReading(t)===cleanReading(k)).length!==1)continue;
@@ -264,7 +297,7 @@ function wordSpans(text,kana){
  }
  return result.sort((a,b)=>a[0]-b[0])
 }
-function annotateLine(line,kana,context,unit,explicit){
+function annotateLine(line,kana,context,unit,explicit,headword){
  if(!line||line.closest('#n5-exam')||line.dataset.reader)return;
  const text=line.textContent,record=analyses.get(parseKey(text));
  const source=explicit||record?.parts;
@@ -278,14 +311,14 @@ function annotateLine(line,kana,context,unit,explicit){
    ranges.push([start,start+w.length]);start+=w.length
   }
  }else if(kana){
-  for(const [a,b,part] of wordSpans(text,kana)){parts.push(part);ranges.push([a,b])}
+  for(const [a,b,part] of wordSpans(text,kana,headword)){parts.push(part);ranges.push([a,b])}
  }
  if(!parts.length)return;
  const content=document.createDocumentFragment();let offset=0;
  for(const [i,[start,end]] of ranges.entries()){
   const part=readerPart(parts,i,unit||record?.unit);
   content.append(text.slice(offset,start));
-  if(part.name||part.entry){
+  if(part.name||part.entry||part.meaning){
    const token=el(content,'span',text.slice(start,end));
    makeInteractive(token,part,context)
   }else content.append(text.slice(start,end));
@@ -308,8 +341,17 @@ function annotateLesson(unit){
   }
  });
  document.querySelectorAll('#n5-words .n5-word').forEach((cell,i)=>{
-  const [w]=n5Topics[unit-1].words[i];
+  const row=n5Topics[unit-1].words[i],[w]=row;
   const [kana,context]=n5Content.wordExamples[unit][w];
-  annotateLine(cell.querySelector('.spoken-example>p'),kana,context,unit)
+  annotateLine(cell.querySelector('.spoken-example>p'),kana,context,unit,null,row);
+  const related=courseLexicon.find(x=>lexiconKey(x)===lexiconKey(row));
+  if(related){
+   const entry=aliasRows.get(related)[0],id='word:'+courseLexicon.indexOf(entry);
+   const actions=el(cell.querySelector('.word-fold'),'div','','word-actions');
+   wordStar(actions,id,unit,entry);
+   act(actions,'В словарь',()=>{
+    setPref('query',entry[0]);setPref('theme','');location.hash='n5-lexicon'
+   })
+  }
  })
 }

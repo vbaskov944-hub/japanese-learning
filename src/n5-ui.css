@@ -1127,3 +1127,78 @@ html:has(.reader-sheet[open]){overflow:hidden}
 .skill-stats span,.choice-contrast{display:block;color:var(--sub);font-size:.92em}
 .skill-stats b{font:600 1.24em system-ui}
 .app .hint-steps{border-left:3px solid var(--matcha);padding-left:12px}
+
+/* Journey. Keep the route geometry stable when counts and text size change. */
+:root.night{--bg:#181c22;--paper:#242a32;--surface:#303741;--ink:#f7f3e9;--line:#444d59;--sub:#c0c9d4;--accent:#adcfee;--tint:#334457;--blush:#493431;--red:#ffb39e}
+.night .app{--leaf:#30423a;--binding:#152638;--matcha:#b7d9ae}
+.app #catalog .journey{background:var(--paper);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:12px auto;max-width:560px}
+.journey svg{display:block;width:100%;background:#f1dfbf}
+.night .journey svg{background:#465367}
+.journey>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.app #catalog .journey button{border:0;border-radius:0;font:600 14px/1.3 system-ui;min-height:44px;color:var(--accent);padding:4px 0;background:none;margin:0}
+.app #catalog .journey button[aria-current],.app #catalog .journey button:hover{background:var(--blush);color:var(--red)}
+.app[data-view=N5] #catalog>h2:has(+.menu a[data-status]){display:flex;justify-content:space-between;align-items:baseline;gap:8px;scroll-margin-top:12px}
+.app[data-view=N5] #catalog>h2 small{font:500 14px system-ui;white-space:nowrap;letter-spacing:0}
+.app #catalog .toolbelt{gap:6px;border:none;padding:0}
+.app #catalog .toolbelt a{border:none;background:var(--paper);border-radius:11px;box-shadow:var(--shadow);padding:6px 1px}
+.app #catalog .toolbelt .ui-icon{width:24px;height:24px}
+.app #catalog .dashboard :is(.agenda,.summary,.hero){border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.app #catalog .summary h2 a{justify-content:flex-start;gap:12px}
+.app #catalog .summary h2 a svg{margin-left:auto}
+.app #catalog .summary h2 small{display:block;font:400 14px/1.5 system-ui;letter-spacing:0;margin-top:3px}
+.app #catalog .summary .dial{display:grid;place-items:center;background:conic-gradient(var(--matcha) var(--pct),var(--line) 0);width:54px;height:54px;border-radius:50%;flex:none}
+.dial b{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;font:650 15px system-ui;background:var(--paper);color:var(--matcha)}
+.app #catalog .summary>a{border:0;background:var(--leaf);border-radius:8px;color:var(--matcha);padding:7px 10px;margin-top:8px;gap:6px;min-height:46px}
+.app #catalog .summary>a+a{color:var(--red);background:var(--blush)}
+.app #catalog .summary>a b{background:none;color:inherit;padding:0}
+.app #catalog .dashboard .durations,.app #catalog .dashboard .durations button{border-radius:9px}
+.app #catalog .n5-grammar-card[open]{border:0;border-radius:12px;box-shadow:var(--shadow)}
+.app #catalog .n5-grammar-card[open]>summary{color:var(--topic);font-size:1.13em}
+.app #catalog .n5-grammar-card dl{line-height:1.65}
+.app #catalog .n5-grammar-card :is(.formula,.pitfall){border-radius:9px 9px 0 0;padding-top:10px}
+.app #catalog .n5-grammar-card :is(.formula,.pitfall)+dd{border-radius:0 0 9px 9px}
+.app #catalog .n5-grammar-card h3:has(small){display:flex;align-items:baseline;gap:2px 10px;justify-content:space-between;flex-wrap:wrap}
+.app #catalog .n5-grammar-card .spoken-example{margin:0;padding:10px 0 12px;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line)}
+.app #catalog .n5-grammar-card .spoken-example .jp-example{font-size:calc(1.46em * var(--jp));line-height:1.85}
+.app #catalog .practice-list:first-of-type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:9px;background:none;border:0;box-shadow:none;padding:0}
+.app #catalog .practice-list:first-of-type a{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:8px;padding:12px;line-height:1.4;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow);position:relative}
+.app #catalog .practice-list:first-of-type a:after{position:absolute;right:13px;top:17px}
+.app #catalog .practice-list:first-of-type a:nth-child(even) .ui-icon{background:var(--leaf);color:var(--matcha)}
+.app #catalog .practice-list:first-of-type a:nth-child(3n) .ui-icon{background:var(--tint);color:var(--accent)}
+.app #catalog .practice-list:first-of-type .ui-icon{border-radius:9px;width:38px;height:38px}
+.app #catalog .practice-list a:hover{color:var(--topic);border-color:var(--accent)}
+.app #catalog #practice .menu{gap:8px}
+.app #catalog #practice .menu button{border-radius:9px;min-height:50px}
+.app #catalog :is(.answer-review,.answer-ok){border-radius:8px;line-height:1.5;overflow-wrap:anywhere}
+.app #catalog :is(.review-prompt,#practice h2){text-wrap:pretty;line-height:1.5}
+.app #catalog .stroke-replay{color:var(--accent);background:var(--tint);border:none;min-height:44px}
+@media(max-width:699px){
+ .app #catalog .summary h2 a{gap:9px}
+ .app #catalog .summary h2 small{font-size:13px}
+ .app #catalog .toolbelt a{flex-direction:column;gap:5px;font-size:13px;min-height:65px}
+ .app #catalog .practice-list:first-of-type a:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;padding-right:30px}
+ .app #catalog .summary>a{justify-content:space-between}
+}
+@media(max-width:364px){
+ .app #catalog .practice-list:first-of-type{grid-template-columns:minmax(0,1fr)}
+ .app #catalog .practice-list:first-of-type a{flex-direction:row;align-items:center;padding:8px 26px 8px 9px}
+ .app #catalog .summary h2 a svg{display:none}
+}
+@media(min-width:901px){
+ .app[data-view=N5] #catalog .course-intro{display:grid;grid-template-columns:1fr 1.2fr;column-gap:22px;align-items:center}
+ .app[data-view=N5] #catalog .journey{grid-area:1/2/3/3;width:100%;margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes page-in{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+ @keyframes response-in{from{opacity:.6;transform:translateX(-4px)}to{opacity:1;transform:none}}
+ .reader-sheet[open],.app #practice .menu,.app .word-fold[open] .spoken-example,.app #n5-syntax-practice section h2{animation:page-in .16s ease-out}
+ .app :is(.answer-ok,.answer-review,.hint-steps p,.review-answer):not(:empty){animation:response-in .16s ease-out}
+ .app progress::-webkit-progress-value{transition:width .18s ease-out}
+ .app .reader-token,.app button,.app .practice-list a{transition:background-color .12s,border-color .12s}
+}
+.app #catalog .reader-token{display:inline-block;max-width:100%;vertical-align:baseline;line-height:1.55;overflow-wrap:anywhere}
+.app #catalog .word-actions{display:flex;gap:4px;justify-content:space-between;margin:0 10px 8px;flex-wrap:wrap}
+.app #catalog .word-actions button{background:transparent;color:var(--accent);border:0;min-height:44px;padding:4px;font-size:.94em}
+.app #catalog .word-actions button[aria-pressed=true]{color:var(--red)}
+.app #catalog .reader-token:not([data-role=""]) {text-wrap:balance}
+.app #catalog .reader-token[data-role=""]{text-decoration-style:dotted}

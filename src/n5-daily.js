@@ -173,14 +173,14 @@ function choose(host,values,onchange,selected){
  if(selected!=null&&values.some(([x])=>String(x)===String(selected)))s.value=selected;
  s.onchange=()=>onchange(s.value);return s
 }
-function exampleLine(host,row,key){
+function exampleLine(host,row,key,headword){
  const line=el(host,'div','','lab-example spoken-example');line.dataset.n5Own='';
  const jp=el(line,'p',row[0],'jp-example');jp.lang='ja';
- annotateLine(jp,row[1],row[2]);
+ annotateLine(jp,row[1],row[2],null,null,headword);
  if(/\p{Script=Han}/u.test(row[0])&&row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1]),'context-kana').lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
  el(line,'p',row[2],'meaning');
- const words=wordsIn(row[0],row[1]);
+ const words=wordsIn(row[0],row[1]).filter(([w])=>![...jp.querySelectorAll('.reader-token')].some(s=>s.textContent===w));
  if(words.length){
   const d=el(line,'details');el(d,'summary','Слова в контексте');
   words.forEach(entry=>{
@@ -315,7 +315,7 @@ function reviewQueue(panel,errors){
    el(box,'h3',(ok?'Верно · ':'Ответ · ')+card.answer,ok?'review-answer':'review-answer retry');
    el(box,'p',card.reason);
    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));
-   if(card.example)exampleLine(box,...card.example);
+   if(card.example)exampleLine(box,...card.example,kind==='word'?courseLexicon[+x]:null);
    if(a.fail>=2&&!a.n){
     el(box,'p','Закрой слово и назови его по смыслу. Сверь чтение вслух. Попробуй завтра без опоры.');
     jump(box,'n5-guide','Поиск в справочнике').onclick=()=>setPref('guide',courseLexicon[+x][0])
@@ -344,7 +344,11 @@ function reviewQueue(panel,errors){
     el(hint,'p',listening?'Прослушай ещё раз. Обрати внимание на конец фразы.':rule?'Определи, какая часть схемы пропущена.':'Определи, что нужно выбрать — значение, чтение или форму.');
     buttonHint.textContent='Правило';
     buttonHint.onclick=()=>{
-     el(hint,'p',rule?.formula||(!listening&&a.n?topicsById(a.n):'Сравни долготу гласных, паузы и окончания вариантов.'));
+     const focus=practiceParticles.find(w=>card.prompt.includes(' '+w+' '));
+     const principle=listening?'Сравни долготу гласных, паузы и окончания вариантов.':
+      focus?caseReasons[focus]:a.n<=4?'Один обычный знак занимает одну мору. Маленькие ゃ, ゅ и ょ читаются вместе с предыдущим знаком.':
+      'Сначала найди сказуемое в конце. Затем определи, к каким словам относятся частицы.';
+     el(hint,'p',rule?.formula||principle);
      buttonHint.textContent='Разобрать ответ';
      buttonHint.onclick=()=>{el(hint,'p',card.reason);buttonHint.remove()}
     }

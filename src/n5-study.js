@@ -118,6 +118,7 @@ function addStudyHints(root){
      wrapper.className='n5-hint';
      const ja=document.createElement('span');
      ja.lang='ja';ja.textContent=text;wrapper.append(ja);
+     if(node.parentElement.closest('#practice [data-n5-reveal]')&&analyses.has(parseKey(text)))annotateLine(ja,reading);
      wrapper.insertAdjacentHTML('beforeend',hepburnLine(reading)+(particle?transcriptionLine(reading,true):"")+studyPlay(key,text));
      let inline=wrapper;
      if(mixed){

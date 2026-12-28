@@ -88,7 +88,7 @@ function lexExtras(cell,row,copy){
  if(extra){
   const d=el(fold,'div','','word-context');
   // Keep the 30-row search light. Only build the expanded context when requested.
-  fold.addEventListener('toggle',()=>{if(fold.open&&!d.firstChild)exampleLine(d,...extra)})
+  fold.addEventListener('toggle',()=>{if(fold.open&&!d.firstChild)exampleLine(d,...extra,row)})
  }
  if(form){
   const d=el(fold,'details','','verb-forms');d.dataset.n5Own='';el(d,'summary','Формы глагола');
@@ -109,10 +109,13 @@ function lexExtras(cell,row,copy){
    jump(links,'n5-guide','Примеры в правилах').onclick=()=>setPref('guide',row[0])
  }
  personalWord(fold,id,row[0]);
+ wordStar(cell,id,unit,row)
+}
+function wordStar(cell,id,unit,row){
  const b=act(cell,daily[id]?.star?'★ В коллекции':'☆ На повторение',()=>{
   if(!daily[id])schedule(id,unit,null);
   daily[id].star=!daily[id].star;saveDaily();refresh();
-  if($('lex-theme').value===':star')$('lex-theme').onchange()
+  if($('lex-theme')?.value===':star')$('lex-theme').onchange()
  },'word-star');
  function refresh(){
   const selected=!!daily[id]?.star;

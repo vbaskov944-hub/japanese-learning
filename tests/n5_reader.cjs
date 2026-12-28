@@ -11,12 +11,12 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   const go=async k=>{await p.evaluate(k=>location.hash=k,k);await p.waitForFunction(k=>lastPage===k,k)};
   await go('n5-topic-5');
   const stats=await p.evaluate(()=>{
-   function collect(rows){
-    let marked=0,full=0;
+   function collect(rows,lex=false){
+    let n=0,marked=0,full=0;
     for(const [w,k,c] of rows){
      const line=document.createElement('p');line.textContent=w;
-     annotateLine(line,k,c);
-     if(line.dataset.reader)marked++;
+     annotateLine(line,k,c,null,null,lex?visibleWords[n]:null);
+     n++;if(line.dataset.reader)marked++;
      if(line.dataset.reader==='analysis')full++;
      if(line.textContent!==w)throw Error(w);
     }
@@ -28,10 +28,10 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     if(!t.meaning||!t.reading||!readerRoles[t.name])throw Error(w);
    });
    return [collect(Object.values(n5Content.grammar).slice(4).flatMap(cs=>cs.flatMap(c=>c.examples))),
-    collect(lab.scenes.flatMap(x=>x.lines)),collect(visibleWords.map(x=>contextFor(x)[0]))]
+    collect(lab.scenes.flatMap(x=>x.lines)),collect(visibleWords.map(x=>contextFor(x)[0]),true)]
   });
   assert.deepEqual(stats.slice(0,2),[[96,96,96],[36,36,36]]);
-  assert(stats[2][1]>=709);
+  assert.deepEqual(stats[2].slice(0,2),[791,791]);
   const token=p.locator('#n5-grammar .reader-token[data-role=h]').first();
   await token.tap();
   const sheet=p.locator('.reader-sheet');

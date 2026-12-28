@@ -3417,6 +3417,7 @@ function openWriting(n){
    reset();
  });
  bar.append(toggle,pronunciation,symbolSound,undo,erase,verify,next);
+ const replay=strokeReplay(toggle,()=>guide.querySelectorAll('path'));
  function controls(){
    undo.disabled=erase.disabled=passed||!!active||!lines.length;
    verify.disabled=passed||!!active||!lines.length;next.hidden=!passed;
@@ -3449,6 +3450,7 @@ function openWriting(n){
        hepburnLine(smallInContext[kana]||kana)+transcriptionLine(smallInContext[kana]||kana)+
        '<small>Черт в знаке <span lang="ja">'+n5Text(glyph)+'</span>: '+count+'. Цифры указывают порядок и начало черт.</small>';
    }
+   if(replay)replay.hidden=memory;
    toggle.textContent=memory?'Показать образец':'Писать по памяти';
    if(!memory)writeModels[task.text[position]].forEach((d,i)=>{
      const path=svg('path',{d,stroke:'#b8c5b7','stroke-width':3});guide.append(path);
@@ -3500,9 +3502,10 @@ function n5Grammar(n){
      (n5Speech[audio]?listenButton(audio,'Прослушать пример'):'')+'</div>').join('');
    const block=(title,text)=>'<dt class="'+(title==='Формула'?'formula':title==='Типичная ошибка'?'pitfall':'')+'">'+title+'</dt><dd data-n5-prose>'+n5Text(text)+'</dd>';
    return '<details class="n5-grammar-card"'+(index===0?' open':'')+'><summary>'+n5Text(card.title)+'</summary>'+
-     '<dl>'+block('Когда используется',card.use)+(n===4?'<dd>'+moraGuide()+'</dd>':'')+block('Формула',card.formula)+block('Разбор по частям',card.analysis)+
+     '<dl>'+block('Когда используется',card.use)+(n===4?'<dd>'+moraGuide()+'</dd>':'')+block('Формула',card.formula)+'</dl>'+
+     (n>=5?'<h3>Примеры</h3>'+examples:'')+'<dl>'+block('Разбор по частям',card.analysis)+
      (card.forms?block('Формы',card.forms):'')+block('Типичная ошибка',card.mistake)+'</dl>'+
-     '<h3>Примеры</h3>'+examples+'<div class="n5-grammar-quiz" data-grammar-quiz="'+index+'"></div></details>';
+     (n<5?'<h3>Примеры</h3>'+examples:'')+'<div class="n5-grammar-quiz" data-grammar-quiz="'+index+'"></div></details>';
  }).join('')+'</section>';
 }
 function openGrammarPractice(n){

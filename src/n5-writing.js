@@ -51,6 +51,7 @@ function writingSheet(root,target,trace){
  const grid=root.querySelector('.ink-grid'),info=root.querySelector('.ink-info');
  const undo=root.querySelector('.ink-undo'),erase=root.querySelector('.ink-erase'),clear=root.querySelector('.ink-clear');
  const numbered=root.querySelector('.ink-numbers');
+ const replay=strokeReplay(numbered.parentElement,()=>cells.flatMap(c=>[...c.model.querySelectorAll('path')]));
  const missing=[...target].filter(ch=>!writeModels[ch]);
  const note=root.querySelector('.ink-model-note');
  function update(){
@@ -61,6 +62,7 @@ function writingSheet(root,target,trace){
  }
  function guide(){
    numbered.parentElement.hidden=!trace||missing.length===cells.length;
+   if(replay)replay.hidden=numbered.parentElement.hidden;
    note.hidden=!trace||!missing.length;
    note.textContent=note.hidden?'':'Для '+[...new Set(missing)].join('、')+' показана печатная форма без порядка черт.';
    cells.forEach(({model,ch})=>{
