@@ -1,0 +1,46 @@
+/* Run on the Pages build. APPLE=1 uses WebKit. All data is in an isolated profile. */
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+ const apple=!!process.env.APPLE;
+ const b=await (apple?webkit:chromium).launch({executablePath:apple?process.env.WEBKIT:process.env.CHROMIUM});
+ try{
+  const p=await b.newPage({viewport:{width:320,height:780},isMobile:true,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.route('http://print.test/**',r=>r.fulfill({path:'_site/index.html',contentType:'text/html; charset=utf-8'}));
+  await p.goto('http://print.test/#tables');
+  const go=async k=>{await p.evaluate(k=>location.hash=k,k);await p.waitForFunction(k=>lastPage===k,k)};
+  await go('n5-topic-5');
+  const stats=await p.evaluate(()=>{
+   function collect(rows){
+    let marked=0,full=0;
+    for(const [w,k,c] of rows){
+     const line=document.createElement('p');line.textContent=w;
+     annotateLine(line,k,c);
+     if(line.dataset.reader)marked++;
+     if(line.dataset.reader==='analysis')full++;
+     if(line.textContent!==w)throw Error(w);
+    }
+    return [rows.length,marked,full]
+   }
+   for(const {parts,unit} of analyses.values())parts.forEach(([role,w],i)=>{
+    if(!role)return;
+    const t=readerPart(parts,i,unit);
+    if(!t.meaning||!t.reading||!readerRoles[t.name])throw Error(w);
+   });
+   return [collect(Object.values(n5Content.grammar).slice(4).flatMap(cs=>cs.flatMap(c=>c.examples))),
+    collect(lab.scenes.flatMap(x=>x.lines)),collect(visibleWords.map(x=>contextFor(x)[0]))]
+  });
+  assert.deepEqual(stats.slice(0,2),[[96,96,96],[36,36,36]]);
+  assert(stats[2][1]>=709);
+  const token=p.locator('#n5-grammar .reader-token[data-role=h]').first();
+  await token.tap();
+  const sheet=p.locator('.reader-sheet');
+  assert.match(await sheet.innerText(),/тему/);
+  assert.equal(await sheet.locator('button[data-sound]').getAttribute('data-sound'),'わ');
+  await p.keyboard.press('Escape');await sheet.waitFor({state:'detached'});
+  await token.press('Enter');await sheet.locator('.reader-close').tap();
+  await go('n5-lab');assert.equal(await p.locator('.reader-token').count(),0);
+  await go('n5-final');assert.equal(await p.locator('.reader-token').count(),0);
+  assert.deepEqual(errors,[]);console.log('PASS',stats);
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

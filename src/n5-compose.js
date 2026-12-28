@@ -218,6 +218,7 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
      if(!free)remember(accepted?'done':'review');
      const answer=document.createElement('b');answer.lang='ja';answer.textContent=item.text||item.answers[0]+(kind==='repair'?'。':'');feedback.append(answer);
      if(item.reading){
+       annotateLine(answer,item.reading,item.meaning,item.unit);
        if(item.kana!==item.text)el(feedback,'div',item.kana).lang='ja';
        feedback.insertAdjacentHTML('beforeend',hepburnLine(item.reading)+transcriptionLine(item.reading,true));
        if(kind!=='produce')el(feedback,'p',item.meaning,'meaning');

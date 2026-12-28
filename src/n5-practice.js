@@ -237,6 +237,7 @@ function openSyntaxPractice(unit){
        const span=document.createElement('span');
        span.className='n5-role-'+syntaxDisplayRole(task.parts,i);span.textContent=word;
        span.title=syntaxRoles[syntaxDisplayRole(task.parts,i)];line.append(span,' ');
+       const part=readerPart(task.parts,i,task.unit);part.name=syntaxDisplayRole(task.parts,i);makeInteractive(span,part,task.translation)
      });
      else {
        const offset=task.text.lastIndexOf(task.particle);

@@ -176,6 +176,7 @@ function choose(host,values,onchange,selected){
 function exampleLine(host,row,key){
  const line=el(host,'div','','lab-example spoken-example');line.dataset.n5Own='';
  const jp=el(line,'p',row[0],'jp-example');jp.lang='ja';
+ annotateLine(jp,row[1],row[2]);
  if(/\p{Script=Han}/u.test(row[0])&&row[0].replaceAll(' ','')!==n5KanaText(row[1]).replaceAll(' ',''))el(line,'div',n5KanaText(row[1]),'context-kana').lang='ja';
  line.insertAdjacentHTML('beforeend',hepburnLine(row[1])+transcriptionLine(row[1],true)+studyPlay(key,row[0]));
  el(line,'p',row[2],'meaning');

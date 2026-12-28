@@ -273,6 +273,7 @@ function tidyPage(page,unit,restore){
  }
  if(unit){
   lessonSteps();
+  annotateLesson(unit);
   const words=$('n5-words');
   if(words){
    const heading=words.querySelector('h2');
