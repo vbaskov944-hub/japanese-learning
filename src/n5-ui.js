@@ -51,7 +51,7 @@ function displaySettings(host){
   control.onchange=()=>{displayPrefs[field]=control.checked;persist(appearanceKey,displayPrefs);applyDisplay()}
  }
  el(host,'p','Подсказки в экзамене и текст заданий определяются правилами упражнения.','note');
- const label=el(host,'label','Чтение после самопроверки слова');
+ const label=el(host,'label','Чтение после самопроверки слова','review-preference');
  choose(label,[['auto','Уменьшать помощь'],['full','Всегда подробно'],['manual','По запросу']],v=>setPref('readingHelp',v),prefs.readingHelp||'auto');
  el(host,'p','После первого самостоятельного ответа скрывается транскрипция, после второго — чтение. Ошибка возвращает помощь. Отключённые виды подсказок остаются скрытыми.','note');
  el(host,'h2','Чтение и звук');

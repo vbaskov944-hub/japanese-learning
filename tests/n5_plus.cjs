@@ -51,6 +51,23 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await go('n5-queue');await picker.selectOption(':list:Мои занятия');
   await p.getByText('Сверить ответ',{exact:true}).click();
   assert.equal(await p.locator('.review-reveal .kana-reading').count(),0);
+  await go('n5-syntax-11');
+  await p.getByLabel('Формат',{exact:true}).selectOption('dictate');
+  await p.locator('textarea').fill('駅へバスに行きます。');
+  await p.locator('#n5-syntax-practice [data-sound]').first().click();
+  await p.waitForFunction(()=>playing?.audio.currentTime>0);
+  await p.locator('#n5-player [data-media=toggle]').click();
+  await p.locator('textarea').press('Enter');
+  assert.equal(await p.locator('.submitted-copy mark').innerText(),'に');
+  assert(await p.locator('.ime-box').isHidden());
+  for(const [width,height] of [[320,690],[375,780],[844,390],[1440,960]]){
+   await p.setViewportSize({width,height});
+   await p.locator('.compose-feedback .primary').scrollIntoViewIfNeeded();
+   const a=await p.locator('.compose-feedback .primary').boundingBox(),b=await p.locator('#n5-player').boundingBox();
+   assert(b&&a.y+a.height<=b.y,'audio covers feedback at '+width)
+  }
+  await p.getByText('Ещё раз',{exact:true}).click();
+  assert(await p.locator('textarea').isEditable());
   assert.deepEqual(errors,[]);
   console.log('PASS five contrasts, list launch, review stages, failed recall, backup and manual mode')
  }finally{await b.close()}

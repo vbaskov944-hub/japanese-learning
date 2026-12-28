@@ -195,6 +195,10 @@ function contrastNote(a,b,i){
  if(/[一-鿿]/.test(target)&&/^[ぁ-ゖ]+$/.test(actual))return 'Сверь чтение выделенного кандзи с образцом и записью.';
  return ''
 }
+function closestModel(item,value){
+ const kana=!/[一-龯]/.test(value);
+ return item.answers.find(a=>kana&&!/[一-龯]/.test(a))||item.answers[0]
+}
 function difference(value,model){
  const a=syntaxNormalize(value),b=syntaxNormalize(model);
  if(/[。.!?、,]/.test(a)&&!/[。.!?、,]/.test(b))return 'Проверьте границы слов. Точка завершает фразу, запятая не должна разрывать слово.';
@@ -242,11 +246,22 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
      const heading=document.createElement('p');
      const open=free||kind==='produce'||kind==='repair';
      heading.className=accepted?'answer-ok':'answer-review';
-     heading.textContent=free?'Один из возможных примеров':accepted?'Верно.':(open?'Ваш вариант требует сверки. ':'Ответ отличается от образца. ')+difference(value,item.answers.find(a=>!/[一-龯]/.test(value)&&!/[一-龯]/.test(a))||item.answers[0]);
+     heading.textContent=free?'Один из возможных примеров':accepted?'Верно.':(open?'Ваш вариант требует сверки. ':'Ответ отличается от образца. ')+difference(value,closestModel(item,value));
      feedback.append(heading);
      if(!free&&!accepted){
        const row=el(feedback,'div','Ваш ответ · ','submitted-copy');
-       el(row,'span',value).lang='ja';
+       const text=el(row,'span');text.lang='ja';
+       const target=syntaxNormalize(closestModel(item,value)),typed=syntaxNormalize(value);
+       let start=0,end=0;
+       while(start<Math.min(typed.length,target.length)&&typed[start]===target[start])start++;
+       while(end<Math.min(typed.length,target.length)-start&&typed.at(-1-end)===target.at(-1-end))end++;
+       const raw=[...value],positions=raw.flatMap((c,i)=>/\s/.test(c)?[]:[i]);
+       if(positions.length===typed.length+Number(/[。.!?]$/.test(value))&&start<typed.length-end){
+        const left=positions[start],right=positions[typed.length-end-1]+1;
+        text.append(raw.slice(0,left).join(''));
+        el(text,'mark',raw.slice(left,right).join(''));
+        text.append(raw.slice(right).join(''))
+       }else text.textContent=value;
        el(feedback,'small',kind==='dictate'?'В записи':'Образец','model-label')
      }
      if(!free)remember(accepted?'done':'review');

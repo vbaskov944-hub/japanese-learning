@@ -1237,3 +1237,10 @@ html:has(.reader-sheet[open]){overflow:hidden}
 .app .review-reveal .listen{margin-inline-start:auto}
 .app .review-reveal button{min-height:44px}
 .app #daily-content select{max-width:100%;min-width:0}
+/* After checking the dictation, leave the result and retry buttons unobstructed. */
+.app main:has(.compose-feedback:not(:empty)) #n5-player{position:relative;inset:auto;margin:8px auto}
+.app #catalog .ime-box:has(+.compose-feedback .submitted-copy){display:none}
+.app #catalog .submitted-copy mark{background:var(--blush);color:var(--red);font-weight:700;border-bottom:2px solid currentColor}
+.app #catalog .train-list{grid-column:1/-1}
+.app[data-view=n5-settings] #daily-content .review-preference{display:grid;grid-template-columns:1fr;gap:6px}
+.app[data-view=n5-settings] .review-preference select{width:100%;font-size:16px}
