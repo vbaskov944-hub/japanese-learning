@@ -303,7 +303,7 @@ function tidyPage(page,unit,restore){
  }
  if(page==='n5-backup'){
   const dest=$('daily-content');
-  dest.insertAdjacentHTML('afterbegin','<h2>Завершено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+reviewWeek()+progressOverview())
+  dest.insertAdjacentHTML('afterbegin','<h2>Завершено тем · '+courseState.done.length+' из 24</h2><progress aria-label="Пройдено" max="24" value="'+courseState.done.length+'"></progress>'+reviewWeek()+skillProgress()+progressOverview())
  }
  if(page==='n5-lexicon'){
   $('lex-reset').title='Очистить запрос и сбросить тему';

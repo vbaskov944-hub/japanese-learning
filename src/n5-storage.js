@@ -1,6 +1,16 @@
 const historyKey='kana-n5-results-v2';
 const notebookKey='kana-n5-notebook-v1',compositionKey='kana-n5-composition-v1',appearanceKey='kana-n5-display-v1';
-const optionalKeys=[notebookKey,compositionKey,appearanceKey];
+const libraryKey='kana-n5-library-v1';
+const optionalKeys=[notebookKey,compositionKey,appearanceKey,libraryKey];
+function validLibrary(value){
+ return plainRecord(value)&&Object.entries(value).every(([id,a])=>
+  /^word:(0|[1-9]\d*)$/.test(id)&&!!courseLexicon[id.slice(5)]&&plainRecord(a)&&
+  typeof a.note==='string'&&a.note.length<=1200&&Array.isArray(a.lists)&&a.lists.length<=40&&
+  a.lists.every(n=>typeof n==='string'&&n.trim()===n&&n.length>0&&n.length<=48))
+}
+const savedLibrary=localValue(libraryKey,{});
+const library=validLibrary(savedLibrary)?savedLibrary:{};
+if(library!==savedLibrary)localProblem();
 const appKeys=[key,courseKey,romajiKey,n5TranscriptionKey,prefsKey,dailyKey,historyKey,...optionalKeys];
 function backupKeys(){
  return [...new Set([...Object.keys(localStorage),...pendingWrites.keys(),...Array.from(sessionProgress.keys(),k=>progressPrefix+k)])]
@@ -50,6 +60,7 @@ function validPrefs(v){
 }
 function plainRecord(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
 function recordOK(k,v){
+ if(k===libraryKey)return validLibrary(v);
  if(k===notebookKey)return plainRecord(v)&&Object.entries(v).every(([unit,row])=>
    /^([1-9]|1[0-9]|2[0-4])$/.test(unit)&&plainRecord(row)&&Object.entries(row).every(([grade,n])=>
     ['yes','again'].includes(grade)&&Number.isSafeInteger(n)&&n>=0));

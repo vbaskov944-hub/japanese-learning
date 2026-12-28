@@ -787,6 +787,11 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
       const message=(index===answer?'Верно. ':'Верный ответ: '+options[answer]+'. ')+reason;
       if(isN5Route(lastPage)){
         formatJapanese(feedback,message);
+        if(index!==answer&&unit&&options[index]!==undefined){
+          const comparison=el(feedback,'span','','choice-contrast');comparison.dataset.n5Own='';
+          comparison.textContent='Твой ответ · '+options[index];
+          feedback.prepend(comparison);
+        }
         addRevealedOptions(feedback,options);
       }else feedback.textContent=message;
      if(reviewSound && !sound){
@@ -3064,6 +3069,7 @@ function openLexicon(){
  const panel=$('n5-lex'), search=panel.querySelector('input'), list=panel.querySelector('tbody');
  const count=panel.querySelector('output'), more=$('lex-more'), theme=$('lex-theme');
  for(const name of Object.keys(themeWords))theme.add(new Option(name,name));
+ listFilters(theme);
  let matches=[],offset=0;
  function append(){
    for(const entry of matches.slice(offset,offset+30)){
@@ -3088,7 +3094,7 @@ function openLexicon(){
    $('lex-reset').hidden=!query&&!theme.value;append();
    if(matches.length===1)list.querySelector('.lex-example').open=true;
  }
- search.value=prefs.query||'';theme.value=prefs.theme||'';
+ search.value=prefs.query||'';theme.value=prefs.theme||'';if(theme.selectedIndex<0)theme.value='';
  $('lex-reset').onclick=()=>{theme.value='';search.value='';filter();search.focus()};
  more.onclick=append;search.oninput=theme.onchange=filter;
  const taught=new Set(n5Topics.flatMap(topic=>topic.readings??[]).flatMap(([word])=>word.match(/\p{Script=Han}/gu)??[]));

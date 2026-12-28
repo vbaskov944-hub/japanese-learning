@@ -41,6 +41,29 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await token.press('Enter');await sheet.locator('.reader-close').tap();
   await go('n5-lab');assert.equal(await p.locator('.reader-token').count(),0);
   await go('n5-final');assert.equal(await p.locator('.reader-token').count(),0);
+  await go('n5-lexicon');
+  await p.getByRole('searchbox').fill('школа');
+  await p.locator('.personal-edit').click();
+  const memo='Вспомнить 学校 <b>тест</b>';
+  await sheet.locator('textarea').fill(memo);
+  await sheet.locator('input').fill('Учёба');
+  await sheet.getByText('Сохранить').click();
+  await p.reload();
+  await p.locator('#lex-reset').click();
+  await p.locator('#lex-theme').selectOption({label:'Учёба'});
+  assert.equal(await p.locator('.lex-card').count(),1);
+  assert.equal(await p.locator('.personal-note').innerText(),memo);
+  assert(await p.evaluate(()=>{
+   const copy=snapshot();
+   const key=Object.keys(library)[0];validateBackup(copy);
+   localStorage.removeItem(libraryKey);restoreBackup(copy);
+   if(localValue(libraryKey,{})[key].note!==library[key].note)return false;
+   copy.records[libraryKey][key].lists=[null];
+   try{restoreBackup(copy);return false}catch{return localValue(libraryKey,{})[key].note===library[key].note}
+  }));
+  await p.locator('.personal-edit').click();await sheet.locator('input[type=checkbox]').uncheck();
+  await sheet.locator('textarea').fill('');await sheet.getByText('Сохранить').click();
+  assert.equal(await p.locator('.lex-card').count(),30);
   assert.deepEqual(errors,[]);console.log('PASS',stats);
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

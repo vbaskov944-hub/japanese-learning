@@ -243,7 +243,7 @@ function describeCard(id){
  const [type,x,y]=id.split(':'),n=Number(x),i=Number(y);
  if(type==='word'){
   const row=courseLexicon[n],audio=n5Support.words[lexiconKey(row)];
-  return {prompt:'Назови по-японски · '+row[2],answer:row[0]+' · '+row[1],reason:row[2],audio,example:contextFor(row)}
+  return {prompt:'Назови по-японски · '+row[2],answer:row[0]+(normalizeKana(row[0])===normalizeKana(row[1])?'':' · '+row[1]),reason:row[2],audio,example:contextFor(row)}
  }
  if(type==='write'){
   const w=writingTasks(n)[i];return {prompt:'Напиши по памяти · '+w.hint,answer:w.text,reason:'Сверь написание и порядок черт в уроке.',audio:studyEntry(w.text)?.[1]}
@@ -336,7 +336,19 @@ function reviewQueue(panel,errors){
    replyBox(box,[card.answer,n5KanaText(card.example[0][1])],result)
   }else if(card.choices?.length&&card.c>=0){
    optionsIn(box,card.choices,card.c,result);
-   act(box,'Нужна подсказка',ev=>{assisted=true;ev.target.disabled=true;el(box,'p',card.reason)})
+   const buttonHint=act(box,'Нужна подсказка',()=>{
+    assisted=true;
+    const hint=el(box,'div','','hint-steps');hint.dataset.n5Own='';
+    const listening=!!card.sound;
+    const rule=id.startsWith('grammar:')?n5Content.grammar[a.n][+id.split(':')[2]]:null;
+    el(hint,'p',listening?'Прослушай ещё раз. Обрати внимание на конец фразы.':rule?'Определи, какая часть схемы пропущена.':'Определи, что нужно выбрать — значение, чтение или форму.');
+    buttonHint.textContent='Правило';
+    buttonHint.onclick=()=>{
+     el(hint,'p',rule?.formula||(!listening&&a.n?topicsById(a.n):'Сравни долготу гласных, паузы и окончания вариантов.'));
+     buttonHint.textContent='Разобрать ответ';
+     buttonHint.onclick=()=>{el(hint,'p',card.reason);buttonHint.remove()}
+    }
+   })
   }else act(box,'Сверить ответ',()=>{
    box.replaceChildren();el(box,'p',card.answer,'jp-example');
    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));

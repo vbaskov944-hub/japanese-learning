@@ -58,7 +58,9 @@ function findWords(query,theme=''){
 }
 function matchWord(row,query,theme){
  const aliases=aliasRows.get(row);
- if(theme&&!aliases.some(r=>themeWords[theme]?.has(lexiconKey(r))))return false;
+ if(theme?.startsWith(':')){
+  if(!inList('word:'+courseLexicon.indexOf(row),theme))return false
+ }else if(theme&&!aliases.some(r=>themeWords[theme]?.has(lexiconKey(r))))return false;
  if(!query)return true;
  if(/[a-zāīōūē]/i.test(query))return romanKey(romanizeN5(row[1])).includes(romanKey(query));
  return aliases.some(r=>normalizeKana(r.join(' ')).includes(query)||
@@ -106,9 +108,11 @@ function lexExtras(cell,row,copy){
    },'inline-word');
    jump(links,'n5-guide','Примеры в правилах').onclick=()=>setPref('guide',row[0])
  }
+ personalWord(fold,id,row[0]);
  const b=act(cell,daily[id]?.star?'★ В коллекции':'☆ На повторение',()=>{
   if(!daily[id])schedule(id,unit,null);
-  daily[id].star=!daily[id].star;saveDaily();refresh()
+  daily[id].star=!daily[id].star;saveDaily();refresh();
+  if($('lex-theme').value===':star')$('lex-theme').onchange()
  },'word-star');
  function refresh(){
   const selected=!!daily[id]?.star;
@@ -148,3 +152,68 @@ function n5Guide(panel){
  search.oninput=render;render()
 }
 let openCard=null;
+
+// Keep personal data separate from the SRS schedule. The numeric part is the
+// existing stable courseLexicon index used for word cards and backups.
+function personalLists(){
+ return [...new Set(Object.values(library).flatMap(rec=>rec.lists))].sort((a,b)=>a.localeCompare(b,'ru'))
+}
+function listFilters(select){
+ const current=select.value;
+ select.querySelector('optgroup')?.remove();
+ const group=el(select,'optgroup');group.label='Мой словарь';
+ group.append(new Option('Избранное',':star'),new Option('С заметками',':notes'));
+ for(const list of personalLists())group.append(new Option(list,':list:'+list));
+ select.value=current; if(select.selectedIndex<0)select.value=''
+}
+function inList(id,filter){
+ if(filter===':star')return daily[id]?.star;
+ if(filter===':notes')return !!library[id]?.note;
+ return filter.startsWith(':list:')&&library[id]?.lists.includes(filter.slice(6))
+}
+function personalWord(host,id,word){
+ const section=el(host,'div','','personal-word');section.dataset.n5Own='';
+ function paint(){
+  section.replaceChildren();
+  const saved=library[id];
+  if(saved?.note)el(section,'p',saved.note,'personal-note');
+  if(saved?.lists.length)el(section,'small',saved.lists.join(' · '));
+  act(section,saved?'Изменить заметку и списки':'Заметка и списки',()=>readerSheet(sheet=>{
+   const title=el(sheet,'h2',word);title.lang='ja';title.id='reader-title';
+   const label=el(sheet,'label','Моя заметка');
+   const note=el(label,'textarea');note.maxLength=1200;note.rows=3;note.value=saved?.note||'';
+   const options=el(sheet,'div','','list-options');
+   for(const name of personalLists()){
+    const item=el(options,'label'),check=el(item,'input');check.type='checkbox';check.value=name;
+    check.checked=!!saved?.lists.includes(name);item.append(name)
+   }
+   const input=el(el(sheet,'label','Новый список'),'input');input.placeholder='Например, «В поездке»';input.maxLength=48;
+   const help=el(sheet,'p','Списки доступны в фильтре «Тема». Данные хранятся на устройстве и входят в резервную копию.','note');
+   act(sheet,'Сохранить',()=>{
+    const lists=new Set([...options.querySelectorAll('input:checked')].map(e=>e.value));
+    if(input.value.trim())lists.add(input.value.trim());
+    if(lists.size>40){help.textContent='Выберите до 40 списков для слова.';return}
+    const text=note.value.trim();
+    if(text||lists.size)library[id]={note:text,lists:[...lists]};
+    else delete library[id];
+    persist(libraryKey,library);sheet.close();paint();
+    const select=$('lex-theme');
+    if(select){
+     const filtered=select.value.startsWith(':');
+     listFilters(select);
+     if(filtered)select.onchange()
+    }
+   },'primary')
+  }),'personal-edit')
+ }
+ paint()
+}
+function skillProgress(){
+ const groups=[['Слова',['word']],['Грамматика',['grammar','syntax','bridge']],['На слух',['scene','dictation']],['Письмо',['write']]];
+ const tiles=groups.map(([name,types])=>{
+  const cards=Object.entries(daily).filter(([id,a])=>types.includes(id.split(':')[0])&&a.h.length);
+  const hits=cards.filter(([,a])=>{const [,ok,hint]=a.h.at(-1);return ok&&!hint}).length;
+  return '<div><span>'+name+'</span><b>'+hits+' / '+cards.length+'</b><progress max="'+(cards.length||1)+'" value="'+hits+'" aria-label="'+name+'"></progress></div>'
+ });
+ return '<section class="skill-stats"><h2>По навыкам</h2><p class="note">Последний ответ без ошибки и подсказки из всех проверенных карточек каждого вида.</p><div>'+tiles.join('')+'</div></section>'
+}
