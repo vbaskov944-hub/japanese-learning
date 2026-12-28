@@ -11,7 +11,7 @@ const routes=['home','N5','n5-writing','lesson1','tables','hiragana','katakana',
    await p.goto('http://ui.test/');
    for(const colorScheme of ['light','dark']){
      await p.emulateMedia({colorScheme});
-     for(const width of [320,360,390,430,768,1024,1440,1920]){
+     for(const width of [320,360,375,390,430,768,1024,1440,1920]){
        await p.setViewportSize({width,height:width===1024?768:844});
        const issues=await p.evaluate(async routes=>{
          const missed=[];
