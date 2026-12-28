@@ -1230,3 +1230,10 @@ html:has(.reader-sheet[open]){overflow:hidden}
 .app .submitted-copy{border-bottom:1px solid var(--line);margin:8px 0;padding:4px 0 8px;overflow-wrap:anywhere}
 .app .submitted-copy span{font-size:1.1em}
 .app .model-label{display:block;color:var(--sub)}
+.app #catalog .train-list:not([hidden]){display:block;width:100%;margin:8px 0 12px;min-height:46px}
+.app #catalog .train-list[hidden]{display:none}
+.app #catalog .review-reveal{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--surface);margin:8px 0 12px}
+.app .review-reveal strong{font-size:calc(1.45em * var(--jp));overflow-wrap:anywhere;line-height:1.55}
+.app .review-reveal .listen{margin-inline-start:auto}
+.app .review-reveal button{min-height:44px}
+.app #daily-content select{max-width:100%;min-width:0}

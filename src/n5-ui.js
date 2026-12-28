@@ -51,6 +51,9 @@ function displaySettings(host){
   control.onchange=()=>{displayPrefs[field]=control.checked;persist(appearanceKey,displayPrefs);applyDisplay()}
  }
  el(host,'p','Подсказки в экзамене и текст заданий определяются правилами упражнения.','note');
+ const label=el(host,'label','Чтение после самопроверки слова');
+ choose(label,[['auto','Уменьшать помощь'],['full','Всегда подробно'],['manual','По запросу']],v=>setPref('readingHelp',v),prefs.readingHelp||'auto');
+ el(host,'p','После первого самостоятельного ответа скрывается транскрипция, после второго — чтение. Ошибка возвращает помощь. Отключённые виды подсказок остаются скрытыми.','note');
  el(host,'h2','Чтение и звук');
  host.append($('catalog').querySelector('[data-audio-speed]'));
  el(host,'h2','Образец');
@@ -97,6 +100,8 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  const midnight=new Date().setHours(0,0,0,0);
  const reviewed=Object.values(daily).filter(card=>card.h?.some(([time])=>time>=midnight)).length;
  const done=courseState.done.length,lesson=/^n5-topic-(\d+)$/.exec(target);
+ const effort=due.filter(([,a])=>a.fail).length;
+ if(effort)plan=plan.replace('Начни с повторения.','Сначала карточки с ошибками ('+effort+'), затем остальные по сроку.');
  const heading=lesson?topicsById(+lesson[1]):target==='n5-final'?'Незавершённый экзамен':point;
  const step=lesson?'Урок '+lesson[1]+' из 24'+(point.match(/ · (?:задание \d+|результат)$/)?.[0]||''):'Продолжить';
  return `<section class="dashboard" data-n5-own>

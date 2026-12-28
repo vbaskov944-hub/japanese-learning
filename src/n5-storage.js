@@ -53,7 +53,7 @@ function validPrefs(v){
  const page=v.last?.page;
  return (!v.last||typeof page==='string'&&/^(lesson1|n5-(?:topic-(?:[1-9]|1\d|2[0-4])|review-(?:6|12|18|24)|lab|bridge|syntax(?:-\d{1,2})?))$/.test(page)&&
   (!v.last.open||Array.isArray(v.last.open)&&v.last.open.every(Number.isInteger))&&(!v.last.y||Number.isFinite(v.last.y)))&&
- [undefined,100,125,150,200].includes(v.size)&&[undefined,1,.8].includes(v.speed)&&[undefined,...sessions].includes(v.minutes)&&
+ [undefined,'auto','manual','full'].includes(v.readingHelp)&&[undefined,100,125,150,200].includes(v.size)&&[undefined,1,.8].includes(v.speed)&&[undefined,...sessions].includes(v.minutes)&&
  [v.query,v.guide,v.theme].every(x=>x===undefined||typeof x==='string')&&(!v.syntax||(Object.hasOwn(syntaxKinds,v.syntax.kind)||Object.hasOwn(composeKinds,v.syntax.kind))&&Number.isInteger(v.syntax.index)&&v.syntax.index>=0&&['0','1','2','3'].includes(v.syntax.level))&&
  (v.scene===undefined||Number.isInteger(v.scene)&&v.scene>=0&&v.scene<lab.scenes.length+lab.stories.length)&&[undefined,0,1].includes(v.part)&&
  (v.bridge===undefined||Number.isInteger(v.bridge)&&v.bridge%2===0&&!!lab.bridge[v.bridge])

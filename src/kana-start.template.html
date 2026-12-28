@@ -3070,6 +3070,10 @@ function openLexicon(){
  const count=panel.querySelector('output'), more=$('lex-more'), theme=$('lex-theme');
  for(const name of Object.keys(themeWords))theme.add(new Option(name,name));
  listFilters(theme);
+ const train=button('Тренировать список',()=>{
+   requestedWordList=theme.value;location.hash='n5-queue'
+ },'primary train-list');
+ panel.querySelector('table').before(train);
  let matches=[],offset=0;
  function append(){
    for(const entry of matches.slice(offset,offset+30)){
@@ -3087,6 +3091,7 @@ function openLexicon(){
  function filter(){
    const query=normalizeKana(search.value.trim());
     matches=findWords(query,theme.value);
+    train.hidden=!theme.value.startsWith(':list:')||!!query||!matches.length;
     setPref('query',search.value);setPref('theme',theme.value);
    offset=0;list.replaceChildren();
    count.textContent=matches.length?'Найдено: '+matches.length:'Ничего не найдено. Проверьте написание или сбросьте фильтр.';

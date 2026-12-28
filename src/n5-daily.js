@@ -274,15 +274,48 @@ function describeCard(id){
  const transfer=type==='transfer',story=type==='stories',ix=transfer?n-1:n,row=lab[type][ix];
  return {prompt:transfer?row[2]:story?row[0]+' '+row[5]:row[0].replace(row[6],'（　）')+' '+row[2],choices:row.slice(transfer?3:6,transfer?6:9),c:0,answer:row[transfer?3:6],reason:row[story?9:transfer?6:5],example:[transfer?[row[0],row[1],row[6]]:row,type+'-'+ix]}
 }
+let requestedWordList='';
+function reviewReading(host,id,card,record){
+ const row=courseLexicon[+id.split(':')[1]];
+ const [w,k]=row;
+ const streak=record.h.slice(-3).reverse().findIndex(([,ok,help])=>!ok||help);
+ const wins=streak<0?Math.min(record.h.length,3):streak;
+ const level=prefs.readingHelp==='full'?0:prefs.readingHelp==='manual'?3:wins;
+ const answer=el(host,'div','','review-reveal');
+ el(answer,'strong',w).lang='ja';
+ const kana=w!==n5KanaText(k)&&displayPrefs.furigana!==false;
+ function clues(all){
+  if(kana)el(answer,'span',n5KanaText(k),'kana-reading').lang='ja';
+  if(all)answer.insertAdjacentHTML('beforeend',hepburnLine(k)+transcriptionLine(k))
+ }
+ if(level<2)clues(level===0);
+ if(level>0){
+  const help=act(answer,level===1?'Транскрипция':'Показать чтение',()=>{
+   help.remove();answer.querySelector('.kana-reading')?.remove();clues(true)
+  });
+  const test=el(answer,'span');test.innerHTML=hepburnLine(k)+transcriptionLine(k);
+  if(![...test.children].some(el=>getComputedStyle(el).display!=='none')&&(!kana||level===1))help.remove();
+  test.remove()
+ }
+ if(card.audio)answer.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer))
+}
 function reviewQueue(panel,errors){
  let filter=errors?'errors':'due',index=0,items=[];
  const mins=prefs.minutes||15;
  const controls=el(panel,'div','','row'),where=el(panel,'section');
- const picker=choose(controls,[['due','На сегодня'],['errors','Ошибки'],['star','Избранное'],['all','Вся коллекция']],x=>{filter=x;reset()},filter);
+ const lists=personalLists().map(name=>[':list:'+name,'Список · '+name]);
+ if(!errors&&lists.some(([id])=>id===requestedWordList))filter=requestedWordList;
+ requestedWordList='';
+ const picker=choose(controls,[['due','На сегодня'],['errors','Ошибки'],['star','Избранное'],['all','Вся коллекция'],...lists],x=>{filter=x;reset()},filter);
  picker.setAttribute('aria-label','Показать карточки');
  function reset(){
   const all=Object.entries(daily);
-  items=(filter==='due'?dueItems():all.filter(([,a])=>filter==='all'||(filter==='star'?a.star:a.fail))).slice(0,filter==='due'?reviewLimit(mins,all.filter(([,a])=>a.due<=Date.now()).length):Infinity);
+  if(filter.startsWith(':list:')){
+   items=visibleWords.flatMap(row=>{
+    const id='word:'+courseLexicon.indexOf(row);
+    return inList(id,filter)?[[id,daily[id]||{n:wordUnit(row),h:[],step:0}]]:[]
+   })
+  }else items=(filter==='due'?dueItems():all.filter(([,a])=>filter==='all'||(filter==='star'?a.star:a.fail))).slice(0,filter==='due'?reviewLimit(mins,all.filter(([,a])=>a.due<=Date.now()).length):Infinity);
   index=0;render()
  }
  function render(){
@@ -294,6 +327,7 @@ function reviewQueue(panel,errors){
    jump(where,'home','К плану на сегодня');return
   }
   const [id,a]=items[index],card=describeCard(id);
+  if(filter.startsWith(':list:'))jump(where,'n5-lexicon','К словарю');
   const title=el(where,'h2',reviewLabels[id.split(':')[0]]+' · '+(index+1)+' из '+items.length);
   title.tabIndex=-1;title.focus({preventScroll:true});
   const gauge=el(where,'progress');gauge.max=items.length;gauge.value=index;gauge.setAttribute('aria-label','Повторено');
@@ -302,6 +336,7 @@ function reviewQueue(panel,errors){
   const box=el(where,'div');let assisted=false;
   function result(ok,selected){
    schedule(id,a.n,ok,assisted);
+   if(a!==daily[id])Object.assign(a,daily[id]);
    const [kind,x,y]=id.split(':');
    if(kind==='syntax')recordCourseValue('syntax:'+x,{correct:ok&&!assisted});
    if(kind==='lesson'&&!assisted){
@@ -316,7 +351,7 @@ function reviewQueue(panel,errors){
    el(box,'p',card.reason);
    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));
    if(card.example)exampleLine(box,...card.example,kind==='word'?courseLexicon[+x]:null);
-   if(a.fail>=2&&!a.n){
+   if(a.fail>=2&&!a.n&&kind==='word'){
     el(box,'p','Закрой слово и назови его по смыслу. Сверь чтение вслух. Попробуй завтра без опоры.');
     jump(box,'n5-guide','Поиск в справочнике').onclick=()=>setPref('guide',courseLexicon[+x][0])
    }
@@ -354,12 +389,17 @@ function reviewQueue(panel,errors){
     }
    })
   }else act(box,'Сверить ответ',()=>{
-   box.replaceChildren();el(box,'p',card.answer,'jp-example');
-   if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer));
+   box.replaceChildren();
+   if(id.startsWith('word:'))reviewReading(box,id,card,a);
+   else{
+    el(box,'p',card.answer,'jp-example');
+    if(card.audio)box.insertAdjacentHTML('beforeend',studyPlay(card.audio,card.answer))
+   }
    act(box,'Вспомнил',()=>result(true));act(box,'Нужно повторить',()=>result(false))
   });
   const star=act(where,a.star?'★ В избранном':'☆ В избранное',()=>{
-   a.star=!a.star;saveDaily();
+   if(!daily[id])schedule(id,a.n,null);
+   a.star=!daily[id].star;daily[id].star=a.star;saveDaily();
    if(filter==='star'&&!a.star){
     items.splice(index,1);index=Math.min(index,Math.max(0,items.length-1));render();
     if(!items.length)picker.focus();
