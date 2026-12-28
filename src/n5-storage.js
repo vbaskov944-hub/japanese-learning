@@ -1,7 +1,14 @@
 const historyKey='kana-n5-results-v2';
 const notebookKey='kana-n5-notebook-v1',compositionKey='kana-n5-composition-v1',appearanceKey='kana-n5-display-v1';
 const libraryKey='kana-n5-library-v1';
-const optionalKeys=[notebookKey,compositionKey,appearanceKey,libraryKey];
+const ixKey='kana-n5-interactive-v1';
+function validInteractive(v){
+ const counter=n=>Number.isSafeInteger(n)&&n>=0;
+ return plainRecord(v)&&['translation','latin','cyrillic','tips','furigana','colors'].every(k=>v[k]===undefined||typeof v[k]==='boolean')&&
+ [undefined,0,1,2].includes(v.mode)&&plainRecord(v.done)&&Object.entries(v.done).every(([id,n])=>/^[a-z0-9-]{1,48}$/.test(id)&&counter(n))&&
+ (!v.resume||plainRecord(v.resume)&&/^[a-z]+-\d+$/.test(v.resume.id)&&counter(v.resume.index)&&v.resume.index<50);
+}
+const optionalKeys=[ixKey,notebookKey,compositionKey,appearanceKey,libraryKey];
 function validLibrary(value){
  return plainRecord(value)&&Object.entries(value).every(([id,a])=>
   /^word:(0|[1-9]\d*)$/.test(id)&&!!courseLexicon[id.slice(5)]&&plainRecord(a)&&
@@ -60,6 +67,7 @@ function validPrefs(v){
 }
 function plainRecord(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
 function recordOK(k,v){
+ if(k===ixKey)return validInteractive(v);
  if(k===libraryKey)return validLibrary(v);
  if(k===notebookKey)return plainRecord(v)&&Object.entries(v).every(([unit,row])=>
    /^([1-9]|1[0-9]|2[0-4])$/.test(unit)&&plainRecord(row)&&Object.entries(row).every(([grade,n])=>

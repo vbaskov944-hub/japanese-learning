@@ -186,3 +186,6 @@ GitHub Pages опубликовал 347ee46. Actions 50864549163 прошёл с
 
 ## Interactive N5 · 01
 Принята сохранённая копия N5_INTERACTIVE_MASTER_PROMPT.md (32 раздела). Чистый main 477ece5 совпал с origin. Прочитаны R4–R6, UX_FINAL_REPORT и локальные макеты. HTML 53082025 Б. RTK и lean-coding не обнаружены. Следом — общий модуль и сохранение.
+
+## Interactive N5 · 02
+Ядро src/n5-interactive*, инструменты сборки и звука tools/interactive*.py, опциональный ключ в n5-storage.js. AST объединённого JS проходит node --check. Пока без включения маршрутов, синтез локально продолжается. Следом — разбор и память.
