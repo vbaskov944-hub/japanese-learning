@@ -167,12 +167,41 @@ function imeAnswer(host,submit,ready=()=>true){
  input.onblur=()=>viewport?.removeEventListener('resize',bringIntoView);
  return input;
 }
+// Explanations never participate in grading. Limit diagnosis to an observable contrast.
+function contrastNote(a,b,i){
+ let endA=a.length,endB=b.length;
+ while(endA>i&&endB>i&&a[endA-1]===b[endB-1]){endA--;endB--}
+ const actual=a.slice(i,endA),target=b.slice(i,endB);
+ if(target==='っ'&&!actual||actual==='っ'&&!target)return 'Маленькая っ занимает одну мору. Перед следующей согласной нужна пауза только там, где есть っ.';
+ if(/^[ゃゅょやゆよ]$/.test(target)&&(!actual||/^[ゃゅょやゆよ]$/.test(actual)))return 'Маленькие ゃ, ゅ и ょ читаются слитно с предыдущим знаком. Большие や, ゆ и よ занимают отдельную мору.';
+ if((!target||!actual)&&/^[ーういおあえ]$/.test(actual+target)&&i>0&&/[ぁ-ゖ]/.test(b[i-1]))return 'Сверь долготу гласной и число мор. Долгая гласная занимает два счёта.';
+ const endings={'ました':'вежливое прошедшее','ます':'вежливое непрошедшее','ませんでした':'вежливое отрицание в прошлом','ません':'вежливое отрицание','でした':'прошедшее время','です':'вежливое завершение','ましょう':'приглашение','ませんか':'вежливое предложение или вопрос'};
+ const suffix=x=>Object.keys(endings).find(k=>x.endsWith(k));
+ const left=suffix(a),right=suffix(b);
+ if(left&&right&&left!==right&&a.slice(0,-left.length)===b.slice(0,-right.length))return 'Сравни окончания. '+left+' — '+endings[left]+', '+right+' — '+endings[right]+'.';
+ if([...actual].sort().join('')===[...target].sort().join('')&&actual.length>1)return 'Набор знаков совпадает. Сравни порядок слов и положение частиц.';
+ const record=richContexts.get(b)||analyses.get(b);
+ if(record&&target.length===1&&actual.length<=1){
+  let start=0;
+  for(const [index,[role,w]] of record.parts.entries()){
+   if(start===i&&role==='p'&&w===target){
+    const t=readerPart(record.parts,index,record.unit);
+    if(t.rule)return 'В образце '+w+'. '+t.rule
+   }
+   start+=w.length
+  }
+ }
+ if(target==='で'&&/(バス|ばす|でんしゃ|電車|車)$/.test(b.slice(0,i))&&/[行来いき]/.test(b.slice(endB)))return 'В образце で отмечает транспорт. に или へ после названия места указывает цель движения.';
+ if(/[一-鿿]/.test(target)&&/^[ぁ-ゖ]+$/.test(actual))return 'Сверь чтение выделенного кандзи с образцом и записью.';
+ return ''
+}
 function difference(value,model){
  const a=syntaxNormalize(value),b=syntaxNormalize(model);
  if(/[。.!?、,]/.test(a)&&!/[。.!?、,]/.test(b))return 'Проверьте границы слов. Точка завершает фразу, запятая не должна разрывать слово.';
  let i=0;
  while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;
- return 'Первое отличие на месте '+(i+1)+' — у вас '+(a[i]?'«'+a[i]+'»':'конец фразы')+', в образце '+(b[i]?'«'+b[i]+'»':'конец фразы')+'. ';
+ const why=contrastNote(a,b,i);
+ return (why?why+' ':'')+'Первое отличие на месте '+(i+1)+' — у вас '+(a[i]?'«'+a[i]+'»':'конец фразы')+', в образце '+(b[i]?'«'+b[i]+'»':'конец фразы')+'. ';
 }
 function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
  const store=compositionKey,results=localValue(store,{});
@@ -215,6 +244,11 @@ function renderCompose(card,status,bank,unit,kind,onlyErrors,level){
      heading.className=accepted?'answer-ok':'answer-review';
      heading.textContent=free?'Один из возможных примеров':accepted?'Верно.':(open?'Ваш вариант требует сверки. ':'Ответ отличается от образца. ')+difference(value,item.answers.find(a=>!/[一-龯]/.test(value)&&!/[一-龯]/.test(a))||item.answers[0]);
      feedback.append(heading);
+     if(!free&&!accepted){
+       const row=el(feedback,'div','Ваш ответ · ','submitted-copy');
+       el(row,'span',value).lang='ja';
+       el(feedback,'small',kind==='dictate'?'В записи':'Образец','model-label')
+     }
      if(!free)remember(accepted?'done':'review');
      const answer=document.createElement('b');answer.lang='ja';answer.textContent=item.text||item.answers[0]+(kind==='repair'?'。':'');feedback.append(answer);
      if(item.reading){

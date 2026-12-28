@@ -1227,3 +1227,6 @@ html:has(.reader-sheet[open]){overflow:hidden}
  .app .reader-sheet :is(h3,p){margin-block:5px 8px}
  .app #catalog .reader-token{min-inline-size:24px;min-block-size:24px}
 }
+.app .submitted-copy{border-bottom:1px solid var(--line);margin:8px 0;padding:4px 0 8px;overflow-wrap:anywhere}
+.app .submitted-copy span{font-size:1.1em}
+.app .model-label{display:block;color:var(--sub)}
