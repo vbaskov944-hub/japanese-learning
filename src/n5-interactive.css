@@ -81,3 +81,10 @@
 #catalog #nx .tile small{font-size:12px}
 #catalog #nx .tokens button{font-size:19px}}
 @media(prefers-reduced-motion:reduce){#catalog #nx .pop,#catalog #nx .stroke{animation:none;stroke-dashoffset:0}}
+#catalog #nx .tokens button{background:#eee9db}
+#catalog #nx.color .tokens button:not(.test){background:var(--token)}
+#catalog #nx .ix-select select,#catalog #nx select{min-width:0;max-width:100%;font-size:16px;flex:1}
+#catalog #nx .tokens button.sel{border-color:var(--red)}
+#catalog #nx .card .jp,#catalog #nx .pad .jp{overflow-wrap:anywhere}
+#catalog #nx input.field{color:var(--ink);background:var(--paper)}
+#catalog #nx .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}

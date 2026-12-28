@@ -189,3 +189,6 @@ GitHub Pages опубликовал 347ee46. Actions 50864549163 прошёл с
 
 ## Interactive N5 · 02
 Ядро src/n5-interactive*, инструменты сборки и звука tools/interactive*.py, опциональный ключ в n5-storage.js. AST объединённого JS проходит node --check. Пока без включения маршрутов, синтез локально продолжается. Следом — разбор и память.
+
+## Interactive N5 · 03
+Разбор и восстановление по памяти используют 30 согласованных анализов n5Practice и readerPart, src/n5-phrase.js, n5-extra-lines.json, n5-interactive.css. Проверен синтаксис. Далее — глаголы и сцены, затем общий проход в браузере.
