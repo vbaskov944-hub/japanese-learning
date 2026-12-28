@@ -116,6 +116,8 @@ def make_html(require_complete=False, audio_folder=None):
     credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]
     template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
     modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage','reader','ui'))
+    annotations = (ROOT / 'src/n5-annotations.js').read_bytes().replace(b'/*__CONTEXT_READER__*/null', packed(json.loads((ROOT / 'src/n5-context-reader.json').read_text())))
+    modules = modules.replace(b'/*__ANNOTATIONS__*/', annotations)
     modules = modules.replace(b"/*__ART__*/", (ROOT / "src/fuji.svg").read_bytes())
     template = template.replace(b"/*__DAILY__*/", modules.replace(b"/*__LAB__*/",packed(lab())))
     template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes() + (ROOT/'src/n5-ui.css').read_bytes())

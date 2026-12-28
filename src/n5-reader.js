@@ -213,17 +213,28 @@ const posGroups={
  'Счётное выражение':'二冊 三つ 二つ 二本','Наречие':'はやく いくら ゆっくり あまり 一番 一緒に もう一度','Основа глагола':'買い'
 };
 const partNames=new Map(Object.entries(posGroups).flatMap(([name,s])=>s.split(' ').map(w=>[w,name])));
+/*__ANNOTATIONS__*/
 function readerPart(parts,i,unit){
  const [role,w,k,translation,note]=parts[i],particle=role==='p',name=particle&&w==='は'?'h':w==='です'?'c':role==='v'&&['安いです','高いです','新しいです'].includes(w)?'j':role;
  const reading=asParticle(role,w)?({は:'わ',へ:'え',を:'お'})[w]:n5KanaText(k);
- const candidates=readingIndex.get(lexiconKey([w,n5KanaText(k)]))||[];
+ const candidates=particle&&parts[i].length===6?[]:readingIndex.get(lexiconKey([w,n5KanaText(k)]))||[];
  const entry=candidates.length===1?candidates[0]:null;
  const context=particle&&particleContexts[parts[i-1]?.[1]+w];
  const meaning=translation||(particle?context?.[0]||particleMeanings[w]:gloss[w])||entry?.[2];
  const rule=note||(particle?context?.[1]||particles[w]||caseReasons[w]:roleNotes[role]);
  const pos=particle?'Частица':role==='c'?'Связка':partNames.get(w)||(role==='v'||verbForms(w)?'Глагол':'');
  const sound=particle&&asParticle(role,w)?reading:entry?n5Support.words[lexiconKey(entry)]:null;
- return {name,w,reading,meaning,rule,pos,sound,unit,entry}
+ const part={name,w,reading,meaning,rule,pos,sound,unit,entry};
+ if(parts[i].length===6){
+  const detail=detailFor(parts,i);
+  Object.assign(part,detail,{name:detail.name||name,unit:detail.unit||unit});
+  if(role==='p'&&nextRoleOrder[translation])part.order=nextRoleOrder[translation];
+  if(!entry&&detail.base){
+   const rows=visibleWords.filter(x=>x[0]===detail.base);
+   if(rows.length===1)part.entry=rows[0]
+  }
+ }
+ return part
 }
 function readerSheet(fill){
  const sheet=el(document.querySelector('main'),'dialog','','reader-sheet');
@@ -246,17 +257,26 @@ function showPart(part,context){
   const labels=[...new Set([name==='h'?'':pos,readerRoles[name]].filter(Boolean))];
   if(labels.length)el(sheet,'b',labels.join(' · '),'role-name '+name);
   if(meaning)el(sheet,'h3',meaning,'gloss');
+  if(part.base&&part.base!==w){
+   const root=el(sheet,'div','Словарная форма · ','reader-root');
+   el(root,'b',part.base).lang='ja'
+  }
   if(rule)el(sheet,'p',rule);
+  if(part.order)el(sheet,'p',part.order,'reader-order');
   if(context)el(sheet,'p',context,'reader-context');
   if(unit)jump(sheet,unitId(unit),'Урок '+unit+' · '+topicsById(unit)).onclick=()=>{
    sheet.close();
    if(lastPage===unitId(unit))$('n5-grammar')?.scrollIntoView({block:'start'})
   };
-  if(!unit)jump(sheet,'n5-guide','Поиск в справочнике').onclick=()=>{setPref('guide',w);sheet.close()};
+  if(!unit&&!part.entry)jump(sheet,'n5-guide','Поиск в справочнике').onclick=()=>{setPref('guide',w);sheet.close()};
+  if(part.entry&&courseLexicon.includes(part.entry)){
+   const id='word:'+courseLexicon.indexOf(part.entry);
+   wordStar(el(sheet,'div','','reader-add'),id,wordUnit(part.entry),part.entry)
+  }
   if(part.entry)act(sheet,'Открыть в словаре',()=>{
-   sheet.close();setPref('query',w);setPref('theme','');
+   sheet.close();setPref('query',part.entry[0]);setPref('theme','');
    if(lastPage==='n5-lexicon'){
-    const search=$('n5-lex').querySelector('input');$('lex-theme').value='';search.value=w;search.oninput();search.focus()
+    const search=$('n5-lex').querySelector('input');$('lex-theme').value='';search.value=part.entry[0];search.oninput();search.focus()
    }else location.hash='n5-lexicon'
   },'lookup')
  })
@@ -300,16 +320,20 @@ function wordSpans(text,kana,headword){
 }
 function annotateLine(line,kana,context,unit,explicit,headword){
  if(!line||line.closest('#n5-exam')||line.dataset.reader)return;
- const text=line.textContent,record=analyses.get(parseKey(text));
+ const text=line.textContent,rich=!explicit&&richContexts.get(parseKey(text)),record=rich||analyses.get(parseKey(text));
  const source=explicit||record?.parts;
- const full=source&&parseKey(text)===syntaxText(source)&&(!kana||cleanReading(kana)===cleanReading(syntaxKana(source)));
+ const full=source&&(rich?text.replace(/[\s。、？！]/g,''):parseKey(text))===syntaxText(source)&&(!kana||cleanReading(kana)===cleanReading(syntaxKana(source)));
  const parts=full?source:[],ranges=[];
  if(full){
   let start=0;
   for(const [,w] of parts){
-   while(/\s/.test(text[start]||''))start++;
-   if(!text.startsWith(w,start))return;
-   ranges.push([start,start+w.length]);start+=w.length
+   while((rich?/[\s。、？！]/:/\s/).test(text[start]||''))start++;
+   const first=start;
+   for(const c of w){
+    if(rich)while(/\s/.test(text[start]||''))start++;
+    if(text[start++]!==c)return
+   }
+   ranges.push([first,start])
   }
  }else if(kana){
   for(const [a,b,part] of wordSpans(text,kana,headword)){parts.push(part);ranges.push([a,b])}

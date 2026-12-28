@@ -27,11 +27,23 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     const t=readerPart(parts,i,unit);
     if(!t.meaning||!t.reading||!readerRoles[t.name])throw Error(w);
    });
+   for(const [text,{parts}] of richContexts){
+    if(text.replace(/[。、？！]/g,'')!==syntaxText(parts))throw Error(text);
+    parts.forEach(([,w],i)=>{
+     const t=readerPart(parts,i);
+     if(!t.meaning||!t.rule||!t.reading||!readerRoles[t.name])throw Error(text+' '+w)
+    })
+   }
+   for(const [start,token,expected] of [['はを','は','зубы'],['しゃしんをとって','とって','撮る'],['もういちどいって','いって','言う'],['ちちはバス','きます','来る'],['いっしょにさんぽ','さんぽしませんか','散歩する'],['ここではたばこ','で','место действия']]){
+    const {parts}=[...richContexts].find(([k])=>k.startsWith(start))[1];
+    const t=readerPart(parts,parts.findIndex(x=>x[1]===token));
+    if(![t.base,t.meaning,t.rule].join(' ').includes(expected))throw Error(start+' '+token)
+   }
    return [collect(Object.values(n5Content.grammar).slice(4).flatMap(cs=>cs.flatMap(c=>c.examples))),
     collect(lab.scenes.flatMap(x=>x.lines)),collect(visibleWords.map(x=>contextFor(x)[0]),true)]
   });
   assert.deepEqual(stats.slice(0,2),[[96,96,96],[36,36,36]]);
-  assert.deepEqual(stats[2].slice(0,2),[791,791]);
+  assert.deepEqual(stats[2],[791,791,791]);
   const token=p.locator('#n5-grammar .reader-token[data-role=h]').first();
   await token.tap();
   const sheet=p.locator('.reader-sheet');

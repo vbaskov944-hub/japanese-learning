@@ -79,8 +79,9 @@ function verbForms(word){
  }
  return forms
 }
+function wordUnit(row){return n5Topics.findIndex(t=>t.words.some(([w,r])=>aliasRows.get(row).some(x=>x[0]===w&&x[1]===r)))+1}
 function lexExtras(cell,row,copy){
- const id='word:'+courseLexicon.indexOf(row),unit=n5Topics.findIndex(t=>t.words.some(([w,r])=>aliasRows.get(row).some(x=>x[0]===w&&x[1]===r)))+1;
+ const id='word:'+courseLexicon.indexOf(row),unit=wordUnit(row);
  const form=verbForms(row[0]),extra=contextFor(row);
  const fold=el(cell,'details','','word-fold lex-example');
  const title=el(fold,'summary');
@@ -119,6 +120,15 @@ function wordStar(cell,id,unit,row){
  },'word-star');
  function refresh(){
   const selected=!!daily[id]?.star;
+  b.dataset.wordId=id;
+  for(const copy of document.querySelectorAll('.word-star[data-word-id="'+id+'"]')){
+   if(copy!==b){
+    copy.setAttribute('aria-pressed',String(selected));
+    copy.textContent=selected?'★ В коллекции':'☆ На повторение';
+    copy.title=selected?'Убрать из избранного':'Добавить на повторение';
+    copy.setAttribute('aria-label',copy.title+' · '+row[0])
+   }
+  }
   b.setAttribute('aria-pressed',String(selected));
   b.title=selected?'Убрать из избранного':'Добавить на повторение';
   b.setAttribute('aria-label',b.title+' · '+row[0]);

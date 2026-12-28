@@ -1,0 +1,791 @@
+{"word": "初めまして", "kana": "はじめまして", "text": "初めまして、田中です。よろしくお願いします。", "status": "analysis", "externalReview": false}
+{"word": "おはようございます", "kana": "おはようございます", "text": "先生、おはようございます。", "status": "analysis", "externalReview": false}
+{"word": "こんばんは", "kana": "こんばんは", "text": "こんばんは。今夜は寒いですね。", "status": "analysis", "externalReview": false}
+{"word": "おやすみなさい", "kana": "おやすみなさい", "text": "お母さん、おやすみなさい。", "status": "analysis", "externalReview": false}
+{"word": "すみません", "kana": "すみません", "text": "すみません、お会計をお願いします。", "status": "analysis", "externalReview": false}
+{"word": "ごめんなさい", "kana": "ごめんなさい", "text": "遅れてごめんなさい。", "status": "analysis", "externalReview": false}
+{"word": "こんにちは", "kana": "こんにちは", "text": "こんにちは。お元気ですか。", "status": "analysis", "externalReview": false}
+{"word": "ありがとう", "kana": "ありがとう", "text": "手紙をありがとう。", "status": "analysis", "externalReview": false}
+{"word": "ありがとうございます", "kana": "ありがとうございます", "text": "どうもありがとうございます。助かりました。", "status": "analysis", "externalReview": false}
+{"word": "失礼します", "kana": "しつれいします", "text": "お先に失礼します。", "status": "analysis", "externalReview": false}
+{"word": "よろしくお願いします", "kana": "よろしくおねがいします", "text": "初めまして、田中です。よろしくお願いします。", "status": "analysis", "externalReview": false}
+{"word": "お願いします", "kana": "おねがいします", "text": "みず を おねがいします。", "status": "analysis", "externalReview": false}
+{"word": "さようなら", "kana": "さようなら", "text": "さようなら。また明日。", "status": "analysis", "externalReview": false}
+{"word": "また明日", "kana": "またあした", "text": "さようなら。また明日。", "status": "analysis", "externalReview": false}
+{"word": "いただきます", "kana": "いただきます", "text": "皆さん、一緒に食べましょう。いただきます。", "status": "analysis", "externalReview": false}
+{"word": "ごちそうさまでした", "kana": "ごちそうさまでした", "text": "ごちそうさまでした。とてもおいしかったです。", "status": "analysis", "externalReview": false}
+{"word": "いってきます", "kana": "いってきます", "text": "学校にいってきます。", "status": "analysis", "externalReview": false}
+{"word": "いってらっしゃい", "kana": "いってらっしゃい", "text": "いってらっしゃい。気をつけてね。", "status": "analysis", "externalReview": false}
+{"word": "ただいま", "kana": "ただいま", "text": "ただいま。学校から帰ったよ。", "status": "analysis", "externalReview": false}
+{"word": "お帰りなさい", "kana": "おかえりなさい", "text": "お帰りなさい。夕飯ができていますよ。", "status": "analysis", "externalReview": false}
+{"word": "いらっしゃいませ", "kana": "いらっしゃいませ", "text": "いらっしゃいませ。何人ですか。", "status": "analysis", "externalReview": false}
+{"word": "本当ですか", "kana": "ほんとうですか", "text": "本当ですか。私も行っていいですか。", "status": "analysis", "externalReview": false}
+{"word": "もう一度", "kana": "もういちど", "text": "もういちど おねがいします。", "status": "analysis", "externalReview": false}
+{"word": "ゆっくり話してください", "kana": "ゆっくりはなしてください", "text": "もう少しゆっくり話してください。", "status": "analysis", "externalReview": false}
+{"word": "分かりません", "kana": "わかりません", "text": "この言葉の意味が分かりません。", "status": "analysis", "externalReview": false}
+{"word": "お名前", "kana": "おなまえ", "text": "お名前を教えてください。", "status": "analysis", "externalReview": false}
+{"word": "日本人", "kana": "にほんじん", "text": "私の先生は日本人です。", "status": "analysis", "externalReview": false}
+{"word": "一時", "kana": "いちじ", "text": "午後一時に会いましょう。", "status": "analysis", "externalReview": false}
+{"word": "四時", "kana": "よじ", "text": "今は四時です。", "status": "analysis", "externalReview": false}
+{"word": "四時間", "kana": "よじかん", "text": "東京まで四時間かかります。", "status": "analysis", "externalReview": false}
+{"word": "七時", "kana": "しちじ", "text": "毎朝七時に起きます。", "status": "analysis", "externalReview": false}
+{"word": "九時", "kana": "くじ", "text": "この店は平日の九時に開きます。", "status": "analysis", "externalReview": false}
+{"word": "十時", "kana": "じゅうじ", "text": "明日十時に駅の前で会いましょう。", "status": "analysis", "externalReview": false}
+{"word": "一分", "kana": "いっぷん", "text": "あと一分待ってください。", "status": "analysis", "externalReview": false}
+{"word": "三分", "kana": "さんぷん", "text": "駅から歩いて三分です。", "status": "analysis", "externalReview": false}
+{"word": "五分", "kana": "ごふん", "text": "午前九時五分です。", "status": "analysis", "externalReview": false}
+{"word": "六分", "kana": "ろっぷん", "text": "次の電車は六分後に来ます。", "status": "analysis", "externalReview": false}
+{"word": "十分", "kana": "じゅっぷん", "text": "駅からホテルまで十分かかります。", "status": "analysis", "externalReview": false}
+{"word": "半", "kana": "はん", "text": "いま は さんじはんです。", "status": "analysis", "externalReview": false}
+{"word": "…時半", "kana": "じはん", "text": "朝六時半に起きます。", "status": "analysis", "externalReview": false}
+{"word": "今何時ですか", "kana": "いまなんじですか", "text": "今何時ですか。ちょうど十二時です。", "status": "analysis", "externalReview": false}
+{"word": "三時半", "kana": "さんじはん", "text": "午後三時半です。", "status": "analysis", "externalReview": false}
+{"word": "十二時", "kana": "じゅうにじ", "text": "今何時ですか。ちょうど十二時です。", "status": "analysis", "externalReview": false}
+{"word": "一月", "kana": "いちがつ", "text": "一月一日は休みです。", "status": "analysis", "externalReview": false}
+{"word": "二月", "kana": "にがつ", "text": "今年の二月は二十八日までです。", "status": "analysis", "externalReview": false}
+{"word": "三月", "kana": "さんがつ", "text": "三月三日は妹の誕生日です。", "status": "analysis", "externalReview": false}
+{"word": "四月", "kana": "しがつ", "text": "四月に花が咲きます。", "status": "analysis", "externalReview": false}
+{"word": "五月", "kana": "ごがつ", "text": "五月五日に両親が来ます。", "status": "analysis", "externalReview": false}
+{"word": "六月", "kana": "ろくがつ", "text": "六月は雨の日が多いです。", "status": "analysis", "externalReview": false}
+{"word": "七月", "kana": "しちがつ", "text": "七月七日の晩に星を見ました。", "status": "analysis", "externalReview": false}
+{"word": "八月", "kana": "はちがつ", "text": "八月は一日中暑いです。", "status": "analysis", "externalReview": false}
+{"word": "九月", "kana": "くがつ", "text": "九月二日から学校が始まります。", "status": "analysis", "externalReview": false}
+{"word": "十月", "kana": "じゅうがつ", "text": "十月十日にテストがあります。", "status": "analysis", "externalReview": false}
+{"word": "十一月", "kana": "じゅういちがつ", "text": "十一月二十日に二十歳になります。", "status": "analysis", "externalReview": false}
+{"word": "十二月", "kana": "じゅうにがつ", "text": "十二月はとても忙しいです。", "status": "analysis", "externalReview": false}
+{"word": "平日", "kana": "へいじつ", "text": "この店は平日の九時に開きます。", "status": "analysis", "externalReview": false}
+{"word": "円", "kana": "えん", "text": "さんびゃくえんです。", "status": "analysis", "externalReview": false}
+{"word": "一冊", "kana": "いっさつ", "text": "日本語の辞書を一冊借りました。", "status": "analysis", "externalReview": false}
+{"word": "二冊", "kana": "にさつ", "text": "この本を二冊ください。", "status": "analysis", "externalReview": false}
+{"word": "一枚", "kana": "いちまい", "text": "切符を一枚ください。", "status": "analysis", "externalReview": false}
+{"word": "三枚", "kana": "さんまい", "text": "葉書を三枚買いました。", "status": "analysis", "externalReview": false}
+{"word": "一杯", "kana": "いっぱい", "text": "お茶をもう一杯いかがですか。", "status": "analysis", "externalReview": false}
+{"word": "お釣り", "kana": "おつり", "text": "お釣りはレジでもらいます。", "status": "analysis", "externalReview": false}
+{"word": "レジ", "kana": "レジ", "text": "お釣りはレジでもらいます。", "status": "analysis", "externalReview": false}
+{"word": "りんご", "kana": "りんご", "text": "赤いりんごと甘いみかんを買いました。", "status": "analysis", "externalReview": false}
+{"word": "みかん", "kana": "みかん", "text": "赤いりんごと甘いみかんを買いました。", "status": "analysis", "externalReview": false}
+{"word": "バナナ", "kana": "バナナ", "text": "バナナを一本食べました。", "status": "analysis", "externalReview": false}
+{"word": "ジュース", "kana": "ジュース", "text": "今日は暑いですから、冷たいジュースが欲しいです。", "status": "analysis", "externalReview": false}
+{"word": "牛乳", "kana": "ぎゅうにゅう", "text": "ぎゅうにゅう を ください。", "status": "analysis", "externalReview": false}
+{"word": "お水", "kana": "おみず", "text": "メニューとお水をお願いします。", "status": "analysis", "externalReview": false}
+{"word": "メニュー", "kana": "メニュー", "text": "メニューとお水をお願いします。", "status": "analysis", "externalReview": false}
+{"word": "お会計", "kana": "おかいけい", "text": "すみません、お会計をお願いします。", "status": "analysis", "externalReview": false}
+{"word": "改札口", "kana": "かいさつぐち", "text": "切符売り場は改札口の左側です。", "status": "analysis", "externalReview": false}
+{"word": "北口", "kana": "きたぐち", "text": "北口で待ってください。", "status": "analysis", "externalReview": false}
+{"word": "南口", "kana": "みなみぐち", "text": "南口の右側に交番があります。", "status": "analysis", "externalReview": false}
+{"word": "バス停", "kana": "バスてい", "text": "駅前のバス停で降ります。", "status": "analysis", "externalReview": false}
+{"word": "切符売り場", "kana": "きっぷうりば", "text": "切符売り場は改札口の左側です。", "status": "analysis", "externalReview": false}
+{"word": "交番", "kana": "こうばん", "text": "南口の右側に交番があります。", "status": "analysis", "externalReview": false}
+{"word": "地下", "kana": "ちか", "text": "地下に食堂と喫茶店があります。", "status": "analysis", "externalReview": false}
+{"word": "駅前", "kana": "えきまえ", "text": "駅前のバス停で降ります。", "status": "analysis", "externalReview": false}
+{"word": "右側", "kana": "みぎがわ", "text": "南口の右側に交番があります。", "status": "analysis", "externalReview": false}
+{"word": "左側", "kana": "ひだりがわ", "text": "切符売り場は改札口の左側です。", "status": "analysis", "externalReview": false}
+{"word": "歩いて", "kana": "あるいて", "text": "いつも歩いて学校へ行きます。", "status": "analysis", "externalReview": false}
+{"word": "乗り場", "kana": "のりば", "text": "バスの乗り場はあちらです。", "status": "analysis", "externalReview": false}
+{"word": "玄関", "kana": "げんかん", "text": "玄関で靴を脱ぎます。", "status": "analysis", "externalReview": false}
+{"word": "冷蔵庫", "kana": "れいぞうこ", "text": "冷蔵庫に卵と牛乳があります。", "status": "analysis", "externalReview": false}
+{"word": "洗濯機", "kana": "せんたくき", "text": "この洗濯機はとても便利です。", "status": "analysis", "externalReview": false}
+{"word": "お風呂", "kana": "おふろ", "text": "お風呂のお湯が温いです。", "status": "analysis", "externalReview": false}
+{"word": "夕ご飯", "kana": "ゆうごはん", "text": "夕ご飯の後で洗濯をします。", "status": "analysis", "externalReview": false}
+{"word": "片付ける", "kana": "かたづける", "text": "部屋を片付けてから、出かけます。", "status": "analysis", "externalReview": false}
+{"word": "目覚まし時計", "kana": "めざましどけい", "text": "今朝、目覚まし時計が鳴りませんでした。", "status": "analysis", "externalReview": false}
+{"word": "スマートフォン", "kana": "スマートフォン", "text": "スマートフォンを忘れました。公衆電話はありますか。", "status": "analysis", "externalReview": false}
+{"word": "公衆電話", "kana": "こうしゅうでんわ", "text": "スマートフォンを忘れました。公衆電話はありますか。", "status": "analysis", "externalReview": false}
+{"word": "出かける", "kana": "でかける", "text": "部屋を片付けてから、出かけます。", "status": "analysis", "externalReview": false}
+{"word": "帰宅", "kana": "きたく", "text": "父は毎日七時に帰宅します。", "status": "analysis", "externalReview": false}
+{"word": "例", "kana": "れい", "text": "例を見て、短い文を書いてください。", "status": "analysis", "externalReview": false}
+{"word": "練習", "kana": "れんしゅう", "text": "教室で漢字の読み方と書き方を練習します。", "status": "analysis", "externalReview": false}
+{"word": "問題", "kana": "もんだい", "text": "問題を読んで、答えを書いてください。", "status": "analysis", "externalReview": false}
+{"word": "答え", "kana": "こたえ", "text": "問題を読んで、答えを書いてください。", "status": "analysis", "externalReview": false}
+{"word": "文", "kana": "ぶん", "text": "例を見て、短い文を書いてください。", "status": "analysis", "externalReview": false}
+{"word": "発音", "kana": "はつおん", "text": "英語の発音は難しいです。", "status": "analysis", "externalReview": false}
+{"word": "読み方", "kana": "よみかた", "text": "教室で漢字の読み方と書き方を練習します。", "status": "analysis", "externalReview": false}
+{"word": "書き方", "kana": "かきかた", "text": "教室で漢字の読み方と書き方を練習します。", "status": "analysis", "externalReview": false}
+{"word": "質問", "kana": "しつもん", "text": "先生に質問があります。", "status": "analysis", "externalReview": false}
+{"word": "試験", "kana": "しけん", "text": "来週の試験は難しいですか。", "status": "analysis", "externalReview": false}
+{"word": "辞書", "kana": "じしょ", "text": "日本語の辞書を一冊借りました。", "status": "analysis", "externalReview": false}
+{"word": "鉛筆", "kana": "えんぴつ", "text": "机の上に鉛筆と消しゴムを置きます。", "status": "analysis", "externalReview": false}
+{"word": "消しゴム", "kana": "けしゴム", "text": "机の上に鉛筆と消しゴムを置きます。", "status": "analysis", "externalReview": false}
+{"word": "家", "kana": "いえ", "text": "いい家ですね。", "status": "analysis", "externalReview": false}
+{"word": "上", "kana": "うえ", "text": "机の上に本があります。", "status": "analysis", "externalReview": false}
+{"word": "青", "kana": "あお", "text": "この絵には青と白を使います。", "status": "analysis", "externalReview": false}
+{"word": "いい", "kana": "いい", "text": "いい家ですね。", "status": "analysis", "externalReview": false}
+{"word": "あい", "kana": "あい", "text": "母の愛を感じます。", "status": "analysis", "externalReview": false}
+{"word": "え", "kana": "え", "text": "この絵には青と白を使います。", "status": "analysis", "externalReview": false}
+{"word": "かお", "kana": "かお", "text": "あの人は顔が赤いです。", "status": "analysis", "externalReview": false}
+{"word": "声", "kana": "こえ", "text": "おおきい こえ。", "status": "analysis", "externalReview": false}
+{"word": "池", "kana": "いけ", "text": "おおきい いけ。", "status": "analysis", "externalReview": false}
+{"word": "傘", "kana": "かさ", "text": "雨ですから、傘を持っていきます。", "status": "analysis", "externalReview": false}
+{"word": "机", "kana": "つくえ", "text": "机の上に本があります。", "status": "analysis", "externalReview": false}
+{"word": "口", "kana": "くち", "text": "おおきい くち。", "status": "analysis", "externalReview": false}
+{"word": "靴", "kana": "くつ", "text": "玄関で靴を脱ぎます。", "status": "analysis", "externalReview": false}
+{"word": "そこ", "kana": "そこ", "text": "いいえ、そこじゃありません。", "status": "analysis", "externalReview": false}
+{"word": "山", "kana": "やま", "text": "おおきい やま。", "status": "analysis", "externalReview": false}
+{"word": "人", "kana": "ひと", "text": "あの人は顔が赤いです。", "status": "analysis", "externalReview": false}
+{"word": "水", "kana": "みず", "text": "みず と おちゃ。", "status": "analysis", "externalReview": false}
+{"word": "花", "kana": "はな", "text": "四月に花が咲きます。", "status": "analysis", "externalReview": false}
+{"word": "本", "kana": "ほん", "text": "机の上に本があります。", "status": "analysis", "externalReview": false}
+{"word": "耳", "kana": "みみ", "text": "この犬は耳が大きいです。", "status": "analysis", "externalReview": false}
+{"word": "犬", "kana": "いぬ", "text": "おおきい いぬ。", "status": "analysis", "externalReview": false}
+{"word": "目", "kana": "め", "text": "猫の目は青いです。", "status": "analysis", "externalReview": false}
+{"word": "今日", "kana": "きょう", "text": "きょう の てんき。", "status": "analysis", "externalReview": false}
+{"word": "切手", "kana": "きって", "text": "おおきい きって。", "status": "analysis", "externalReview": false}
+{"word": "学校", "kana": "がっこう", "text": "がっこう の ほん。", "status": "analysis", "externalReview": false}
+{"word": "九", "kana": "きゅう", "text": "きゅう と ろく。", "status": "analysis", "externalReview": false}
+{"word": "病院", "kana": "びょういん", "text": "おおきい びょういん。", "status": "analysis", "externalReview": false}
+{"word": "電話", "kana": "でんわ", "text": "がっこう の でんわ。", "status": "analysis", "externalReview": false}
+{"word": "六", "kana": "ろく", "text": "ろく と きゅう。", "status": "analysis", "externalReview": false}
+{"word": "私", "kana": "わたし", "text": "私は小さい村で生まれました。", "status": "analysis", "externalReview": false}
+{"word": "学生", "kana": "がくせい", "text": "たなかさん は がくせいです。", "status": "analysis", "externalReview": false}
+{"word": "先生", "kana": "せんせい", "text": "せんせいですか。", "status": "analysis", "externalReview": false}
+{"word": "名前", "kana": "なまえ", "text": "わたし の なまえ は アンナです。", "status": "analysis", "externalReview": false}
+{"word": "日本", "kana": "にほん", "text": "にほん の だいがく。", "status": "analysis", "externalReview": false}
+{"word": "かいしゃいん", "kana": "かいしゃいん", "text": "わたし は かいしゃいんです。", "status": "analysis", "externalReview": false}
+{"word": "大学", "kana": "だいがく", "text": "わたし の だいがく。", "status": "analysis", "externalReview": false}
+{"word": "国", "kana": "くに", "text": "わたし の くに。", "status": "analysis", "externalReview": false}
+{"word": "バス", "kana": "バス", "text": "これ は バスです。", "status": "analysis", "externalReview": false}
+{"word": "カメラ", "kana": "カメラ", "text": "これ は カメラです。", "status": "analysis", "externalReview": false}
+{"word": "テレビ", "kana": "テレビ", "text": "これ は テレビですか。", "status": "analysis", "externalReview": false}
+{"word": "コーヒー", "kana": "コーヒー", "text": "これ は コーヒーです。", "status": "analysis", "externalReview": false}
+{"word": "ホテル", "kana": "ホテル", "text": "これ は ホテルです。", "status": "analysis", "externalReview": false}
+{"word": "パン", "kana": "パン", "text": "これ は パンです。", "status": "analysis", "externalReview": false}
+{"word": "タクシー", "kana": "タクシー", "text": "これ は タクシーですか。", "status": "analysis", "externalReview": false}
+{"word": "ノート", "kana": "ノート", "text": "わたし の ノートです。", "status": "analysis", "externalReview": false}
+{"word": "時間", "kana": "じかん", "text": "べんきょう の じかん。", "status": "analysis", "externalReview": false}
+{"word": "月曜日", "kana": "げつようび", "text": "あした は げつようびです。", "status": "analysis", "externalReview": false}
+{"word": "明日", "kana": "あした", "text": "あした は げつようびですか。", "status": "analysis", "externalReview": false}
+{"word": "午後", "kana": "ごご", "text": "ごご にじです。", "status": "analysis", "externalReview": false}
+{"word": "年", "kana": "とし", "text": "ことし の なつ。", "status": "analysis", "externalReview": false}
+{"word": "月", "kana": "つき", "text": "月がきれいですね。", "status": "analysis", "externalReview": false}
+{"word": "分", "kana": "ふん", "text": "いま は さんじごふんです。", "status": "analysis", "externalReview": false}
+{"word": "一", "kana": "いち", "text": "一から十まで数えてください。", "status": "analysis", "externalReview": false}
+{"word": "二", "kana": "に", "text": "昨日、妹とパンを作りました。妹は二つ食べました。私は一つ食べました。残りは父にあげました。", "status": "analysis", "externalReview": false}
+{"word": "三", "kana": "さん", "text": "三と五を足すと八です。", "status": "analysis", "externalReview": false}
+{"word": "十", "kana": "じゅう", "text": "一から十まで数えてください。", "status": "analysis", "externalReview": false}
+{"word": "百", "kana": "ひゃく", "text": "ひゃくえんです。", "status": "analysis", "externalReview": false}
+{"word": "千", "kana": "せん", "text": "せんえんです。", "status": "analysis", "externalReview": false}
+{"word": "店", "kana": "みせ", "text": "これ は パン の みせです。", "status": "analysis", "externalReview": false}
+{"word": "いくら", "kana": "いくら", "text": "これ は いくらですか。", "status": "analysis", "externalReview": false}
+{"word": "お金", "kana": "おかね", "text": "わたし の おかね。", "status": "analysis", "externalReview": false}
+{"word": "万", "kana": "まん", "text": "いちまんえんです。", "status": "analysis", "externalReview": false}
+{"word": "白い", "kana": "しろい", "text": "しろい ノート を ください。", "status": "analysis", "externalReview": false}
+{"word": "部屋", "kana": "へや", "text": "へや に いす が あります。", "status": "analysis", "externalReview": false}
+{"word": "下", "kana": "した", "text": "いす の した に ねこ が います。", "status": "analysis", "externalReview": false}
+{"word": "中", "kana": "なか", "text": "いえ の なか に います。", "status": "analysis", "externalReview": false}
+{"word": "猫", "kana": "ねこ", "text": "ねこ は にわ に います。", "status": "analysis", "externalReview": false}
+{"word": "椅子", "kana": "いす", "text": "いす は そこ に あります。", "status": "analysis", "externalReview": false}
+{"word": "台所", "kana": "だいどころ", "text": "だいどころ に いす が あります。", "status": "analysis", "externalReview": false}
+{"word": "庭", "kana": "にわ", "text": "にわ に はな が あります。", "status": "analysis", "externalReview": false}
+{"word": "横", "kana": "よこ", "text": "いす の よこ に います。", "status": "analysis", "externalReview": false}
+{"word": "朝", "kana": "あさ", "text": "あさ、みず を のみます。", "status": "analysis", "externalReview": false}
+{"word": "毎日", "kana": "まいにち", "text": "まいにち さんじ に コーヒー を のみます。", "status": "analysis", "externalReview": false}
+{"word": "起きる", "kana": "おきる", "text": "しちじ に おきます。", "status": "analysis", "externalReview": false}
+{"word": "食べる", "kana": "たべる", "text": "パン を たべます。", "status": "analysis", "externalReview": false}
+{"word": "飲む", "kana": "のむ", "text": "みず を のみます。", "status": "analysis", "externalReview": false}
+{"word": "寝る", "kana": "ねる", "text": "よる じゅうじ に ねます。", "status": "analysis", "externalReview": false}
+{"word": "昼", "kana": "ひる", "text": "ひる に パン を たべます。", "status": "analysis", "externalReview": false}
+{"word": "夜", "kana": "よる", "text": "よる、いえ に います。", "status": "analysis", "externalReview": false}
+{"word": "ご飯", "kana": "ごはん", "text": "あさ、ごはん を たべます。", "status": "analysis", "externalReview": false}
+{"word": "駅", "kana": "えき", "text": "えき へ いきます。", "status": "analysis", "externalReview": false}
+{"word": "電車", "kana": "でんしゃ", "text": "でんしゃ で いきます。", "status": "analysis", "externalReview": false}
+{"word": "車", "kana": "くるま", "text": "くるま で えき へ いきます。", "status": "analysis", "externalReview": false}
+{"word": "行く", "kana": "いく", "text": "バス で がっこう に いきます。", "status": "analysis", "externalReview": false}
+{"word": "来る", "kana": "くる", "text": "ちち が きます。", "status": "analysis", "externalReview": false}
+{"word": "帰る", "kana": "かえる", "text": "いえ に かえります。", "status": "analysis", "externalReview": false}
+{"word": "母", "kana": "はは", "text": "はは と えき に いきます。", "status": "analysis", "externalReview": false}
+{"word": "父", "kana": "ちち", "text": "ちち は バス で きます。", "status": "analysis", "externalReview": false}
+{"word": "道", "kana": "みち", "text": "えき まで の みち。", "status": "analysis", "externalReview": false}
+{"word": "川", "kana": "かわ", "text": "夏休みに川で泳ぎます。", "status": "analysis", "externalReview": false}
+{"word": "入口", "kana": "いりぐち", "text": "いりぐち は どこですか。", "status": "analysis", "externalReview": false}
+{"word": "出口", "kana": "でぐち", "text": "でぐち は あそこです。", "status": "analysis", "externalReview": false}
+{"word": "休み", "kana": "やすみ", "text": "げつようび は やすみです。", "status": "analysis", "externalReview": false}
+{"word": "土曜日", "kana": "どようび", "text": "どようび に きます。", "status": "analysis", "externalReview": false}
+{"word": "日曜日", "kana": "にちようび", "text": "にちようび は としょかん の やすみです。", "status": "analysis", "externalReview": false}
+{"word": "午前", "kana": "ごぜん", "text": "ごぜん くじ から です。", "status": "analysis", "externalReview": false}
+{"word": "朝ご飯", "kana": "あさごはん", "text": "しちじ に あさごはん を たべます。", "status": "analysis", "externalReview": false}
+{"word": "夜中", "kana": "よなか", "text": "よなか に おきます。", "status": "analysis", "externalReview": false}
+{"word": "昨日", "kana": "きのう", "text": "きのう は やすみでした。", "status": "analysis", "externalReview": false}
+{"word": "先週", "kana": "せんしゅう", "text": "せんしゅう えいが を みました。", "status": "analysis", "externalReview": false}
+{"word": "見る", "kana": "みる", "text": "いえ で テレビ を みました。", "status": "analysis", "externalReview": false}
+{"word": "映画", "kana": "えいが", "text": "えいが を みませんでした。", "status": "analysis", "externalReview": false}
+{"word": "読む", "kana": "よむ", "text": "きのう ほん を よみました。", "status": "analysis", "externalReview": false}
+{"word": "去年", "kana": "きょねん", "text": "きょねん にほん に いきました。", "status": "analysis", "externalReview": false}
+{"word": "来週", "kana": "らいしゅう", "text": "らいしゅう きます。", "status": "analysis", "externalReview": false}
+{"word": "週末", "kana": "しゅうまつ", "text": "しゅうまつ は いえ に いました。", "status": "analysis", "externalReview": false}
+{"word": "新しい", "kana": "あたらしい", "text": "あたらしい ノート を ください。", "status": "analysis", "externalReview": false}
+{"word": "古い", "kana": "ふるい", "text": "これ は ふるい ほんです。", "status": "analysis", "externalReview": false}
+{"word": "高い", "kana": "たかい", "text": "この カメラ は たかいです。", "status": "analysis", "externalReview": false}
+{"word": "静か", "kana": "しずか", "text": "しずかな へやです。", "status": "analysis", "externalReview": false}
+{"word": "大きい", "kana": "おおきい", "text": "おおきい いえです。", "status": "analysis", "externalReview": false}
+{"word": "赤い", "kana": "あかい", "text": "あかい くつです。", "status": "analysis", "externalReview": false}
+{"word": "黒い", "kana": "くろい", "text": "くろい くるまです。", "status": "analysis", "externalReview": false}
+{"word": "有名", "kana": "ゆうめい", "text": "ゆうめいな えいがです。", "status": "analysis", "externalReview": false}
+{"word": "小さい", "kana": "ちいさい", "text": "ちいさい かばん を ください。", "status": "analysis", "externalReview": false}
+{"word": "音楽", "kana": "おんがく", "text": "おんがく が すきです。", "status": "analysis", "externalReview": false}
+{"word": "好き", "kana": "すき", "text": "うた が すきですか。", "status": "analysis", "externalReview": false}
+{"word": "魚", "kana": "さかな", "text": "さかな を たべたいです。", "status": "analysis", "externalReview": false}
+{"word": "肉", "kana": "にく", "text": "にく を たべたくないです。", "status": "analysis", "externalReview": false}
+{"word": "旅行", "kana": "りょこう", "text": "にほん へ りょこう に いきたいです。", "status": "analysis", "externalReview": false}
+{"word": "歌", "kana": "うた", "text": "うた が じょうずです。", "status": "analysis", "externalReview": false}
+{"word": "野菜", "kana": "やさい", "text": "やさい を たべます。", "status": "analysis", "externalReview": false}
+{"word": "果物", "kana": "くだもの", "text": "くだもの が ほしいです。", "status": "analysis", "externalReview": false}
+{"word": "書く", "kana": "かく", "text": "なまえ を かいて ください。", "status": "analysis", "externalReview": false}
+{"word": "聞く", "kana": "きく", "text": "おんがく を きいて ください。", "status": "analysis", "externalReview": false}
+{"word": "待つ", "kana": "まつ", "text": "ここ で まって ください。", "status": "analysis", "externalReview": false}
+{"word": "話す", "kana": "はなす", "text": "すこし はなして ください。", "status": "analysis", "externalReview": false}
+{"word": "開ける", "kana": "あける", "text": "ドア を あけて ください。", "status": "analysis", "externalReview": false}
+{"word": "出す", "kana": "だす", "text": "ほん を だして ください。", "status": "analysis", "externalReview": false}
+{"word": "持つ", "kana": "もつ", "text": "この ノート を もって ください。", "status": "analysis", "externalReview": false}
+{"word": "貸す", "kana": "かす", "text": "ペン を かして ください。", "status": "analysis", "externalReview": false}
+{"word": "今", "kana": "いま", "text": "いま、ごはん を たべています。", "status": "analysis", "externalReview": false}
+{"word": "手", "kana": "て", "text": "て を あらって ください。", "status": "analysis", "externalReview": false}
+{"word": "洗う", "kana": "あらう", "text": "て を あらってから、たべます。", "status": "analysis", "externalReview": false}
+{"word": "宿題", "kana": "しゅくだい", "text": "いま、しゅくだい を しています。", "status": "analysis", "externalReview": false}
+{"word": "勉強", "kana": "べんきょう", "text": "いま、にほんご の べんきょう を しています。", "status": "analysis", "externalReview": false}
+{"word": "風呂", "kana": "ふろ", "text": "ふろ に はいってから、ねます。", "status": "analysis", "externalReview": false}
+{"word": "服", "kana": "ふく", "text": "ふく を あらいます。", "status": "analysis", "externalReview": false}
+{"word": "歯", "kana": "は", "text": "は を みがいてから、ねます。", "status": "analysis", "externalReview": false}
+{"word": "写真", "kana": "しゃしん", "text": "ここ で しゃしん を とっても いいですか。", "status": "analysis", "externalReview": false}
+{"word": "撮る", "kana": "とる", "text": "しゃしん を とって は いけません。", "status": "analysis", "externalReview": false}
+{"word": "図書館", "kana": "としょかん", "text": "としょかん で はなして は いけません。", "status": "analysis", "externalReview": false}
+{"word": "入る", "kana": "はいる", "text": "ここ に はいっても いいですか。", "status": "analysis", "externalReview": false}
+{"word": "窓", "kana": "まど", "text": "まど を あけても いいですか。", "status": "analysis", "externalReview": false}
+{"word": "教室", "kana": "きょうしつ", "text": "きょうしつ で しゃしん を とっても いいですか。", "status": "analysis", "externalReview": false}
+{"word": "門", "kana": "もん", "text": "もん の まえ で まって ください。", "status": "analysis", "externalReview": false}
+{"word": "紙", "kana": "かみ", "text": "この かみ に なまえ を かいて ください。", "status": "analysis", "externalReview": false}
+{"word": "出る", "kana": "でる", "text": "あさ しちじ に いえ を でる。", "status": "analysis", "externalReview": false}
+{"word": "一緒に", "kana": "いっしょに", "text": "いっしょに いきませんか。", "status": "analysis", "externalReview": false}
+{"word": "友達", "kana": "ともだち", "text": "ともだち と いきます。", "status": "analysis", "externalReview": false}
+{"word": "公園", "kana": "こうえん", "text": "こうえん へ いきましょう。", "status": "analysis", "externalReview": false}
+{"word": "買う", "kana": "かう", "text": "パン を かい に いきます。", "status": "analysis", "externalReview": false}
+{"word": "会う", "kana": "あう", "text": "ともだち に あい に いきます。", "status": "analysis", "externalReview": false}
+{"word": "約束", "kana": "やくそく", "text": "ともだち と やくそく が あります。", "status": "analysis", "externalReview": false}
+{"word": "昼ご飯", "kana": "ひるごはん", "text": "いっしょに ひるごはん を たべませんか。", "status": "analysis", "externalReview": false}
+{"word": "散歩", "kana": "さんぽ", "text": "いっしょに さんぽ しませんか。", "status": "analysis", "externalReview": false}
+{"word": "泳ぐ", "kana": "およぐ", "text": "うみ で およぐ こと が できます。", "status": "analysis", "externalReview": false}
+{"word": "遊ぶ", "kana": "あそぶ", "text": "きのう、こうえん で あそんだ。", "status": "analysis", "externalReview": false}
+{"word": "作る", "kana": "つくる", "text": "きのう、カレー を つくった。", "status": "analysis", "externalReview": false}
+{"word": "する", "kana": "する", "text": "きのう は べんきょう しなかった。", "status": "analysis", "externalReview": false}
+{"word": "毎週", "kana": "まいしゅう", "text": "まいしゅう こうえん で はしる。", "status": "analysis", "externalReview": false}
+{"word": "走る", "kana": "はしる", "text": "きのう は はしらなかった。", "status": "analysis", "externalReview": false}
+{"word": "入れる", "kana": "いれる", "text": "ノート を かばん に いれて ください。", "status": "analysis", "externalReview": false}
+{"word": "雨", "kana": "あめ", "text": "あめ ですから、いえ に います。", "status": "analysis", "externalReview": false}
+{"word": "雪", "kana": "ゆき", "text": "ゆき が ふったら、いえ に います。", "status": "analysis", "externalReview": false}
+{"word": "天気", "kana": "てんき", "text": "あした の てんき は どう ですか。", "status": "analysis", "externalReview": false}
+{"word": "暑い", "kana": "あつい", "text": "きょう は あつい です。", "status": "analysis", "externalReview": false}
+{"word": "寒い", "kana": "さむい", "text": "さむい ですから、そと に いきません。", "status": "analysis", "externalReview": false}
+{"word": "空", "kana": "そら", "text": "そら が あおい です。", "status": "analysis", "externalReview": false}
+{"word": "風", "kana": "かぜ", "text": "きょう は かぜ が つよい です。", "status": "analysis", "externalReview": false}
+{"word": "降る", "kana": "ふる", "text": "あした、あめ が ふります。", "status": "analysis", "externalReview": false}
+{"word": "早い", "kana": "はやい", "text": "あさ はやく おきます。", "status": "analysis", "externalReview": false}
+{"word": "安い", "kana": "やすい", "text": "この ノート は あの ノート より やすい です。", "status": "analysis", "externalReview": false}
+{"word": "長い", "kana": "ながい", "text": "この みち は あの みち より ながい です。", "status": "analysis", "externalReview": false}
+{"word": "一番", "kana": "いちばん", "text": "これ が いちばん やすい です。", "status": "analysis", "externalReview": false}
+{"word": "多い", "kana": "おおい", "text": "えき に ひと が おおい です。", "status": "analysis", "externalReview": false}
+{"word": "少ない", "kana": "すくない", "text": "きょう は ひと が すくない です。", "status": "analysis", "externalReview": false}
+{"word": "近い", "kana": "ちかい", "text": "えき は いえ から ちかい です。", "status": "analysis", "externalReview": false}
+{"word": "前", "kana": "まえ", "text": "えき の まえ で あいましょう。", "status": "analysis", "externalReview": false}
+{"word": "後ろ", "kana": "うしろ", "text": "いえ の うしろ に にわ が あります。", "status": "analysis", "externalReview": false}
+{"word": "右", "kana": "みぎ", "text": "えき の みぎ に みせ が あります。", "status": "analysis", "externalReview": false}
+{"word": "左", "kana": "ひだり", "text": "もん の ひだり で まって ください。", "status": "analysis", "externalReview": false}
+{"word": "地図", "kana": "ちず", "text": "ちず を もってきて ください。", "status": "analysis", "externalReview": false}
+{"word": "東", "kana": "ひがし", "text": "えき の ひがし に こうえん が あります。", "status": "analysis", "externalReview": false}
+{"word": "西", "kana": "にし", "text": "えき の にし に みせ が あります。", "status": "analysis", "externalReview": false}
+{"word": "南", "kana": "みなみ", "text": "まち の みなみ に がっこう が あります。", "status": "analysis", "externalReview": false}
+{"word": "北", "kana": "きた", "text": "えき の きたぐち で あいましょう。", "status": "analysis", "externalReview": false}
+{"word": "少し", "kana": "すこし", "text": "すこし まって ください。", "status": "analysis", "externalReview": false}
+{"word": "お茶", "kana": "おちゃ", "text": "おちゃ を おねがいします。", "status": "analysis", "externalReview": false}
+{"word": "言う", "kana": "いう", "text": "もういちど いって ください。", "status": "analysis", "externalReview": false}
+{"word": "分かる", "kana": "わかる", "text": "すみません、わかりません。", "status": "analysis", "externalReview": false}
+{"word": "答える", "kana": "こたえる", "text": "この しつもん に こたえて ください。", "status": "analysis", "externalReview": false}
+{"word": "青い", "kana": "あおい", "text": "青い空に飛行機が見えます。", "status": "analysis", "externalReview": false}
+{"word": "赤", "kana": "あか", "text": "好きな色は赤と黄色です。", "status": "analysis", "externalReview": false}
+{"word": "明るい", "kana": "あかるい", "text": "この部屋は広いし、明るいです。", "status": "analysis", "externalReview": false}
+{"word": "秋", "kana": "あき", "text": "秋の山はとてもきれいです。", "status": "analysis", "externalReview": false}
+{"word": "開く", "kana": "あく", "text": "この店は平日の九時に開きます。", "status": "analysis", "externalReview": false}
+{"word": "上げる", "kana": "あげる", "text": "分かった人は手を上げてください。", "status": "analysis", "externalReview": false}
+{"word": "あさって", "kana": "あさって", "text": "あさっての天気は晴れです。", "status": "analysis", "externalReview": false}
+{"word": "足", "kana": "あし", "text": "足が疲れました。少し座りましょう。", "status": "analysis", "externalReview": false}
+{"word": "あそこ", "kana": "あそこ", "text": "あそこにいる方はどなたですか。", "status": "analysis", "externalReview": false}
+{"word": "暖かい", "kana": "あたたかい", "text": "春は暖かいです。", "status": "analysis", "externalReview": false}
+{"word": "頭", "kana": "あたま", "text": "風邪で頭が痛いです。", "status": "analysis", "externalReview": false}
+{"word": "あちら", "kana": "あちら", "text": "バスの乗り場はあちらです。", "status": "analysis", "externalReview": false}
+{"word": "熱い", "kana": "あつい", "text": "このスープは熱いですから、ゆっくりと飲んでください。", "status": "analysis", "externalReview": false}
+{"word": "厚い", "kana": "あつい", "text": "この厚い本は兄のです。", "status": "analysis", "externalReview": false}
+{"word": "あっち", "kana": "あっち", "text": "駅はあっちだよ。", "status": "analysis", "externalReview": false}
+{"word": "後", "kana": "あと", "text": "晩ご飯の後で母に電話をかけます。", "status": "analysis", "externalReview": false}
+{"word": "あなた", "kana": "あなた", "text": "これはあなたの時計ですか。", "status": "analysis", "externalReview": false}
+{"word": "兄", "kana": "あに", "text": "兄は大学の近くに住んでいます。", "status": "analysis", "externalReview": false}
+{"word": "姉", "kana": "あね", "text": "姉は外国の会社に勤めています。", "status": "analysis", "externalReview": false}
+{"word": "あの", "kana": "あの", "text": "あの大きな建物は何ですか。", "status": "analysis", "externalReview": false}
+{"word": "アパート", "kana": "アパート", "text": "私のアパートは駅のそばにあります。", "status": "analysis", "externalReview": false}
+{"word": "あびる", "kana": "あびる", "text": "毎朝、シャワーを浴びます。", "status": "analysis", "externalReview": false}
+{"word": "危ない", "kana": "あぶない", "text": "ここは危ないですから、入らないでください。", "status": "analysis", "externalReview": false}
+{"word": "甘い", "kana": "あまい", "text": "赤いりんごと甘いみかんを買いました。", "status": "analysis", "externalReview": false}
+{"word": "あまり", "kana": "あまり", "text": "コーヒーはあまり飲みません。", "status": "analysis", "externalReview": false}
+{"word": "飴", "kana": "あめ", "text": "そこの飴を一つ取ってください。", "status": "analysis", "externalReview": false}
+{"word": "ある", "kana": "ある", "text": "次の角を曲がると、病院があります。", "status": "analysis", "externalReview": false}
+{"word": "歩く", "kana": "あるく", "text": "いつも歩いて学校へ行きます。", "status": "analysis", "externalReview": false}
+{"word": "あれ", "kana": "あれ", "text": "あれは何ですか。大使館です。", "status": "analysis", "externalReview": false}
+{"word": "よい", "kana": "よい", "text": "今日はよい天気ですね。", "status": "analysis", "externalReview": false}
+{"word": "いいえ", "kana": "いいえ", "text": "いいえ、そこじゃありません。", "status": "analysis", "externalReview": false}
+{"word": "いかが", "kana": "いかが", "text": "お茶をもう一杯いかがですか。", "status": "analysis", "externalReview": false}
+{"word": "いくつ", "kana": "いくつ", "text": "りんごはいくつにしますか。", "status": "analysis", "externalReview": false}
+{"word": "医者", "kana": "いしゃ", "text": "あの若い人は医者です。", "status": "analysis", "externalReview": false}
+{"word": "忙しい", "kana": "いそがしい", "text": "十二月はとても忙しいです。", "status": "analysis", "externalReview": false}
+{"word": "痛い", "kana": "いたい", "text": "風邪で頭が痛いです。", "status": "analysis", "externalReview": false}
+{"word": "一日", "kana": "いちにち", "text": "八月は一日中暑いです。", "status": "analysis", "externalReview": false}
+{"word": "いちばん", "kana": "いちばん", "text": "どの季節がいちばん好きですか。", "status": "analysis", "externalReview": false}
+{"word": "いつ", "kana": "いつ", "text": "次の休みはいつですか。", "status": "analysis", "externalReview": false}
+{"word": "五日", "kana": "いつか", "text": "五月五日に両親が来ます。", "status": "analysis", "externalReview": false}
+{"word": "一緒", "kana": "いっしょ", "text": "家族と一緒に海に行きました。", "status": "analysis", "externalReview": false}
+{"word": "五つ", "kana": "いつつ", "text": "りんごを五つください。", "status": "analysis", "externalReview": false}
+{"word": "いつも", "kana": "いつも", "text": "いつも歩いて学校へ行きます。", "status": "analysis", "externalReview": false}
+{"word": "意味", "kana": "いみ", "text": "この言葉の意味を教えてください。", "status": "analysis", "externalReview": false}
+{"word": "妹", "kana": "いもうと", "text": "妹は今、家にいます。", "status": "analysis", "externalReview": false}
+{"word": "嫌", "kana": "いや", "text": "雨の日は嫌です。", "status": "analysis", "externalReview": false}
+{"word": "居る", "kana": "いる", "text": "妹は今、家にいます。", "status": "analysis", "externalReview": false}
+{"word": "要る", "kana": "いる", "text": "袋は要りません。", "status": "analysis", "externalReview": false}
+{"word": "色", "kana": "いろ", "text": "この二つの箱は色が違います。", "status": "analysis", "externalReview": false}
+{"word": "いろいろ", "kana": "いろいろ", "text": "この店にはいろいろなお菓子があります。", "status": "analysis", "externalReview": false}
+{"word": "薄い", "kana": "うすい", "text": "今日は薄い上着を着ます。", "status": "analysis", "externalReview": false}
+{"word": "歌う", "kana": "うたう", "text": "子どもたちが歌を歌っています。", "status": "analysis", "externalReview": false}
+{"word": "生まれる", "kana": "うまれる", "text": "私は小さい村で生まれました。", "status": "analysis", "externalReview": false}
+{"word": "海", "kana": "うみ", "text": "家族と一緒に海に行きました。", "status": "analysis", "externalReview": false}
+{"word": "売る", "kana": "うる", "text": "この店では塩も売っています。", "status": "analysis", "externalReview": false}
+{"word": "煩い", "kana": "うるさい", "text": "外がうるさいですから、窓を閉めます。", "status": "analysis", "externalReview": false}
+{"word": "上着", "kana": "うわぎ", "text": "今日は薄い上着を着ます。", "status": "analysis", "externalReview": false}
+{"word": "絵", "kana": "え", "text": "この絵を二枚コピーしてください。", "status": "analysis", "externalReview": false}
+{"word": "映画館", "kana": "えいがかん", "text": "映画館の前に人が大勢います。", "status": "analysis", "externalReview": false}
+{"word": "英語", "kana": "えいご", "text": "英語の発音は難しいです。", "status": "analysis", "externalReview": false}
+{"word": "ええ", "kana": "ええ", "text": "ええ、そうしましょう。", "status": "analysis", "externalReview": false}
+{"word": "エレベーター", "kana": "エレベーター", "text": "エレベーターは階段の隣です。", "status": "analysis", "externalReview": false}
+{"word": "おいしい", "kana": "おいしい", "text": "この店のパンはおいしいです。", "status": "analysis", "externalReview": false}
+{"word": "大きな", "kana": "おおきな", "text": "あの大きな建物は何ですか。", "status": "analysis", "externalReview": false}
+{"word": "大勢", "kana": "おおぜい", "text": "映画館の前に人が大勢います。", "status": "analysis", "externalReview": false}
+{"word": "お母さん", "kana": "おかあさん", "text": "お母さんは元気です。", "status": "analysis", "externalReview": false}
+{"word": "お菓子", "kana": "おかし", "text": "この店にはいろいろなお菓子があります。", "status": "analysis", "externalReview": false}
+{"word": "置く", "kana": "おく", "text": "机の上に鉛筆と消しゴムを置きます。", "status": "analysis", "externalReview": false}
+{"word": "奥さん", "kana": "おくさん", "text": "山田さんの奥さんは先生です。", "status": "analysis", "externalReview": false}
+{"word": "お酒", "kana": "おさけ", "text": "父はお酒を飲みません。", "status": "analysis", "externalReview": false}
+{"word": "お皿", "kana": "おさら", "text": "お皿をみんなの前に置いてください。", "status": "analysis", "externalReview": false}
+{"word": "おじいさん", "kana": "おじいさん", "text": "あのおじいさんはよく公園に来ます。", "status": "analysis", "externalReview": false}
+{"word": "教える", "kana": "おしえる", "text": "この言葉の意味を教えてください。", "status": "analysis", "externalReview": false}
+{"word": "伯父さん", "kana": "おじさん", "text": "伯父さんは父の兄です。", "status": "analysis", "externalReview": false}
+{"word": "叔父さん", "kana": "おじさん", "text": "叔父さんは母の弟です。", "status": "analysis", "externalReview": false}
+{"word": "押す", "kana": "おす", "text": "このボタンを押してください。", "status": "analysis", "externalReview": false}
+{"word": "遅い", "kana": "おそい", "text": "もう遅いですから、帰りましょう。", "status": "analysis", "externalReview": false}
+{"word": "お手洗い", "kana": "おてあらい", "text": "すみません、お手洗いはどこですか。", "status": "analysis", "externalReview": false}
+{"word": "お父さん", "kana": "おとうさん", "text": "お父さんはどんな仕事をしていますか。", "status": "analysis", "externalReview": false}
+{"word": "弟", "kana": "おとうと", "text": "弟はギターを弾くのが上手です。", "status": "analysis", "externalReview": false}
+{"word": "男", "kana": "おとこ", "text": "戸の前に男の人が立っています。", "status": "analysis", "externalReview": false}
+{"word": "男の子", "kana": "おとこのこ", "text": "あの男の子と女の子は兄弟です。", "status": "analysis", "externalReview": false}
+{"word": "一昨日", "kana": "おととい", "text": "一昨日、友達と買い物に行きました。", "status": "analysis", "externalReview": false}
+{"word": "一昨年", "kana": "おととし", "text": "一昨年、姉が結婚しました。", "status": "analysis", "externalReview": false}
+{"word": "大人", "kana": "おとな", "text": "大人は五百円、子供は二百円です。", "status": "analysis", "externalReview": false}
+{"word": "おなか", "kana": "おなか", "text": "おなかがすきました。何か食べましょう。", "status": "analysis", "externalReview": false}
+{"word": "同じ", "kana": "おなじ", "text": "私たちは同じクラスです。", "status": "analysis", "externalReview": false}
+{"word": "お兄さん", "kana": "おにいさん", "text": "お兄さんは背が高いですね。", "status": "analysis", "externalReview": false}
+{"word": "お姉さん", "kana": "おねえさん", "text": "お姉さんはどこに住んでいますか。", "status": "analysis", "externalReview": false}
+{"word": "おばあさん", "kana": "おばあさん", "text": "おばあさんに花をあげました。", "status": "analysis", "externalReview": false}
+{"word": "伯母さん", "kana": "おばさん", "text": "伯母さんは母の姉です。", "status": "analysis", "externalReview": false}
+{"word": "叔母さん", "kana": "おばさん", "text": "叔母さんは父の妹です。", "status": "analysis", "externalReview": false}
+{"word": "お弁当", "kana": "おべんとう", "text": "お弁当を二つお願いします。", "status": "analysis", "externalReview": false}
+{"word": "覚える", "kana": "おぼえる", "text": "毎日、例文を一つ覚えます。", "status": "analysis", "externalReview": false}
+{"word": "おまわりさん", "kana": "おまわりさん", "text": "おまわりさんに道を聞きました。", "status": "analysis", "externalReview": false}
+{"word": "重い", "kana": "おもい", "text": "荷物が重いです。ちょっと手伝ってください。", "status": "analysis", "externalReview": false}
+{"word": "おもしろい", "kana": "おもしろい", "text": "この話はとてもおもしろいです。", "status": "analysis", "externalReview": false}
+{"word": "降りる", "kana": "おりる", "text": "駅前のバス停で降ります。", "status": "analysis", "externalReview": false}
+{"word": "終わる", "kana": "おわる", "text": "授業が終わったら、本を返します。", "status": "analysis", "externalReview": false}
+{"word": "女", "kana": "おんな", "text": "あの女の人は私の母です。", "status": "analysis", "externalReview": false}
+{"word": "女の子", "kana": "おんなのこ", "text": "あの男の子と女の子は兄弟です。", "status": "analysis", "externalReview": false}
+{"word": "外国", "kana": "がいこく", "text": "姉は外国の会社に勤めています。", "status": "analysis", "externalReview": false}
+{"word": "外国人", "kana": "がいこくじん", "text": "うちの学校には外国人の留学生がいます。", "status": "analysis", "externalReview": false}
+{"word": "会社", "kana": "かいしゃ", "text": "姉は外国の会社に勤めています。", "status": "analysis", "externalReview": false}
+{"word": "階段", "kana": "かいだん", "text": "エレベーターは階段の隣です。", "status": "analysis", "externalReview": false}
+{"word": "買い物", "kana": "かいもの", "text": "一昨日、友達と買い物に行きました。", "status": "analysis", "externalReview": false}
+{"word": "返す", "kana": "かえす", "text": "授業が終わったら、本を返します。", "status": "analysis", "externalReview": false}
+{"word": "かかる", "kana": "かかる", "text": "駅からホテルまで十分かかります。", "status": "analysis", "externalReview": false}
+{"word": "かぎ", "kana": "かぎ", "text": "昨日、家のかぎを無くしました。", "status": "analysis", "externalReview": false}
+{"word": "かける", "kana": "かける", "text": "晩ご飯の後で母に電話をかけます。", "status": "analysis", "externalReview": false}
+{"word": "風邪", "kana": "かぜ", "text": "風邪で頭が痛いです。", "status": "analysis", "externalReview": false}
+{"word": "家族", "kana": "かぞく", "text": "家族と一緒に海に行きました。", "status": "analysis", "externalReview": false}
+{"word": "方", "kana": "かた", "text": "あそこにいる方はどなたですか。", "status": "analysis", "externalReview": false}
+{"word": "カップ", "kana": "カップ", "text": "コーヒーのカップはテーブルの上です。", "status": "analysis", "externalReview": false}
+{"word": "家庭", "kana": "かてい", "text": "私の家庭では、父が料理をします。", "status": "analysis", "externalReview": false}
+{"word": "角", "kana": "かど", "text": "次の角を曲がると、病院があります。", "status": "analysis", "externalReview": false}
+{"word": "かばん", "kana": "かばん", "text": "その緑のかばんを見せてください。", "status": "analysis", "externalReview": false}
+{"word": "花瓶", "kana": "かびん", "text": "花瓶に黄色い花を入れました。", "status": "analysis", "externalReview": false}
+{"word": "火曜日", "kana": "かようび", "text": "火曜日は休みです。", "status": "analysis", "externalReview": false}
+{"word": "辛い", "kana": "からい", "text": "弟は辛い食べ物が嫌いです。", "status": "analysis", "externalReview": false}
+{"word": "体", "kana": "からだ", "text": "朝の散歩は体にいいです。", "status": "analysis", "externalReview": false}
+{"word": "借りる", "kana": "かりる", "text": "日本語の辞書を一冊借りました。", "status": "analysis", "externalReview": false}
+{"word": "軽い", "kana": "かるい", "text": "このかばんは軽いですが、丈夫です。", "status": "analysis", "externalReview": false}
+{"word": "カレー", "kana": "カレー", "text": "カレーにとり肉や豚肉などを入れます。", "status": "analysis", "externalReview": false}
+{"word": "カレンダー", "kana": "カレンダー", "text": "カレンダーを見てください。今日は金曜日です。", "status": "analysis", "externalReview": false}
+{"word": "かわいい", "kana": "かわいい", "text": "かわいい猫がベッドの下にいます。", "status": "analysis", "externalReview": false}
+{"word": "漢字", "kana": "かんじ", "text": "教室で漢字の読み方と書き方を練習します。", "status": "analysis", "externalReview": false}
+{"word": "木", "kana": "き", "text": "木の上で鳥が鳴いています。", "status": "analysis", "externalReview": false}
+{"word": "黄色", "kana": "きいろ", "text": "好きな色は赤と黄色です。", "status": "analysis", "externalReview": false}
+{"word": "黄色い", "kana": "きいろい", "text": "花瓶に黄色い花を入れました。", "status": "analysis", "externalReview": false}
+{"word": "消える", "kana": "きえる", "text": "急に電気が消えました。", "status": "analysis", "externalReview": false}
+{"word": "ギター", "kana": "ギター", "text": "弟はギターを弾くのが上手です。", "status": "analysis", "externalReview": false}
+{"word": "汚い", "kana": "きたない", "text": "手が汚いです。せっけんで洗いましょう。", "status": "analysis", "externalReview": false}
+{"word": "喫茶店", "kana": "きっさてん", "text": "地下に食堂と喫茶店があります。", "status": "analysis", "externalReview": false}
+{"word": "切符", "kana": "きっぷ", "text": "切符を一枚ください。", "status": "analysis", "externalReview": false}
+{"word": "九", "kana": "く", "text": "八、九、十と数えます。", "status": "analysis", "externalReview": false}
+{"word": "牛肉", "kana": "ぎゅうにく", "text": "牛肉を三百グラムください。", "status": "analysis", "externalReview": false}
+{"word": "兄弟", "kana": "きょうだい", "text": "あの男の子と女の子は兄弟です。", "status": "analysis", "externalReview": false}
+{"word": "嫌い", "kana": "きらい", "text": "弟は辛い食べ物が嫌いです。", "status": "analysis", "externalReview": false}
+{"word": "切る", "kana": "きる", "text": "はさみで紙を切ります。", "status": "analysis", "externalReview": false}
+{"word": "着る", "kana": "きる", "text": "白いシャツを着て、黒い靴をはきます。", "status": "analysis", "externalReview": false}
+{"word": "きれい", "kana": "きれい", "text": "秋の山はとてもきれいです。", "status": "analysis", "externalReview": false}
+{"word": "キロ", "kana": "キロ", "text": "お米を二キロ買いました。", "status": "analysis", "externalReview": false}
+{"word": "キログラム", "kana": "キログラム", "text": "荷物は五キログラムです。", "status": "analysis", "externalReview": false}
+{"word": "キロメートル", "kana": "キロメートル", "text": "駅まで一キロメートルあります。", "status": "analysis", "externalReview": false}
+{"word": "銀行", "kana": "ぎんこう", "text": "銀行は三時に閉まります。", "status": "analysis", "externalReview": false}
+{"word": "金曜日", "kana": "きんようび", "text": "カレンダーを見てください。今日は金曜日です。", "status": "analysis", "externalReview": false}
+{"word": "薬", "kana": "くすり", "text": "薬を飲んで、ゆっくり休んでください。", "status": "analysis", "externalReview": false}
+{"word": "ください", "kana": "ください", "text": "この交差点を左に曲がってください。", "status": "analysis", "externalReview": false}
+{"word": "靴下", "kana": "くつした", "text": "この靴下は黒と白の二色です。", "status": "analysis", "externalReview": false}
+{"word": "曇り", "kana": "くもり", "text": "明日は曇りです。", "status": "analysis", "externalReview": false}
+{"word": "曇る", "kana": "くもる", "text": "朝は曇っていましたが、午後は晴れました。", "status": "analysis", "externalReview": false}
+{"word": "暗い", "kana": "くらい", "text": "部屋が暗いですね。電気をつけましょう。", "status": "analysis", "externalReview": false}
+{"word": "クラス", "kana": "クラス", "text": "私たちは同じクラスです。", "status": "analysis", "externalReview": false}
+{"word": "グラム", "kana": "グラム", "text": "牛肉を三百グラムください。", "status": "analysis", "externalReview": false}
+{"word": "黒", "kana": "くろ", "text": "この靴下は黒と白の二色です。", "status": "analysis", "externalReview": false}
+{"word": "警官", "kana": "けいかん", "text": "交番に警官が二人います。", "status": "analysis", "externalReview": false}
+{"word": "今朝", "kana": "けさ", "text": "今朝、目覚まし時計が鳴りませんでした。", "status": "analysis", "externalReview": false}
+{"word": "消す", "kana": "けす", "text": "電気を消して、ドアを閉めてください。", "status": "analysis", "externalReview": false}
+{"word": "結構", "kana": "けっこう", "text": "もう結構です。どうもありがとうございます。", "status": "analysis", "externalReview": false}
+{"word": "結婚", "kana": "けっこん", "text": "一昨年、姉が結婚しました。", "status": "analysis", "externalReview": false}
+{"word": "元気", "kana": "げんき", "text": "元気ですか。はい、元気です。", "status": "analysis", "externalReview": false}
+{"word": "五", "kana": "ご", "text": "三と五を足すと八です。", "status": "analysis", "externalReview": false}
+{"word": "交差点", "kana": "こうさてん", "text": "この交差点を左に曲がってください。", "status": "analysis", "externalReview": false}
+{"word": "紅茶", "kana": "こうちゃ", "text": "寒い朝は温かい紅茶を飲みます。", "status": "analysis", "externalReview": false}
+{"word": "コート", "kana": "コート", "text": "寒いので、コートを着て出かけます。", "status": "analysis", "externalReview": false}
+{"word": "ここ", "kana": "ここ", "text": "ここで待ってください。", "status": "analysis", "externalReview": false}
+{"word": "九日", "kana": "ここのか", "text": "来月の九日に引っ越します。", "status": "analysis", "externalReview": false}
+{"word": "九つ", "kana": "ここのつ", "text": "弟は今年で九つです。", "status": "analysis", "externalReview": false}
+{"word": "こちら", "kana": "こちら", "text": "こちらは友達の山田さんです。", "status": "analysis", "externalReview": false}
+{"word": "こっち", "kana": "こっち", "text": "こっちに来て。猫がいるよ。", "status": "analysis", "externalReview": false}
+{"word": "コップ", "kana": "コップ", "text": "コップに水を半分入れてください。", "status": "analysis", "externalReview": false}
+{"word": "今年", "kana": "ことし", "text": "今年の二月は二十八日までです。", "status": "analysis", "externalReview": false}
+{"word": "言葉", "kana": "ことば", "text": "この言葉の意味を教えてください。", "status": "analysis", "externalReview": false}
+{"word": "子供", "kana": "こども", "text": "大人は五百円、子供は二百円です。", "status": "analysis", "externalReview": false}
+{"word": "この", "kana": "この", "text": "この交差点を左に曲がってください。", "status": "analysis", "externalReview": false}
+{"word": "御飯", "kana": "ごはん", "text": "朝は御飯と魚を食べます。", "status": "analysis", "externalReview": false}
+{"word": "コピーする", "kana": "コピーする", "text": "この絵を二枚コピーしてください。", "status": "analysis", "externalReview": false}
+{"word": "困る", "kana": "こまる", "text": "道が分からなくて困りました。", "status": "analysis", "externalReview": false}
+{"word": "これ", "kana": "これ", "text": "これはカメラです。", "status": "analysis", "externalReview": false}
+{"word": "今月", "kana": "こんげつ", "text": "今月の六日は木曜日です。", "status": "analysis", "externalReview": false}
+{"word": "今週", "kana": "こんしゅう", "text": "今週の水曜日は休みです。", "status": "analysis", "externalReview": false}
+{"word": "こんな", "kana": "こんな", "text": "こんなに大きい犬は初めて見ました。", "status": "analysis", "externalReview": false}
+{"word": "今晩", "kana": "こんばん", "text": "今晩はレストランで食事をしましょう。", "status": "analysis", "externalReview": false}
+{"word": "さあ", "kana": "さあ", "text": "さあ、みんなで歌いましょう。", "status": "analysis", "externalReview": false}
+{"word": "財布", "kana": "さいふ", "text": "財布に百円しかありません。", "status": "analysis", "externalReview": false}
+{"word": "先", "kana": "さき", "text": "お先にどうぞ。", "status": "analysis", "externalReview": false}
+{"word": "咲く", "kana": "さく", "text": "春は花がたくさん咲きます。", "status": "analysis", "externalReview": false}
+{"word": "作文", "kana": "さくぶん", "text": "自分の家族について作文を書きました。", "status": "analysis", "externalReview": false}
+{"word": "差す", "kana": "さす", "text": "雨が降っているので、傘を差しました。", "status": "analysis", "externalReview": false}
+{"word": "雑誌", "kana": "ざっし", "text": "この雑誌は毎月出ます。", "status": "analysis", "externalReview": false}
+{"word": "砂糖", "kana": "さとう", "text": "コーヒーに砂糖を入れますか。", "status": "analysis", "externalReview": false}
+{"word": "さ来年", "kana": "さらいねん", "text": "兄はさ来年、大学を卒業します。", "status": "analysis", "externalReview": false}
+{"word": "四", "kana": "し", "text": "一、二、三、四と言ってください。", "status": "analysis", "externalReview": false}
+{"word": "四", "kana": "よん", "text": "四に三を足すと七です。", "status": "analysis", "externalReview": false}
+{"word": "塩", "kana": "しお", "text": "この店では塩も売っています。", "status": "analysis", "externalReview": false}
+{"word": "しかし", "kana": "しかし", "text": "この本は高いです。しかし、とても便利です。", "status": "analysis", "externalReview": false}
+{"word": "仕事", "kana": "しごと", "text": "明日は仕事を休みます。", "status": "analysis", "externalReview": false}
+{"word": "七", "kana": "しち", "text": "五、六、七、八と続きます。", "status": "analysis", "externalReview": false}
+{"word": "七", "kana": "なな", "text": "四に三を足すと七です。", "status": "analysis", "externalReview": false}
+{"word": "自転車", "kana": "じてんしゃ", "text": "学校まで自転車で行きます。", "status": "analysis", "externalReview": false}
+{"word": "自動車", "kana": "じどうしゃ", "text": "兄は自動車の会社で働いています。", "status": "analysis", "externalReview": false}
+{"word": "死ぬ", "kana": "しぬ", "text": "去年、うちの犬が死にました。", "status": "analysis", "externalReview": false}
+{"word": "字引", "kana": "じびき", "text": "分からない言葉は字引で調べます。", "status": "analysis", "externalReview": false}
+{"word": "自分", "kana": "じぶん", "text": "自分の家族について作文を書きました。", "status": "analysis", "externalReview": false}
+{"word": "閉まる", "kana": "しまる", "text": "銀行は三時に閉まります。", "status": "analysis", "externalReview": false}
+{"word": "閉める", "kana": "しめる", "text": "電気を消して、ドアを閉めてください。", "status": "analysis", "externalReview": false}
+{"word": "締める", "kana": "しめる", "text": "父は毎朝ネクタイを締めます。", "status": "analysis", "externalReview": false}
+{"word": "じゃ", "kana": "じゃ", "text": "私は学生じゃありません。", "status": "analysis", "externalReview": false}
+{"word": "じゃあ", "kana": "じゃあ", "text": "じゃあ、また来週。", "status": "analysis", "externalReview": false}
+{"word": "シャツ", "kana": "シャツ", "text": "白いシャツを着て、黒い靴をはきます。", "status": "analysis", "externalReview": false}
+{"word": "シャワー", "kana": "シャワー", "text": "毎朝、シャワーを浴びます。", "status": "analysis", "externalReview": false}
+{"word": "授業", "kana": "じゅぎょう", "text": "授業が終わったら、本を返します。", "status": "analysis", "externalReview": false}
+{"word": "上手", "kana": "じょうず", "text": "弟はギターを弾くのが上手です。", "status": "analysis", "externalReview": false}
+{"word": "丈夫", "kana": "じょうぶ", "text": "このかばんは軽いですが、丈夫です。", "status": "analysis", "externalReview": false}
+{"word": "しょうゆ", "kana": "しょうゆ", "text": "魚にしょうゆを少しかけます。", "status": "analysis", "externalReview": false}
+{"word": "食堂", "kana": "しょくどう", "text": "地下に食堂と喫茶店があります。", "status": "analysis", "externalReview": false}
+{"word": "知る", "kana": "しる", "text": "この町を知っていますか。", "status": "analysis", "externalReview": false}
+{"word": "白", "kana": "しろ", "text": "この靴下は黒と白の二色です。", "status": "analysis", "externalReview": false}
+{"word": "新聞", "kana": "しんぶん", "text": "父は新聞を読んでいます。", "status": "analysis", "externalReview": false}
+{"word": "水曜日", "kana": "すいようび", "text": "今週の水曜日は休みです。", "status": "analysis", "externalReview": false}
+{"word": "吸う", "kana": "すう", "text": "鼻からゆっくり息を吸ってください。", "status": "analysis", "externalReview": false}
+{"word": "スカート", "kana": "スカート", "text": "このスカートは少し短いです。", "status": "analysis", "externalReview": false}
+{"word": "すぐに", "kana": "すぐに", "text": "家に帰って、すぐに寝ました。", "status": "analysis", "externalReview": false}
+{"word": "涼しい", "kana": "すずしい", "text": "山の上は涼しいです。", "status": "analysis", "externalReview": false}
+{"word": "ストーブ", "kana": "ストーブ", "text": "寒いから、ストーブをつけましょう。", "status": "analysis", "externalReview": false}
+{"word": "スプーン", "kana": "スプーン", "text": "箸とスプーンを並べます。", "status": "analysis", "externalReview": false}
+{"word": "スポーツ", "kana": "スポーツ", "text": "どんなスポーツが好きですか。", "status": "analysis", "externalReview": false}
+{"word": "ズボン", "kana": "ズボン", "text": "ズボンのポケットに鍵があります。", "status": "analysis", "externalReview": false}
+{"word": "住む", "kana": "すむ", "text": "兄は大学の近くに住んでいます。", "status": "analysis", "externalReview": false}
+{"word": "スリッパ", "kana": "スリッパ", "text": "玄関でスリッパをはきます。", "status": "analysis", "externalReview": false}
+{"word": "座る", "kana": "すわる", "text": "足が疲れました。少し座りましょう。", "status": "analysis", "externalReview": false}
+{"word": "背", "kana": "せ", "text": "お兄さんは背が高いですね。", "status": "analysis", "externalReview": false}
+{"word": "生徒", "kana": "せいと", "text": "この学校の生徒は全部で百人です。", "status": "analysis", "externalReview": false}
+{"word": "セーター", "kana": "セーター", "text": "姉は茶色のセーターを着ています。", "status": "analysis", "externalReview": false}
+{"word": "せっけん", "kana": "せっけん", "text": "手が汚いです。せっけんで洗いましょう。", "status": "analysis", "externalReview": false}
+{"word": "背広", "kana": "せびろ", "text": "父は背広とワイシャツを買いました。", "status": "analysis", "externalReview": false}
+{"word": "狭い", "kana": "せまい", "text": "この廊下は狭いですね。", "status": "analysis", "externalReview": false}
+{"word": "ゼロ", "kana": "ゼロ", "text": "電話番号の最後はゼロです。", "status": "analysis", "externalReview": false}
+{"word": "先月", "kana": "せんげつ", "text": "先月、新しいベッドを買いました。", "status": "analysis", "externalReview": false}
+{"word": "洗濯", "kana": "せんたく", "text": "夕ご飯の後で洗濯をします。", "status": "analysis", "externalReview": false}
+{"word": "全部", "kana": "ぜんぶ", "text": "この学校の生徒は全部で百人です。", "status": "analysis", "externalReview": false}
+{"word": "掃除", "kana": "そうじ", "text": "今日、一緒に掃除しませんか。", "status": "analysis", "externalReview": false}
+{"word": "そうして", "kana": "そうして", "text": "顔を洗います。そうして、朝ご飯を食べます。", "status": "analysis", "externalReview": false}
+{"word": "そして", "kana": "そして", "text": "兄は親切です。そして、とてもおもしろいです。", "status": "analysis", "externalReview": false}
+{"word": "そちら", "kana": "そちら", "text": "そちらの天気はどうですか。", "status": "analysis", "externalReview": false}
+{"word": "そっち", "kana": "そっち", "text": "そっちにもいすがあるよ。", "status": "analysis", "externalReview": false}
+{"word": "外", "kana": "そと", "text": "外は雨です。傘を持っていきます。", "status": "analysis", "externalReview": false}
+{"word": "その", "kana": "その", "text": "その緑のかばんを見せてください。", "status": "analysis", "externalReview": false}
+{"word": "そば", "kana": "そば", "text": "私のアパートは駅のそばにあります。", "status": "analysis", "externalReview": false}
+{"word": "それ", "kana": "それ", "text": "それは本です。", "status": "analysis", "externalReview": false}
+{"word": "それから", "kana": "それから", "text": "パンを買って、それから家に帰りました。", "status": "analysis", "externalReview": false}
+{"word": "それでは", "kana": "それでは", "text": "それでは、授業を始めます。", "status": "analysis", "externalReview": false}
+{"word": "大使館", "kana": "たいしかん", "text": "あれは何ですか。大使館です。", "status": "analysis", "externalReview": false}
+{"word": "大丈夫", "kana": "だいじょうぶ", "text": "はい、そのかばんは大丈夫です。", "status": "analysis", "externalReview": false}
+{"word": "大好き", "kana": "だいすき", "text": "私は動物が大好きです。", "status": "analysis", "externalReview": false}
+{"word": "大切", "kana": "たいせつ", "text": "これは私の大切な写真です。", "status": "analysis", "externalReview": false}
+{"word": "たいへん", "kana": "たいへん", "text": "今日はたいへん寒いです。", "status": "analysis", "externalReview": false}
+{"word": "たくさん", "kana": "たくさん", "text": "春は花がたくさん咲きます。", "status": "analysis", "externalReview": false}
+{"word": "立つ", "kana": "たつ", "text": "戸の前に男の人が立っています。", "status": "analysis", "externalReview": false}
+{"word": "たて", "kana": "たて", "text": "この紙はたてが三十センチです。", "status": "analysis", "externalReview": false}
+{"word": "建物", "kana": "たてもの", "text": "あの大きな建物は何ですか。", "status": "analysis", "externalReview": false}
+{"word": "楽しい", "kana": "たのしい", "text": "友達との旅行は楽しいです。", "status": "analysis", "externalReview": false}
+{"word": "頼む", "kana": "たのむ", "text": "店の人にタクシーを頼みました。", "status": "analysis", "externalReview": false}
+{"word": "たばこ", "kana": "たばこ", "text": "ここではたばこを吸わないでください。", "status": "analysis", "externalReview": false}
+{"word": "たぶん", "kana": "たぶん", "text": "明日はたぶん雨です。", "status": "analysis", "externalReview": false}
+{"word": "食べ物", "kana": "たべもの", "text": "弟は辛い食べ物が嫌いです。", "status": "analysis", "externalReview": false}
+{"word": "卵", "kana": "たまご", "text": "冷蔵庫に卵と牛乳があります。", "status": "analysis", "externalReview": false}
+{"word": "誰", "kana": "だれ", "text": "誰が先生を呼びましたか。", "status": "analysis", "externalReview": false}
+{"word": "誰か", "kana": "だれか", "text": "誰かいますか。", "status": "analysis", "externalReview": false}
+{"word": "誕生日", "kana": "たんじょうび", "text": "三月三日は妹の誕生日です。", "status": "analysis", "externalReview": false}
+{"word": "だんだん", "kana": "だんだん", "text": "秋になると、だんだん涼しくなります。", "status": "analysis", "externalReview": false}
+{"word": "小さな", "kana": "ちいさな", "text": "庭に小さな木があります。", "status": "analysis", "externalReview": false}
+{"word": "違う", "kana": "ちがう", "text": "この二つの箱は色が違います。", "status": "analysis", "externalReview": false}
+{"word": "近く", "kana": "ちかく", "text": "兄は大学の近くに住んでいます。", "status": "analysis", "externalReview": false}
+{"word": "地下鉄", "kana": "ちかてつ", "text": "会社まで地下鉄で行きます。", "status": "analysis", "externalReview": false}
+{"word": "茶色", "kana": "ちゃいろ", "text": "姉は茶色のセーターを着ています。", "status": "analysis", "externalReview": false}
+{"word": "ちゃわん", "kana": "ちゃわん", "text": "このちゃわんは母のです。", "status": "analysis", "externalReview": false}
+{"word": "ちょうど", "kana": "ちょうど", "text": "今何時ですか。ちょうど十二時です。", "status": "analysis", "externalReview": false}
+{"word": "ちょっと", "kana": "ちょっと", "text": "荷物が重いです。ちょっと手伝ってください。", "status": "analysis", "externalReview": false}
+{"word": "一日", "kana": "ついたち", "text": "一月一日は休みです。", "status": "analysis", "externalReview": false}
+{"word": "使う", "kana": "つかう", "text": "このペンを使ってもいいですか。", "status": "analysis", "externalReview": false}
+{"word": "疲れる", "kana": "つかれる", "text": "足が疲れました。少し座りましょう。", "status": "analysis", "externalReview": false}
+{"word": "次", "kana": "つぎ", "text": "この電車は次の駅に止まりますか。", "status": "analysis", "externalReview": false}
+{"word": "着く", "kana": "つく", "text": "駅に着いたら、電話をください。", "status": "analysis", "externalReview": false}
+{"word": "つける", "kana": "つける", "text": "部屋が暗いですね。電気をつけましょう。", "status": "analysis", "externalReview": false}
+{"word": "勤める", "kana": "つとめる", "text": "姉は外国の会社に勤めています。", "status": "analysis", "externalReview": false}
+{"word": "つまらない", "kana": "つまらない", "text": "この映画はつまらないです。", "status": "analysis", "externalReview": false}
+{"word": "冷たい", "kana": "つめたい", "text": "今日は暑いですから、冷たいジュースが欲しいです。", "status": "analysis", "externalReview": false}
+{"word": "強い", "kana": "つよい", "text": "強い風が吹いています。", "status": "analysis", "externalReview": false}
+{"word": "テープ", "kana": "テープ", "text": "箱をテープでとめてください。", "status": "analysis", "externalReview": false}
+{"word": "テーブル", "kana": "テーブル", "text": "コーヒーのカップはテーブルの上です。", "status": "analysis", "externalReview": false}
+{"word": "テープレコーダー", "kana": "テープレコーダー", "text": "古いテープレコーダーで歌を聞きました。", "status": "analysis", "externalReview": false}
+{"word": "手紙", "kana": "てがみ", "text": "昨日、手紙を書きました。", "status": "analysis", "externalReview": false}
+{"word": "できる", "kana": "できる", "text": "姉はテニスができます。", "status": "analysis", "externalReview": false}
+{"word": "テスト", "kana": "テスト", "text": "十月十日にテストがあります。", "status": "analysis", "externalReview": false}
+{"word": "では", "kana": "では", "text": "では、また明日会いましょう。", "status": "analysis", "externalReview": false}
+{"word": "デパート", "kana": "デパート", "text": "駅の前に大きいデパートがあります。", "status": "analysis", "externalReview": false}
+{"word": "でも", "kana": "でも", "text": "明日会いましょう。でも、雨のときは駅の中で会いましょう。", "status": "analysis", "externalReview": false}
+{"word": "電気", "kana": "でんき", "text": "電気を消して、ドアを閉めてください。", "status": "analysis", "externalReview": false}
+{"word": "戸", "kana": "と", "text": "戸の前に男の人が立っています。", "status": "analysis", "externalReview": false}
+{"word": "ドア", "kana": "ドア", "text": "電気を消して、ドアを閉めてください。", "status": "analysis", "externalReview": false}
+{"word": "トイレ", "kana": "トイレ", "text": "トイレは二階にあります。", "status": "analysis", "externalReview": false}
+{"word": "どう", "kana": "どう", "text": "そちらの天気はどうですか。", "status": "analysis", "externalReview": false}
+{"word": "どうして", "kana": "どうして", "text": "どうして昨日休みましたか。", "status": "analysis", "externalReview": false}
+{"word": "どうぞ", "kana": "どうぞ", "text": "どうぞ、ここに座ってください。", "status": "analysis", "externalReview": false}
+{"word": "動物", "kana": "どうぶつ", "text": "私は動物が大好きです。", "status": "analysis", "externalReview": false}
+{"word": "どうも", "kana": "どうも", "text": "もう結構です。どうもありがとうございます。", "status": "analysis", "externalReview": false}
+{"word": "遠い", "kana": "とおい", "text": "家から学校までは遠いです。", "status": "analysis", "externalReview": false}
+{"word": "十日", "kana": "とおか", "text": "十月十日にテストがあります。", "status": "analysis", "externalReview": false}
+{"word": "時々", "kana": "ときどき", "text": "時々、公園を散歩します。", "status": "analysis", "externalReview": false}
+{"word": "時計", "kana": "とけい", "text": "これはあなたの時計ですか。", "status": "analysis", "externalReview": false}
+{"word": "どこ", "kana": "どこ", "text": "すみません、お手洗いはどこですか。", "status": "analysis", "externalReview": false}
+{"word": "所", "kana": "ところ", "text": "ここは静かな所です。", "status": "analysis", "externalReview": false}
+{"word": "どちら", "kana": "どちら", "text": "バスと電車と、どちらが安いですか。", "status": "analysis", "externalReview": false}
+{"word": "どっち", "kana": "どっち", "text": "赤いのと青いのと、どっちがいいですか。", "status": "analysis", "externalReview": false}
+{"word": "とても", "kana": "とても", "text": "秋の山はとてもきれいです。", "status": "analysis", "externalReview": false}
+{"word": "どなた", "kana": "どなた", "text": "あそこにいる方はどなたですか。", "status": "analysis", "externalReview": false}
+{"word": "隣", "kana": "となり", "text": "エレベーターは階段の隣です。", "status": "analysis", "externalReview": false}
+{"word": "どの", "kana": "どの", "text": "どの季節がいちばん好きですか。", "status": "analysis", "externalReview": false}
+{"word": "飛ぶ", "kana": "とぶ", "text": "鳥が空を飛んでいます。", "status": "analysis", "externalReview": false}
+{"word": "止まる", "kana": "とまる", "text": "この電車は次の駅に止まりますか。", "status": "analysis", "externalReview": false}
+{"word": "鳥", "kana": "とり", "text": "鳥が空を飛んでいます。", "status": "analysis", "externalReview": false}
+{"word": "とり肉", "kana": "とりにく", "text": "カレーにとり肉や豚肉などを入れます。", "status": "analysis", "externalReview": false}
+{"word": "取る", "kana": "とる", "text": "そこの飴を一つ取ってください。", "status": "analysis", "externalReview": false}
+{"word": "どれ", "kana": "どれ", "text": "この中でどれが一番安いですか。", "status": "analysis", "externalReview": false}
+{"word": "ナイフ", "kana": "ナイフ", "text": "ナイフとフォークをお願いします。", "status": "analysis", "externalReview": false}
+{"word": "鳴く", "kana": "なく", "text": "木の上で鳥が鳴いています。", "status": "analysis", "externalReview": false}
+{"word": "無くす", "kana": "なくす", "text": "昨日、家のかぎを無くしました。", "status": "analysis", "externalReview": false}
+{"word": "なぜ", "kana": "なぜ", "text": "なぜ日本語を勉強していますか。", "status": "analysis", "externalReview": false}
+{"word": "夏", "kana": "なつ", "text": "夏に友達と山に登ります。", "status": "analysis", "externalReview": false}
+{"word": "夏休み", "kana": "なつやすみ", "text": "夏休みに川で泳ぎます。", "status": "analysis", "externalReview": false}
+{"word": "など", "kana": "など", "text": "カレーにとり肉や豚肉などを入れます。", "status": "analysis", "externalReview": false}
+{"word": "七つ", "kana": "ななつ", "text": "箱の中にりんごが七つあります。", "status": "analysis", "externalReview": false}
+{"word": "七日", "kana": "なのか", "text": "七月七日の晩に星を見ました。", "status": "analysis", "externalReview": false}
+{"word": "習う", "kana": "ならう", "text": "母に料理を習いました。", "status": "analysis", "externalReview": false}
+{"word": "並ぶ", "kana": "ならぶ", "text": "バスに乗る人はここに並んでください。", "status": "analysis", "externalReview": false}
+{"word": "並べる", "kana": "ならべる", "text": "箸とスプーンを並べます。", "status": "analysis", "externalReview": false}
+{"word": "なる", "kana": "なる", "text": "冬は暗くなるのが早いです。", "status": "analysis", "externalReview": false}
+{"word": "何", "kana": "なん", "text": "これは何ですか。", "status": "analysis", "externalReview": false}
+{"word": "何", "kana": "なに", "text": "暇なときに何をやりますか。", "status": "analysis", "externalReview": false}
+{"word": "賑やか", "kana": "にぎやか", "text": "この辺は夜も賑やかです。", "status": "analysis", "externalReview": false}
+{"word": "荷物", "kana": "にもつ", "text": "荷物が重いです。ちょっと手伝ってください。", "status": "analysis", "externalReview": false}
+{"word": "ニュース", "kana": "ニュース", "text": "ラジオでニュースを聞きます。", "status": "analysis", "externalReview": false}
+{"word": "脱ぐ", "kana": "ぬぐ", "text": "玄関で靴を脱ぎます。", "status": "analysis", "externalReview": false}
+{"word": "温い", "kana": "ぬるい", "text": "お風呂のお湯が温いです。", "status": "analysis", "externalReview": false}
+{"word": "ネクタイ", "kana": "ネクタイ", "text": "父は毎朝ネクタイを締めます。", "status": "analysis", "externalReview": false}
+{"word": "登る", "kana": "のぼる", "text": "夏に友達と山に登ります。", "status": "analysis", "externalReview": false}
+{"word": "飲み物", "kana": "のみもの", "text": "パーティーの飲み物を買いました。", "status": "analysis", "externalReview": false}
+{"word": "乗る", "kana": "のる", "text": "バスに乗る人はここに並んでください。", "status": "analysis", "externalReview": false}
+{"word": "パーティー", "kana": "パーティー", "text": "パーティーの飲み物を買いました。", "status": "analysis", "externalReview": false}
+{"word": "はい", "kana": "はい", "text": "元気ですか。はい、元気です。", "status": "analysis", "externalReview": false}
+{"word": "灰皿", "kana": "はいざら", "text": "ここに灰皿はありません。", "status": "analysis", "externalReview": false}
+{"word": "葉書", "kana": "はがき", "text": "葉書を三枚買いました。", "status": "analysis", "externalReview": false}
+{"word": "はく", "kana": "はく", "text": "白いシャツを着て、黒い靴をはきます。", "status": "analysis", "externalReview": false}
+{"word": "箱", "kana": "はこ", "text": "この二つの箱は色が違います。", "status": "analysis", "externalReview": false}
+{"word": "橋", "kana": "はし", "text": "橋を渡って、まっすぐ行ってください。", "status": "analysis", "externalReview": false}
+{"word": "箸", "kana": "はし", "text": "箸とスプーンを並べます。", "status": "analysis", "externalReview": false}
+{"word": "始まる", "kana": "はじまる", "text": "映画は何時に始まりますか。", "status": "analysis", "externalReview": false}
+{"word": "初め", "kana": "はじめ", "text": "四月の初めに桜が咲きます。", "status": "analysis", "externalReview": false}
+{"word": "初めて", "kana": "はじめて", "text": "こんなに大きい犬は初めて見ました。", "status": "analysis", "externalReview": false}
+{"word": "バター", "kana": "バター", "text": "パンにバターをぬります。", "status": "analysis", "externalReview": false}
+{"word": "二十歳", "kana": "はたち", "text": "十一月二十日に二十歳になります。", "status": "analysis", "externalReview": false}
+{"word": "働く", "kana": "はたらく", "text": "来年、日本で働きたいです。", "status": "analysis", "externalReview": false}
+{"word": "八", "kana": "はち", "text": "三と五を足すと八です。", "status": "analysis", "externalReview": false}
+{"word": "二十日", "kana": "はつか", "text": "十一月二十日に二十歳になります。", "status": "analysis", "externalReview": false}
+{"word": "鼻", "kana": "はな", "text": "鼻からゆっくり息を吸ってください。", "status": "analysis", "externalReview": false}
+{"word": "話", "kana": "はなし", "text": "この話はとてもおもしろいです。", "status": "analysis", "externalReview": false}
+{"word": "速い", "kana": "はやい", "text": "新幹線はとても速いです。", "status": "analysis", "externalReview": false}
+{"word": "春", "kana": "はる", "text": "春は花がたくさん咲きます。", "status": "analysis", "externalReview": false}
+{"word": "貼る", "kana": "はる", "text": "ここに切手を貼ってください。", "status": "analysis", "externalReview": false}
+{"word": "晴れ", "kana": "はれ", "text": "あさっての天気は晴れです。", "status": "analysis", "externalReview": false}
+{"word": "晴れる", "kana": "はれる", "text": "朝は曇っていましたが、午後は晴れました。", "status": "analysis", "externalReview": false}
+{"word": "晩", "kana": "ばん", "text": "七月七日の晩に星を見ました。", "status": "analysis", "externalReview": false}
+{"word": "ハンカチ", "kana": "ハンカチ", "text": "ポケットにハンカチを入れました。", "status": "analysis", "externalReview": false}
+{"word": "番号", "kana": "ばんごう", "text": "電話番号を忘れました。", "status": "analysis", "externalReview": false}
+{"word": "晩御飯", "kana": "ばんごはん", "text": "今日の晩御飯は魚です。", "status": "analysis", "externalReview": false}
+{"word": "半分", "kana": "はんぶん", "text": "コップに水を半分入れてください。", "status": "analysis", "externalReview": false}
+{"word": "引く", "kana": "ひく", "text": "この戸は引いて開けます。", "status": "analysis", "externalReview": false}
+{"word": "弾く", "kana": "ひく", "text": "弟はギターを弾くのが上手です。", "status": "analysis", "externalReview": false}
+{"word": "低い", "kana": "ひくい", "text": "妹は私より背が低いです。", "status": "analysis", "externalReview": false}
+{"word": "飛行機", "kana": "ひこうき", "text": "青い空に飛行機が見えます。", "status": "analysis", "externalReview": false}
+{"word": "一つ", "kana": "ひとつ", "text": "昨日、妹とパンを作りました。妹は二つ食べました。私は一つ食べました。残りは父にあげました。", "status": "analysis", "externalReview": false}
+{"word": "一月", "kana": "ひとつき", "text": "日本に一月いました。", "status": "analysis", "externalReview": false}
+{"word": "一人", "kana": "ひとり", "text": "一人しか来ませんでした。", "status": "analysis", "externalReview": false}
+{"word": "暇", "kana": "ひま", "text": "暇なときに何をやりますか。", "status": "analysis", "externalReview": false}
+{"word": "病気", "kana": "びょうき", "text": "病気で学校を休みました。", "status": "analysis", "externalReview": false}
+{"word": "広い", "kana": "ひろい", "text": "この部屋は広いし、明るいです。", "status": "analysis", "externalReview": false}
+{"word": "フィルム", "kana": "フィルム", "text": "このカメラにはフィルムが要ります。", "status": "analysis", "externalReview": false}
+{"word": "封筒", "kana": "ふうとう", "text": "手紙を封筒に入れました。", "status": "analysis", "externalReview": false}
+{"word": "プール", "kana": "プール", "text": "夏はプールで泳ぎます。", "status": "analysis", "externalReview": false}
+{"word": "フォーク", "kana": "フォーク", "text": "ナイフとフォークをお願いします。", "status": "analysis", "externalReview": false}
+{"word": "吹く", "kana": "ふく", "text": "強い風が吹いています。", "status": "analysis", "externalReview": false}
+{"word": "二つ", "kana": "ふたつ", "text": "昨日、妹とパンを作りました。妹は二つ食べました。私は一つ食べました。残りは父にあげました。", "status": "analysis", "externalReview": false}
+{"word": "豚肉", "kana": "ぶたにく", "text": "カレーにとり肉や豚肉などを入れます。", "status": "analysis", "externalReview": false}
+{"word": "二人", "kana": "ふたり", "text": "交番に警官が二人います。", "status": "analysis", "externalReview": false}
+{"word": "二日", "kana": "ふつか", "text": "九月二日から学校が始まります。", "status": "analysis", "externalReview": false}
+{"word": "太い", "kana": "ふとい", "text": "太いペンで名前を書いてください。", "status": "analysis", "externalReview": false}
+{"word": "冬", "kana": "ふゆ", "text": "冬は暗くなるのが早いです。", "status": "analysis", "externalReview": false}
+{"word": "文章", "kana": "ぶんしょう", "text": "次のページの文章を読んでください。", "status": "analysis", "externalReview": false}
+{"word": "ページ", "kana": "ページ", "text": "次のページの文章を読んでください。", "status": "analysis", "externalReview": false}
+{"word": "下手", "kana": "へた", "text": "私は歌が下手です。", "status": "analysis", "externalReview": false}
+{"word": "ベッド", "kana": "ベッド", "text": "かわいい猫がベッドの下にいます。", "status": "analysis", "externalReview": false}
+{"word": "ペット", "kana": "ペット", "text": "ペットを飼っていますか。", "status": "analysis", "externalReview": false}
+{"word": "辺", "kana": "へん", "text": "この辺は夜も賑やかです。", "status": "analysis", "externalReview": false}
+{"word": "ペン", "kana": "ペン", "text": "このペンを使ってもいいですか。", "status": "analysis", "externalReview": false}
+{"word": "便利", "kana": "べんり", "text": "この洗濯機はとても便利です。", "status": "analysis", "externalReview": false}
+{"word": "帽子", "kana": "ぼうし", "text": "外では帽子をかぶってください。", "status": "analysis", "externalReview": false}
+{"word": "ボールペン", "kana": "ボールペン", "text": "ボールペンのほかに、鉛筆も要ります。", "status": "analysis", "externalReview": false}
+{"word": "ほか", "kana": "ほか", "text": "ボールペンのほかに、鉛筆も要ります。", "status": "analysis", "externalReview": false}
+{"word": "ポケット", "kana": "ポケット", "text": "ズボンのポケットに鍵があります。", "status": "analysis", "externalReview": false}
+{"word": "欲しい", "kana": "ほしい", "text": "今日は暑いですから、冷たいジュースが欲しいです。", "status": "analysis", "externalReview": false}
+{"word": "ポスト", "kana": "ポスト", "text": "手紙をポストに入れました。", "status": "analysis", "externalReview": false}
+{"word": "細い", "kana": "ほそい", "text": "あの細い道をまっすぐ行ってください。", "status": "analysis", "externalReview": false}
+{"word": "ボタン", "kana": "ボタン", "text": "このボタンを押してください。", "status": "analysis", "externalReview": false}
+{"word": "本棚", "kana": "ほんだな", "text": "辞書は本棚の上にあります。", "status": "analysis", "externalReview": false}
+{"word": "ほんとう", "kana": "ほんとう", "text": "その話はほんとうですか。", "status": "analysis", "externalReview": false}
+{"word": "毎朝", "kana": "まいあさ", "text": "父は毎朝ネクタイを締めます。", "status": "analysis", "externalReview": false}
+{"word": "毎月", "kana": "まいげつ", "text": "この雑誌は毎月出ます。", "status": "analysis", "externalReview": false}
+{"word": "毎月", "kana": "まいつき", "text": "毎月、祖母に手紙を書きます。", "status": "analysis", "externalReview": false}
+{"word": "毎年", "kana": "まいねん", "text": "この町では毎年お祭りがあります。", "status": "analysis", "externalReview": false}
+{"word": "毎年", "kana": "まいとし", "text": "毎年、夏に海へ行きます。", "status": "analysis", "externalReview": false}
+{"word": "毎晩", "kana": "まいばん", "text": "毎晩、寝る前に歯を磨きます。", "status": "analysis", "externalReview": false}
+{"word": "曲がる", "kana": "まがる", "text": "この交差点を左に曲がってください。", "status": "analysis", "externalReview": false}
+{"word": "まずい", "kana": "まずい", "text": "この薬はまずいです。", "status": "analysis", "externalReview": false}
+{"word": "また", "kana": "また", "text": "じゃあ、また来週。", "status": "analysis", "externalReview": false}
+{"word": "まだ", "kana": "まだ", "text": "宿題はまだ終わっていません。", "status": "analysis", "externalReview": false}
+{"word": "町", "kana": "まち", "text": "この町を知っていますか。", "status": "analysis", "externalReview": false}
+{"word": "まっすぐ", "kana": "まっすぐ", "text": "橋を渡って、まっすぐ行ってください。", "status": "analysis", "externalReview": false}
+{"word": "マッチ", "kana": "マッチ", "text": "マッチでろうそくに火をつけます。", "status": "analysis", "externalReview": false}
+{"word": "丸い", "kana": "まるい", "text": "丸いテーブルの上に花瓶があります。", "status": "analysis", "externalReview": false}
+{"word": "万年筆", "kana": "まんねんひつ", "text": "これは祖父の万年筆です。", "status": "analysis", "externalReview": false}
+{"word": "磨く", "kana": "みがく", "text": "毎晩、寝る前に歯を磨きます。", "status": "analysis", "externalReview": false}
+{"word": "短い", "kana": "みじかい", "text": "例を見て、短い文を書いてください。", "status": "analysis", "externalReview": false}
+{"word": "見せる", "kana": "みせる", "text": "その緑のかばんを見せてください。", "status": "analysis", "externalReview": false}
+{"word": "三日", "kana": "みっか", "text": "三月三日は妹の誕生日です。", "status": "analysis", "externalReview": false}
+{"word": "三つ", "kana": "みっつ", "text": "三つください。", "status": "analysis", "externalReview": false}
+{"word": "緑", "kana": "みどり", "text": "その緑のかばんを見せてください。", "status": "analysis", "externalReview": false}
+{"word": "皆さん", "kana": "みなさん", "text": "皆さん、一緒に食べましょう。いただきます。", "status": "analysis", "externalReview": false}
+{"word": "みんな", "kana": "みんな", "text": "お皿をみんなの前に置いてください。", "status": "analysis", "externalReview": false}
+{"word": "六日", "kana": "むいか", "text": "今月の六日は木曜日です。", "status": "analysis", "externalReview": false}
+{"word": "向こう", "kana": "むこう", "text": "橋の向こうに学校が見えます。", "status": "analysis", "externalReview": false}
+{"word": "難しい", "kana": "むずかしい", "text": "来週の試験は難しいですか。", "status": "analysis", "externalReview": false}
+{"word": "六つ", "kana": "むっつ", "text": "みかんを六つ買いました。", "status": "analysis", "externalReview": false}
+{"word": "村", "kana": "むら", "text": "私は小さい村で生まれました。", "status": "analysis", "externalReview": false}
+{"word": "メートル", "kana": "メートル", "text": "ここから駅までは百メートルです。", "status": "analysis", "externalReview": false}
+{"word": "眼鏡", "kana": "めがね", "text": "父は眼鏡をかけています。", "status": "analysis", "externalReview": false}
+{"word": "もう", "kana": "もう", "text": "もう少しゆっくり話してください。", "status": "analysis", "externalReview": false}
+{"word": "木曜日", "kana": "もくようび", "text": "今月の六日は木曜日です。", "status": "analysis", "externalReview": false}
+{"word": "もっと", "kana": "もっと", "text": "日本語をもっと話したいです。", "status": "analysis", "externalReview": false}
+{"word": "物", "kana": "もの", "text": "これは大切な物です。", "status": "analysis", "externalReview": false}
+{"word": "八百屋", "kana": "やおや", "text": "八百屋で野菜を買いました。", "status": "analysis", "externalReview": false}
+{"word": "易しい", "kana": "やさしい", "text": "この問題は易しいです。", "status": "analysis", "externalReview": false}
+{"word": "休む", "kana": "やすむ", "text": "明日は仕事を休みます。", "status": "analysis", "externalReview": false}
+{"word": "八つ", "kana": "やっつ", "text": "大きい箱が八つあります。", "status": "analysis", "externalReview": false}
+{"word": "やる", "kana": "やる", "text": "暇なときに何をやりますか。", "status": "analysis", "externalReview": false}
+{"word": "夕方", "kana": "ゆうがた", "text": "夕方、夕飯の買い物に行きます。", "status": "analysis", "externalReview": false}
+{"word": "夕飯", "kana": "ゆうはん", "text": "夕方、夕飯の買い物に行きます。", "status": "analysis", "externalReview": false}
+{"word": "郵便局", "kana": "ゆうびんきょく", "text": "郵便局はどこですか。", "status": "analysis", "externalReview": false}
+{"word": "昨夜", "kana": "ゆうべ", "text": "昨夜はよく眠れましたか。", "status": "analysis", "externalReview": false}
+{"word": "行く", "kana": "ゆく", "text": "北へ行く列車を待っています。", "status": "analysis", "externalReview": false}
+{"word": "ゆっくりと", "kana": "ゆっくりと", "text": "このスープは熱いですから、ゆっくりと飲んでください。", "status": "analysis", "externalReview": false}
+{"word": "八日", "kana": "ようか", "text": "八日に新しい洋服を買います。", "status": "analysis", "externalReview": false}
+{"word": "洋服", "kana": "ようふく", "text": "八日に新しい洋服を買います。", "status": "analysis", "externalReview": false}
+{"word": "よく", "kana": "よく", "text": "あのおじいさんはよく公園に来ます。", "status": "analysis", "externalReview": false}
+{"word": "四日", "kana": "よっか", "text": "四日に東京へ行きます。", "status": "analysis", "externalReview": false}
+{"word": "四つ", "kana": "よっつ", "text": "パンを四つください。", "status": "analysis", "externalReview": false}
+{"word": "呼ぶ", "kana": "よぶ", "text": "誰が先生を呼びましたか。", "status": "analysis", "externalReview": false}
+{"word": "弱い", "kana": "よわい", "text": "私はお酒に弱いです。", "status": "analysis", "externalReview": false}
+{"word": "来月", "kana": "らいげつ", "text": "来月の九日に引っ越します。", "status": "analysis", "externalReview": false}
+{"word": "来年", "kana": "らいねん", "text": "来年、日本で働きたいです。", "status": "analysis", "externalReview": false}
+{"word": "ラジオ", "kana": "ラジオ", "text": "ラジオでニュースを聞きます。", "status": "analysis", "externalReview": false}
+{"word": "ラジカセ", "kana": "ラジカセ", "text": "祖父のラジカセでテープを聞きました。", "status": "analysis", "externalReview": false}
+{"word": "ラジオカセット", "kana": "ラジオカセット", "text": "昔、ラジオカセットで音楽を聞いていました。", "status": "analysis", "externalReview": false}
+{"word": "りっぱ", "kana": "りっぱ", "text": "あれはりっぱな建物ですね。", "status": "analysis", "externalReview": false}
+{"word": "留学生", "kana": "りゅうがくせい", "text": "うちの学校には外国人の留学生がいます。", "status": "analysis", "externalReview": false}
+{"word": "両親", "kana": "りょうしん", "text": "五月五日に両親が来ます。", "status": "analysis", "externalReview": false}
+{"word": "料理", "kana": "りょうり", "text": "母に料理を習いました。", "status": "analysis", "externalReview": false}
+{"word": "零", "kana": "れい", "text": "今朝の気温は零度でした。", "status": "analysis", "externalReview": false}
+{"word": "レコード", "kana": "レコード", "text": "父は古いレコードを持っています。", "status": "analysis", "externalReview": false}
+{"word": "レストラン", "kana": "レストラン", "text": "今晩はレストランで食事をしましょう。", "status": "analysis", "externalReview": false}
+{"word": "廊下", "kana": "ろうか", "text": "この廊下は狭いですね。", "status": "analysis", "externalReview": false}
+{"word": "ワイシャツ", "kana": "ワイシャツ", "text": "父は背広とワイシャツを買いました。", "status": "analysis", "externalReview": false}
+{"word": "若い", "kana": "わかい", "text": "あの若い人は医者です。", "status": "analysis", "externalReview": false}
+{"word": "忘れる", "kana": "わすれる", "text": "電話番号を忘れました。", "status": "analysis", "externalReview": false}
+{"word": "私", "kana": "わたくし", "text": "私がご案内します。", "status": "analysis", "externalReview": false}
+{"word": "渡す", "kana": "わたす", "text": "受付でこの紙を渡してください。", "status": "analysis", "externalReview": false}
+{"word": "渡る", "kana": "わたる", "text": "橋を渡って、まっすぐ行ってください。", "status": "analysis", "externalReview": false}
+{"word": "悪い", "kana": "わるい", "text": "天気が悪いので、家にいます。", "status": "analysis", "externalReview": false}
+{"word": "より", "kana": "より", "text": "バスは電車より安いです。", "status": "analysis", "externalReview": false}
+{"word": "ほう", "kana": "ほう", "text": "バスより電車のほうが速いです。", "status": "analysis", "externalReview": false}
