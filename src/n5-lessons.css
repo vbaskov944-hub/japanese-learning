@@ -44,3 +44,7 @@
 @keyframes ls-reveal{from{opacity:.3;transform:translateY(-3px)}}
 #catalog .ls-body .between>div{min-width:0;flex:1}
 #catalog .ls-body .between .sound{flex:none}
+#catalog #nx .ls-coins button{border-radius:50%;border:3px double #887759;color:#293942;background:#efe4cc;flex:none;width:clamp(48px,13vw,60px);aspect-ratio:1;padding:0;font-size:.92em}
+#catalog #nx .ls-coins button:first-child{background:#e8bc9c}
+#catalog #nx .ls-coins button:last-child{background:#ecca83}
+.ls-coins{justify-content:space-evenly}

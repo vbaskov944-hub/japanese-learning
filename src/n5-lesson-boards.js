@@ -5,7 +5,7 @@ function lessonCue(k){
  return '<div class="between"><div><span lang="ja">'+ja+'</span><span class="reading">'+n5KanaText(y)+'</span>'+labels(t,romanizeN5(y))+'<span class="cy">'+transcribeKana(y)+'</span></div>'+playBtn(key)+'</div>'
 }
 function lScene(loc,prop,side=0){
- const base=nxBackdrop(loc),item=prop?g(193+side*88,160,.8,nxProp(prop)):'';
+ const base=loc==='pool'?rect(0,0,400,214,'#8dc6c9')+seq(3,i=>path('M0 '+(32+i*51)+'H400',cream,4))+seq(10,i=>rect(40*i,81,18,5,indigo))+rect(0,179,400,35,'#ebdfce'):nxBackdrop(loc),item=prop?g(193+side*88,160,.8,nxProp(prop)):'';
  return svg(base+figure(76,197,coral)+figure(322,197,indigo,-1)+'<g class="ls-enter">'+item+'</g>',214)
 }
 function scene(title,loc,object,cue,prompt,choices,why){
@@ -43,11 +43,12 @@ function cart(change=false){
  const target=change?320:300,coins=[10,50,100,500];let total=0,count=0;
  board('<div id="ls-tray"></div>'+lessonCue(change?'六百八十円です。':'いつもは二百円ですが、今日は百五十円です。'),change?'Покупатель дал ¥1000. Выдайте сдачу монетами.':'Возьмите две булочки по сегодняшней цене. Наберите сумму монетами.');
  function draw(){
- const coin=(j)=>disk(0,0,24,['#c08056','#b7c9c7','#d6d6d0','#dab264'][j])+textAt(0,6,coins[j],18);
- $('ls-tray').innerHTML=svg(rect(0,0,400,155,'#e8d1ad')+rect(14,12,370,66,indigo,10)+textAt(95,55,'¥ '+total,32,cream)+
- (change?textAt(287,54,'¥1000',24,sun):seq(count,j=>g(224+j*52,49,.55,nxProp('bread'))))+seq(4,j=>g(62+j*91,115,1,coin(j))),155)
+ $('msg').textContent='';
+ 
+ $('ls-tray').innerHTML=svg(rect(0,0,400,90,'#e8d1ad')+rect(14,12,370,66,indigo,10)+textAt(95,55,'¥ '+total,32,cream)+
+ (change?textAt(287,54,'¥1000',24,sun):seq(count,j=>g(224+j*52,49,.55,nxProp('bread')))),90)
  }
- draw();actRow(coins.map(x=>'¥'+x),j=>{total+=coins[j];draw()});
+ draw();actRow(coins.map(x=>'¥'+x),j=>{total+=coins[j];draw()});$('ls-options').classList.add('ls-coins');
  if(!change)act($('ls-more'),'+ Булочка',()=>{count=Math.min(3,count+1);draw()});
  act($('ls-more'),'Сбросить',()=>cart(change));
  act($('ls-more'),change?'Выдать сдачу':'Оплатить',()=>{
@@ -83,7 +84,7 @@ function mapWalk(metro=false,step=0){
  actRow(items,j=>{
  if(j!==1+step)return msg(false,(metro?['百 — сотня. Сколько сотен?','番線 указывает номер пути.']:['まっすぐ означает прямо.','右 — вправо по ходу движения.'])[step]);
  if(!step)return mapWalk(metro,1);
- const avatar=$('nx-body').querySelector('.art>g:last-child');
+ const avatar=$('nx-body').querySelector('.art>g:last-child');all('#ls-options button').forEach(b=>b.disabled=true);
  avatar.style.transition='transform .5s';avatar.setAttribute('transform','translate('+points[2].join(' ')+') scale(.76)');
  msg(true,metro?'Ваша линия идёт через B прямо в C. Четвёртый путь.':'Вы у аптеки. 右に曲がる — повернуть направо.')
  })

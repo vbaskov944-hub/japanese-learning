@@ -32,7 +32,7 @@ function lessonOpen(n,j,auto=false){
  const next=act($('nx-end'),'Дальше · '+lessons[n].cards[j+1][0],()=>lessonOpen(n,j+1),'choice');
  next.dataset.lessonNext=''
  }else act($('nx-end'),'К письму',()=>document.querySelector('[data-jump="unit-writing"]').click(),'choice');
- if(!auto){host.firstChild.focus({preventScroll:true});lessonTop()}
+ if(!auto){if(document.activeElement!==host.firstChild&&document.activeElement?.matches(':focus-visible'))host.firstChild.focus({preventScroll:true});lessonTop()}
 }
 function attachLessons(n){
  const plan=lessons[n],root=$('unit-study');if(!plan||!root)return;
