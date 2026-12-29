@@ -78,7 +78,7 @@ function activity(title,kind,...args){
 }
 function conversation(id){
  const a=ixLife.find(v=>v.id===id);
- return stop(a.title,a.group+' · '+a.steps.length+' шага',()=>startLife(id,ix.resume?.id===id?ix.resume.index:0,ix.resume?.id===id&&ix.resume.alt),10)
+ return stop(a.title,a.group+' · '+a.steps.length+' шага',()=>startLife(id,ix.done['case-'+id]||0),10)
 }
 function listening(n){
  return stop('В новой ситуации','На слух · без текста',()=>{

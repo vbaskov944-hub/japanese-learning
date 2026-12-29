@@ -38,7 +38,7 @@ function lifeStep(index){
  lessonTop();
  stopSound();const {a}=st,s=a.steps[index];
  Object.assign(st,{index,s,solved:false,count:0,order:shuffleIX([0,1,2]),build:[],attempt:0,tab:0});
- ix.resume={id:a.id,index,alt:!!a.alt};save();
+ if(studio)ix.done['case-'+a.id]=index;else ix.resume={id:a.id,index,alt:!!a.alt};save();
  const chat=a.id.startsWith('chat-'),isJob=a.id.startsWith('job-');
  const log=a.steps.slice(0,index).map(v=>`<p lang="ja">${v.ja}</p>${v.answers?'<p class="ix-sent" lang="ja">'+v.answers[v.correct].ja+'</p>':''}`).join('');
  render(`<div class="between"><button class="back" onclick="life(st.filter)">${back} Ситуации</button><span class="tag">${index+1} / ${a.steps.length}</span></div>
@@ -54,7 +54,7 @@ function lifeStep(index){
  if(a.id==='buy-3'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">パン　<del>¥ 200</del>　¥ 150 × 2</div>';
  if(a.id==='cafe-2'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">ランチ　¥ 800<br>コーヒー　¥ 400<br>お茶　¥ 200</div>';
  if(a.id==='buy-2'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">合計　¥ 680<br>お預かり　¥ 1,000<br>おつり　¥ ？</div>';
- $('nx-top').scrollIntoView({block:'start'})
+ if(!studio)$('nx-top').scrollIntoView({block:'start'})
 }
 function lifeListen(b){say(st.s.ja,b,undefined,st.a.id==='job-3'&&st.index===2?.8:n5PlaybackRate)}
 function lifeArt(selected=-1){
@@ -134,7 +134,7 @@ function lifeAnswer(j){
  st.solved=true;
  $('ix-work').innerHTML=`<div class="ix-sent">${said?nxJP(said.ja)+playBtn(said.ja):n5Text(s.choices[j])}</div>`;
  reply.innerHTML=`<div class="result"><b>Верно!</b> ${s.why}</div>`+primary(index+1===a.steps.length?'К результату':'Дальше','lifeNext()');
- if(index+1<a.steps.length){ix.resume.index=index+1;save()}else{delete ix.resume;credit(a.id)}
+ if(index+1<a.steps.length){if(studio)ix.done['case-'+a.id]=index+1;else ix.resume.index=index+1;save()}else{if(studio)delete ix.done['case-'+a.id];else delete ix.resume;credit(a.id)}
  reply.scrollIntoView({block:'nearest'})
 }
 function lifeNext(){

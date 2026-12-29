@@ -29,3 +29,8 @@
 .ls-pulse{transform-origin:center;transform-box:fill-box;animation:ls-mouth .8s ease-out}
 @keyframes ls-mouth{from{transform:scaleY(.08)}}
 .ls-body .ime-box{width:100%;min-width:0}
+.ls-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px;font-size:.94em}
+.ls-week span{padding:9px 0;background:var(--sage);border-radius:8px}
+.ls-week b{display:block}
+.ls-enter{animation:ls-enter .65s ease-out}
+@keyframes ls-enter{from{transform:translateX(-72px);opacity:.2}}

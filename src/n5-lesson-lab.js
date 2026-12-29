@@ -77,8 +77,8 @@ function lRead(n,i=0,mode=0){
  st.select=m=>lRead(n,i,m);let heard=false;
  $('nx-body').querySelector('.sound').addEventListener('click',()=>heard=true);
  function show(){
- $('ls-text').innerHTML=answer;annotateLine($('ls-line'),k,t,n);
- if(!$('ls-line').dataset.reader)annotateLine($('ls-line'),null,t,n,null);
+ $('ls-text').innerHTML=answer;annotateLine($('ls-line'),null,t,n);
+
  }
  if(!mode){show();$('ls-line').addEventListener('click',e=>{if(e.target!==$('ls-line'))credit()})}
  if(mode===1){
@@ -104,9 +104,10 @@ function lessonTexts(n){
  const bank=[],words=n5Topics[n-1].words.map(a=>a[0]);
  lab.context.forEach(([ja,k,t,tags],i)=>{
  const parts=richContexts.get(parseKey(ja))?.parts;
- if(parts&&parts.length>1&&parts.map(v=>v[1]).join('')===ja.replace(/[。、？！\s]/g,''))bank.push([ja,k,t,'context-'+i,parts,words.some(w=>tags.split(' ').includes(w))?0:1])
+ if(parts&&parts.length>1&&parts.map(v=>v[1]).join('')===ja.replace(/[。、？！\s]/g,''))bank.push([ja,k,t,'context-'+i,parts,words.some(w=>tags.split(' ').includes(w)||w.length>1&&ja.includes(w))?0:1])
  });
- textBank[n]=bank.sort((a,b)=>a[5]-b[5])
+ const first=lines.flatMap(([ja,,r,t,k,unit],i)=>unit===n?[[ja,syntaxKana(n5Practice.sentences[i].parts),t,resolveAudio(ja),n5Practice.sentences[i].parts,-1]]:[]);
+ textBank[n]=first.concat(bank.sort((a,b)=>a[5]-b[5]))
  }
  return textBank[n]
 }
