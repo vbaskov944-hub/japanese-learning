@@ -33,19 +33,31 @@ function shuffleIX(xs){const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Mat
 function kana(i=sourceUnit===6?9:0,m=0){
  stopSound();const [group,help,words]=pairs[i],chars=[...group],sounds=words||chars;
  const t=Math.floor(Math.random()*chars.length);
- Object.assign(st,{i,m,target:chars[t],sound:sounds[t]});
+ Object.assign(st,{i,m,target:chars[t],sound:sounds[t],answered:false});
+ const question=i===4?['У какого знака нет отдельного короткого штриха справа вверху?','У какого знака справа вверху отдельный короткий штрих?'][t]:
+ i===0?['У какого знака есть маленькая петля в конце?','У какого знака нет петли в конце?'][t]:'';
  render(ixSelect('Группа',pairs.map(([s],n)=>(n<9?'Хирагана':n<18?'Катакана':'Сравнение кандзи')+' · '+s),i,'kana')+
  sw(['Черты','На слух','Поиск','Письмо'],m,'pairMode')+
  (m===0?promptLine(words?'Дополнительно · чтение в словах.':'Проследите направление штрихов.')+
  `<div class="tiles" style="grid-template-columns:repeat(${chars.length},minmax(0,1fr))">${chars.map((c,j)=>`<div class="center">${glyph(c,true)}<div class="mid">${playBtn(sounds[j])}</div>${words?nxJP(sounds[j]):''}</div>`).join('')}</div><div class="pad">${help}</div>`+primary('Повторить штрихи','kana(st.i)')+primary('Проверить себя','pairMode(1)'):
  m===3?'<div class="mid">'+chars.map(c=>`<button class="jp large" onclick="ixWrite('${c}')">${c}</button>`).join('')+'</div><div id="ix-ink"></div>':
- (m===1?`<div class="mid">${playBtn(sounds[t],'Повторить')}</div>${promptLine(words?'Какой знак входит в услышанное слово?':'Выберите услышанный знак.')}`:`<p>Найдите знак <b class="large jp">${chars[t]}</b></p>`)+
- '<div class="mid">'+shuffleIX(m===1?chars:[chars[t],...seqChars(chars,t)]).map(c=>`<button class="jp large" onclick="pairAnswer('${c}',this)">${c}</button>`).join('')+'</div>'+feedback+primary('Другое задание','pairMode(st.m)')));
+ (m===1?`<div class="mid">${playBtn(sounds[t],'Повторить')}</div>${promptLine(words?'Какой знак входит в услышанное слово?':'Выберите услышанный знак.')}`:question?promptLine(question):`<p>Найдите знак <b class="large jp">${chars[t]}</b></p>`)+
+ '<div class="mid">'+shuffleIX(m===1||question?chars:searchChoices(i,chars)).map(c=>`<button class="jp large pair-option" onclick="pairAnswer('${c}',this)">${c}</button>`).join('')+'</div>'+feedback+primary('Другое задание','pairMode(st.m)')));
  if(m===1)say(st.sound);if(m===3)ixWrite(chars[0])
 }
-function seqChars(chars,t){return Array.from({length:7},(_,i)=>chars[(t+1+i%(chars.length-1))%chars.length])}
+function searchChoices(i,chars){
+ const pool=i<9?pairs.slice(0,9):i<18?pairs.slice(9,18):pairs.slice(18);
+ const others=[...new Set(pool.flatMap(([group])=>[...group]))].filter(c=>!chars.includes(c));
+ return chars.concat(shuffleIX(others).slice(0,4-chars.length))
+}
 function pairMode(m){kana(st.i,m)}
-function pairAnswer(c,b){const ok=c===st.target;msg(ok,ok?'Верно! '+st.sound:'Сравните форму ещё раз.');if(ok)b.classList.add('active')}
+function pairAnswer(c,b){
+ if(st.answered)return;
+ const ok=c===st.target;
+ const note=pairs[st.i][1];
+ msg(ok,ok?'Верно! '+st.sound+'. '+note:'Попробуйте ещё раз. '+note);
+ if(ok){st.answered=true;b.classList.add('active');all('.mid button.jp').forEach(el=>el.disabled=true)}
+}
 function ixWrite(c){
  const dest=$('ix-ink');dest.className='notebook';
  dest.innerHTML=`<div class="ink-options"><label><input type="checkbox" class="ink-numbers" checked> Номера черт</label><label><input type="checkbox" class="ink-guides" checked> Сетка</label></div><div class="ink-model-note"></div><div class="ink-grid"></div><small class="ink-info"></small><div class="mid"><button class="ink-undo">Отменить</button><button class="ink-erase" hidden>Стереть</button><button class="ink-clear">Очистить</button></div><button class="choice" id="ix-check">Проверить ${c}</button>${feedback}`;
