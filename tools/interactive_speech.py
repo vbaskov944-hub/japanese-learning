@@ -10,7 +10,7 @@ def katakana(k):
  k=k.replace('[は]','わ').replace('[へ]','え').replace('[を]','お').replace(' ','').replace('を','お').replace('ヲ','オ')
  return ''.join(chr(ord(c)+96) if 'ぁ'<=c<='ゖ' else c for c in k).rstrip('。')
 def inputs():
- for tag in ['room','motion','extra']:
+ for tag in ['room','motion','extra','extension']:
   for x in load(tag+'-lines',[]):yield x,'jf_alpha'
  for a in load('life',[]):
   for step in a['steps']:

@@ -192,3 +192,6 @@ GitHub Pages опубликовал 347ee46. Actions 50864549163 прошёл с
 
 ## Interactive N5 · 03
 Разбор и восстановление по памяти используют 30 согласованных анализов n5Practice и readerPart, src/n5-phrase.js, n5-extra-lines.json, n5-interactive.css. Проверен синтаксис. Далее — глаголы и сцены, затем общий проход в браузере.
+
+## Interactive N5 · 04
+src/n5-motion.js, n5-transform.js, таблицы motion-lines и extension-lines. 19 групп, 50 сцен, 20 слов. node tests/n5_interactive_data.cjs — 250 кадров и 136 форм с чтением. Проверка естественности голоса носителем не проводилась. Следом — сходные знаки, письмо и моры.
