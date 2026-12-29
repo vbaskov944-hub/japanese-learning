@@ -1,0 +1,89 @@
+// One active studio per route. Other stops keep their own place in the reading flow.
+const lessons={},missions={};
+let studio=null;
+function lessonTop(){if(studio)studio.host.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
+function lessonMark(ok){
+ if(!studio)return;
+ const {key,host,n,j}=studio;
+ if(ok)ix.done[key]=1;
+ if(ok)delete ix.done['retry-'+key];else ix.done['retry-'+key]=1;
+ host.querySelector('.ls-num').textContent=ok?'✓':'↻';
+ $('ls-count').textContent=lessonCount(n);
+ if(ok)$('nx-end').hidden=false;
+ save()
+}
+function lessonCount(n){return lessons[n].cards.filter((_,i)=>ix.done['step-'+n+'-'+i]).length+' / '+lessons[n].cards.length}
+function lessonClose(){
+ if(!studio)return;
+ cleanup();active=false;
+ const {host}=studio;studio=null;
+ host.querySelector('.ls-body').replaceChildren();host.querySelector('button').setAttribute('aria-expanded','false')
+}
+function lessonOpen(n,j,auto=false){
+ const host=$('stop-'+j),same=studio?.host===host;
+ lessonClose();if(same&&!auto)return;
+ const [name,run,kind=11]=lessons[n].cards[j],key='step-'+n+'-'+j;
+ studio={host,key,n,j};active=true;page=kind;sourceUnit=n;st={};
+ host.querySelector('button').setAttribute('aria-expanded','true');
+ host.lastChild.innerHTML='<div id="nx"><details id="nx-help"><summary>Подсказки и звук</summary><div id="nx-settings"></div></details><div id="nx-body"></div><div id="nx-end" hidden></div></div>';
+ if(!auto){ix.done['place-'+n]=j;save()}
+ settings();run();
+ if(j+1<lessons[n].cards.length){
+ const next=act($('nx-end'),'Дальше · '+lessons[n].cards[j+1][0],()=>lessonOpen(n,j+1),'choice');
+ next.dataset.lessonNext=''
+ }else act($('nx-end'),'К письму',()=>document.querySelector('[data-jump="unit-writing"]').click(),'choice');
+ if(!auto){host.firstChild.focus({preventScroll:true});lessonTop()}
+}
+function attachLessons(n){
+ const plan=lessons[n],root=$('unit-study');if(!plan||!root)return;
+ if(root.querySelector('.ls-stop')){if(!studio)lessonOpen(n,0,true);return}
+ const grammar=$('n5-grammar'),words=$('n5-words');
+ const anchors=[root.querySelector('.quick-rule'),grammar,grammar?.nextElementSibling,words,words.nextElementSibling,root.querySelector('.ix-unit')];
+ const bar=document.createElement('div');bar.className='ls-bar';bar.dataset.n5Own='';
+ bar.innerHTML='<strong>Практика по ходу урока</strong><span id="ls-count">'+lessonCount(n)+'</span>';
+ const last=ix.done['place-'+n],retry=plan.cards.findIndex((_,j)=>ix.done['retry-step-'+n+'-'+j]);
+ if(retry>=0||plan.cards[last]&&last)act(bar,retry>=0?'Повторить ошибку':'Продолжить',()=>lessonOpen(n,retry>=0?retry:last,true)||lessonTop());
+ anchors[0].before(bar);
+ plan.cards.forEach(([title,run,type,sub],j)=>{
+ const host=document.createElement('div'),id='step-'+n+'-'+j;
+ host.id='stop-'+j;host.className='ls-stop';host.dataset.n5Own='';
+ const b=act(host,'',()=>lessonOpen(n,j),'ls-launch');
+ b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','ls-body-'+j);
+ b.innerHTML='<span class="ls-num">'+(ix.done['retry-'+id]?'↻':ix.done[id]?'✓':j+1)+'</span><span>'+title+'<small>'+(sub||plan.intro)+'</small></span>'+next;
+ const area=el(host,'div','','ls-body');area.id='ls-body-'+j;
+ (anchors[j]||anchors[5]).before(host)
+ });
+ lessonOpen(n,0,true)
+}
+function lesson(n,intro,...cards){lessons[n]={intro,cards}}
+function stop(title,sub,run,kind){return [title,run,kind,sub]}
+function onBoard(title,run){return stop(title,'',run)}
+function actRow(list,choose,id='ls-options'){
+ const area=$(id);area.replaceChildren();
+ list.forEach((v,i)=>{const b=act(area,'',()=>choose(i,b));b.innerHTML=v})
+}
+function board(body,prompt,tip=''){
+ render(body+'<p class="ls-ask">'+prompt+'</p><div class="ls-row" id="ls-options"></div>'+feedback+(tip?'<small class="tip">'+tip+'</small>':'')+'<div id="ls-more"></div>')
+}
+function chooseOne(list,right,why,win){
+ actRow(list,(i,b)=>{
+ const ok=i===right;b.classList.toggle('ls-miss',!ok);
+ if(ok){all('#ls-options button').forEach(a=>a.disabled=true);b.classList.add('ls-yes')}
+ msg(ok,(ok?'Верно. ':'Ещё попытка. ')+(typeof why==='string'?why:why[i]));
+ if(ok&&win)win(i)
+ })
+}
+function activity(title,kind,...args){
+ return stop(title,nxNames[kind]+' · 1–3 мин',()=>[null,layers,motion,shadow,kana,room,memory,kanji,rhythm,verbForms][kind](...args),kind)
+}
+function conversation(id){
+ const a=ixLife.find(v=>v.id===id);
+ return stop(a.title,a.group+' · '+a.steps.length+' шага',()=>startLife(id,ix.resume?.id===id?ix.resume.index:0,ix.resume?.id===id&&ix.resume.alt),10)
+}
+function listening(n){
+ return stop('В новой ситуации','На слух · без текста',()=>{
+ const [ja,k,q,a,b,c,why]=lab.transfer[n-1],items=shuffleIX([a,b,c]);
+ board(playBtn('transfer-'+(n-1),'задание'),q);
+ chooseOne(items,items.indexOf(a),why,()=>{$('ls-more').textContent=ja})
+ })
+}

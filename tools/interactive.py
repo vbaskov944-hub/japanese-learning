@@ -10,7 +10,7 @@ def interactive_script(root,packed):
         if words.replace(' ','')!=lines[ja][0].replace(' ',''):
             raise ValueError(f'Interactive reading changed: {ja}')
         lines[ja][0]=words
-    names=['interactive-art','interactive','phrase','sounds','motion','transform','rooms','situations']
+    names=['interactive-art','interactive','phrase','sounds','motion','transform','rooms','situations','lessons','lesson-lab','lesson-boards','lesson-scenes','lesson-route']
     js='\n'.join(f.read_text() for n in names if (f:=src/('n5-'+n+'.js')).exists())
     # Qualify event handler calls at build time. Keep all activity names local,
     # including those also used by the legacy flashcard and grammar screens.

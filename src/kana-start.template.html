@@ -3840,7 +3840,7 @@ SOFTWARE.
  catalog.classList.toggle('n5-size',!!enlarged);
  if(cached){
    finishRoute(page,unit,checkpoint);
-   catalog.replaceChildren(...openUnit.nodes);
+   catalog.replaceChildren(...openUnit.nodes);n5Interactive.attachLessons(unit);
     catalog.querySelector('[data-speed]').value=String(n5PlaybackRate);
    catalog.querySelector('[data-transcription-toggle]').checked=!document.documentElement.classList.contains('hide-n5-transcription');
    catalog.querySelector('[data-romaji-toggle]').checked=romajiVisible();
@@ -3955,6 +3955,7 @@ SOFTWARE.
  const restorePosition=resumeNow||planPractice;
  finishRoute(page,unit,checkpoint);
  tidyPage(page,unit,restorePosition);
+ if(isUnit)n5Interactive.attachLessons(unit);
  if(isUnit&&openCard?.[0]===unit){
    const card=document.querySelectorAll('#n5-grammar .n5-grammar-card')[openCard[1]];
    card.open=true;card.querySelector('summary').focus();card.scrollIntoView();openCard=null

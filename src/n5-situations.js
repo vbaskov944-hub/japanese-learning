@@ -1,6 +1,6 @@
 const lifeGroups=[...new Set(ixLife.map(v=>v.group))];
 function life(filter=-1){
- window.scrollTo(0,0);
+ lessonTop();
  stopSound();st={filter};const a=ixLife.find(v=>v.id===ix.resume?.id);
  let list=ixLife.filter(v=>filter<0||v.group===lifeGroups[filter]);
  if(sourceUnit)list.sort((a,b)=>Math.abs(a.unit-sourceUnit)-Math.abs(b.unit-sourceUnit));
@@ -35,7 +35,7 @@ function startLife(id,index=0,alt=false){
  st={a,filter:st.filter??-1,misses:[],running:true};lifeStep(index<a.steps.length?index:0)
 }
 function lifeStep(index){
- window.scrollTo(0,0);
+ lessonTop();
  stopSound();const {a}=st,s=a.steps[index];
  Object.assign(st,{index,s,solved:false,count:0,order:shuffleIX([0,1,2]),build:[],attempt:0,tab:0});
  ix.resume={id:a.id,index,alt:!!a.alt};save();
@@ -119,7 +119,7 @@ function lifeAnswer(j){
  if(j>=0&&(s.kind==='clock'||s.kind==='map'||a.id==='cafe-1'||a.id==='work-2'))lifeArt(j);
  const reply=$('ix-reply');
  if(!ok){
-  st.attempt++;if(!st.misses.includes(index))st.misses.push(index);
+  st.attempt++;if(studio)lessonMark(false);if(!st.misses.includes(index))st.misses.push(index);
   const wrong=s.answers&&j===-1?'Такого варианта нет в списке проверенных реплик. Сверьте с образцом или выберите ответ.':
    a.id==='cafe-1'&&!index?'Получился другой напиток. Измените заказ.':a.id==='job-3'&&index===1&&j===1?'Собеседник повторил вопрос в том же темпе. Попросите говорить медленнее.':
    'Попробуйте ещё раз. '+(s.kind==='cart'?'Проверьте количество.':'');
@@ -144,7 +144,7 @@ function lifeNext(){
  render(`<h2>${a.title} · готово</h2><p>${misses.length?'Повторите шаги '+misses.map(j=>j+1).join(', ')+'.':'Все шаги выполнены.'}</p>`+
  a.steps.map((v,j)=>`<details ${misses.includes(j)?'open':''}><summary>${j+1}. ${v.task}</summary><div class="between">${nxJP(v.ja)}${playBtn(v.ja)}</div>${v.answers?'<div class="between">'+nxJP(v.answers[v.correct].ja)+playBtn(v.answers[v.correct].ja)+'</div>':''}<p>${v.why}</p></details>`).join('')+
  primary('К ситуациям','life(st.filter)')+primary('Пройти заново','startLife(st.a.id,0,!!st.a.alt)')+(misses.length?primary('К трудному шагу','lifeStep(st.misses[0])'):''));
- window.scrollTo(0,0)
+ lessonTop()
 }
 
 // A different shift is a separate, optional conversation, with its own resume point.

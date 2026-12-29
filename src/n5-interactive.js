@@ -10,7 +10,7 @@ const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll('#n
 let st={},page=0,tick=0,epoch=0,stopTimer,record,stream,link='',audio,sourceUnit=0,active=false;
 const initial=localValue(ixKey,{}),ix=validInteractive(initial)?initial:{done:{},tips:true,colors:true};
 const save=()=>persist(ixKey,ix);
-function credit(id='kind-'+page){ix.done[id]=(ix.done[id]||0)+1;save()}
+function credit(id='kind-'+page){ix.done[id]=(ix.done[id]||0)+1;if(studio)lessonMark(true);else save()}
 function stopSound(){nxHalt();if(audio){audio.pause();audio=null}all('.playing').forEach(e=>e.classList.remove('playing'));all('.listenline .lit').forEach(e=>e.classList.remove('lit'))}
 function resolveAudio(k){
  return nxClips[k]||ixLines[k]?.[2]||studyEntry(k)?.[1]||k
@@ -30,7 +30,7 @@ function cleanup(){
  epoch++;stopSound();cancelAnimationFrame(tick);clearTimeout(stopTimer);
  if(record&&record.state!=='inactive')record.stop();if(stream)stream.getTracks().forEach(t=>t.stop());stream=record=null;if(link)URL.revokeObjectURL(link);link=''
 }
-function leave(){if(active){cleanup();active=false}}
+function leave(){lessonClose();if(active){cleanup();active=false}}
 window.addEventListener('pagehide',leave);
 window.addEventListener('pageshow',e=>{
  if(e.persisted&&$('nx')){active=true;if(page===3)shadow(st.i)}
@@ -68,6 +68,7 @@ function mount(dest,route){
 }
 function render(html){$('nx-body').innerHTML=html}
 function openPage(i){
+ if(studio){cleanup();st={};page=i;nxRun(i);lessonTop();return}
  cleanup();st={};page=i;
  if(lastPage==='n5-life')document.querySelector('#catalog h1').firstChild.textContent=i===10?'Японский в жизни':'Интерактивы';
  $('nx-help').hidden=!i;
@@ -91,7 +92,7 @@ const icon=(d,fill='none')=>`<svg width="21" height="21" viewBox="0 0 24 24" fil
 const speaker=icon('M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14'),next=icon('M9 6l6 6-6 6'),back=icon('M15 6l-6 6 6 6');
 const playBtn=(k,txt='')=>`<button class="sound" aria-label="Слушать ${txt||'пример'}" onclick="say('${k}',this)">${speaker}${txt}</button>`;
 function sw(items,i,fn){return '<div class="switch">'+items.map((s,j)=>`<button class="${i===j?'active':''}" aria-pressed="${i===j}" onclick="${fn}(${j})">${s}</button>`).join('')+'</div>'}
-function msg(ok,s,id='msg'){let el=$(id);if(!el)return;el.className='message '+(ok?'good':'bad');el.textContent=s;if(ok)credit()}
+function msg(ok,s,id='msg'){let el=$(id);if(!el)return;el.className='message '+(ok?'good':'bad');el.textContent=s;if(ok)credit();else if(studio&&s!=="Идёт запись…")lessonMark(false)}
 const feedback='<div role="status" id="msg"></div>';
 const primary=(text,action)=>`<button class="choice" onclick="${action}">${text}${next}</button>`;
 const labels=(tr,rom)=>`<span class="rom">${rom}</span><span class="tr">${tr}</span>`;
