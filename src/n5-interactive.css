@@ -97,3 +97,6 @@
 #catalog #nx .switch{flex-wrap:wrap}
 #catalog #nx .switch button{min-width:65px}
 #catalog #nx .large span{overflow-wrap:anywhere}
+#catalog #nx .rec{background:#a43721}
+#catalog #nx .playing{background:#a43721;color:white}
+#catalog #nx #spoken[hidden]{display:none}

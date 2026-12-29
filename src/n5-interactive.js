@@ -62,7 +62,7 @@ function openPage(i){
  window.scrollTo(0,0)
 }
 function unitLinks(n){return '<div class="ix-unit" data-n5-own><strong>Попробуйте на практике</strong>'+nxHome[n].map(i=>'<a class="ink-link" href="#n5-do-'+i+'-'+n+'">'+nxNames[i]+' →</a>').join('')+'</div>'}
-function nxRun(i){[null,layers,motion,shadow,kana,room,memory,kanji,rhythm,verbForms,life][i]()}
+function nxRun(i){[null,layers,motion,shadow,kana,room,memory,kanji,rhythm,verbForms,()=>life()][i]()}
 
 const icon=(d,fill='none')=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const speaker=icon('M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14'),next=icon('M9 6l6 6-6 6'),back=icon('M15 6l-6 6 6 6');

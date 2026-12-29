@@ -137,3 +137,39 @@ function tap(){
  $('drum').textContent=a.length+' / '+n;
  if(a.length===n){let ints=a.slice(1).map((v,i)=>v-a[i]),mean=(time-a[0])/(n-1),ok=mean>=110&&ints.every(v=>Math.abs(v-mean)/mean<=.38);msg(ok,ok?'Ровно! '+n+(n===5?' мор':' моры')+' · '+Math.round(mean)+' мс между касаниями.':'Число верное. Попробуйте сделать интервалы ровнее.');$('drum').textContent='Начать ещё раз'}
 }
+function shadow(i=ixStart()){
+ cleanup();st.i=i;
+ const [k,w,r,t]=lines[i];
+ render(promptLine('Слушайте и повторяйте вслед за диктором. Для сравнения запишите свою попытку.')+ixSentence(i,'shadow')+
+ `<div class="card center"><div id="wave">${svg(seq(38,n=>{let h=12+Math.abs(Math.sin(.42*n)*Math.cos(.17*n))*78;return rect(n*10+12,55-h/2,6,h,'#76a99b',4)}),110)}</div>
+ <div id="spoken"><div class="large jp listenline">${w.map(x=>'<span>'+x+'</span>').join('')}</div>${labels(t,r)}<span class="cy">${transcribeKana(syntaxKana(n5Practice.sentences[i].parts))}</span></div>
+ <div class="mid"><label><input type="checkbox" onchange="$('spoken').hidden=this.checked">Без текста</label><label><input type="checkbox" id="slow" ${n5PlaybackRate===.8?"checked":""}>0,8×</label></div>
+ <button class="choice" id="orig" onclick="original()">${speaker} Слушать оригинал</button><small>Подсветка приблизительная. Ориентируйтесь на звук.</small></div>`+hint()+
+ `<button class="choice rec" id="nx-record" onclick="capture()">Записать свой голос</button><div id="own"></div>${feedback}<small>До 15 секунд. Запись остаётся на устройстве до смены фразы. Для микрофона нужно разрешение браузера.</small>`)
+}
+function original(cb){
+ const words=all('.listenline span'),wave=all('#wave rect'),ws=words.map(el=>el.textContent.replace('。','').length),total=ws.reduce((a,b)=>a+b,0);
+ say(lines[st.i][0],$('orig'),()=>{words.forEach(w=>w.classList.remove('lit'));wave.forEach(el=>el.setAttribute('fill','#76a99b'));credit();if(cb)cb()},$('slow').checked?.8:1,f=>{
+ wave.forEach((el,j)=>el.setAttribute('fill',j<wave.length*f?coral:'#76a99b'));
+ let n=f*total;words.forEach((el,j)=>{el.classList.toggle('lit',n>=0&&n<ws[j]);n-=ws[j]})
+ })
+}
+async function capture(){
+ let b=$('nx-record'),id=epoch;stopSound();
+ if(record&&record.state==='recording'){clearTimeout(stopTimer);b.disabled=true;record.stop();return}
+ b.disabled=true;
+ try{
+ const mic=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(id!==epoch){mic.getTracks().forEach(t=>t.stop());return}
+ stream=mic;let rec=record=new MediaRecorder(mic),chunks=[];
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{mic.getTracks().forEach(t=>t.stop());if(id!==epoch)return;
+ clearTimeout(stopTimer);b.disabled=false;b.textContent='Записать заново';$('orig').disabled=false;
+ if(!chunks.length){msg(false,'Пустая запись. Попробуйте ещё раз.');return}
+ if(link)URL.revokeObjectURL(link);
+ link=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||chunks[0].type}));
+ $('own').innerHTML=`<div class="row"><button class="grow" onclick="say(link,this)">Мой голос</button><button class="grow" onclick="original(()=>say(link,this))">Оригинал → я</button></div><button class="back" onclick="shadow(st.i)">Удалить запись</button>`;
+ msg(true,'Запись готова. Сравните ритм и длину звуков.')};
+ rec.start();$('own').replaceChildren();$('orig').disabled=true;b.textContent='Остановить запись';b.disabled=false;msg(false,'Идёт запись…');stopTimer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},15000)
+ }catch(e){if(id!==epoch)return;if(stream)stream.getTracks().forEach(t=>t.stop());b.disabled=false;msg(false,'Нет доступа к микрофону. Откройте ссылку по HTTPS в Safari или Chrome и разрешите запись. Можно повторять вслух без записи.')}
+}
