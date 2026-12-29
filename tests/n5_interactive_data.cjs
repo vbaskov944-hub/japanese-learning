@@ -14,3 +14,11 @@ for(const w of words)for(const r of w.rows){
 }
 for(const [i,f,v] of [[5,5,'行って'],[4,5,'帰って'],[12,6,'しない'],[13,6,'来ない'],[15,3,'よくなかったです']])assert.equal(words[i].rows[f].ja,v)
 console.log(words.flatMap(w=>w.rows).length,'forms,',frames.length,'frames');
+const models=JSON.parse(fs.readFileSync('src/kana-start.template.html','utf8').split('const writeModels=')[1].split(';')[0]);
+Object.assign(models,require('../src/n5-interactive-strokes.json'));
+const [pairs,ideos,beats]=run(['sounds'],'[pairs,ideos,beats]');
+const keys=require('../src/n5-interactive-lines.json');
+for(const [s] of pairs)for(const ch of s)assert(models[ch]?.length,ch);
+for(const [s,k,e] of ideos){assert(models[s]?.length,s);assert(keys[e],e)}
+for(const [word,ms] of beats){assert(keys[word],word);assert.equal(ms.replaceAll('|',''),keys[word][0])}
+console.log(pairs.length,'pairs/groups,',ideos.length,'kanji,',beats.length,'beats');

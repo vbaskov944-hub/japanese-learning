@@ -2,7 +2,7 @@
 const nxNames=['','Разбор фразы','Живая грамматика','За диктором','Похожие знаки','Комната','По памяти','Строение кандзи','Ритм слова','Формы слов','Японский в жизни'];
 const nxGroups=[['Азбука и письмо',[4,8]],['Слова и кандзи',[5,7]],['Грамматика',[2,9]],['Предложения и произношение',[1,6,3]]];
 const nxHome=[[],[8],[4,8],[4,8],[8,4],[1,6,3],[4,8],[3,6],[5,10],[5,2],[9,6],[1,2],[10,3],[9,2],[9,5],[1,6],[2,9],[2,6],[2,1],[3,10],[9,7],[1,3],[1,10],[6,10],[10,3]];
-const paths=writeModels;
+const paths={...writeModels,...ixStrokes};
 const nxClips={student:'n5-grammar-5-1-1',bus:'n5-grammar-11-1-1',mom:'n5-grammar-11-1-2',also:'n5-grammar-5-4-1'};
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll('#nx '+s)];
 let st={},page=0,tick=0,epoch=0,stopTimer,record,stream,link='',audio,sourceUnit=0,active=false;

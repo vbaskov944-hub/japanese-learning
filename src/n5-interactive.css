@@ -88,3 +88,12 @@
 #catalog #nx .card .jp,#catalog #nx .pad .jp{overflow-wrap:anywhere}
 #catalog #nx input.field{color:var(--ink);background:var(--paper)}
 #catalog #nx .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalog #nx .glyph{background:#fffcf1;border-radius:16px;margin:9px auto}
+#catalog #nx .taps{background:#ad402e;margin:12px 0}
+#catalog #nx .slot.done{background:#206448}
+#catalog #nx button.choice.subtle{background:var(--tint);color:var(--ink)}
+#catalog #nx .ix-select{margin:10px 0}
+#catalog #nx .ix-select select{width:0}
+#catalog #nx .switch{flex-wrap:wrap}
+#catalog #nx .switch button{min-width:65px}
+#catalog #nx .large span{overflow-wrap:anywhere}

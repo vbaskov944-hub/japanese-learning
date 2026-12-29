@@ -25,3 +25,5 @@ The original N5 study texts, translations, practice questions and mock exam scri
 
 ### N5 speech revision
 Archived comparisons and earlier revisions used Open JTalk via pyopenjtalk-plus with the HTS Voice [Mei](https://www.mmdagent.jp/) by the MMDAgent Project Team, © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The output was trimmed, levelled, retimed in some cases, and encoded as MP3. The voice model and third-party reference recordings are not distributed. The original synthesis counts above describe the initial release.
+
+**Interactive comparisons.** The extra stroke-only data in src/n5-interactive-strokes.json is adapted from [KanjiVG r20260714](https://github.com/KanjiVG/kanjivg/releases/tag/r20260714), © Ulrich Apel and contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). SVG path geometry and stroke order were retained. Layout, numbering and colour are applied by the app. Illustrations are memory aids.

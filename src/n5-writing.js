@@ -45,14 +45,14 @@ function inkItems(unit){
  return items;
 }
 // Ink stays in the same 109-unit space as the course models across resizes.
-function writingSheet(root,target,trace){
+function writingSheet(root,target,trace,models=writeModels){
  const cells=[],history=[];
  let selected=0,active=null;
  const grid=root.querySelector('.ink-grid'),info=root.querySelector('.ink-info');
  const undo=root.querySelector('.ink-undo'),erase=root.querySelector('.ink-erase'),clear=root.querySelector('.ink-clear');
  const numbered=root.querySelector('.ink-numbers');
  const replay=strokeReplay(numbered.parentElement,()=>cells.flatMap(c=>[...c.model.querySelectorAll('path')]));
- const missing=[...target].filter(ch=>!writeModels[ch]);
+ const missing=[...target].filter(ch=>!models[ch]);
  const note=root.querySelector('.ink-model-note');
  function update(){
    undo.disabled=clear.disabled=!!active||!history.length;
@@ -68,7 +68,7 @@ function writingSheet(root,target,trace){
    cells.forEach(({model,ch})=>{
      model.replaceChildren();
      if(!trace)return;
-     const refs=writeModels[ch];
+     const refs=models[ch];
      if(!refs){
        const glyph=svg('text',{x:54.5,y:89,'text-anchor':'middle',fill:'currentColor',lang:'ja'});
        glyph.textContent=ch;model.append(glyph);return;
@@ -134,7 +134,7 @@ function writingSheet(root,target,trace){
    compare(){
      const notes=[];
      cells.forEach(({lines,pad,ch},i)=>{
-       const refs=writeModels[ch];
+       const refs=models[ch];
        const result=!lines.length?{text:'Нет записи.'}:refs?evaluateStrokes(refs,lines,'っゃゅょッャュョ'.includes(ch)):null;
        if(result){pad.classList.add('inspect');notes.push((i+1)+' · '+ch+' — '+result.text)}
        else if(!refs)notes.push((i+1)+' · '+ch+' — сверьте по образцу.');
