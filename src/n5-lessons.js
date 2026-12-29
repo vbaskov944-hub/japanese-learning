@@ -8,7 +8,7 @@ function lessonMark(ok){
  if(ok)ix.done[key]=1;
  if(ok)delete ix.done['retry-'+key];else ix.done['retry-'+key]=1;
  host.querySelector('.ls-num').textContent=ok?'✓':'↻';
- $('ls-count').textContent=lessonCount(n);
+ lessonMenu(n);
  $('nx-end').hidden=!ok;
  save()
 }
@@ -26,13 +26,34 @@ function lessonOpen(n,j,auto=false){
  studio={host,key,n,j};active=true;page=kind;sourceUnit=n;st={};
  host.querySelector('button').setAttribute('aria-expanded','true');
  host.lastChild.innerHTML='<div id="nx"><div id="nx-body"></div><details id="nx-help"><summary>Настройки задания</summary><div id="nx-settings"></div></details><div id="nx-end" hidden></div></div>';
- if(!auto){ix.done['place-'+n]=j;save()}
+ if(!auto){ix.done['place-'+n]=j;lessonMenu(n);save()}
  settings();run();
  if(j+1<lessons[n].cards.length){
  const next=act($('nx-end'),'Дальше · '+lessons[n].cards[j+1][0],()=>lessonOpen(n,j+1),'choice');
  next.dataset.lessonNext=''
  }else act($('nx-end'),'К письму',()=>document.querySelector('[data-jump="unit-writing"]').click(),'choice');
  if(!auto){if(document.activeElement!==host.firstChild&&document.activeElement?.matches(':focus-visible'))host.firstChild.focus({preventScroll:true});lessonTop()}
+}
+function lessonMenu(n){
+ const plan=lessons[n],done=ix.done,key=j=>'step-'+n+'-'+j;
+ const pending=plan.cards.findIndex((_,j)=>!done[key(j)]);
+ const retry=plan.cards.findIndex((_,j)=>done['retry-'+key(j)]);
+ const last=done['place-'+n];
+ const target=retry>=0?retry:plan.cards[last]&&!done[key(last)]?last:Math.max(pending,0);
+ const menu=$('ls-list'),start=$('ls-start');
+ const launch=j=>{
+   menu.hidden=true;$('ls-toggle').setAttribute('aria-expanded','false');
+   if(studio?.n===n&&studio.j===j)lessonTop();else lessonOpen(n,j);
+   $('stop-'+j).firstChild.focus({preventScroll:true})
+ };
+ $('ls-count').textContent=lessonCount(n);
+ start.textContent=retry>=0?'К ошибке':pending<0?'Повторить':last!=null||pending>0?'Продолжить':'Начать';
+ start.onclick=()=>launch(target);
+ menu.replaceChildren();
+ plan.cards.forEach(([title],j)=>{
+   const mark=done['retry-'+key(j)]?'↻':done[key(j)]?'✓':j+1;
+   act(menu,mark+' · '+title,()=>launch(j))
+ });
 }
 function attachLessons(n){
  const plan=lessons[n],root=$('unit-study');if(!plan||!root)return;
@@ -42,10 +63,14 @@ function attachLessons(n){
  const extra=links;links.querySelector('strong').textContent='Отдельные тренажёры';
  const anchors=[root.querySelector('.quick-rule'),grammar,grammar?.nextElementSibling,words,words.nextElementSibling,extra];
  const bar=document.createElement('div');bar.className='ls-bar';bar.dataset.n5Own='';
- bar.innerHTML='<strong>Практика по теме</strong><span id="ls-count">'+lessonCount(n)+'</span>';
- const last=ix.done['place-'+n],retry=plan.cards.findIndex((_,j)=>ix.done['retry-step-'+n+'-'+j]);
- if(retry>=0||plan.cards[last]&&last)act(bar,retry>=0?'Повторить ошибку':'Продолжить',()=>lessonOpen(n,retry>=0?retry:last,true)||lessonTop());
- anchors[0]=root.querySelector('.kana-strip')?.nextElementSibling||grammar;anchors[0].before(bar);
+ bar.innerHTML='<button id="ls-toggle" aria-controls="ls-list" aria-expanded="false">Интерактивы <span id="ls-count"></span></button><button id="ls-start"></button><div id="ls-list" hidden></div>';
+ root.prepend(bar);
+ $('ls-toggle').onclick=()=>{
+   const list=$('ls-list');list.hidden=!list.hidden;
+   $('ls-toggle').setAttribute('aria-expanded',String(!list.hidden))
+ };
+ lessonMenu(n);
+ anchors[0]=root.querySelector('.kana-strip')?.nextElementSibling||grammar;
  plan.cards.forEach(([title,run,type,sub],j)=>{
  const host=document.createElement('div'),id='step-'+n+'-'+j;
  host.id='stop-'+j;host.className='ls-stop';host.dataset.n5Own='';

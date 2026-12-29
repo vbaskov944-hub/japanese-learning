@@ -48,3 +48,14 @@
 #catalog #nx .ls-coins button:first-child{background:#e8bc9c}
 #catalog #nx .ls-coins button:last-child{background:#ecca83}
 .ls-coins{justify-content:space-evenly}
+#catalog .ls-bar{background:var(--tint);border-radius:15px;padding:6px;gap:4px;margin:6px 0}
+#catalog .ls-bar button{min-height:44px;font:600 15px/1.3 system-ui;border:none;border-radius:11px;padding:8px 12px;color:var(--accent);background:none;text-align:left}
+#catalog #ls-toggle{display:flex;align-items:center;gap:9px;justify-content:flex-start;flex:1 0 auto;white-space:nowrap}
+#ls-toggle::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#ls-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#ls-toggle span{margin:0;white-space:nowrap;font-size:13px;font-weight:500}
+#catalog #ls-start{background:var(--accent);color:var(--paper);text-align:center;flex:0 1 auto;min-width:28%}
+#ls-list{width:100%;background:var(--paper);border-radius:10px}
+#catalog #ls-list button{display:block;width:100%;font-weight:500}
+#catalog #ls-list button:hover{background:var(--bg)}
+@media(max-width:375px){#catalog .ls-bar button{font-size:14px;padding:8px}#catalog #ls-toggle{gap:6px}}
