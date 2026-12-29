@@ -56,3 +56,50 @@ function cart(change=false){
  },'choice')
 }
 function roomStop(title,loc,m){return stop(title,nxPlaces[loc][0]+' · предметы',()=>{st.location=loc;room(m)},5)}
+function moveBox(work=false){
+ const bg=work?'office':'room';
+ function draw(i){
+ const xy=[[203,77],[202,181],[336,170],[61,160]][i];
+ return svg(nxBackdrop(bg)+rect(111,108,178,15,brown,4)+rect(121,123,12,93,brown)+rect(267,123,12,93,brown)+g(...xy,1,rect(-31,-25,62,52,'#e1ae6f',4)+rect(-5,-25,10,26,cream)+path('M-29 -22H29V24H-29Z',brown,3)),226)
+ }
+ board('<div id="ls-box">'+draw(3)+'</div>'+lessonCue('この箱を机の下に置いてください。'),'Куда поставить коробку? Перетащите её на кнопку или коснитесь места.','Найдите слово сразу после 机の.');
+ actRow(['На стол','Под стол','Справа'],j=>{
+ $('ls-box').innerHTML=draw(j);msg(j===1,'下 — под предметом. の связывает ориентир с положением.')
+ });
+ $('ls-box').draggable=true;$('ls-box').ondragstart=e=>e.dataTransfer.setData('text/plain','box');
+ all('#ls-options button').forEach(b=>{b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='box')b.click()}})
+}
+function mapWalk(metro=false,step=0){
+ const points=metro?[[46,99],[201,99],[343,99],[201,190]]:[[192,189],[192,85],[332,85],[57,85]];
+ const [x,y]=points[step];
+ const route=metro?path('M46 99H343',coral,10)+path('M201 28V190',pine,10):path('M0 85H400M192 60V250',cream,54);
+ const names=metro?['A','B','C','D']:['Вы','Светофор','Аптека','Парк'];
+ const map=svg(rect(0,0,400,242,'#cae0cb')+route+points.map(([x,y],j)=>disk(x,y,13,indigo)+disk(x,y,8,cream)+textAt(x,y+(metro||!j?39:-35),names[j],18)).join('')+
+ (metro?textAt(120,74,'¥150',16)+textAt(275,74,'¥150',16):tree(42,183,.68)+rect(230,110,16,45,ink,6)+disk(238,143,5,'#77dda4'))+
+ g(x,y,.76,figure(0,0,coral)),242);
+ const cues=metro?['一枚三百円です。','四番線です。']:['信号までまっすぐ行ってください。','信号を右に曲がってください。'];
+ board(map+lessonCue(cues[step]),metro?['Автомат. Купите билет из A в C по объявленной цене.','На какой путь ведёт объявление?'][step]:['Вы идёте вверх по карте. Дойдите до первого ориентира.','Вы у светофора. Куда теперь?'][step]);
+ const items=(metro?[['¥150','¥300','¥450'],['2','3','4']]:[['Налево','Прямо','Назад'],['В парк','Назад','В аптеку']])[step];
+ actRow(items,j=>{
+ if(j!==1+step)return msg(false,(metro?['百 — сотня. Сколько сотен?','番線 указывает номер пути.']:['まっすぐ означает прямо.','右 — вправо по ходу движения.'])[step]);
+ if(!step)return mapWalk(metro,1);
+ const avatar=$('nx-body').querySelector('.art>g:last-child');
+ avatar.style.transition='transform .5s';avatar.setAttribute('transform','translate('+points[2].join(' ')+') scale(.76)');
+ msg(true,metro?'Ваша линия идёт через B прямо в C. Четвёртый путь.':'Вы у аптеки. 右に曲がる — повернуть направо.')
+ })
+}
+function apartment(){
+ const rooms=['room','kitchen','bath','living','hotel','street'],names=['Татами','Кухня','Ванная','Гостиная','Спальня','Прихожая'];
+ const items=['book','fish','soap','watch','bag','key'];
+ board('<div id="ls-house"></div>'+lessonCue('魚を焼きます。'),'Пройдите туда, где обычно делают это.');
+ function visit(j){
+ const wall=j===5?rect(0,0,400,194,'#f3d9ac')+rect(132,12,136,182,brown,5)+disk(246,102,6,sun)+rect(0,194,400,32,'#c1caca'):nxBackdrop(rooms[j]);
+ $('ls-house').innerHTML=svg(wall+g(188,174,1,nxProp(items[j])),226)
+ }
+ visit(0);actRow(names,j=>{visit(j);msg(j===1,'焼きます — жарить или запекать. На кухне есть плита.')})
+}
+function fixText(n){
+ const task=composeBank().find(t=>t.unit===n&&t.kind==='repair');
+ board('',task.prompt,'Введите всю фразу с исправлением.');
+ lType($('ls-options'),v=>answerMatches(task,v),task.reason,()=>{$('ls-more').textContent=task.answers[0]})
+}
