@@ -175,7 +175,7 @@ function nxBackdrop(scene){
  case 'shop':a+=shelves+R(0,0,400,31,red)+textAt(200,22,'スーパー',19,ivory);break;
  case 'street':a=view+seq(3,i=>g(5+i*130,42-i%2*20,1,R(0,8,126,116,ivory)+R(10,43,73,66,sea)+R(88,43,30,78,dark)+seq(8,j=>R(16*j,17,16,34,j%2?ivory:[red,mint,wood][i],4))))+tree(365,146,.92,true);break;
  case 'station':a=view+R(0,54,383,82,ivory,19)+R(0,113,382,9,red)+seq(6,i=>R(9+62*i,65,46,34,sea,4))+R(64,0,8,37,dark)+R(318,0,8,37,dark)+R(40,13,312,43,dark,3)+textAt(196,42,'←　東京駅　１番線',20,ivory);break;
- case 'cafe':a+=board+textAt(204,66,'喫茶店',28,ivory)+lamp(70,0)+lamp(328,0)+plant(58,143)+plant(342,143);break;
+ case 'cafe':a+=board+textAt(204,49,'喫茶店',23,ivory)+lamp(70,0)+lamp(328,0)+plant(58,143)+plant(342,143);break;
  case 'hotel':a+=bed+R(46,66,5,71,wood)+P('M30 33H68L80 78H18',ivory)+R(8,124,80,35,wood)+R(198,4,113,51,ivory)+C(255,29,20,'#eb8b62');break;
  case 'clinic':a=R(0,0,400,160,'#c4e0e3')+C(89,64,43,ivory)+R(79,35,20,58,red)+R(60,54,58,20,red)+R(190,13,185,132,ivory,6)+seq(3,i=>seq(2,j=>R(198+i*59,22+56*j,52,51,mint,3)+R(212+i*59,30+56*j,22,6,sea,2)));break;
  }
@@ -311,7 +311,7 @@ function room(i=0){
  render('<div class="tiles" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label style="display:block">Место'+sel(Object.fromEntries(Object.entries(nxPlaces).map(([id,a])=>[id,a[0]])),loc)+'</label><label style="display:block">Режим'+sel(nxRoomModes,i)+'</label></div>'+
  '<div class="pad">'+headers[i]+'</div><div id="nx-touch" style="position:relative;max-width:510px;margin:auto"><div id="nx-illustration">'+nxLocation(loc,active)+'</div>'+
  (touch?seq(3,j=>'<button id="nx-prop-'+j+'" aria-label="Предмет '+(j+1)+'" style="position:absolute;top:53%;height:47%;width:32%;left:'+(1+33*j)+'%;padding:0;background:transparent;box-shadow:none;border:0;touch-action:'+(i===7?'none':'manipulation')+'"></button>'):'')+'</div>'+work+feedback+
- (i?'<button class="choice" id="nx-more">Следующий пример</button>':'')+'<div id="nx-item"></div>'+hint());
+ (i?'<button class="choice" id="nx-more">Следующий пример</button>':'')+'<div id="nx-item"></div>');
  const [place,mode]=$('nx-touch').parentElement.querySelectorAll('select');
  place.onchange=()=>{st.location=place.value;room(i)};
  mode.onchange=()=>room(+mode.value);

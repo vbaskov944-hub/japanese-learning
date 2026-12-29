@@ -10,7 +10,7 @@ def interactive_script(root,packed):
     # Qualify event handler calls at build time. Keep all activity names local,
     # including those also used by the legacy flashcard and grammar screens.
     names=re.findall(r'^(?:async )?function (\w+)\(',js,re.M)
-    names+=['st','say','playBtn','all','$','primary','hint','labels','feedback','nxNames','sourceUnit','ix','paths','lines','pairs','link','record','tick','stopSound','page']
+    names+=['st','say','playBtn','all','$','primary','labels','feedback','nxNames','sourceUnit','ix','paths','lines','pairs','link','record','tick','stopSound','page']
     export=','.join('get '+n+'(){return '+n+'}' for n in sorted(set(names)))
     js=re.sub(r'\b(on(?:click|input|change|keydown|pointerdown|pointerup|dragstart|drop|dragover|touchstart|touchend))="([^"]*)"',lambda m:m[1]+'="with(n5Interactive){'+m[2]+'}"',js)
     return (b'\nconst n5Interactive=((nxHalt)=>{\nconst ixLines='+packed(read('interactive-lines',{}))+b',ixStrokes='+packed(read('interactive-strokes',{}))+b',ixLife='+packed(read('life',[]))+b';\n'+js.encode()+b'\nreturn {'+export.encode()+b'};})(stopSound);\n')

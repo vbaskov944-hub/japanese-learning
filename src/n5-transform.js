@@ -61,7 +61,7 @@ function verbForms(i=0,f=nxVBank[i].v?1:0){
  render(nxVSelect(w)+
  `<div class="card center"><b class="tag">${nxVTypes[w.group-1]}</b><div class="large jp" style="margin:15px 0">${r.pre}<mark class="pop" style="display:inline-block;background:#ffdbb0;color:#66341e;border-radius:8px;padding:3px">${r.part}</mark></div><div class="mid">${playBtn(r.ja)}<span class="reading">${r.kana.replace(/[\[\]]/g,'')}</span></div>${labels(r.ru,romanizeN5(r.kana))}<span class="cy">${transcribeKana(r.kana)}</span></div>`+
  `<div class="mid">${(w.v?nxVG:nxVN).map((tag,j)=>`<button class="${f===j?'active':''}" aria-pressed="${f===j}" onclick="verbForms(${i},${j});credit()">${tag}</button>`).join('')}</div>`+
- `<div class="pad">${nxVRule(w,f)}</div>`+hint(false)+
+ `<div class="pad">${nxVRule(w,f)}</div>`+
  `<div class="tiles">${['Выбрать часть','Ввести форму','Вся фраза','Найти ошибку'].map((m,j)=>`<button onclick="nxVQuiz(${i},${f},${j})">${m}</button>`).join('')}</div>`+primary('Вперемешку','nxVQuiz()'))
 }
 function nxVQuiz(i,f,m){
@@ -70,10 +70,10 @@ function nxVQuiz(i,f,m){
  const w=nxVBank[i],names=w.v?nxVG:nxVN;
  if(m===2&&w.v&&(f===0||f>4))f=1+Math.floor(Math.random()*4);
  Object.assign(st,{vi:i,vf:f,vm:m,vmix:mixed});
- const r=w.rows[f],stem=r.pre,asked=m===2?w.prefix+w.rows[f===(w.v?1:0)?(w.v?3:2):(w.v?1:0)].ja+'。':w.base;
+ const r=w.rows[f],stem=w.base==='いい'?'':r.pre,asked=m===2?w.prefix+w.rows[f===(w.v?1:0)?(w.v?3:2):(w.v?1:0)].ja+'。':w.base;
  const target=w.v?['простая начальная','вежливое утверждение','вежливое отрицание','вежливое прошедшее','вежливое отрицание в прошлом','соединительная форма て','простое отрицание ない','простое прошедшее た'][f]:names[f]+' · вежливая форма';
  let list=w.rows.map((v,j)=>({ans:j,label:v.ja.slice(stem.length)})).filter((v,j)=>w.rows[j].ja.startsWith(stem)&&j!==f);
- list.sort(()=>Math.random()-.5);list=list.slice(0,3);list.splice(Math.floor(Math.random()*(list.length+1)),0,{ans:f,label:r.part});
+ list.sort(()=>Math.random()-.5);list=list.slice(0,3);list.splice(Math.floor(Math.random()*(list.length+1)),0,{ans:f,label:r.ja.slice(stem.length)});
  const wrong=w.group===4?w.base+'でした':w.group>=5?w.base+'ですでした':w.base+'ます';
  const question=m===3?'Исправьте неверную форму':m===2?'Преобразуйте предложение':m===1?'Введите полную форму':'Восстановите пропуск';
  render(`<div class="pad center"><b>${question}</b><div class="large jp">${m===3?'<del>'+wrong+'</del>':asked}</div>${m===3?'Исходное слово · '+w.base+'<br>':''}${target}</div>`+

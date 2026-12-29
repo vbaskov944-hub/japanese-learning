@@ -48,7 +48,7 @@ function pairMode(m){kana(st.i,m)}
 function pairAnswer(c,b){const ok=c===st.target;msg(ok,ok?'Верно! '+st.sound:'Сравните форму ещё раз.');if(ok)b.classList.add('active')}
 function ixWrite(c){
  const dest=$('ix-ink');dest.className='notebook';
- dest.innerHTML=`<div class="ink-options"><label><input type="checkbox" class="ink-numbers" checked> Номера черт</label></div><div class="ink-model-note"></div><div class="ink-grid"></div><small class="ink-info"></small><div class="mid"><button class="ink-undo">Отменить</button><button class="ink-erase" hidden>Стереть</button><button class="ink-clear">Очистить</button></div><button class="choice" id="ix-check">Проверить ${c}</button>${feedback}`;
+ dest.innerHTML=`<div class="ink-options"><label><input type="checkbox" class="ink-numbers" checked> Номера черт</label><label><input type="checkbox" class="ink-guides" checked> Сетка</label></div><div class="ink-model-note"></div><div class="ink-grid"></div><small class="ink-info"></small><div class="mid"><button class="ink-undo">Отменить</button><button class="ink-erase" hidden>Стереть</button><button class="ink-clear">Очистить</button></div><button class="choice" id="ix-check">Проверить ${c}</button>${feedback}`;
  const sheet=writingSheet(dest,c,true,paths);$('ix-check').onclick=()=>{const notes=sheet.compare();msg(!notes.length,notes[0]||'Порядок и направление совпали с образцом.')}
 }
 const ideos=[
@@ -144,7 +144,7 @@ function shadow(i=ixStart()){
  `<div class="card center"><div id="wave">${svg(seq(38,n=>{let h=12+Math.abs(Math.sin(.42*n)*Math.cos(.17*n))*78;return rect(n*10+12,55-h/2,6,h,'#76a99b',4)}),110)}</div>
  <div id="spoken"><div class="large jp listenline">${w.map(x=>'<span>'+x+'</span>').join('')}</div>${labels(t,r)}<span class="cy">${transcribeKana(syntaxKana(n5Practice.sentences[i].parts))}</span></div>
  <div class="mid"><label><input type="checkbox" onchange="$('spoken').hidden=this.checked">Без текста</label><label><input type="checkbox" id="slow" ${n5PlaybackRate===.8?"checked":""}>0,8×</label></div>
- <button class="choice" id="orig" onclick="original()">${speaker} Слушать оригинал</button><small>Подсветка приблизительная. Ориентируйтесь на звук.</small></div>`+hint()+
+ <button class="choice" id="orig" onclick="original()">${speaker} Слушать оригинал</button><small>Подсветка приблизительная. Ориентируйтесь на звук.</small></div>`+
  `<button class="choice rec" id="nx-record" onclick="capture()">Записать свой голос</button><div id="own"></div>${feedback}<small>До 15 секунд. Запись остаётся на устройстве до смены фразы. Для микрофона нужно разрешение браузера.</small>`)
 }
 function original(cb){

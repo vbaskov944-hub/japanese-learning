@@ -30,6 +30,18 @@ function cleanup(){
 }
 function leave(){if(active){cleanup();active=false}}
 window.addEventListener('pagehide',leave);
+window.addEventListener('pageshow',e=>{
+ if(e.persisted&&$('nx')){active=true;if(page===3)shadow(st.i)}
+});
+document.addEventListener('change',e=>{
+ if(!active||page!==3||!$('slow'))return;
+ if(e.target.matches('[data-speed]'))$('slow').checked=n5PlaybackRate===.8;
+ if(e.target===$('slow')){
+  const select=$('nx-settings').querySelector('[data-speed]');
+  select.value=e.target.checked?'0.8':'1';
+  select.dispatchEvent(new Event('change',{bubbles:true}))
+ }
+});
 function animate(ms,fn,last){cancelAnimationFrame(tick);const start=performance.now();function run(t){let f=Math.max(0,Math.min(1,(t-start)/ms));fn(f);if(f<1)tick=requestAnimationFrame(run);else if(last)last()}tick=requestAnimationFrame(run)}
 function nxJP(ja){
  const [k,t]=ixLines[ja]||[];
@@ -53,9 +65,9 @@ function mount(dest,route){
  settings();openPage(m?+m[1]:route==='n5-life'?10:0)
 }
 function render(html){$('nx-body').innerHTML=html}
-function hint(){return ''}
 function openPage(i){
  cleanup();st={};page=i;
+ if(lastPage==='n5-life')document.querySelector('#catalog h1').firstChild.textContent=i===10?'Японский в жизни':'Интерактивы';
  $('nx-help').hidden=!i;
  $('nx-top').innerHTML=i?`<div class="between"><button class="back" onclick="openPage(0)">${back} Все интерактивы</button>${sourceUnit?'<a href="#n5-topic-'+sourceUnit+'">Урок '+sourceUnit+'</a>':''}</div>${i===10&&lastPage==='n5-life'?'':'<h2>'+nxNames[i]+'</h2>'}`:'';
  $('nx-end').innerHTML=i&&i!==10?`<div class="between end"><span class="tag">${i} / 9</span>${sourceUnit?'<a href="#n5-topic-'+sourceUnit+'">Вернуться в урок</a>':'<button onclick="openPage('+(i%10+1)+')">Дальше →</button>'}</div>`:'';

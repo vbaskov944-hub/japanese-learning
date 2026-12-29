@@ -81,7 +81,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  assert.match(await p.locator('#practice').innerText(),/4 из 4/);
  assert.equal(await p.evaluate(()=>pendingErrors(courseState.lessons[1],lessonQuestions(1)).length),0);
  await go('home');assert.equal(await hero.getAttribute('href'),'#n5-topic-2');
- await p.locator('[data-plan-practice]').click();await p.waitForURL(/topic-2$/);
+ await p.locator('[data-plan-practice]').click();await p.waitForURL(/topic-2$/);await p.waitForFunction(()=>lastPage==='n5-topic-2');
  assert(await p.evaluate(()=>document.activeElement===document.querySelector('#practice h2')));
  await go('n5-review-6');await p.locator('#practice .menu button').first().click();await p.locator('#practice>button').last().click();await p.reload();
  assert.match(await p.locator('#practice').innerText(),/2 из 6/);

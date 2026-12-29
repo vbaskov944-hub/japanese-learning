@@ -1,5 +1,6 @@
 const lifeGroups=[...new Set(ixLife.map(v=>v.group))];
 function life(filter=-1){
+ window.scrollTo(0,0);
  stopSound();st={filter};const a=ixLife.find(v=>v.id===ix.resume?.id);
  let list=ixLife.filter(v=>filter<0||v.group===lifeGroups[filter]);
  if(sourceUnit)list.sort((a,b)=>Math.abs(a.unit-sourceUnit)-Math.abs(b.unit-sourceUnit));
@@ -34,6 +35,7 @@ function startLife(id,index=0,alt=false){
  st={a,filter:st.filter??-1,misses:[],running:true};lifeStep(index<a.steps.length?index:0)
 }
 function lifeStep(index){
+ window.scrollTo(0,0);
  stopSound();const {a}=st,s=a.steps[index];
  Object.assign(st,{index,s,solved:false,count:0,order:shuffleIX([0,1,2]),build:[],attempt:0,tab:0});
  ix.resume={id:a.id,index,alt:!!a.alt};save();
