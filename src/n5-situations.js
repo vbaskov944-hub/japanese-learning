@@ -4,7 +4,7 @@ function life(filter=-1){
  let list=ixLife.filter(v=>filter<0||v.group===lifeGroups[filter]);
  if(sourceUnit)list.sort((a,b)=>Math.abs(a.unit-sourceUnit)-Math.abs(b.unit-sourceUnit));
  render(promptLine('Дополнительно для жизни · некоторые разговорные фразы сложнее N5.')+
- (a?primary('Продолжить · '+a.title,`startLife('${a.id}',${ix.resume.index})`):'')+
+ (a?primary('Продолжить · '+a.title,`startLife('${a.id}',${ix.resume.index},${!!ix.resume.alt})`):'')+
  ixSelect('Тема',['Все ситуации',...lifeGroups],filter+1,'lifeFilter')+
  `<div class="between"><small>Пройдено ${ixLife.filter(v=>ix.done[v.id]).length} из ${ixLife.length}</small><small>${sourceUnit?'Ближе к уроку '+sourceUnit:''}</small></div>`+
  list.map(v=>`<button class="ix-case" onclick="startLife('${v.id}')"><span><small>${v.group} · Урок ${v.unit}</small><strong>${v.title}</strong></span>${ix.done[v.id]?'✓':next}</button>`).join(''))
@@ -28,24 +28,26 @@ const lifeAlternatives={
  'すみません、十分遅れます。':['すみません、10分遅れます'],
  'ありがとうございました。':['どうもありがとうございました']
 };
-function startLife(id,index=0){
- const a=ixLife.find(v=>v.id===id);if(!a)return life();
+function startLife(id,index=0,alt=false){
+ let a=ixLife.find(v=>v.id===id);if(!a)return life();
+ if(id==='job-4'&&alt)a=alternateShift(a);
  st={a,filter:st.filter??-1,misses:[],running:true};lifeStep(index<a.steps.length?index:0)
 }
 function lifeStep(index){
  stopSound();const {a}=st,s=a.steps[index];
  Object.assign(st,{index,s,solved:false,count:0,order:shuffleIX([0,1,2]),build:[],attempt:0,tab:0});
- ix.resume={id:a.id,index};save();
+ ix.resume={id:a.id,index,alt:!!a.alt};save();
  const chat=a.id.startsWith('chat-'),isJob=a.id.startsWith('job-');
  const log=a.steps.slice(0,index).map(v=>`<p lang="ja">${v.ja}</p>${v.answers?'<p class="ix-sent" lang="ja">'+v.answers[v.correct].ja+'</p>':''}`).join('');
  render(`<div class="between"><button class="back" onclick="life(st.filter)">${back} Ситуации</button><span class="tag">${index+1} / ${a.steps.length}</span></div>
- <h2>${a.title}</h2><p class="desc">${a.goal}</p>
+ <h2>${a.title}</h2><p class="desc">${a.goal}</p>${a.id==='job-4'&&!index?'<button class="back" onclick="switchShift()">Другой график · '+(a.alt?'суббота':'воскресенье')+'</button>':''}
  ${index&&log?'<details><summary>Предыдущие реплики</summary>'+log+'</details>':''}
  <div id="ix-picture"></div>
  <div class="ix-talk"><small>${chat?'Сообщение':isJob?'Интервьюер':a.group}${a.id==='train-3'&&index===2?' · Рейс B':''}</small>
  <div class="ix-spoken"><div>${nxJP(s.ja)}</div><button class="sound" aria-label="Слушать реплику" onclick="lifeListen(this)">${speaker}</button></div></div>
  <p class="ix-task"><b>${s.task}</b></p><div id="ix-work"></div><div role="status" id="ix-reply"></div>`);
  lifeArt();lifeWork(0);
+ if(a.id==='work-2'&&index===2)$('ix-work').insertAdjacentHTML('beforebegin','<button class="back" onclick="requestDetail()">Уточнить, какая коробка</button>');
  if(a.id==='train-3'&&index===2)$('ix-picture').innerHTML='<div class="ix-board"><div>A　11:00 → 11:40</div><div>B　— → 11:55</div></div>';
  if(a.id==='buy-3'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">パン　<del>¥ 200</del>　¥ 150 × 2</div>';
  if(a.id==='cafe-2'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">ランチ　¥ 800<br>コーヒー　¥ 400<br>お茶　¥ 200</div>';
@@ -122,6 +124,7 @@ function lifeAnswer(j){
   reply.innerHTML=`<div class="pad"><b class="bad">${wrong}</b><p class="tip">${s.why}</p>${s.answers&&st.tab!==0?'<button onclick="lifeWork(0)">К вариантам</button>':''}</div>`;
   if(a.id==='job-3'&&index===1&&j===1)lifeListen();
   if(said)reply.insertAdjacentHTML('beforeend','<div class="ix-sent">'+nxJP(said.ja)+playBtn(said.ja)+'</div>');
+  if(a.id==='job-4'&&index===0&&j===1)reply.insertAdjacentHTML('beforeend',primary('Сменить график и ответить заново','switchShift()'));
   if(s.kind==='map')reply.insertAdjacentHTML('beforeend','<button onclick="lifeArt()">К карте</button>');
   reply.scrollIntoView({block:'nearest'});
   return
@@ -138,6 +141,22 @@ function lifeNext(){
  stopSound();
  render(`<h2>${a.title} · готово</h2><p>${misses.length?'Повторите шаги '+misses.map(j=>j+1).join(', ')+'.':'Все шаги выполнены.'}</p>`+
  a.steps.map((v,j)=>`<details ${misses.includes(j)?'open':''}><summary>${j+1}. ${v.task}</summary><div class="between">${nxJP(v.ja)}${playBtn(v.ja)}</div>${v.answers?'<div class="between">'+nxJP(v.answers[v.correct].ja)+playBtn(v.answers[v.correct].ja)+'</div>':''}<p>${v.why}</p></details>`).join('')+
- primary('К ситуациям','life(st.filter)')+primary('Пройти заново','startLife(st.a.id)')+(misses.length?primary('К трудному шагу','lifeStep(st.misses[0])'):''));
+ primary('К ситуациям','life(st.filter)')+primary('Пройти заново','startLife(st.a.id,0,!!st.a.alt)')+(misses.length?primary('К трудному шагу','lifeStep(st.misses[0])'):''));
  window.scrollTo(0,0)
+}
+
+// A different shift is a separate, optional conversation, with its own resume point.
+function alternateShift(a){
+ const turn=(ja,task,words,why)=>({ja,task,why,correct:0,answers:words.map(x=>({ja:x,kana:ixLines[x][0],ru:ixLines[x][1]}))});
+ const steps=[
+ turn('土曜日は働けますか。','В субботу вы заняты. Откажитесь.',['いいえ、働けません。','はい、働けます。','二年です。'],'ません передаёт отрицание. Теперь интервьюер предложит другой день.'),
+ turn('では、日曜日はどうですか。','Предложите выйти в воскресенье.',['日曜日なら働けます。','どのくらいですか。','どの箱ですか。'],'なら выделяет условие, при котором вы сможете работать.'),
+ ...a.steps.slice(1)];
+ return {...a,goal:'У Анны выходной в субботу. Договоритесь о воскресной смене и уточните адрес.',steps,alt:true}
+}
+function switchShift(){startLife('job-4',0,!st.a.alt)}
+function requestDetail(){
+ const q='どの箱ですか。',r='大きい箱です。';
+ $('ix-reply').innerHTML=`<div class="ix-sent">${nxJP(q)}${playBtn(q)}</div><div class="ix-talk">${nxJP(r)}${playBtn(r)}</div><small>Теперь попросите коллегу помочь.</small>`;
+ say(q,null,()=>say(r));$('ix-reply').scrollIntoView({block:'nearest'})
 }

@@ -6,7 +6,7 @@ function validInteractive(v){
  const counter=n=>Number.isSafeInteger(n)&&n>=0;
  return plainRecord(v)&&['translation','latin','cyrillic','tips','furigana','colors'].every(k=>v[k]===undefined||typeof v[k]==='boolean')&&
  [undefined,0,1,2].includes(v.mode)&&plainRecord(v.done)&&Object.entries(v.done).every(([id,n])=>/^[a-z0-9-]{1,48}$/.test(id)&&counter(n))&&
- (!v.resume||plainRecord(v.resume)&&/^[a-z]+-\d+$/.test(v.resume.id)&&counter(v.resume.index)&&v.resume.index<50);
+ (!v.resume||plainRecord(v.resume)&&/^[a-z]+-\d+$/.test(v.resume.id)&&counter(v.resume.index)&&v.resume.index<50&&[true,false,undefined].includes(v.resume.alt));
 }
 const optionalKeys=[ixKey,notebookKey,compositionKey,appearanceKey,libraryKey];
 function validLibrary(value){

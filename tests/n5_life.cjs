@@ -63,6 +63,11 @@ const fs=require('node:fs'),path=require('node:path');
  }
  }
  },a);
+ await p.evaluate(()=>n5Interactive.startLife('job-4'));await click('#nx-body button[onclick*="switchShift"]');
+ await click('[data-ix-option="0"]');await p.reload();await click('#nx-body .choice');
+ assert.equal(await p.evaluate(()=>n5Interactive.st.s.ja),'では、日曜日はどうですか。');
+ for(let n=1;n<5;n++){await click('[data-ix-option="0"]');await click('#ix-reply button')}
+ await p.evaluate(()=>n5Interactive.startLife('work-2',2));await click('button[onclick*="requestDetail"]');assert.match(await p.locator('#ix-reply').innerText(),/大きい箱/);
  assert.deepEqual(errors,[]);console.log('typed, assembly and resume OK')
  }finally{await b.close()}
 })().catch(e=>{console.error(e.stack.slice(0,800));process.exit(1)})
