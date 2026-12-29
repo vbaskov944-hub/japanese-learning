@@ -21,7 +21,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
     const changed=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));
     await (await navigator.serviceWorker.ready).update();await changed
   });
-  await p.waitForFunction(async prev=>{const a=await caches.keys();return a.length===1&&a[0]!==prev},old.cache[0]);
+  await p.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
+  const current=await p.evaluate(()=>caches.keys());
+  assert.equal(current.length,1);assert.notEqual(current[0],old.cache[0]);
+  assert(fs.readFileSync('_site/kana-sw.js','utf8').includes(current[0].split(':').pop()));
   await c.setOffline(true);await p.reload();
   assert.equal(await p.evaluate(()=>typeof n5Interactive),'object');
   await p.locator('[data-jump=unit-study]').click();await p.locator('.ix-unit a').first().waitFor();
