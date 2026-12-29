@@ -45,7 +45,12 @@ function lifeStep(index){
  <div class="ix-talk"><small>${chat?'Сообщение':isJob?'Интервьюер':a.group}${a.id==='train-3'&&index===2?' · Рейс B':''}</small>
  <div class="ix-spoken"><div>${nxJP(s.ja)}</div><button class="sound" aria-label="Слушать реплику" onclick="lifeListen(this)">${speaker}</button></div></div>
  <p class="ix-task"><b>${s.task}</b></p><div id="ix-work"></div><div role="status" id="ix-reply"></div>`);
- lifeArt();lifeWork(0);$('nx-top').scrollIntoView({block:'start'})
+ lifeArt();lifeWork(0);
+ if(a.id==='train-3'&&index===2)$('ix-picture').innerHTML='<div class="ix-board"><div>A　11:00 → 11:40</div><div>B　— → 11:55</div></div>';
+ if(a.id==='buy-3'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">パン　<del>¥ 200</del>　¥ 150 × 2</div>';
+ if(a.id==='cafe-2'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">ランチ　¥ 800<br>コーヒー　¥ 400<br>お茶　¥ 200</div>';
+ if(a.id==='buy-2'&&index===2)$('ix-picture').innerHTML='<div class="ix-board">合計　¥ 680<br>お預かり　¥ 1,000<br>おつり　¥ ？</div>';
+ $('nx-top').scrollIntoView({block:'start'})
 }
 function lifeListen(b){say(st.s.ja,b,undefined,st.a.id==='job-3'&&st.index===2?.8:n5PlaybackRate)}
 function lifeArt(selected=-1){
@@ -72,6 +77,10 @@ function lifeArt(selected=-1){
   pic=rect(0,0,400,h,'#efca95')+rect(0,104,400,33,brown)+rect(144,100,112,10,cream,5)+rect(161,46,78,56,cream,12)+rect(165,50,70,12,[pine,'#90cddd',brown][selected],6)+(selected===1?'':path('M180 36q-9-9 0-22m33 22q-9-9 0-22',cream,4))
  }else if(id.startsWith('chat-'))pic=rect(0,0,400,68,indigo,15)+disk(37,34,21,'#96cbb2')+disk(37,28,8,cream)+rect(24,37,26,12,cream,7)+textAt(159,42,['Друг','Коллега','Курьер'][+id.slice(-1)-1],22,cream)+seq(3,n=>disk(327+14*n,34,4,sun)),h=68;
  else pic=nxBackdrop(a.scene)+figure(174,158,coral)+figure(249,158,pine,-1),h=157;
+ if(kind==='map'&&selected===-1){
+  const pos={Справа:[314,69],Слева:[86,69],'В центре':[200,69],Прямо:[200,26],Направо:[314,69],Налево:[86,69],Восточный:[314,69],Западный:[86,69],Северный:[200,26],'За спиной':[200,121],Позади:[200,121],Вправо:[314,69],Влево:[86,69],Вверх:[200,26]};
+  pic+=s.choices.map((x,j)=>{const [cx,cy]=pos[x];return g(cx,cy,1,'<g class="hot" onclick="lifeAnswer('+j+')" aria-hidden="true">'+disk(0,0,24,'transparent')+disk(0,0,16,indigo)+textAt(0,6,x==='В центре'?'•':cx<200?'←':cx>200?'→':cy>104?'↓':'↑',19,cream)+'</g>')}).join('')
+ }
  $('ix-picture').innerHTML=svg(pic,h)
 }
 function lifeWork(tab){
@@ -103,7 +112,7 @@ function lifeAnswer(j){
  if(st.solved)return;
  const {a,s,index}=st,ok=j===s.correct,said=s.answers?.[j];
  if(said)say(said.ja);
- if(j>=0)lifeArt(j);
+ if(j>=0&&(s.kind==='clock'||s.kind==='map'||a.id==='cafe-1'||a.id==='work-2'))lifeArt(j);
  const reply=$('ix-reply');
  if(!ok){
   st.attempt++;if(!st.misses.includes(index))st.misses.push(index);
@@ -112,6 +121,9 @@ function lifeAnswer(j){
    'Попробуйте ещё раз. '+(s.kind==='cart'?'Проверьте количество.':'');
   reply.innerHTML=`<div class="pad"><b class="bad">${wrong}</b><p class="tip">${s.why}</p>${s.answers&&st.tab!==0?'<button onclick="lifeWork(0)">К вариантам</button>':''}</div>`;
   if(a.id==='job-3'&&index===1&&j===1)lifeListen();
+  if(said)reply.insertAdjacentHTML('beforeend','<div class="ix-sent">'+nxJP(said.ja)+playBtn(said.ja)+'</div>');
+  if(s.kind==='map')reply.insertAdjacentHTML('beforeend','<button onclick="lifeArt()">К карте</button>');
+  reply.scrollIntoView({block:'nearest'});
   return
  }
  st.solved=true;

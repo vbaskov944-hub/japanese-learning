@@ -20,6 +20,7 @@ function say(k,b,cb,rate,progress){
  const a=playing?.audio;if(!a)return;
  if(rate)a.defaultPlaybackRate=a.playbackRate=rate;
  if(b)b.classList.add('playing');
+ a.addEventListener('pause',()=>b?.classList.remove('playing'));
  a.addEventListener('ended',()=>{b?.classList.remove('playing');if(cb)cb()},{once:true});
  if(progress)a.addEventListener('timeupdate',()=>{if(a.duration)progress(a.currentTime/a.duration)})
 }
@@ -56,8 +57,8 @@ function hint(){return ''}
 function openPage(i){
  cleanup();st={};page=i;
  $('nx-help').hidden=!i;
- $('nx-top').innerHTML=i?`<div class="between"><button class="back" onclick="openPage(0)">${back} Все интерактивы</button>${sourceUnit?'<a href="#n5-topic-'+sourceUnit+'">Урок '+sourceUnit+'</a>':''}</div><h2>${nxNames[i]}</h2>`:'';
- $('nx-end').innerHTML=i?`<div class="between end"><button onclick="openPage(0)">К выбору</button>${sourceUnit?'<a href="#n5-topic-'+sourceUnit+'">Вернуться в урок</a>':'<button onclick="openPage('+(i%10+1)+')">Дальше →</button>'}</div>`:'';
+ $('nx-top').innerHTML=i?`<div class="between"><button class="back" onclick="openPage(0)">${back} Все интерактивы</button>${sourceUnit?'<a href="#n5-topic-'+sourceUnit+'">Урок '+sourceUnit+'</a>':''}</div>${i===10&&lastPage==='n5-life'?'':'<h2>'+nxNames[i]+'</h2>'}`:'';
+ $('nx-end').innerHTML=i&&i!==10?`<div class="between end"><span class="tag">${i} / 9</span>${sourceUnit?'<a href="#n5-topic-'+sourceUnit+'">Вернуться в урок</a>':'<button onclick="openPage('+(i%10+1)+')">Дальше →</button>'}</div>`:'';
  if(i)nxRun(i);else render(`<button class="choice" onclick="openPage(10)">Японский в жизни ${next}</button>`+nxGroups.map(([group,ids])=>'<h2>'+group+'</h2><div class="grid">'+ids.map(n=>`<button class="tile" onclick="openPage(${n})">${tileArt(n)}<strong>${nxNames[n]}${ix.done['kind-'+n]?' ✓':''}</strong></button>`).join('')+'</div>').join(''));
  window.scrollTo(0,0)
 }

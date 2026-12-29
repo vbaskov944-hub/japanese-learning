@@ -117,3 +117,4 @@
 #catalog .ix-unit{margin-top:16px;padding:13px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #catalog .ix-unit strong{width:100%}
 #catalog .ix-unit .ink-link{margin:0;padding:6px 12px;min-height:44px;background:var(--tint);color:var(--accent);border-radius:10px;display:inline-flex;align-items:center}
+#catalog #nx .ix-board{font:600 19px/1.65 ui-monospace,monospace;text-align:center;padding:15px;background:#1f414b;color:#fff4d7;border-radius:14px}
