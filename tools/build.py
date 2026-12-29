@@ -23,7 +23,9 @@ SUPPORT_FILES = (
     "docs/N5_WRITING.md", "docs/N5_SOURCES.md", "docs/N5_EXAM.md",
     "docs/N5_VALIDATION.md", "AUDIO_CREDITS.md", "docs/N5_INTERACTIVE_AUDIO.jsonl",
     "src/n5-interactive-human.json", "INTERACTIVE_FEATURES.md", "N5_INTERACTIVE_COVERAGE.md",
-    "REAL_LIFE_SCENARIOS.md", "LINGUISTIC_REVIEW.md", "UX_IMPROVEMENTS.md", "FINAL_RELEASE_REPORT.md",
+    "REAL_LIFE_SCENARIOS.md", "LINGUISTIC_REVIEW.md", "UX_IMPROVEMENTS.md", "REGRESSION_RESULTS.md",
+    "REAUDIT.md", "docs/interactive/cafe.jpg", "docs/interactive/ink.jpg", "docs/interactive/interview.jpg",
+    "docs/interactive/motion.jpg", "docs/interactive/practice.jpg", "docs/interactive/room.jpg",
 )
 
 
