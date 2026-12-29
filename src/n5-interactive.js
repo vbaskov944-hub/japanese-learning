@@ -68,7 +68,7 @@ function mount(dest,route){
 }
 function render(html){$('nx-body').innerHTML=html}
 function openPage(i){
- if(studio){cleanup();st={};page=i;nxRun(i);lessonTop();return}
+ if(studio){if(!i){lessonClose();return}cleanup();st={};page=i;nxRun(i);lessonTop();return}
  cleanup();st={};page=i;
  if(lastPage==='n5-life')document.querySelector('#catalog h1').firstChild.textContent=i===10?'Японский в жизни':'Интерактивы';
  $('nx-help').hidden=!i;

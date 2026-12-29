@@ -9,7 +9,7 @@ function lessonMark(ok){
  if(ok)delete ix.done['retry-'+key];else ix.done['retry-'+key]=1;
  host.querySelector('.ls-num').textContent=ok?'✓':'↻';
  $('ls-count').textContent=lessonCount(n);
- if(ok)$('nx-end').hidden=false;
+ $('nx-end').hidden=!ok;
  save()
 }
 function lessonCount(n){return lessons[n].cards.filter((_,i)=>ix.done['step-'+n+'-'+i]).length+' / '+lessons[n].cards.length}
@@ -25,7 +25,7 @@ function lessonOpen(n,j,auto=false){
  const [name,run,kind=11]=lessons[n].cards[j],key='step-'+n+'-'+j;
  studio={host,key,n,j};active=true;page=kind;sourceUnit=n;st={};
  host.querySelector('button').setAttribute('aria-expanded','true');
- host.lastChild.innerHTML='<div id="nx"><details id="nx-help"><summary>Подсказки и звук</summary><div id="nx-settings"></div></details><div id="nx-body"></div><div id="nx-end" hidden></div></div>';
+ host.lastChild.innerHTML='<div id="nx"><div id="nx-body"></div><details id="nx-help"><summary>Настройки задания</summary><div id="nx-settings"></div></details><div id="nx-end" hidden></div></div>';
  if(!auto){ix.done['place-'+n]=j;save()}
  settings();run();
  if(j+1<lessons[n].cards.length){
@@ -36,14 +36,16 @@ function lessonOpen(n,j,auto=false){
 }
 function attachLessons(n){
  const plan=lessons[n],root=$('unit-study');if(!plan||!root)return;
- if(root.querySelector('.ls-stop')){if(!studio)lessonOpen(n,0,true);return}
+ if(root.querySelector('.ls-stop')){return}
  const grammar=$('n5-grammar'),words=$('n5-words');
- const anchors=[root.querySelector('.quick-rule'),grammar,grammar?.nextElementSibling,words,words.nextElementSibling,root.querySelector('.ix-unit')];
+ const links=root.querySelector('.ix-unit');
+ const extra=links;links.querySelector('strong').textContent='Отдельные тренажёры';
+ const anchors=[root.querySelector('.quick-rule'),grammar,grammar?.nextElementSibling,words,words.nextElementSibling,extra];
  const bar=document.createElement('div');bar.className='ls-bar';bar.dataset.n5Own='';
- bar.innerHTML='<strong>Практика по ходу урока</strong><span id="ls-count">'+lessonCount(n)+'</span>';
+ bar.innerHTML='<strong>Практика по теме</strong><span id="ls-count">'+lessonCount(n)+'</span>';
  const last=ix.done['place-'+n],retry=plan.cards.findIndex((_,j)=>ix.done['retry-step-'+n+'-'+j]);
  if(retry>=0||plan.cards[last]&&last)act(bar,retry>=0?'Повторить ошибку':'Продолжить',()=>lessonOpen(n,retry>=0?retry:last,true)||lessonTop());
- anchors[0].before(bar);
+ anchors[0]=root.querySelector('.kana-strip')?.nextElementSibling||grammar;anchors[0].before(bar);
  plan.cards.forEach(([title,run,type,sub],j)=>{
  const host=document.createElement('div'),id='step-'+n+'-'+j;
  host.id='stop-'+j;host.className='ls-stop';host.dataset.n5Own='';
@@ -53,7 +55,7 @@ function attachLessons(n){
  const area=el(host,'div','','ls-body');area.id='ls-body-'+j;
  (anchors[j]||anchors[5]).before(host)
  });
- lessonOpen(n,0,true)
+
 }
 function lesson(n,intro,...cards){lessons[n]={intro,cards}}
 function stop(title,sub,run,kind){return [title,run,kind,sub]}

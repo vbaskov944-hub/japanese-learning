@@ -14,7 +14,7 @@ function landscape(n=0){
  tree(45,146,.92)+tree(92,141,.61)+tree(376,135,.95)
 }
 function figure(x,y,c,face=1){
- return g(x,y,1,`<g transform="scale(${face} 1)">${path('M-7-29L-12-2H-5M6-29L12-2H19',ink,8)+rect(-16,-65,32,40,c,9)+disk(0,-80,19,'#ffd3a0')+path('M-18-71Q-32-107 8-101Q23-96 21-85L3-88 -10-74Z',ink)+disk(10,-80,2.4,ink)+path('M8-73q4 3 7 0',brown,1.5)+path('M-8-57L-3-42 9-45','#ffcc92',7)}</g>`)
+ return g(x,y,1,disk(0,-82,13,c)+path('M-10 -5L-9 -44M10 -5L9 -44M-19 -34V-50Q0 -68 19 -50V-34',c,10)+rect(-12,-63,24,36,c,6)+path('M0 -50l'+(face*10)+' 8',cream,3))
 }
 function theater(i,f){
  const eat=i>=4,inside=i>=2;

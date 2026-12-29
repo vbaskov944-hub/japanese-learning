@@ -2,21 +2,16 @@ function mouth(row){
  const letters=[...row],notes={
  あ:'Свободно откройте рот. Не смягчайте начало.',い:'Слегка растяните губы. Передняя часть языка высоко.',う:'Слегка сблизьте губы, не вытягивайте их трубочкой.',え:'Рот открыт немного больше, чем для い. Начните без «й».',お:'Слегка округлите губы. Сохраняйте один ровный звук.',
  し:'Мягкая струя воздуха, затем い. Сравните с русским «щи».',ち:'Сначала короткая смычка, затем мягкий шум и い.',つ:'Короткая смычка переходит в свист. Гласная похожа на う.',ふ:'Выдох между губами. Верхние зубы не касаются нижней губы.',ん:'Носовой звук длится одну мору. Положение языка зависит от следующего звука.'};
- function show(i){
- const c=letters[i],h=({あ:16,い:4,え:10,お:13})[c]||6,w=({う:15,お:14,ふ:14,い:31})[c]||24;
- const lip=`<ellipse class="ls-pulse" cx="118" cy="93" rx="${w}" ry="${h}" fill="#863f43"/>`;
- board(svg(rect(0,0,400,142,'#f3dbb6')+disk(118,70,62,indigo)+disk(118,73,53,'#ffcb94')+path('M68 57Q83 -16 161 32L173 61Q135 57 112 32Q97 55 68 57',ink)+disk(97,67,4,ink)+disk(137,67,4,ink)+lip+textAt(284,100,c,86),142)+
- '<div class="between">'+playBtn(c,'звук')+'<span>'+labels('',romanizeN5(c))+'<span class="cy">'+transcribeKana(c)+'</span></span></div>',notes[c]||'Коротко коснитесь кончиком языка области за верхними зубами. Один лёгкий удар, без раскатистого «р».','Рисунок условный. Слушайте запись и повторяйте.');
- actRow(letters,j=>{show(j);say(letters[j])});
- act($('ls-more'),'Узнать на слух',()=>soundPick(row),'choice')
- }
- show(0)
-}
-function soundPick(row){
- const items=shuffleIX([...row]),goal=Math.floor(Math.random()*items.length);
- board(playBtn(items[goal],'скрытый знак'),'Какой знак прозвучал?');
- chooseOne(items,goal,'Сравните со звуком выбранного знака.',()=>act($('ls-more'),'Ещё звук',()=>soundPick(row)));
- all('#ls-options button').forEach((b,j)=>b.addEventListener('click',()=>say(items[j])))
+ const target=shuffleIX(letters)[0];
+ board(playBtn(target,'Послушать'),'Какой знак прозвучал?');
+ let heard=false;
+ $('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>heard=true);
+ actRow(letters,(j,b)=>{
+ if(!heard){$('msg').textContent='Сначала включите запись.';return}
+ const good=letters[j]===target;
+ if(good){all('#ls-options button').forEach(el=>el.disabled=true);b.classList.add('ls-yes');act($('ls-more'),'Следующий звук',()=>mouth(row))}
+ msg(good,(good?'Верно. ':'Ещё раз. ')+(notes[target]||'Коротко коснитесь языком области за верхними зубами, без раскатистого «р».'))
+ })
 }
 function chart(rows,i=0){
  const row=rows.split(' ')[i],j=Math.floor(Math.random()*row.length),correct=row[j];
@@ -53,7 +48,7 @@ function lWord(n,i=0,type=false){
  const bank=n5Topics[n-1].words,[w,k,t]=bank[i],script=n===6?w:k,parts=[...script],tiles=shuffleIX(parts),given=[];
  let heard=false;
  board('<div class="between"><span>Слово '+(i+1)+' / '+bank.length+'</span>'+playBtn(k,'слово')+'</div><div id="ls-built" lang="ja"></div>',type?(n===6?'Напечатайте слово катаканой.':'Послушайте и напечатайте слово.'):'Соберите слово из знаков по записи.','Можно прослушать несколько раз.');
- $('nx-body').querySelector('.sound').addEventListener('click',()=>heard=true);
+ $('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>heard=true);
  function win(){
  $('ls-built').textContent=w;const [raw,tr,note,clip]=n5Content.wordExamples[n][w],ja=n5KanaText(raw),key=clip||studyEntry(ja)?.[1];
  $('ls-more').innerHTML='<p lang="ja">'+ja+'</p><span class="tr">'+tr+'</span>'+(key?playBtn(key,'пример'):'');
@@ -75,7 +70,7 @@ function lRead(n,i=0,mode=0){
  const answer=`<div class="ls-sentence" lang="ja" id="ls-line">${ja}</div><span class="reading">${n5KanaText(k)}</span>${labels(t,romanizeN5(k))}<span class="cy">${transcribeKana(k)}</span>`;
  board('<div class="between"><span>Фраза '+(i+1)+' / '+list.length+'</span>'+playBtn(key,'фраза')+'</div>'+sw(['Разбор','Собрать','Ввести'],mode,'lSelect')+'<div id="ls-text"></div>', ['Коснитесь слова, чтобы разобрать его.','Соберите точную фразу по записи.','Запишите услышанное каной или с кандзи.'][mode]);
  st.select=m=>lRead(n,i,m);let heard=false;
- $('nx-body').querySelector('.sound').addEventListener('click',()=>heard=true);
+ $('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>heard=true);
  function show(){
  $('ls-text').innerHTML=answer;annotateLine($('ls-line'),null,t,n);
 
