@@ -22,3 +22,8 @@ for(const [s] of pairs)for(const ch of s)assert(models[ch]?.length,ch);
 for(const [s,k,e] of ideos){assert(models[s]?.length,s);assert(keys[e],e)}
 for(const [word,ms] of beats){assert(keys[word],word);assert.equal(ms.replaceAll('|',''),keys[word][0])}
 console.log(pairs.length,'pairs/groups,',ideos.length,'kanji,',beats.length,'beats');
+const [rooms,items,illustrations]=run(['interactive-art','rooms'],'[nxPlaces,nxObjects,Object.keys(nxPlaces).map(k=>nxLocation(k))]');
+assert.equal(Object.keys(rooms).length,12);
+for(const [k,obj] of Object.entries(rooms)){assert.equal(obj.length,4);for(const id of obj.slice(1)){const v=items[id];assert(keys[v[0]],v[0]);assert(keys[v[5].join('')],v[5])}}
+for(const pic of illustrations)assert(pic.includes('<svg')&&!/NaN|undefined/.test(pic));
+console.log(illustrations.length,'locations',Object.keys(items).length,'objects')

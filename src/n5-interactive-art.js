@@ -4,7 +4,7 @@ const g=(x,y,k,inside)=>`<g transform="translate(${x} ${y}) scale(${k})">${insid
 const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
 const disk=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const path=(d,c,w=0)=>`<path d="${d}" ${w?'stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"':'fill="'+c+'"'}/>`;
-const textAt=(x,y,t,size,c='#153943')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="${c}" font-weight="600">${t}</text>`;
+const textAt=(x,y,t,size,c='#153943')=>`<text x="${x}" y="${y}" style="font-size:${size}px;fill:${c}" text-anchor="middle" font-weight="600">${t}</text>`;
 const indigo='#21475a',ink='#213e42',cream='#fff3d4',coral='#ce563b',pine='#336455',sun='#ffc470',brown='#805239';
 function tree(x,y,s,bloom=false){
  return g(x,y,s,path('M-8 0L-3-69 4-69 9 0',brown)+path('M0-22L-26-52M0-30L22-57',brown,6)+[[-25,-53,25],[20,-55,28],[0,-78,31],[-12,-74,19],[15,-80,18],[-28,-55,15],[5,-56,16]].map(([x,y,r],i)=>disk(x,y,r,(bloom?['#cb6164','#e47a78','#f59b8c','#ffc3a5']:['#245653','#317668','#59936c','#96af68'])[i<4?i:3])).join('')+(bloom?seq(15,i=>disk(Math.cos(i*25.8)*37,-67+Math.sin(i*7)*27,3,cream)):''))
