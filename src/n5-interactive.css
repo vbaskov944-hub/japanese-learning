@@ -100,3 +100,20 @@
 #catalog #nx .rec{background:#a43721}
 #catalog #nx .playing{background:#a43721;color:white}
 #catalog #nx #spoken[hidden]{display:none}
+#catalog #nx .ix-case{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;margin:9px 0;padding:10px 14px}
+#catalog #nx .ix-case strong,#catalog #nx .ix-options button{display:block;width:100%;text-align:left}
+#catalog #nx .ix-options button{margin:8px 0;padding:11px 14px}
+#catalog #nx .ix-talk,#catalog #nx .ix-sent{margin:10px 0;border-radius:4px 17px 17px;background:var(--tint);padding:11px 14px}
+#catalog #nx .ix-sent{background:var(--blush);border-radius:17px 4px 17px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#catalog #nx .ix-spoken{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#catalog #nx .ix-spoken [lang=ja],#catalog #nx .ix-options [lang=ja]{font-size:clamp(18px,5vw,22px)}
+#catalog #nx .ix-task{margin:13px 0}
+#catalog #nx .switch{gap:3px}
+#catalog #nx .switch:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,1fr)}
+#catalog #nx .switch:has(button:nth-child(4)) button{min-width:0}
+#catalog #nx .ix-talk .sound{background:var(--paper)}
+#catalog #nx-body #ix-picture svg{max-height:215px}
+#catalog #nx-top{scroll-margin-top:12px}
+#catalog .ix-unit{margin-top:16px;padding:13px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#catalog .ix-unit strong{width:100%}
+#catalog .ix-unit .ink-link{margin:0;padding:6px 12px;min-height:44px;background:var(--tint);color:var(--accent);border-radius:10px;display:inline-flex;align-items:center}
