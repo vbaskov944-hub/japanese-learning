@@ -1,5 +1,6 @@
 """Build the standalone HTML and deterministic HTTPS/PWA archive."""
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -20,7 +21,9 @@ SUPPORT_FILES = (
     "tests/n5_daily.cjs", "tests/n5_study.cjs", "tests/n5_mock.cjs", "TASK_PROGRESS.md",
     "docs/N5_COVERAGE.md", "docs/N5_LESSONS.md", "docs/N5_DICTIONARY.md",
     "docs/N5_WRITING.md", "docs/N5_SOURCES.md", "docs/N5_EXAM.md",
-    "docs/N5_VALIDATION.md",
+    "docs/N5_VALIDATION.md", "AUDIO_CREDITS.md", "docs/N5_INTERACTIVE_AUDIO.jsonl",
+    "src/n5-interactive-human.json", "INTERACTIVE_FEATURES.md", "N5_INTERACTIVE_COVERAGE.md",
+    "REAL_LIFE_SCENARIOS.md", "LINGUISTIC_REVIEW.md", "UX_IMPROVEMENTS.md", "FINAL_RELEASE_REPORT.md",
 )
 
 
@@ -73,7 +76,17 @@ def make_html(require_complete=False, audio_folder=None):
     # Interactive speech shares the same offline and Pages packs.
     nx_audio = ROOT/'src/n5-interactive-audio.json'
     if nx_audio.exists():
-        packed_support.update(json.loads(nx_audio.read_text()))
+        from interactive_speech import prepare, load
+        expected, jobs = prepare()
+        human = load('interactive-human')
+        payloads = json.loads(nx_audio.read_text())
+        if expected != load('interactive-lines') or set(payloads) != set(jobs) | {h['key'] for h in human.values()}:
+            raise ValueError("Stale interactive speech registry")
+        for text, credit in human.items():
+            raw = base64.b64decode(payloads[credit['key']], validate=True)
+            if hashlib.sha256(raw).hexdigest() != credit['sha256'] or expected[text][2] != credit['key']:
+                raise ValueError(f"Incorrect interactive recording for {text}")
+        packed_support.update(payloads)
     def packed(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").encode()
     # Reuse an existing clip when embedding another bank. The existing JS maps still return the same base64 strings.
@@ -117,6 +130,8 @@ def make_html(require_complete=False, audio_folder=None):
         pack_audio = packed
     speech = pack_audio(speech_bank)
     credits = json.loads((ROOT / "src/n5-approved.json").read_text())
+    interactive_credits = json.loads((ROOT / "src/n5-interactive-human.json").read_text())
+    credits.update({rec['key']: dict(rec,jp=jp) for jp,rec in interactive_credits.items()})
     credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]
     template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
     modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage','reader','ui'))

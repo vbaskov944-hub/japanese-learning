@@ -3776,6 +3776,7 @@ function route(){
  let title='Японский с нуля',body='',parent='',back='';
  if(page==='home'){title='Сегодня';body=today()}
  else if(/^n5-do-([1-9]|10)-([1-9]|1\d|2[0-4])$/.test(page)){title='Практика урока';parent='n5-practice';back='Практика';body='<article data-n5-own id="daily-content"></article>'}
+ else if(page==='n5-interactive'||page==='n5-life'){title=n5Pages[page];parent='n5-practice';back='Практика';body='<article data-n5-own id="daily-content"></article>'}
  else if(Object.hasOwn(n5Pages,page)){title=n5Pages[page];parent='N5';back='Курс N5';body='<article data-n5-own id="daily-content"></article>'}
  else if(page==='levels'){title='Уровни';body=menu(levels.map(v=>[v,v]));parent='home';back='Главная'}
  else if(levels.includes(page)){

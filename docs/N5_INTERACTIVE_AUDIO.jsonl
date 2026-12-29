@@ -1,0 +1,582 @@
+{"ja":"本","kana":"ほん","ru":"Книга","romaji":"hon","transcription":"хон","key":"n5-grammar-3-1-2"}
+{"ja":"本を読みます。","kana":"ほん [を] よみます。","ru":"Читаю книгу.","romaji":"hon o yomimasu.","transcription":"хон о ёмимас.","key":"nx-375b6213a6997210d06a"}
+{"ja":"お茶","kana":"おちゃ","ru":"Чай","romaji":"ocha","transcription":"отя","key":"おちゃ"}
+{"ja":"お茶を飲みます。","kana":"おちゃ [を] のみます。","ru":"Пью чай.","romaji":"ocha o nomimasu.","transcription":"отя о номимас.","key":"nx-72ecbe777f9e283a8c8f"}
+{"ja":"花","kana":"はな","ru":"Цветок","romaji":"hana","transcription":"хана","key":"n5-local-df64ca613a7f1575243a"}
+{"ja":"花を飾ります。","kana":"はな [を] かざります。","ru":"Украшаю комнату цветами.","romaji":"hana o kazarimasu.","transcription":"хана о кадзаримас.","key":"nx-f3d87dc50382c9b40e7f"}
+{"ja":"魚","kana":"さかな","ru":"Рыба","romaji":"sakana","transcription":"сакана","key":"さかな"}
+{"ja":"魚を焼きます。","kana":"さかな [を] やきます。","ru":"Жарю рыбу на гриле.","romaji":"sakana o yakimasu.","transcription":"сакана о якимас.","key":"nx-939bb21063c6db362240"}
+{"ja":"ご飯","kana":"ごはん","ru":"Рис","romaji":"gohan","transcription":"гохан","key":"ごはん"}
+{"ja":"ご飯を炊きます。","kana":"ごはん [を] たきます。","ru":"Варю рис.","romaji":"gohan o takimasu.","transcription":"гохан о такимас.","key":"nx-bcd2eea5c6ac82a03a4e"}
+{"ja":"卵","kana":"たまご","ru":"Яйцо","romaji":"tamago","transcription":"тамаго","key":"n5-local-fce200403f108e598d48"}
+{"ja":"卵を買います。","kana":"たまご [を] かいます。","ru":"Покупаю яйца.","romaji":"tamago o kaimasu.","transcription":"тамаго о каимас.","key":"nx-1b3ad9795cf7de8d440a"}
+{"ja":"タオル","kana":"たおる","ru":"Полотенце","romaji":"taoru","transcription":"таору","key":"nx-96928dd3845743392634"}
+{"ja":"タオルを使います。","kana":"たおる [を] つかいます。","ru":"Пользуюсь полотенцем.","romaji":"taoru o tsukaimasu.","transcription":"таору о цукаимас.","key":"nx-dfac1f1e875d4c0914e2"}
+{"ja":"石けん","kana":"せっけん","ru":"Мыло","romaji":"sekken","transcription":"сэккэн","key":"nx-36d5092f565a09af066f"}
+{"ja":"石けんで手を洗います。","kana":"せっけん で て [を] あらいます。","ru":"Мою руки с мылом.","romaji":"sekken de te o araimasu.","transcription":"сэккэн дэ тэ о араимас.","key":"nx-4fb65388637c78d2030c"}
+{"ja":"歯ブラシ","kana":"はぶらし","ru":"Зубная щётка","romaji":"haburashi","transcription":"хабураси","key":"nx-ll-0e639df67280720fee13"}
+{"ja":"歯ブラシを洗います。","kana":"はぶらし [を] あらいます。","ru":"Промываю зубную щётку.","romaji":"haburashi o araimasu.","transcription":"хабураси о араимас.","key":"nx-2c08fe2d9c74a13ea591"}
+{"ja":"新聞","kana":"しんぶん","ru":"Газета","romaji":"shinbun","transcription":"синбун","key":"n5-local-f7da5131aa4d8994a6b2"}
+{"ja":"朝、新聞を読みます。","kana":"あさ、しんぶん [を] よみます。","ru":"Утром читаю газету.","romaji":"asa, shinbun o yomimasu.","transcription":"аса,синбун о ёмимас.","key":"nx-6a3e71eccd3e4f3b3273"}
+{"ja":"電話","kana":"でんわ","ru":"Телефон","romaji":"denwa","transcription":"дэнва","key":"n5-local-19d839b75430b85cafd2"}
+{"ja":"友達に電話をします。","kana":"ともだち に でんわ [を] します。","ru":"Звоню другу.","romaji":"tomodachi ni denwa o shimasu.","transcription":"томодати ни дэнва о симас.","key":"nx-cfc973e79558bb6274da"}
+{"ja":"写真","kana":"しゃしん","ru":"Фотография","romaji":"shashin","transcription":"сясин","key":"しゃしん"}
+{"ja":"写真を見ます。","kana":"しゃしん [を] みます。","ru":"Смотрю на фотографию.","romaji":"shashin o mimasu.","transcription":"сясин о мимас.","key":"nx-fb5318ac88aca9f64ad3"}
+{"ja":"ノート","kana":"のーと","ru":"Тетрадь","romaji":"nōto","transcription":"но:то","key":"のーと"}
+{"ja":"ノートに名前を書きます。","kana":"のーと に なまえ [を] かきます。","ru":"Пишу имя в тетради.","romaji":"nōto ni namae o kakimasu.","transcription":"но:то ни намаэ о какимас.","key":"nx-0acab7167f5953275bf5"}
+{"ja":"鉛筆","kana":"えんぴつ","ru":"Карандаш","romaji":"enpitsu","transcription":"энпицу","key":"n5-local-267a8eeee731552f22cb"}
+{"ja":"鉛筆で書きます。","kana":"えんぴつ で かきます。","ru":"Пишу карандашом.","romaji":"enpitsu de kakimasu.","transcription":"энпицу дэ какимас.","key":"nx-61cac2def293f3de2f1c"}
+{"ja":"かばん","kana":"かばん","ru":"Сумка","romaji":"kaban","transcription":"кабан","key":"n5-local-1982f1e01b1f05d6f617"}
+{"ja":"かばんを持ちます。","kana":"かばん [を] もちます。","ru":"Беру сумку.","romaji":"kaban o mochimasu.","transcription":"кабан о мотимас.","key":"nx-96e20db13d9071902954"}
+{"ja":"手紙","kana":"てがみ","ru":"Письмо","romaji":"tegami","transcription":"тэгами","key":"n5-local-bf9167eca11ff58a08e9"}
+{"ja":"手紙を書きます。","kana":"てがみ [を] かきます。","ru":"Пишу письмо.","romaji":"tegami o kakimasu.","transcription":"тэгами о какимас.","key":"nx-09492ba6c829e481af09"}
+{"ja":"時計","kana":"とけい","ru":"Часы","romaji":"tokei","transcription":"токэй","key":"n5-local-3a436cd540d14c79c087"}
+{"ja":"時計を見ます。","kana":"とけい [を] みます。","ru":"Смотрю на часы.","romaji":"tokei o mimasu.","transcription":"токэй о мимас.","key":"nx-a7d450b111a292e135d5"}
+{"ja":"りんご","kana":"りんご","ru":"Яблоко","romaji":"ringo","transcription":"ринго","key":"n5-local-d4289e934a9f9693ab7c"}
+{"ja":"りんごを食べます。","kana":"りんご [を] たべます。","ru":"Ем яблоко.","romaji":"ringo o tabemasu.","transcription":"ринго о табэмас.","key":"nx-66f1b7a6e20373ff219b"}
+{"ja":"牛乳","kana":"ぎゅうにゅう","ru":"Молоко","romaji":"gyūnyū","transcription":"гю:ню:","key":"ぎゅうにゅう"}
+{"ja":"牛乳を飲みます。","kana":"ぎゅうにゅう [を] のみます。","ru":"Пью молоко.","romaji":"gyūnyū o nomimasu.","transcription":"гю:ню: о номимас.","key":"nx-29fd29b38132e16a4b69"}
+{"ja":"パン","kana":"ぱん","ru":"Хлеб","romaji":"pan","transcription":"пан","key":"ぱん"}
+{"ja":"パンを買います。","kana":"ぱん [を] かいます。","ru":"Покупаю хлеб.","romaji":"pan o kaimasu.","transcription":"пан о каимас.","key":"nx-d1893408d682b768f209"}
+{"ja":"帽子","kana":"ぼうし","ru":"Шляпа","romaji":"bōshi","transcription":"бо:си","key":"n5-local-d5f6126548bc4293b9f4"}
+{"ja":"帽子をかぶります。","kana":"ぼうし [を] かぶります。","ru":"Надеваю шляпу.","romaji":"bōshi o kaburimasu.","transcription":"бо:си о кабуримас.","key":"nx-3b16c8d96a31697ecf3a"}
+{"ja":"カメラ","kana":"かめら","ru":"Фотоаппарат","romaji":"kamera","transcription":"камэра","key":"かめら"}
+{"ja":"カメラで写真を撮ります。","kana":"かめら で しゃしん [を] とります。","ru":"Фотографирую фотоаппаратом.","romaji":"kamera de shashin o torimasu.","transcription":"камэра дэ сясин о торимас.","key":"nx-9b261d9f4fe19e6e50ff"}
+{"ja":"地図","kana":"ちず","ru":"Карта","romaji":"chizu","transcription":"тидзу","key":"ちず"}
+{"ja":"地図を見ます。","kana":"ちず [を] みます。","ru":"Смотрю на карту.","romaji":"chizu o mimasu.","transcription":"тидзу о мимас.","key":"nx-83a5f47a59fb13ed651d"}
+{"ja":"切符","kana":"きっぷ","ru":"Билет","romaji":"kippu","transcription":"киппу","key":"n5-local-51fca73206f3268fc1ee"}
+{"ja":"切符を買います。","kana":"きっぷ [を] かいます。","ru":"Покупаю билет.","romaji":"kippu o kaimasu.","transcription":"киппу о каимас.","key":"nx-4e1fffbbe3ccf0820931"}
+{"ja":"お金","kana":"おかね","ru":"Деньги","romaji":"okane","transcription":"оканэ","key":"おかね"}
+{"ja":"お金を払います。","kana":"おかね [を] はらいます。","ru":"Плачу.","romaji":"okane o haraimasu.","transcription":"оканэ о хараимас.","key":"nx-67f66e94818c6e3e2c22"}
+{"ja":"コーヒー","kana":"こーひー","ru":"Кофе","romaji":"kōhī","transcription":"ко:хи:","key":"n5-grammar-6-1-1"}
+{"ja":"コーヒーを飲みます。","kana":"こーひー [を] のみます。","ru":"Пью кофе.","romaji":"kōhī o nomimasu.","transcription":"ко:хи: о номимас.","key":"nx-d276419063e8f5feb919"}
+{"ja":"ケーキ","kana":"けーき","ru":"Пирожное","romaji":"kēki","transcription":"кэ:ки","key":"transfer-5"}
+{"ja":"ケーキを食べます。","kana":"けーき [を] たべます。","ru":"Ем пирожное.","romaji":"kēki o tabemasu.","transcription":"кэ:ки о табэмас.","key":"nx-5d35c210ca3750183449"}
+{"ja":"水","kana":"みず","ru":"Вода","romaji":"mizu","transcription":"мидзу","key":"n5-grammar-3-1-1"}
+{"ja":"水を飲みます。","kana":"みず [を] のみます。","ru":"Пью воду.","romaji":"mizu o nomimasu.","transcription":"мидзу о номимас.","key":"n5-grammar-10-1-1"}
+{"ja":"鍵","kana":"かぎ","ru":"Ключ","romaji":"kagi","transcription":"каги","key":"nx-ll-2fcdc5c7e55db0834744"}
+{"ja":"鍵を探しています。","kana":"かぎ [を] さがして います。","ru":"Ищу ключ.","romaji":"kagi o sagashite imasu.","transcription":"каги о сагаситэ имас.","key":"nx-acd769bba6b620bdc0fe"}
+{"ja":"パスポート","kana":"ぱすぽーと","ru":"Паспорт","romaji":"pasupōto","transcription":"пасупо:то","key":"nx-ll-03a42187732eb94bf7b1"}
+{"ja":"パスポートを見せます。","kana":"ぱすぽーと [を] みせます。","ru":"Показываю паспорт.","romaji":"pasupōto o misemasu.","transcription":"пасупо:то о мисэмас.","key":"nx-98525f517d9a9c78b0b1"}
+{"ja":"薬","kana":"くすり","ru":"Лекарство","romaji":"kusuri","transcription":"кусури","key":"n5-local-944ab783989638414806"}
+{"ja":"薬を飲みます。","kana":"くすり [を] のみます。","ru":"Принимаю лекарство.","romaji":"kusuri o nomimasu.","transcription":"кусури о номимас.","key":"nx-2e7c152a3f82d403002a"}
+{"ja":"マスク","kana":"ますく","ru":"Маска","romaji":"masuku","transcription":"масуку","key":"nx-c3c6a57b1b908905f872"}
+{"ja":"マスクをします。","kana":"ますく [を] します。","ru":"Надеваю маску.","romaji":"masuku o shimasu.","transcription":"масуку о симас.","key":"nx-d04a2fe48cd814620ed0"}
+{"ja":"左に何がありますか。","kana":"ひだり に なに が あります か。","ru":"Что находится слева?","romaji":"hidari ni nani ga arimasu ka.","transcription":"хидари ни нани га аримас ка.","key":"nx-d32d9d03f6fb52750485"}
+{"ja":"真ん中に何がありますか。","kana":"まんなか に なに が あります か。","ru":"Что посередине?","romaji":"mannaka ni nani ga arimasu ka.","transcription":"маннака ни нани га аримас ка.","key":"nx-89e3108882298934082a"}
+{"ja":"右に何がありますか。","kana":"みぎ に なに が あります か。","ru":"Что находится справа?","romaji":"migi ni nani ga arimasu ka.","transcription":"миги ни нани га аримас ка.","key":"nx-7dc3bb39e50c0ad61903"}
+{"ja":"左の箱に入れてください。","kana":"ひだり の はこ に いれて ください。","ru":"Положите в левую коробку.","romaji":"hidari no hako ni irete kudasai.","transcription":"хидари но хако ни ирэтэ кудасаи.","key":"nx-500686aeafbe4b96fd10"}
+{"ja":"真ん中の箱に入れてください。","kana":"まんなか の はこ に いれて ください。","ru":"Положите в среднюю коробку.","romaji":"mannaka no hako ni irete kudasai.","transcription":"маннака но хако ни ирэтэ кудасаи.","key":"nx-88c5f905ccc1d52bdf58"}
+{"ja":"右の箱に入れてください。","kana":"みぎ の はこ に いれて ください。","ru":"Положите в правую коробку.","romaji":"migi no hako ni irete kudasai.","transcription":"миги но хако ни ирэтэ кудасаи.","key":"nx-f8e11c187dae4501950d"}
+{"ja":"行きます","kana":"いきます","ru":"Идёт","romaji":"ikimasu","transcription":"икимас","key":"n5-local-26038d6878420b736a4a"}
+{"ja":"来ます","kana":"きます","ru":"Приходит","romaji":"kimasu","transcription":"кимас","key":"n5-local-c64a02a75520ef318465"}
+{"ja":"帰ります","kana":"かえります","ru":"Возвращается домой","romaji":"kaerimasu","transcription":"каэримас","key":"nx-4cd8998d472ada2b91e5"}
+{"ja":"入ります","kana":"はいります","ru":"Входит","romaji":"hairimasu","transcription":"хаиримас","key":"nx-a5766e8ed8a0b057ec33"}
+{"ja":"出ます","kana":"でます","ru":"Выходит","romaji":"demasu","transcription":"дэмас","key":"nx-5d81feb28300eb64c5d8"}
+{"ja":"上がります","kana":"あがります","ru":"Поднимается","romaji":"agarimasu","transcription":"агаримас","key":"nx-7c88d002c21deb69fec9"}
+{"ja":"下がります","kana":"さがります","ru":"Опускается","romaji":"sagarimasu","transcription":"сагаримас","key":"nx-d84ce6c91db5999601a6"}
+{"ja":"開けます","kana":"あけます","ru":"Открываю","romaji":"akemasu","transcription":"акэмас","key":"nx-5d1bfe0675511dfb93dc"}
+{"ja":"閉めます","kana":"しめます","ru":"Закрываю","romaji":"shimemasu","transcription":"симэмас","key":"nx-5e41516f88175dd37bc7"}
+{"ja":"ドアが開いています。","kana":"どあ が あいて います。","ru":"Дверь открыта.","romaji":"doa ga aite imasu.","transcription":"доа га аитэ имас.","key":"nx-3bf9061753476f08b642"}
+{"ja":"座ります","kana":"すわります","ru":"Садится","romaji":"suwarimasu","transcription":"суваримас","key":"nx-fde424f894ad1b2c6e94"}
+{"ja":"立ちます","kana":"たちます","ru":"Встаёт","romaji":"tachimasu","transcription":"татимас","key":"nx-863d8957793a34b89dc5"}
+{"ja":"乗ります","kana":"のります","ru":"Садится в транспорт","romaji":"norimasu","transcription":"норимас","key":"nx-1b352f12ce1e425c1af7"}
+{"ja":"降ります","kana":"おります","ru":"Выходит из транспорта","romaji":"orimasu","transcription":"оримас","key":"n5-local-ac550fe00430c3329f60"}
+{"ja":"本があります。","kana":"ほん が あります。","ru":"Есть книга.","romaji":"hon ga arimasu.","transcription":"хон га аримас.","key":"nx-249f814201b9de85bcb2"}
+{"ja":"猫がいます。","kana":"ねこ が います。","ru":"Есть кошка.","romaji":"neko ga imasu.","transcription":"нэко га имас.","key":"nx-cfa0fcdae4f5e1d8d551"}
+{"ja":"友達に本をあげます。","kana":"ともだち に ほん [を] あげます。","ru":"Я дарю другу книгу.","romaji":"tomodachi ni hon o agemasu.","transcription":"томодати ни хон о агэмас.","key":"nx-24a8eeed9f712f0b3a91"}
+{"ja":"友達に本をもらいます。","kana":"ともだち に ほん [を] もらいます。","ru":"Я получаю книгу от друга.","romaji":"tomodachi ni hon o moraimasu.","transcription":"томодати ни хон о мораимас.","key":"nx-2848acaa877dec209205"}
+{"ja":"友達が本をくれます。","kana":"ともだち が ほん [を] くれます。","ru":"Друг дарит мне книгу.","romaji":"tomodachi ga hon o kuremasu.","transcription":"томодати га хон о курэмас.","key":"nx-2383d1afbb21b465247f"}
+{"ja":"これ","kana":"これ","ru":"Это рядом со мной","romaji":"kore","transcription":"корэ","key":"n5-local-8e64c3889a630b7ab66c"}
+{"ja":"それ","kana":"それ","ru":"Это рядом с вами","romaji":"sore","transcription":"сорэ","key":"n5-local-7fbbfabead15df057353"}
+{"ja":"あれ","kana":"あれ","ru":"Вон то","romaji":"are","transcription":"арэ","key":"n5-local-eb8750e87639fc25907b"}
+{"ja":"ここ","kana":"ここ","ru":"Здесь","romaji":"koko","transcription":"коко","key":"n5-local-9c21ef52278d3bd9379e"}
+{"ja":"そこ","kana":"そこ","ru":"Там, рядом с вами","romaji":"soko","transcription":"соко","key":"そこ"}
+{"ja":"あそこ","kana":"あそこ","ru":"Вон там","romaji":"asoko","transcription":"асоко","key":"n5-local-9a38f7d82a2e54221585"}
+{"ja":"上","kana":"うえ","ru":"Наверху","romaji":"ue","transcription":"уэ","key":"うえ"}
+{"ja":"下","kana":"した","ru":"Внизу","romaji":"shita","transcription":"сита","key":"した"}
+{"ja":"中","kana":"なか","ru":"Внутри","romaji":"naka","transcription":"нака","key":"なか"}
+{"ja":"外","kana":"そと","ru":"Снаружи","romaji":"soto","transcription":"сото","key":"n5-local-cc833d0ac7d8a9e15c06"}
+{"ja":"右","kana":"みぎ","ru":"Справа","romaji":"migi","transcription":"миги","key":"みぎ"}
+{"ja":"左","kana":"ひだり","ru":"Слева","romaji":"hidari","transcription":"хидари","key":"ひだり"}
+{"ja":"前","kana":"まえ","ru":"Спереди","romaji":"mae","transcription":"маэ","key":"まえ"}
+{"ja":"後ろ","kana":"うしろ","ru":"Сзади","romaji":"ushiro","transcription":"усиро","key":"うしろ"}
+{"ja":"隣","kana":"となり","ru":"Рядом","romaji":"tonari","transcription":"тонари","key":"n5-local-2bf4c2ac830f60d2e80c"}
+{"ja":"間","kana":"あいだ","ru":"Между","romaji":"aida","transcription":"аида","key":"nx-ll-0c795fb3016a9ff9b30e"}
+{"ja":"駅から","kana":"えき から","ru":"От станции","romaji":"eki kara","transcription":"эки кара","key":"nx-b65645fe8e46501c6d52"}
+{"ja":"学校まで","kana":"がっこう まで","ru":"До школы","romaji":"gakkō made","transcription":"гакко: мадэ","key":"nx-1fd004485a281c9d3d24"}
+{"ja":"駅に着きます。","kana":"えき に つきます。","ru":"Прибываю на станцию.","romaji":"eki ni tsukimasu.","transcription":"эки ни цукимас.","key":"nx-95d4304ec1c836e73e9c"}
+{"ja":"駅へ行きます。","kana":"えき [へ] いきます。","ru":"Иду к станции.","romaji":"eki e ikimasu.","transcription":"эки э икимас.","key":"nx-ff03bda5d73da1d423f3"}
+{"ja":"駅で本を読みます。","kana":"えき で ほん [を] よみます。","ru":"Читаю книгу на станции.","romaji":"eki de hon o yomimasu.","transcription":"эки дэ хон о ёмимас.","key":"nx-852cb95d8acb65b1f50f"}
+{"ja":"駅を出ます。","kana":"えき [を] でます。","ru":"Выхожу со станции.","romaji":"eki o demasu.","transcription":"эки о дэмас.","key":"nx-0b48a1855055efcc5593"}
+{"ja":"食べています","kana":"たべて います","ru":"Сейчас ем","romaji":"tabete imasu","transcription":"табэтэ имас","key":"nx-3d8d6615a9de14b2a4a6"}
+{"ja":"食べました","kana":"たべました","ru":"Поел","romaji":"tabemashita","transcription":"табэмасита","key":"nx-4de6127ccab013062cce"}
+{"ja":"食べません","kana":"たべません","ru":"Не буду есть","romaji":"tabemasen","transcription":"табэмасэн","key":"nx-cda6da4cce2b3d766cba"}
+{"ja":"食べませんでした","kana":"たべません でした","ru":"Не ел","romaji":"tabemasen deshita","transcription":"табэмасэн дэсита","key":"nx-eed41b8e67af393e6452"}
+{"ja":"座ってください。","kana":"すわって ください。","ru":"Сядьте, пожалуйста.","romaji":"suwatte kudasai.","transcription":"суваттэ кудасаи.","key":"nx-57b52c092c249fc7ac57"}
+{"ja":"座ってもいいです。","kana":"すわっても いい です。","ru":"Можно сесть.","romaji":"suwattemo ii desu.","transcription":"суваттэмо и: дэс.","key":"nx-7a6c10eef29ba62aa46b"}
+{"ja":"座ってはいけません。","kana":"すわって [は] いけません。","ru":"Садиться нельзя.","romaji":"suwatte wa ikemasen.","transcription":"суваттэ ва икэмасэн.","key":"nx-61d46655e0a24f079067"}
+{"ja":"座って、本を読みます。","kana":"すわって、ほん [を] よみます。","ru":"Сажусь и читаю книгу.","romaji":"suwatte, hon o yomimasu.","transcription":"суваттэ,хон о ёмимас.","key":"nx-6e79ffacb42fb63de9bf"}
+{"ja":"本を読んで、立ちます。","kana":"ほん [を] よん で、たちます。","ru":"Читаю книгу и встаю.","romaji":"hon o yon de, tachimasu.","transcription":"хон о ён дэ,татимас.","key":"nx-35526ae146fd58033415"}
+{"ja":"食べる","kana":"たべる","ru":"есть","romaji":"taberu","transcription":"табэру","key":"たべる"}
+{"ja":"食べます","kana":"たべます","ru":"ем","romaji":"tabemasu","transcription":"табэмас","key":"n5-word-たべます"}
+{"ja":"食べて","kana":"たべて","ru":"есть · форма て","romaji":"tabete","transcription":"табэтэ","key":"nx-9fc143f916b8d473b4d6"}
+{"ja":"食べない","kana":"たべない","ru":"не ем","romaji":"tabenai","transcription":"табэнаи","key":"nx-45b48716df799a07fb72"}
+{"ja":"食べた","kana":"たべた","ru":"поел","romaji":"tabeta","transcription":"табэта","key":"nx-f7a402d1ac14e9d25321"}
+{"ja":"見る","kana":"みる","ru":"смотреть","romaji":"miru","transcription":"миру","key":"みる"}
+{"ja":"見ます","kana":"みます","ru":"смотрю","romaji":"mimasu","transcription":"мимас","key":"n5-local-5c80d946b5486190fe59"}
+{"ja":"見ません","kana":"みません","ru":"не смотрю","romaji":"mimasen","transcription":"мимасэн","key":"nx-ecd8904c6a54a900bdb7"}
+{"ja":"見ました","kana":"みました","ru":"посмотрел","romaji":"mimashita","transcription":"мимасита","key":"n5-local-51fa6542a7d362e3efdc"}
+{"ja":"見ませんでした","kana":"みません でした","ru":"не смотрел","romaji":"mimasen deshita","transcription":"мимасэн дэсита","key":"n5-local-650bc842a64d781d13cf"}
+{"ja":"見て","kana":"みて","ru":"смотреть · форма て","romaji":"mite","transcription":"митэ","key":"n5-local-ebbb95534632042378a9"}
+{"ja":"見ない","kana":"みない","ru":"не смотрю","romaji":"minai","transcription":"минаи","key":"nx-7c812b828872823de1d5"}
+{"ja":"見た","kana":"みた","ru":"посмотрел","romaji":"mita","transcription":"мита","key":"nx-aea09ba50ae6958bad36"}
+{"ja":"飲む","kana":"のむ","ru":"пить","romaji":"nomu","transcription":"ному","key":"のむ"}
+{"ja":"飲みます","kana":"のみます","ru":"пью","romaji":"nomimasu","transcription":"номимас","key":"n5-local-f35101f51168c3d063c5"}
+{"ja":"飲みません","kana":"のみません","ru":"не пью","romaji":"nomimasen","transcription":"номимасэн","key":"n5-local-f710fdaaf7559eaee2f0"}
+{"ja":"飲みました","kana":"のみました","ru":"выпил","romaji":"nomimashita","transcription":"номимасита","key":"n5-local-1baf29d73a05f5ce1207"}
+{"ja":"飲みませんでした","kana":"のみません でした","ru":"не пил","romaji":"nomimasen deshita","transcription":"номимасэн дэсита","key":"n5-word-のみませんでした"}
+{"ja":"飲んで","kana":"のん で","ru":"пить · форма て","romaji":"non de","transcription":"нон дэ","key":"n5-local-aaae13256a3434ba0ac9"}
+{"ja":"飲まない","kana":"のまない","ru":"не пью","romaji":"nomanai","transcription":"номанаи","key":"nx-a5f8a0103e46945f0c6f"}
+{"ja":"飲んだ","kana":"のんだ","ru":"выпил","romaji":"nonda","transcription":"нонда","key":"nx-4c4182bc0008034c1f4f"}
+{"ja":"読む","kana":"よむ","ru":"читать","romaji":"yomu","transcription":"ёму","key":"よむ"}
+{"ja":"読みます","kana":"よみます","ru":"читаю","romaji":"yomimasu","transcription":"ёмимас","key":"n5-local-1dbc8c01740fd7b127e2"}
+{"ja":"読みません","kana":"よみません","ru":"не читаю","romaji":"yomimasen","transcription":"ёмимасэн","key":"nx-8fae93f48d8792e0070e"}
+{"ja":"読みました","kana":"よみました","ru":"прочитал","romaji":"yomimashita","transcription":"ёмимасита","key":"n5-local-035beaba25445f988e4b"}
+{"ja":"読みませんでした","kana":"よみません でした","ru":"не читал","romaji":"yomimasen deshita","transcription":"ёмимасэн дэсита","key":"nx-44ae459a4b18a0c58681"}
+{"ja":"読んで","kana":"よん で","ru":"читать · форма て","romaji":"yon de","transcription":"ён дэ","key":"n5-local-70338d86885fa7583dba"}
+{"ja":"読まない","kana":"よまない","ru":"не читаю","romaji":"yomanai","transcription":"ёманаи","key":"n5-local-2c92e4ffd4909e8a447a"}
+{"ja":"読んだ","kana":"よんだ","ru":"прочитал","romaji":"yonda","transcription":"ёнда","key":"n5-local-3298453a2b44cfa35003"}
+{"ja":"帰る","kana":"かえる","ru":"возвращаться","romaji":"kaeru","transcription":"каэру","key":"かえる"}
+{"ja":"帰りません","kana":"かえりません","ru":"не возвращаюсь","romaji":"kaerimasen","transcription":"каэримасэн","key":"nx-2cc4bbd7961bc0fb9297"}
+{"ja":"帰りました","kana":"かえりました","ru":"вернулся","romaji":"kaerimashita","transcription":"каэримасита","key":"nx-45521a5e3719fef2154c"}
+{"ja":"帰りませんでした","kana":"かえりません でした","ru":"не вернулся","romaji":"kaerimasen deshita","transcription":"каэримасэн дэсита","key":"nx-d82b00fa3231262a7b58"}
+{"ja":"帰って","kana":"かえって","ru":"возвращаться · форма て","romaji":"kaette","transcription":"каэттэ","key":"n5-local-89ff28b97bf4eb67ae8b"}
+{"ja":"帰らない","kana":"かえらない","ru":"не возвращаюсь","romaji":"kaeranai","transcription":"каэранаи","key":"nx-ec4ecb4e324777634dc7"}
+{"ja":"帰った","kana":"かえった","ru":"вернулся","romaji":"kaetta","transcription":"каэтта","key":"nx-157e54ed03569eb4fdcd"}
+{"ja":"行く","kana":"いく","ru":"идти","romaji":"iku","transcription":"ику","key":"n5-local-8aea6232afacc9ed4ef2"}
+{"ja":"行きません","kana":"いきません","ru":"не иду","romaji":"ikimasen","transcription":"икимасэн","key":"n5-local-0eee2da4709cc778419e"}
+{"ja":"行きました","kana":"いきました","ru":"ходил","romaji":"ikimashita","transcription":"икимасита","key":"n5-local-e7c53b9ba4ffa27e5467"}
+{"ja":"行きませんでした","kana":"いきません でした","ru":"не ходил","romaji":"ikimasen deshita","transcription":"икимасэн дэсита","key":"n5-local-5aab9f2e8d7229b36381"}
+{"ja":"行って","kana":"いって","ru":"идти · форма て","romaji":"itte","transcription":"иттэ","key":"n5-local-e3df33038f922add245c"}
+{"ja":"行かない","kana":"いかない","ru":"не иду","romaji":"ikanai","transcription":"иканаи","key":"nx-bf9e6d2094ca30a3d94c"}
+{"ja":"行った","kana":"いった","ru":"ходил","romaji":"itta","transcription":"итта","key":"nx-79908e0af2525ac331ff"}
+{"ja":"買う","kana":"かう","ru":"покупать","romaji":"kau","transcription":"кау","key":"かう"}
+{"ja":"買います","kana":"かいます","ru":"покупаю","romaji":"kaimasu","transcription":"каимас","key":"nx-bd653e3f3a7f1b89ff21"}
+{"ja":"買いません","kana":"かいません","ru":"не покупаю","romaji":"kaimasen","transcription":"каимасэн","key":"nx-c81b0d17806d2a7b4923"}
+{"ja":"買いました","kana":"かいました","ru":"купил","romaji":"kaimashita","transcription":"каимасита","key":"nx-6d55c780879980513ac5"}
+{"ja":"買いませんでした","kana":"かいません でした","ru":"не покупал","romaji":"kaimasen deshita","transcription":"каимасэн дэсита","key":"nx-36a2842c3378e900b7e8"}
+{"ja":"買って","kana":"かって","ru":"покупать · форма て","romaji":"katte","transcription":"каттэ","key":"nx-015204db91562d62da21"}
+{"ja":"買わない","kana":"かわない","ru":"не покупаю","romaji":"kawanai","transcription":"каванаи","key":"n5-local-11e2f0449606722b5595"}
+{"ja":"買った","kana":"かった","ru":"купил","romaji":"katta","transcription":"катта","key":"n5-local-a9f05e29bd5d251724fe"}
+{"ja":"待つ","kana":"まつ","ru":"ждать","romaji":"matsu","transcription":"мацу","key":"まつ"}
+{"ja":"待ちます","kana":"まちます","ru":"жду","romaji":"machimasu","transcription":"матимас","key":"n5-local-fe14f4e5a3e1b1c64799"}
+{"ja":"待ちません","kana":"まちません","ru":"не жду","romaji":"machimasen","transcription":"матимасэн","key":"n5-local-cdf6a2ece72801dec3ee"}
+{"ja":"待ちました","kana":"まちました","ru":"подождал","romaji":"machimashita","transcription":"матимасита","key":"n5-local-6f76c0475125df148f57"}
+{"ja":"待ちませんでした","kana":"まちません でした","ru":"не ждал","romaji":"machimasen deshita","transcription":"матимасэн дэсита","key":"nx-fb150ec71154a11d118e"}
+{"ja":"待って","kana":"まって","ru":"ждать · форма て","romaji":"matte","transcription":"маттэ","key":"n5-local-9fffdf4567de6b6d6cbf"}
+{"ja":"待たない","kana":"またない","ru":"не жду","romaji":"matanai","transcription":"матанаи","key":"nx-cc0951ef05a655c5eeaa"}
+{"ja":"待った","kana":"まった","ru":"подождал","romaji":"matta","transcription":"матта","key":"nx-333ef5b2477bb846cbfa"}
+{"ja":"書く","kana":"かく","ru":"писать","romaji":"kaku","transcription":"каку","key":"かく"}
+{"ja":"書きます","kana":"かきます","ru":"пишу","romaji":"kakimasu","transcription":"какимас","key":"n5-local-42a88176c5a3ae5e5c2d"}
+{"ja":"書きません","kana":"かきません","ru":"не пишу","romaji":"kakimasen","transcription":"какимасэн","key":"n5-local-16acd2ae6043ff060ae3"}
+{"ja":"書きました","kana":"かきました","ru":"написал","romaji":"kakimashita","transcription":"какимасита","key":"n5-local-09a3db65cc7994596589"}
+{"ja":"書きませんでした","kana":"かきません でした","ru":"не писал","romaji":"kakimasen deshita","transcription":"какимасэн дэсита","key":"nx-c285f6ef0a62d5232430"}
+{"ja":"書いて","kana":"かいて","ru":"писать · форма て","romaji":"kaite","transcription":"каитэ","key":"n5-local-f90a3509d2d19788003a"}
+{"ja":"書かない","kana":"かかない","ru":"не пишу","romaji":"kakanai","transcription":"каканаи","key":"nx-4afafb706fdf5c4b8d4e"}
+{"ja":"書いた","kana":"かいた","ru":"написал","romaji":"kaita","transcription":"каита","key":"nx-59f560518d9f35e446de"}
+{"ja":"泳ぐ","kana":"およぐ","ru":"плавать","romaji":"oyogu","transcription":"оёгу","key":"およぐ"}
+{"ja":"泳ぎます","kana":"およぎます","ru":"плаваю","romaji":"oyogimasu","transcription":"оёгимас","key":"nx-69a3c6b16769e4159f71"}
+{"ja":"泳ぎません","kana":"およぎません","ru":"не плаваю","romaji":"oyogimasen","transcription":"оёгимасэн","key":"nx-6371a860a94550df2953"}
+{"ja":"泳ぎました","kana":"およぎました","ru":"плавал","romaji":"oyogimashita","transcription":"оёгимасита","key":"nx-67d383ddf25cf5a889d1"}
+{"ja":"泳ぎませんでした","kana":"およぎません でした","ru":"не плавал","romaji":"oyogimasen deshita","transcription":"оёгимасэн дэсита","key":"nx-9bb83dc7b824fcb3bf2b"}
+{"ja":"泳いで","kana":"およい で","ru":"плавать · форма て","romaji":"oyoi de","transcription":"оёи дэ","key":"n5-local-d8f87d6d643e63c8d87c"}
+{"ja":"泳がない","kana":"およがない","ru":"не плаваю","romaji":"oyoganai","transcription":"оёганаи","key":"n5-local-f18c6475da7406be616f"}
+{"ja":"泳いだ","kana":"およいだ","ru":"плавал","romaji":"oyoida","transcription":"оёида","key":"n5-local-1133da21a701819dfa9d"}
+{"ja":"遊ぶ","kana":"あそぶ","ru":"играть","romaji":"asobu","transcription":"асобу","key":"あそぶ"}
+{"ja":"遊びます","kana":"あそびます","ru":"играю","romaji":"asobimasu","transcription":"асобимас","key":"nx-22f6f4621f5216122271"}
+{"ja":"遊びません","kana":"あそびません","ru":"не играю","romaji":"asobimasen","transcription":"асобимасэн","key":"nx-d8b355ca83ceeb9e6295"}
+{"ja":"遊びました","kana":"あそびました","ru":"поиграл","romaji":"asobimashita","transcription":"асобимасита","key":"nx-7802d1652042215c1f9d"}
+{"ja":"遊びませんでした","kana":"あそびません でした","ru":"не играл","romaji":"asobimasen deshita","transcription":"асобимасэн дэсита","key":"nx-fbce02ae3a2c75be335e"}
+{"ja":"遊んで","kana":"あそん で","ru":"играть · форма て","romaji":"ason de","transcription":"асон дэ","key":"nx-92d4c77c10426ec9ec40"}
+{"ja":"遊ばない","kana":"あそばない","ru":"не играю","romaji":"asobanai","transcription":"асобанаи","key":"nx-f829b615f85178a2dff8"}
+{"ja":"遊んだ","kana":"あそんだ","ru":"поиграл","romaji":"asonda","transcription":"асонда","key":"nx-da7f16a76805f9a59555"}
+{"ja":"話す","kana":"はなす","ru":"говорить","romaji":"hanasu","transcription":"ханасу","key":"はなす"}
+{"ja":"話します","kana":"はなします","ru":"говорю","romaji":"hanashimasu","transcription":"ханасимас","key":"nx-ed038c8feabd6b086672"}
+{"ja":"話しません","kana":"はなしません","ru":"не говорю","romaji":"hanashimasen","transcription":"ханасимасэн","key":"nx-863034c95b11e73403dd"}
+{"ja":"話しました","kana":"はなしました","ru":"говорил","romaji":"hanashimashita","transcription":"ханасимасита","key":"nx-4ad1fb5a65c4f98ca9d0"}
+{"ja":"話しませんでした","kana":"はなしません でした","ru":"не говорил","romaji":"hanashimasen deshita","transcription":"ханасимасэн дэсита","key":"nx-66858bc371a20f0a7795"}
+{"ja":"話して","kana":"はなして","ru":"говорить · форма て","romaji":"hanashite","transcription":"ханаситэ","key":"nx-7a39ca5ff0114a9a8dca"}
+{"ja":"話さない","kana":"はなさない","ru":"не говорю","romaji":"hanasanai","transcription":"ханасанаи","key":"nx-fb300640a394e20fa2b7"}
+{"ja":"話した","kana":"はなした","ru":"говорил","romaji":"hanashita","transcription":"ханасита","key":"nx-5204b37d0c33643539ca"}
+{"ja":"する","kana":"する","ru":"делать","romaji":"suru","transcription":"суру","key":"する"}
+{"ja":"します","kana":"します","ru":"делаю","romaji":"shimasu","transcription":"симас","key":"n5-local-6429da085d7736ab6079"}
+{"ja":"しません","kana":"しません","ru":"не делаю","romaji":"shimasen","transcription":"симасэн","key":"nx-ea46fa85b18931c4bf65"}
+{"ja":"しました","kana":"しました","ru":"сделал","romaji":"shimashita","transcription":"симасита","key":"nx-f3cab0a14380683b32e1"}
+{"ja":"しませんでした","kana":"しません でした","ru":"не делал","romaji":"shimasen deshita","transcription":"симасэн дэсита","key":"nx-862823a17c3bc43a417c"}
+{"ja":"して","kana":"して","ru":"делать · форма て","romaji":"shite","transcription":"ситэ","key":"n5-local-ec24705b83ab41e364c9"}
+{"ja":"しない","kana":"しない","ru":"не делаю","romaji":"shinai","transcription":"синаи","key":"n5-local-8c49bb9d1c6ba6777b65"}
+{"ja":"した","kana":"した","ru":"сделал","romaji":"shita","transcription":"сита","key":"した"}
+{"ja":"来る","kana":"くる","ru":"приходить","romaji":"kuru","transcription":"куру","key":"くる"}
+{"ja":"来ません","kana":"きません","ru":"не прихожу","romaji":"kimasen","transcription":"кимасэн","key":"n5-local-724513f549fa0d642dac"}
+{"ja":"来ました","kana":"きました","ru":"пришёл","romaji":"kimashita","transcription":"кимасита","key":"n5-local-9457836f8cd4f42e52f7"}
+{"ja":"来ませんでした","kana":"きません でした","ru":"не пришёл","romaji":"kimasen deshita","transcription":"кимасэн дэсита","key":"nx-401922507a42bf15cc75"}
+{"ja":"来て","kana":"きて","ru":"приходить · форма て","romaji":"kite","transcription":"китэ","key":"n5-local-168964b06d865b901585"}
+{"ja":"来ない","kana":"こない","ru":"не прихожу","romaji":"konai","transcription":"конаи","key":"nx-0673cadcb7fae54361b8"}
+{"ja":"来た","kana":"きた","ru":"пришёл","romaji":"kita","transcription":"кита","key":"nx-b6fdc10c4a22c77eed7d"}
+{"ja":"高いです","kana":"たかい です","ru":"дорого","romaji":"takai desu","transcription":"такаи дэс","key":"n5-local-82801b56a74ee8fdd6cf"}
+{"ja":"高くないです","kana":"たかく ない です","ru":"недорого","romaji":"takaku nai desu","transcription":"такаку наи дэс","key":"n5-local-31e66dbd062d39681ae1"}
+{"ja":"高かったです","kana":"たかかった です","ru":"было дорого","romaji":"takakatta desu","transcription":"такакатта дэс","key":"n5-local-d0677436213aa13fde1b"}
+{"ja":"高くなかったです","kana":"たかく なかった です","ru":"было недорого","romaji":"takaku nakatta desu","transcription":"такаку накатта дэс","key":"nx-b59f144fb6d30953cd26"}
+{"ja":"いいです","kana":"いい です","ru":"хорошо","romaji":"ii desu","transcription":"и: дэс","key":"nx-a5a0697fdcf50c9fc908"}
+{"ja":"よくないです","kana":"よく ない です","ru":"не очень хорошо","romaji":"yoku nai desu","transcription":"ёку наи дэс","key":"nx-042bd6d36ed51fd14e98"}
+{"ja":"よかったです","kana":"よかった です","ru":"было хорошо","romaji":"yokatta desu","transcription":"ёкатта дэс","key":"nx-2cb49737630a827e8619"}
+{"ja":"よくなかったです","kana":"よく なかった です","ru":"было нехорошо","romaji":"yoku nakatta desu","transcription":"ёку накатта дэс","key":"nx-2cb6cab4b4ac409b6fca"}
+{"ja":"静かです","kana":"しずか です","ru":"тихо","romaji":"shizuka desu","transcription":"сидзука дэс","key":"nx-5dc11af4804800d2aac9"}
+{"ja":"静かではありません","kana":"しずかで [は] ありません","ru":"не тихо","romaji":"shizukade wa arimasen","transcription":"сидзукадэ ва аримасэн","key":"nx-bf011ea867f8d37b7ad3"}
+{"ja":"静かでした","kana":"しずか でした","ru":"было тихо","romaji":"shizuka deshita","transcription":"сидзука дэсита","key":"n5-local-e89a63f361916e7abf59"}
+{"ja":"静かではありませんでした","kana":"しずかで [は] ありません でした","ru":"не было тихо","romaji":"shizukade wa arimasen deshita","transcription":"сидзукадэ ва аримасэн дэсита","key":"nx-fd0cedc81d143d6d457b"}
+{"ja":"きれいです","kana":"きれい です","ru":"красиво","romaji":"kirei desu","transcription":"кирэй дэс","key":"nx-d213f8fb774b60eea6bf"}
+{"ja":"きれいではありません","kana":"きれいで [は] ありません","ru":"некрасиво","romaji":"kireide wa arimasen","transcription":"кирэйдэ ва аримасэн","key":"nx-cee5e1f09987742a21ea"}
+{"ja":"きれいでした","kana":"きれい でした","ru":"было красиво","romaji":"kirei deshita","transcription":"кирэй дэсита","key":"nx-4b347682cd4dc83119d7"}
+{"ja":"きれいではありませんでした","kana":"きれいで [は] ありません でした","ru":"было некрасиво","romaji":"kireide wa arimasen deshita","transcription":"кирэйдэ ва аримасэн дэсита","key":"nx-1ad5722806496c0992b6"}
+{"ja":"学生です","kana":"がくせい です","ru":"студент","romaji":"gakusei desu","transcription":"гакусэй дэс","key":"nx-9321f1d19b34a38820c9"}
+{"ja":"学生ではありません","kana":"がくせい で [は] ありません","ru":"не студент","romaji":"gakusei de wa arimasen","transcription":"гакусэй дэ ва аримасэн","key":"nx-d6fc5511100bf0a2a760"}
+{"ja":"学生でした","kana":"がくせい でした","ru":"был студентом","romaji":"gakusei deshita","transcription":"гакусэй дэсита","key":"n5-local-cde424dc7911d02d2914"}
+{"ja":"学生ではありませんでした","kana":"がくせい で [は] ありません でした","ru":"не был студентом","romaji":"gakusei de wa arimasen deshita","transcription":"гакусэй дэ ва аримасэн дэсита","key":"nx-2dbb1c6a734518634be6"}
+{"ja":"先生です","kana":"せんせい です","ru":"преподаватель","romaji":"sensei desu","transcription":"сэнсэй дэс","key":"nx-efcbe1630469fe05a790"}
+{"ja":"先生ではありません","kana":"せんせい で [は] ありません","ru":"не преподаватель","romaji":"sensei de wa arimasen","transcription":"сэнсэй дэ ва аримасэн","key":"nx-4697fd54519107a45d98"}
+{"ja":"先生でした","kana":"せんせい でした","ru":"был преподавателем","romaji":"sensei deshita","transcription":"сэнсэй дэсита","key":"n5-local-8fc651079a594b37de83"}
+{"ja":"先生ではありませんでした","kana":"せんせい で [は] ありません でした","ru":"не был преподавателем","romaji":"sensei de wa arimasen deshita","transcription":"сэнсэй дэ ва аримасэн дэсита","key":"nx-8082265bd48ef7a38122"}
+{"ja":"私は学生です。","kana":"わたし [は] がくせい です。","ru":"Я студент.","romaji":"watashi wa gakusei desu.","transcription":"ватаси ва гакусэй дэс.","key":"n5-grammar-5-1-1"}
+{"ja":"田中さんも先生です。","kana":"たなかさん も せんせい です。","ru":"Танака тоже преподаватель.","romaji":"tanakasan mo sensei desu.","transcription":"танакасан мо сэнсэй дэс.","key":"n5-local-3142041ce64a5e0b3064"}
+{"ja":"これはカメラです。","kana":"これ [は] カメラ です。","ru":"Это фотоаппарат.","romaji":"kore wa kamera desu.","transcription":"корэ ва камэра дэс.","key":"n5-grammar-6-2-1"}
+{"ja":"今は三時です。","kana":"いま [は] さんじ です。","ru":"Сейчас три часа.","romaji":"ima wa sanji desu.","transcription":"има ва сандзи дэс.","key":"n5-local-19171662ff4bf83e4136"}
+{"ja":"部屋に猫がいます。","kana":"へや に ねこ が います。","ru":"В комнате есть кошка.","romaji":"heya ni neko ga imasu.","transcription":"хэя ни нэко га имас.","key":"n5-grammar-9-1-1"}
+{"ja":"台所に椅子があります。","kana":"だいどころ に いす が あります。","ru":"На кухне есть стул.","romaji":"daidokoro ni isu ga arimasu.","transcription":"даидокоро ни ису га аримас.","key":"n5-grammar-9-1-2"}
+{"ja":"七時に起きます。","kana":"しちじ に おきます。","ru":"Я встаю в семь.","romaji":"shichiji ni okimasu.","transcription":"ситидзи ни окимас.","key":"n5-local-2ae7005f818e1abfcf4e"}
+{"ja":"駅へバスで行きます。","kana":"えき [へ] バス で いきます。","ru":"Я еду на станцию на автобусе.","romaji":"eki e basu de ikimasu.","transcription":"эки э басу дэ икимас.","key":"n5-grammar-11-1-1"}
+{"ja":"母と行きます。","kana":"はは と いきます。","ru":"Я иду с мамой.","romaji":"haha to ikimasu.","transcription":"хаха то икимас.","key":"n5-local-19001d4568665f393800"}
+{"ja":"土曜日に来ます。","kana":"どようび に きます。","ru":"Я приду в субботу.","romaji":"doyōbi ni kimasu.","transcription":"доё:би ни кимас.","key":"n5-local-6d039eda26089006b472"}
+{"ja":"図書館は日曜日が休みです。","kana":"としょかん [は] にちようび が やすみ です。","ru":"У библиотеки выходной в воскресенье.","romaji":"toshokan wa nichiyōbi ga yasumi desu.","transcription":"тосёкан ва нитиё:би га ясуми дэс.","key":"n5-grammar-12-1-2"}
+{"ja":"昨日映画を見ました。","kana":"きのう えいが [を] みました。","ru":"Вчера я смотрел фильм.","romaji":"kinō eiga o mimashita.","transcription":"кино: эйга о мимасита.","key":"n5-local-1fa0332adafee80d22fa"}
+{"ja":"去年日本に行きました。","kana":"きょねん にほん に いきました。","ru":"В прошлом году я ездил в Японию.","romaji":"kyonen nihon ni ikimashita.","transcription":"кёнэн нихон ни икимасита.","key":"n5-local-1c9b25c627b18321430d"}
+{"ja":"このホテルは高いです。","kana":"この ホテル [は] たかい です。","ru":"Эта гостиница дорогая.","romaji":"kono hoteru wa takai desu.","transcription":"коно хотэру ва такаи дэс.","key":"n5-local-1cc9aab0adcea8783089"}
+{"ja":"部屋は静かです。","kana":"へや [は] しずか です。","ru":"Комната тихая.","romaji":"heya wa shizuka desu.","transcription":"хэя ва сидзука дэс.","key":"n5-local-4235c1b7eaf97104ae16"}
+{"ja":"この車は新しいです。","kana":"この くるま [は] あたらしい です。","ru":"Эта машина новая.","romaji":"kono kuruma wa atarashii desu.","transcription":"коно курума ва атараси: дэс.","key":"n5-local-6b6287b8a91096d7e2d4"}
+{"ja":"魚を食べたいです。","kana":"さかな [を] たべたい です。","ru":"Я хочу поесть рыбы.","romaji":"sakana o tabetai desu.","transcription":"сакана о табэтаи дэс.","key":"n5-local-bad24c8001be1794e645"}
+{"ja":"ここで名前を書きます。","kana":"ここ で なまえ [を] かきます。","ru":"Я пишу имя здесь.","romaji":"koko de namae o kakimasu.","transcription":"коко дэ намаэ о какимас.","key":"n5-local-a1baacac31add0836931"}
+{"ja":"今本を読んでいます。","kana":"いま ほん [を] よんで います。","ru":"Сейчас я читаю книгу.","romaji":"ima hon o yonde imasu.","transcription":"има хон о ёндэ имас.","key":"n5-local-498f09ba0b68242294f0"}
+{"ja":"教室で写真を撮ります。","kana":"きょうしつ で しゃしん [を] とります。","ru":"Я фотографирую в классе.","romaji":"kyōshitsu de shashin o torimasu.","transcription":"кё:сицу дэ сясин о торимас.","key":"n5-local-fc0ade238c58252fd829"}
+{"ja":"パンを買いに行きます。","kana":"パン [を] かい に いきます。","ru":"Я иду купить хлеб.","romaji":"pan o kai ni ikimasu.","transcription":"пан о каи ни икимас.","key":"n5-grammar-19-2-1"}
+{"ja":"公園で友達に会います。","kana":"こうえん で ともだち に あいます。","ru":"Я встречаюсь с другом в парке.","romaji":"kōen de tomodachi ni aimasu.","transcription":"ко:эн дэ томодати ни аимас.","key":"n5-local-06f25d9a6dcb34770076"}
+{"ja":"今日は泳ぐ。","kana":"きょう [は] およぐ。","ru":"Сегодня я плаваю.","romaji":"kyō wa oyogu.","transcription":"кё: ва оёгу.","key":"n5-local-33f4bb405b3e62ae7314"}
+{"ja":"昨日カレーを作った。","kana":"きのう カレー [を] つくった。","ru":"Вчера я приготовил карри.","romaji":"kinō karē o tsukutta.","transcription":"кино: карэ: о цукутта.","key":"n5-local-8ae1cdda5f6e08e367fa"}
+{"ja":"雨が降ります。","kana":"あめ が ふります。","ru":"Дождь идёт.","romaji":"ame ga furimasu.","transcription":"амэ га фуримас.","key":"n5-local-b0c9e1f87fb03bb8ca2a"}
+{"ja":"バスは電車より安いです。","kana":"バス [は] でんしゃ より やすい です。","ru":"Автобус дешевле поезда.","romaji":"basu wa densha yori yasui desu.","transcription":"басу ва дэнся ёри ясуи дэс.","key":"n5-grammar-22-1-1"}
+{"ja":"北口で待ちます。","kana":"きたぐち で まちます。","ru":"Я жду у северного выхода.","romaji":"kitaguchi de machimasu.","transcription":"китагути дэ матимас.","key":"n5-local-e2097494e1a525117026"}
+{"ja":"家の後ろに庭があります。","kana":"いえ の うしろ に にわ が あります。","ru":"За домом есть сад.","romaji":"ie no ushiro ni niwa ga arimasu.","transcription":"иэ но усиро ни нива га аримас.","key":"n5-local-4c5981558dd712523684"}
+{"ja":"日本語が分かります。","kana":"にほんご が わかります。","ru":"Я понимаю японский язык.","romaji":"nihongo ga wakarimasu.","transcription":"нихонго га вакаримас.","key":"n5-local-493f4961187b525d1fb1"}
+{"ja":"病院","kana":"びょういん","ru":"Больница","romaji":"byōin","transcription":"бё:ин","key":"n5-local-21b26a224f83c22e4062"}
+{"ja":"美容院","kana":"びよういん","ru":"Парикмахерская","romaji":"biyōin","transcription":"биё:ин","key":"nx-f46fa21d74dc3141b715"}
+{"ja":"今日","kana":"きょう","ru":"Сегодня","romaji":"kyō","transcription":"кё:","key":"n5-grammar-4-1-2"}
+{"ja":"東京","kana":"とうきょう","ru":"Токио","romaji":"tōkyō","transcription":"то:кё:","key":"nx-ll-02561a24f5793e0f5bad"}
+{"ja":"おじさん","kana":"おじさん","ru":"Дядя","romaji":"ojisan","transcription":"одзисан","key":"n5-local-b57fd02492685e2fa8da"}
+{"ja":"おじいさん","kana":"おじいさん","ru":"Дедушка","romaji":"ojiisan","transcription":"одзи:сан","key":"n5-local-b38ebbb65fca65243b84"}
+{"ja":"木","kana":"き","ru":"Дерево","romaji":"ki","transcription":"ки","key":"n5-local-b34b58bcd32af23fdc12"}
+{"ja":"林","kana":"はやし","ru":"Роща","romaji":"hayashi","transcription":"хаяси","key":"nx-ll-a42c7edd0c55be87fb71"}
+{"ja":"森","kana":"もり","ru":"Лес","romaji":"mori","transcription":"мори","key":"nx-ll-f82596f4850f34f02a14"}
+{"ja":"火","kana":"ひ","ru":"Огонь","romaji":"hi","transcription":"хи","key":"nx-ll-e31eded350eb5ec95aac"}
+{"ja":"山","kana":"やま","ru":"Гора","romaji":"yama","transcription":"яма","key":"やま"}
+{"ja":"あいうえお","kana":"あいうえお","ru":"Гласные","romaji":"aiueo","transcription":"аиуэо","key":"n5-local-3a3473d6d97f112d62de"}
+{"ja":"切手","kana":"きって","ru":"Марка","romaji":"kitte","transcription":"киттэ","key":"n5-grammar-4-1-1"}
+{"ja":"がっこう","kana":"がっこう","ru":"Школа","romaji":"gakkō","transcription":"гакко:","key":"がっこう"}
+{"ja":"おばさん","kana":"おばさん","ru":"Тётя","romaji":"obasan","transcription":"обасан","key":"n5-local-94df126cbc42eff5932f"}
+{"ja":"おばあさん","kana":"おばあさん","ru":"Бабушка","romaji":"obaasan","transcription":"обаасан","key":"n5-local-7ffe6d2c808fa06a3f15"}
+{"ja":"パンを食べます。","kana":"ぱん [を] たべます。","ru":"Я ем хлеб.","romaji":"pan o tabemasu.","transcription":"пан о табэмас.","key":"nx-f80224d5fb3b8b4c5766"}
+{"ja":"パンを食べません。","kana":"ぱん [を] たべません。","ru":"Я не ем хлеб.","romaji":"pan o tabemasen.","transcription":"пан о табэмасэн.","key":"nx-423e87a2c90c826ea540"}
+{"ja":"パンを食べました。","kana":"ぱん [を] たべました。","ru":"Я поел хлеб.","romaji":"pan o tabemashita.","transcription":"пан о табэмасита.","key":"nx-6e1f72ddcef6f1d46515"}
+{"ja":"パンを食べませんでした。","kana":"ぱん [を] たべません でした。","ru":"Я не ел хлеб.","romaji":"pan o tabemasen deshita.","transcription":"пан о табэмасэн дэсита.","key":"nx-bb3822b6c08e2367eaf9"}
+{"ja":"テレビを見ます。","kana":"てれび [を] みます。","ru":"Я смотрю телевизор.","romaji":"terebi o mimasu.","transcription":"тэрэби о мимас.","key":"nx-cdd1082e654805ffb625"}
+{"ja":"テレビを見ません。","kana":"てれび [を] みません。","ru":"Я не смотрю телевизор.","romaji":"terebi o mimasen.","transcription":"тэрэби о мимасэн.","key":"nx-0861f45bfd44592acfc7"}
+{"ja":"テレビを見ました。","kana":"てれび [を] みました。","ru":"Я посмотрел телевизор.","romaji":"terebi o mimashita.","transcription":"тэрэби о мимасита.","key":"nx-2e6c18d74d75a3d0f821"}
+{"ja":"テレビを見ませんでした。","kana":"てれび [を] みません でした。","ru":"Я не смотрел телевизор.","romaji":"terebi o mimasen deshita.","transcription":"тэрэби о мимасэн дэсита.","key":"nx-7fa047e26502fef13ba6"}
+{"ja":"水を飲みません。","kana":"みず [を] のみません。","ru":"Я не пью воду.","romaji":"mizu o nomimasen.","transcription":"мидзу о номимасэн.","key":"n5-local-1dae7ad1996ac83b807a"}
+{"ja":"水を飲みました。","kana":"みず [を] のみました。","ru":"Я выпил воду.","romaji":"mizu o nomimashita.","transcription":"мидзу о номимасита.","key":"n5-local-c49d3fbb52c601629374"}
+{"ja":"水を飲みませんでした。","kana":"みず [を] のみません でした。","ru":"Я не пил воду.","romaji":"mizu o nomimasen deshita.","transcription":"мидзу о номимасэн дэсита.","key":"nx-580c56281521d5c68904"}
+{"ja":"本を読みません。","kana":"ほん [を] よみません。","ru":"Я не читаю книгу.","romaji":"hon o yomimasen.","transcription":"хон о ёмимасэн.","key":"nx-99e484ff6162ab044807"}
+{"ja":"本を読みました。","kana":"ほん [を] よみました。","ru":"Я прочитал книгу.","romaji":"hon o yomimashita.","transcription":"хон о ёмимасита.","key":"nx-08c9e84183ecb939c708"}
+{"ja":"本を読みませんでした。","kana":"ほん [を] よみません でした。","ru":"Я не читал книгу.","romaji":"hon o yomimasen deshita.","transcription":"хон о ёмимасэн дэсита.","key":"nx-ed22c4b05a7b9a407d0a"}
+{"ja":"家に帰ります。","kana":"いえ に かえります。","ru":"Я возвращаюсь домой.","romaji":"ie ni kaerimasu.","transcription":"иэ ни каэримас.","key":"nx-75b0fcb09e73c8a67e4a"}
+{"ja":"家に帰りません。","kana":"いえ に かえりません。","ru":"Я не возвращаюсь домой.","romaji":"ie ni kaerimasen.","transcription":"иэ ни каэримасэн.","key":"nx-057d920c97e856c3e6ba"}
+{"ja":"家に帰りました。","kana":"いえ に かえりました。","ru":"Я вернулся домой.","romaji":"ie ni kaerimashita.","transcription":"иэ ни каэримасита.","key":"nx-ed2220a1fb0fca55a56e"}
+{"ja":"家に帰りませんでした。","kana":"いえ に かえりません でした。","ru":"Я не вернулся домой.","romaji":"ie ni kaerimasen deshita.","transcription":"иэ ни каэримасэн дэсита.","key":"nx-c1e6e2773410c57dd75c"}
+{"ja":"駅へ行きません。","kana":"えき [へ] いきません。","ru":"Я не иду на станцию.","romaji":"eki e ikimasen.","transcription":"эки э икимасэн.","key":"nx-eb996cdef7d251bbe5fa"}
+{"ja":"駅へ行きました。","kana":"えき [へ] いきました。","ru":"Я ходил на станцию.","romaji":"eki e ikimashita.","transcription":"эки э икимасита.","key":"nx-35ff410b9e774ace8efd"}
+{"ja":"駅へ行きませんでした。","kana":"えき [へ] いきません でした。","ru":"Я не ходил на станцию.","romaji":"eki e ikimasen deshita.","transcription":"эки э икимасэн дэсита.","key":"nx-570b5322a77aa2fdf5f4"}
+{"ja":"本を買います。","kana":"ほん [を] かいます。","ru":"Я покупаю книгу.","romaji":"hon o kaimasu.","transcription":"хон о каимас.","key":"nx-eefc37396f48b47953d7"}
+{"ja":"本を買いません。","kana":"ほん [を] かいません。","ru":"Я не покупаю книгу.","romaji":"hon o kaimasen.","transcription":"хон о каимасэн.","key":"nx-731691a6e195cadb0552"}
+{"ja":"本を買いました。","kana":"ほん [を] かいました。","ru":"Я купил книгу.","romaji":"hon o kaimashita.","transcription":"хон о каимасита.","key":"nx-dba47058ca62f15a768a"}
+{"ja":"本を買いませんでした。","kana":"ほん [を] かいません でした。","ru":"Я не покупал книгу.","romaji":"hon o kaimasen deshita.","transcription":"хон о каимасэн дэсита.","key":"nx-d64ea652e0329a84c12d"}
+{"ja":"友達を待ちます。","kana":"ともだち [を] まちます。","ru":"Я жду друга.","romaji":"tomodachi o machimasu.","transcription":"томодати о матимас.","key":"nx-68ffd0731752babf898a"}
+{"ja":"友達を待ちません。","kana":"ともだち [を] まちません。","ru":"Я не жду друга.","romaji":"tomodachi o machimasen.","transcription":"томодати о матимасэн.","key":"nx-37c5ba4780ee84d49ce3"}
+{"ja":"友達を待ちました。","kana":"ともだち [を] まちました。","ru":"Я подождал друга.","romaji":"tomodachi o machimashita.","transcription":"томодати о матимасита.","key":"nx-6a68aa2f487c2fd53afa"}
+{"ja":"友達を待ちませんでした。","kana":"ともだち [を] まちません でした。","ru":"Я не ждал друга.","romaji":"tomodachi o machimasen deshita.","transcription":"томодати о матимасэн дэсита.","key":"nx-1ffb8fc99e4bfd7647d1"}
+{"ja":"手紙を書きません。","kana":"てがみ [を] かきません。","ru":"Я не пишу письмо.","romaji":"tegami o kakimasen.","transcription":"тэгами о какимасэн.","key":"nx-fde0442772cdda155456"}
+{"ja":"手紙を書きました。","kana":"てがみ [を] かきました。","ru":"Я написал письмо.","romaji":"tegami o kakimashita.","transcription":"тэгами о какимасита.","key":"nx-57476a90add4b3ee44f3"}
+{"ja":"手紙を書きませんでした。","kana":"てがみ [を] かきません でした。","ru":"Я не писал письмо.","romaji":"tegami o kakimasen deshita.","transcription":"тэгами о какимасэн дэсита.","key":"nx-66b11902cf8990833ac5"}
+{"ja":"海で泳ぎます。","kana":"うみ で およぎます。","ru":"Я плаваю в море.","romaji":"umi de oyogimasu.","transcription":"уми дэ оёгимас.","key":"nx-96932117a376dc462d07"}
+{"ja":"海で泳ぎません。","kana":"うみ で およぎません。","ru":"Я не плаваю в море.","romaji":"umi de oyogimasen.","transcription":"уми дэ оёгимасэн.","key":"nx-3859b61122a99ed18738"}
+{"ja":"海で泳ぎました。","kana":"うみ で およぎました。","ru":"Я плавал в море.","romaji":"umi de oyogimashita.","transcription":"уми дэ оёгимасита.","key":"nx-64d25b1de2468a15c353"}
+{"ja":"海で泳ぎませんでした。","kana":"うみ で およぎません でした。","ru":"Я не плавал в море.","romaji":"umi de oyogimasen deshita.","transcription":"уми дэ оёгимасэн дэсита.","key":"nx-2130ed41b9c85099e077"}
+{"ja":"公園で遊びます。","kana":"こうえん で あそびます。","ru":"Я играю в парке.","romaji":"kōen de asobimasu.","transcription":"ко:эн дэ асобимас.","key":"nx-df641467019cd0d2409a"}
+{"ja":"公園で遊びません。","kana":"こうえん で あそびません。","ru":"Я не играю в парке.","romaji":"kōen de asobimasen.","transcription":"ко:эн дэ асобимасэн.","key":"nx-b737e5ed7913096b7aec"}
+{"ja":"公園で遊びました。","kana":"こうえん で あそびました。","ru":"Я поиграл в парке.","romaji":"kōen de asobimashita.","transcription":"ко:эн дэ асобимасита.","key":"nx-7a9bcd10e44b18a89e3a"}
+{"ja":"公園で遊びませんでした。","kana":"こうえん で あそびません でした。","ru":"Я не играл в парке.","romaji":"kōen de asobimasen deshita.","transcription":"ко:эн дэ асобимасэн дэсита.","key":"nx-f73035687b99dccba7bf"}
+{"ja":"日本語で話します。","kana":"にほんご で はなします。","ru":"Я говорю по-японски.","romaji":"nihongo de hanashimasu.","transcription":"нихонго дэ ханасимас.","key":"nx-27bff2d52e00c75dc677"}
+{"ja":"日本語で話しません。","kana":"にほんご で はなしません。","ru":"Я не говорю по-японски.","romaji":"nihongo de hanashimasen.","transcription":"нихонго дэ ханасимасэн.","key":"nx-3fdc70c022cc32f766af"}
+{"ja":"日本語で話しました。","kana":"にほんご で はなしました。","ru":"Я говорил по-японски.","romaji":"nihongo de hanashimashita.","transcription":"нихонго дэ ханасимасита.","key":"nx-43726a35c7e216633e44"}
+{"ja":"日本語で話しませんでした。","kana":"にほんご で はなしません でした。","ru":"Я не говорил по-японски.","romaji":"nihongo de hanashimasen deshita.","transcription":"нихонго дэ ханасимасэн дэсита.","key":"nx-952c50f4e6b9771ffc30"}
+{"ja":"宿題をします。","kana":"しゅくだい [を] します。","ru":"Я делаю домашнее задание.","romaji":"shukudai o shimasu.","transcription":"сюкудаи о симас.","key":"nx-4434058a5914c48ad0c1"}
+{"ja":"宿題をしません。","kana":"しゅくだい [を] しません。","ru":"Я не делаю домашнее задание.","romaji":"shukudai o shimasen.","transcription":"сюкудаи о симасэн.","key":"nx-a964331d4061e3d89f45"}
+{"ja":"宿題をしました。","kana":"しゅくだい [を] しました。","ru":"Я сделал домашнее задание.","romaji":"shukudai o shimashita.","transcription":"сюкудаи о симасита.","key":"nx-be9dbfc90c547005f9c1"}
+{"ja":"宿題をしませんでした。","kana":"しゅくだい [を] しません でした。","ru":"Я не делал домашнее задание.","romaji":"shukudai o shimasen deshita.","transcription":"сюкудаи о симасэн дэсита.","key":"nx-450dd04d46bd52bfc2bb"}
+{"ja":"ここに来ます。","kana":"ここ に きます。","ru":"Я прихожу сюда.","romaji":"koko ni kimasu.","transcription":"коко ни кимас.","key":"nx-dd7554507051fb2d3a70"}
+{"ja":"ここに来ません。","kana":"ここ に きません。","ru":"Я не прихожу сюда.","romaji":"koko ni kimasen.","transcription":"коко ни кимасэн.","key":"nx-35623b4cf3009938dcd6"}
+{"ja":"ここに来ました。","kana":"ここ に きました。","ru":"Я пришёл сюда.","romaji":"koko ni kimashita.","transcription":"коко ни кимасита.","key":"nx-a9190a80bf90aa0e32ae"}
+{"ja":"ここに来ませんでした。","kana":"ここ に きません でした。","ru":"Я не пришёл сюда.","romaji":"koko ni kimasen deshita.","transcription":"коко ни кимасэн дэсита.","key":"nx-5d0959998c928329d1ca"}
+{"ja":"この本は高いです。","kana":"この ほん [は] たかい です。","ru":"Эта книга дорогая.","romaji":"kono hon wa takai desu.","transcription":"коно хон ва такаи дэс.","key":"nx-42e78054d8b0b6871808"}
+{"ja":"この本は高くないです。","kana":"この ほん [は] たかく ない です。","ru":"Эта книга недорогая.","romaji":"kono hon wa takaku nai desu.","transcription":"коно хон ва такаку наи дэс.","key":"nx-a0e541a290dc8d3fcb78"}
+{"ja":"この本は高かったです。","kana":"この ほん [は] たかかった です。","ru":"Эта книга была дорогой.","romaji":"kono hon wa takakatta desu.","transcription":"коно хон ва такакатта дэс.","key":"nx-5f3bda8b3760173d1070"}
+{"ja":"この本は高くなかったです。","kana":"この ほん [は] たかく なかった です。","ru":"Эта книга не была дорогой.","romaji":"kono hon wa takaku nakatta desu.","transcription":"коно хон ва такаку накатта дэс.","key":"nx-8a30fd54075846b971a0"}
+{"ja":"天気はいいです。","kana":"てんき [は] いい です。","ru":"Погода хорошая.","romaji":"tenki wa ii desu.","transcription":"тэнки ва и: дэс.","key":"nx-2a774cc547e7e14b2639"}
+{"ja":"天気はよくないです。","kana":"てんき [は] よく ない です。","ru":"Погода не очень хорошая.","romaji":"tenki wa yoku nai desu.","transcription":"тэнки ва ёку наи дэс.","key":"nx-cb993d9b9346a67dd829"}
+{"ja":"天気はよかったです。","kana":"てんき [は] よかった です。","ru":"Погода была хорошая.","romaji":"tenki wa yokatta desu.","transcription":"тэнки ва ёкатта дэс.","key":"nx-ede46decfe63d9ea2236"}
+{"ja":"天気はよくなかったです。","kana":"てんき [は] よく なかった です。","ru":"Погода была не очень хорошая.","romaji":"tenki wa yoku nakatta desu.","transcription":"тэнки ва ёку накатта дэс.","key":"nx-525d82ace9234af42134"}
+{"ja":"部屋は静かではありません。","kana":"へや [は] しずかで [は] ありません。","ru":"В комнате не тихо.","romaji":"heya wa shizukade wa arimasen.","transcription":"хэя ва сидзукадэ ва аримасэн.","key":"nx-a066fea5ebb6e61b432f"}
+{"ja":"部屋は静かでした。","kana":"へや [は] しずか でした。","ru":"В комнате было тихо.","romaji":"heya wa shizuka deshita.","transcription":"хэя ва сидзука дэсита.","key":"n5-local-acc7315d19fd8a9ea16d"}
+{"ja":"部屋は静かではありませんでした。","kana":"へや [は] しずかで [は] ありません でした。","ru":"В комнате не было тихо.","romaji":"heya wa shizukade wa arimasen deshita.","transcription":"хэя ва сидзукадэ ва аримасэн дэсита.","key":"nx-c618dd8978e8d13bfa1a"}
+{"ja":"庭はきれいです。","kana":"にわ [は] きれい です。","ru":"В саду красиво.","romaji":"niwa wa kirei desu.","transcription":"нива ва кирэй дэс.","key":"nx-8654f228cf8ce16c7609"}
+{"ja":"庭はきれいではありません。","kana":"にわ [は] きれいで [は] ありません。","ru":"В саду некрасиво.","romaji":"niwa wa kireide wa arimasen.","transcription":"нива ва кирэйдэ ва аримасэн.","key":"nx-91babd63d2bbc82ce75d"}
+{"ja":"庭はきれいでした。","kana":"にわ [は] きれい でした。","ru":"В саду было красиво.","romaji":"niwa wa kirei deshita.","transcription":"нива ва кирэй дэсита.","key":"nx-89d3cad7361baf03d5bb"}
+{"ja":"庭はきれいではありませんでした。","kana":"にわ [は] きれいで [は] ありません でした。","ru":"В саду было некрасиво.","romaji":"niwa wa kireide wa arimasen deshita.","transcription":"нива ва кирэйдэ ва аримасэн дэсита.","key":"nx-27bfc918cc5038da7779"}
+{"ja":"私は学生ではありません。","kana":"わたし [は] がくせい で [は] ありません。","ru":"Я не студент.","romaji":"watashi wa gakusei de wa arimasen.","transcription":"ватаси ва гакусэй дэ ва аримасэн.","key":"nx-56e7bba348c160031b83"}
+{"ja":"私は学生でした。","kana":"わたし [は] がくせい でした。","ru":"Я был студентом.","romaji":"watashi wa gakusei deshita.","transcription":"ватаси ва гакусэй дэсита.","key":"n5-local-6deb81f0c0e54260a32f"}
+{"ja":"私は学生ではありませんでした。","kana":"わたし [は] がくせい で [は] ありません でした。","ru":"Я не был студентом.","romaji":"watashi wa gakusei de wa arimasen deshita.","transcription":"ватаси ва гакусэй дэ ва аримасэн дэсита.","key":"nx-d64ea628ad424c61061e"}
+{"ja":"父は先生です。","kana":"ちち [は] せんせい です。","ru":"Мой отец преподаватель.","romaji":"chichi wa sensei desu.","transcription":"тити ва сэнсэй дэс.","key":"nx-c5dd4ee3c4edaa9de3e9"}
+{"ja":"父は先生ではありません。","kana":"ちち [は] せんせい で [は] ありません。","ru":"Мой отец не преподаватель.","romaji":"chichi wa sensei de wa arimasen.","transcription":"тити ва сэнсэй дэ ва аримасэн.","key":"nx-f9224bfba3d4be19f5e9"}
+{"ja":"父は先生でした。","kana":"ちち [は] せんせい でした。","ru":"Мой отец был преподавателем.","romaji":"chichi wa sensei deshita.","transcription":"тити ва сэнсэй дэсита.","key":"nx-eb664eebb9d40f6ce221"}
+{"ja":"父は先生ではありませんでした。","kana":"ちち [は] せんせい で [は] ありません でした。","ru":"Мой отец не был преподавателем.","romaji":"chichi wa sensei de wa arimasen deshita.","transcription":"тити ва сэнсэй дэ ва аримасэн дэсита.","key":"nx-15e0c062fb97e4e05108"}
+{"ja":"人","kana":"ひと","ru":"Человек","romaji":"hito","transcription":"хито","key":"ひと"}
+{"ja":"入る","kana":"はいる","ru":"Входить","romaji":"hairu","transcription":"хаиру","key":"はいる"}
+{"ja":"大きい","kana":"おおきい","ru":"Большой","romaji":"ōkii","transcription":"о:ки:","key":"おおきい"}
+{"ja":"犬","kana":"いぬ","ru":"Собака","romaji":"inu","transcription":"ину","key":"n5-local-89887b6c3e1d168c471c"}
+{"ja":"日","kana":"ひ","ru":"День","romaji":"hi","transcription":"хи","key":"nx-ll-3337161a3bd86c05d1d4"}
+{"ja":"目","kana":"め","ru":"Глаз","romaji":"me","transcription":"мэ","key":"n5-local-3a16c07c11a4d410a10c"}
+{"ja":"土","kana":"つち","ru":"Земля","romaji":"tsuchi","transcription":"цути","key":"nx-ll-ccd54d9cd8c68da5c6fe"}
+{"ja":"武士","kana":"ぶし","ru":"Воин","romaji":"bushi","transcription":"буси","key":"nx-ll-d68cdd889261ce724136"}
+{"ja":"千","kana":"せん","ru":"Тысяча","romaji":"sen","transcription":"сэн","key":"せん"}
+{"ja":"干す","kana":"ほす","ru":"Сушить","romaji":"hosu","transcription":"хосу","key":"nx-edb5705eead4e2ae965d"}
+{"ja":"午前","kana":"ごぜん","ru":"До полудня","romaji":"gozen","transcription":"годзэн","key":"ごぜん"}
+{"ja":"牛","kana":"うし","ru":"Корова","romaji":"ushi","transcription":"уси","key":"nx-ll-c06c9dc227be28f2bfbc"}
+{"ja":"木の下","kana":"き の した","ru":"Под деревом","romaji":"ki no shita","transcription":"ки но сита","key":"nx-712f37599d91b7467008"}
+{"ja":"林の中","kana":"はやし の なか","ru":"В роще","romaji":"hayashi no naka","transcription":"хаяси но нака","key":"nx-f31caad9f1563fcd39f5"}
+{"ja":"森の中","kana":"もり の なか","ru":"В лесу","romaji":"mori no naka","transcription":"мори но нака","key":"nx-b0c4e6d1396cd9b78ef6"}
+{"ja":"山の上","kana":"やま の うえ","ru":"На горе","romaji":"yama no ue","transcription":"яма но уэ","key":"nx-efe60a36cfa2e81cb8e1"}
+{"ja":"月","kana":"つき","ru":"Луна","romaji":"tsuki","transcription":"цуки","key":"つき"}
+{"ja":"一か月","kana":"いっかげつ","ru":"Один месяц","romaji":"ikkagetsu","transcription":"иккагэцу","key":"nx-814b6766e2a42a9a2853"}
+{"ja":"火曜日","kana":"かようび","ru":"Вторник","romaji":"kayōbi","transcription":"каё:би","key":"n5-local-18cac8398633ec9f5195"}
+{"ja":"出口","kana":"でぐち","ru":"Выход","romaji":"deguchi","transcription":"дэгути","key":"でぐち"}
+{"ja":"入口","kana":"いりぐち","ru":"Вход","romaji":"iriguchi","transcription":"иригути","key":"いりぐち"}
+{"ja":"明るい","kana":"あかるい","ru":"Светлый","romaji":"akarui","transcription":"акаруи","key":"n5-local-c20cb127386509a9f83a"}
+{"ja":"休む","kana":"やすむ","ru":"Отдыхать","romaji":"yasumu","transcription":"ясуму","key":"n5-local-c40bf7811baec78eecc2"}
+{"ja":"品物","kana":"しなもの","ru":"Товар","romaji":"shinamono","transcription":"синамоно","key":"nx-ll-75894feb3a8eed7776c0"}
+{"ja":"口","kana":"くち","ru":"Рот","romaji":"kuchi","transcription":"кути","key":"n5-local-e81d6cc7c61c6f8750d0"}
+{"ja":"では、日曜日はどうですか。","kana":"で [は] 、にちようび [は] どう です か。","ru":"А как насчёт воскресенья?","romaji":"de wa , nichiyōbi wa dō desu ka.","transcription":"дэ ва ,нитиё:би ва до: дэс ка.","key":"nx-256161f79345cc7d9617"}
+{"ja":"日曜日なら働けます。","kana":"にちようびなら はたらけます。","ru":"В воскресенье могу работать.","romaji":"nichiyōbinara hatarakemasu.","transcription":"нитиё:бинара хатаракэмас.","key":"nx-8f24fdc9767c516b8984"}
+{"ja":"どのくらいですか。","kana":"どの くらい です か。","ru":"Как долго?","romaji":"dono kurai desu ka.","transcription":"доно кураи дэс ка.","key":"nx-432bbe75563901c97519"}
+{"ja":"どこに置きましょうか。","kana":"どこ に おきましょう か。","ru":"Куда поставить?","romaji":"doko ni okimashō ka.","transcription":"доко ни окимасё: ка.","key":"nx-0a465c0b3a20332d7645"}
+{"ja":"どの箱ですか。","kana":"どの はこ です か。","ru":"Какую коробку?","romaji":"dono hako desu ka.","transcription":"доно хако дэс ка.","key":"nx-911a6670d4074caac9d5"}
+{"ja":"大きい箱です。","kana":"おおきい はこ です。","ru":"Большую коробку.","romaji":"ōkii hako desu.","transcription":"о:ки: хако дэс.","key":"nx-d3dfdbc3ec06aa7c8e5e"}
+{"ja":"分かりました。","kana":"わかりました。","ru":"Понятно.","romaji":"wakarimashita.","transcription":"вакаримасита.","key":"n5-local-fc88f7ff5bbc506562c4"}
+{"ja":"いつ働けますか。","kana":"いつ はたらけます か。","ru":"Когда вы можете работать?","romaji":"itsu hatarakemasu ka.","transcription":"ицу хатаракэмас ка.","key":"nx-baa437c949a898799b4c"}
+{"ja":"すみません、もう一度お願いします。","kana":"すみません、もう いちど おねがい します。","ru":"Извините, повторите, пожалуйста.","romaji":"sumimasen, mō ichido onegai shimasu.","transcription":"сумимасэн,мо: итидо онэгаи симас.","key":"nx-f44ac67581b46bbac6d2"}
+{"ja":"はじめまして。","kana":"はじめまして。","ru":"Приятно познакомиться.","romaji":"hajimemashite.","transcription":"хадзимэмаситэ.","key":"n5-local-4205405713aa76e6f111"}
+{"ja":"ありがとうございました。","kana":"ありがとう ございました。","ru":"Большое спасибо.","romaji":"arigatō gozaimashita.","transcription":"аригато: годзаимасита.","key":"nx-c64f5f04eb7048935c49"}
+{"ja":"失礼します。","kana":"しつれい します。","ru":"Прошу прощения.","romaji":"shitsurei shimasu.","transcription":"сицурэй симас.","key":"n5-local-b3167abff85ab3986b6e"}
+{"ja":"どこから来ましたか。","kana":"どこ から きました か。","ru":"Откуда вы приехали?","romaji":"doko kara kimashita ka.","transcription":"доко кара кимасита ка.","key":"nx-297815a1eec3e787cb78"}
+{"ja":"ロシアから来ました。","kana":"ロシアからきました。","ru":"Я приехал из России.","romaji":"roshiakarakimashita.","transcription":"росиакаракимасита.","key":"nx-299862afbb0e1c479360"}
+{"ja":"カナダです。","kana":"カナダです。","ru":"Из Канады.","romaji":"kanada desu.","transcription":"канада дэс.","key":"nx-2c54ed4e24de23796e46"}
+{"ja":"学生です。","kana":"がくせい です。","ru":"Я студент.","romaji":"gakusei desu.","transcription":"гакусэй дэс.","key":"nx-9321f1d19b34a38820c9"}
+{"ja":"学生ですか。","kana":"がくせい です か。","ru":"Вы студент?","romaji":"gakusei desu ka.","transcription":"гакусэй дэс ка.","key":"nx-73a7aa26843ec669d408"}
+{"ja":"会社員です。","kana":"かいしゃいん です。","ru":"Я работаю в компании.","romaji":"kaishain desu.","transcription":"каисяин дэс.","key":"nx-6958d62c92427b0210b3"}
+{"ja":"田中です。","kana":"たなか です。","ru":"Я Танака.","romaji":"tanaka desu.","transcription":"танака дэс.","key":"nx-488e45e056da76d23b48"}
+{"ja":"山田です。お名前は。","kana":"やまだ です。 おなまえ [は] 。","ru":"Я Ямада. А вас как зовут?","romaji":"yamada desu. onamae wa .","transcription":"ямада дэс. онамаэ ва .","key":"nx-4918acf290b5ed60cc48"}
+{"ja":"二〇二号室に住んでいます。","kana":"にまるにごうしつ に すんで います。","ru":"Я живу в квартире 202.","romaji":"nimarunigōshitsu ni sunde imasu.","transcription":"нимаруниго:сицу ни сундэ имас.","key":"nx-9fe54b8f43526f03b73e"}
+{"ja":"よろしくお願いします。","kana":"よろしく おねがい します。","ru":"Рад знакомству.","romaji":"yoroshiku onegai shimasu.","transcription":"ёросику онэгаи симас.","key":"n5-local-fc63ad4a5347790eafb8"}
+{"ja":"いいえ、結構です。","kana":"いいえ、けっこう です。","ru":"Нет, спасибо.","romaji":"iie, kekkō desu.","transcription":"и:э,кэкко: дэс.","key":"nx-97be0eb12436d230f4db"}
+{"ja":"一緒に散歩しませんか。","kana":"いっしょ に さんぽ しません か。","ru":"Не прогуляться ли нам вместе?","romaji":"issho ni sanpo shimasen ka.","transcription":"иссё ни санпо симасэн ка.","key":"n5-grammar-19-1-1"}
+{"ja":"はい、ぜひ。","kana":"はい、ぜひ。","ru":"Да, с удовольствием.","romaji":"hai, zehi.","transcription":"хаи,дзэхи.","key":"nx-68bee98b3acbf1a4963a"}
+{"ja":"土曜日はどうですか。","kana":"どようび [は] どう です か。","ru":"Как насчёт субботы?","romaji":"doyōbi wa dō desu ka.","transcription":"доё:би ва до: дэс ка.","key":"nx-b83a55fd264b9e36a293"}
+{"ja":"午後二時に駅で会いましょう。","kana":"ごご にじ に えき で あいましょう。","ru":"Встретимся в два часа дня на станции.","romaji":"gogo niji ni eki de aimashō.","transcription":"гого нидзи ни эки дэ аимасё:.","key":"nx-7961a5e7ec637ac49042"}
+{"ja":"どこへ行きますか。","kana":"どこ [へ] いきます か。","ru":"Куда вы идёте?","romaji":"doko e ikimasu ka.","transcription":"доко э икимас ка.","key":"nx-813c77a343254025b2ee"}
+{"ja":"郵便局はどこですか。","kana":"ゆうびんきょく [は] どこ です か。","ru":"Где почта?","romaji":"yūbinkyoku wa doko desu ka.","transcription":"ю:бинкёку ва доко дэс ка.","key":"nx-c70283c66be626211321"}
+{"ja":"駅まで行きますか。","kana":"えき まで いきます か。","ru":"До станции доеду?","romaji":"eki made ikimasu ka.","transcription":"эки мадэ икимас ка.","key":"nx-f318b3aa91304d28a29e"}
+{"ja":"朝ご飯は何時からですか。","kana":"あさごはん [は] なんじ から です か。","ru":"С которого часа завтрак?","romaji":"asagohan wa nanji kara desu ka.","transcription":"асагохан ва нандзи кара дэс ка.","key":"nx-93b7dbd277d9bf7ee7bd"}
+{"ja":"銀行の右にあります。","kana":"ぎんこう の みぎ に あります。","ru":"Справа от банка.","romaji":"ginkō no migi ni arimasu.","transcription":"гинко: но миги ни аримас.","key":"nx-22e680c07b83d49520b3"}
+{"ja":"午後五時までですよ。","kana":"ごご ごじ まで です よ。","ru":"Открыто до пяти вечера.","romaji":"gogo goji made desu yo.","transcription":"гого годзи мадэ дэс ё.","key":"nx-adb371932ea819224969"}
+{"ja":"信号までまっすぐ行ってください。","kana":"しんごう まで まっすぐ いって ください。","ru":"Идите прямо до светофора.","romaji":"shingō made massugu itte kudasai.","transcription":"синго: мадэ массугу иттэ кудасаи.","key":"nx-f4ad612fc4a44c2e59be"}
+{"ja":"信号を右に曲がってください。","kana":"しんごう [を] みぎ に まがって ください。","ru":"У светофора поверните направо.","romaji":"shingō o migi ni magatte kudasai.","transcription":"синго: о миги ни магаттэ кудасаи.","key":"nx-6676129b46df6f72fec3"}
+{"ja":"駅の入口は左にあります。","kana":"えき の いりぐち [は] ひだり に あります。","ru":"Вход на станцию слева.","romaji":"eki no iriguchi wa hidari ni arimasu.","transcription":"эки но иригути ва хидари ни аримас.","key":"nx-ca91106cceb0048f6e80"}
+{"ja":"何をお探しですか。","kana":"なに [を] おさがし です か。","ru":"Что вы ищете?","romaji":"nani o osagashi desu ka.","transcription":"нани о осагаси дэс ка.","key":"nx-a6de488320b2904bc565"}
+{"ja":"トイレはどこですか。","kana":"トイレ [は] どこですか。","ru":"Где туалет?","romaji":"toire wa doko desu ka.","transcription":"тоирэ ва доко дэс ка.","key":"n5-local-bec2612393937544bf02"}
+{"ja":"三階にあります。","kana":"さんがい に あります。","ru":"На третьем этаже.","romaji":"sangai ni arimasu.","transcription":"сангаи ни аримас.","key":"nx-323ff2dd02344993816a"}
+{"ja":"本屋の隣です。","kana":"ほんや の となり です。","ru":"Рядом с книжным магазином.","romaji":"hon'ya no tonari desu.","transcription":"хоня но тонари дэс.","key":"nx-260c3d3bbdc5156995c3"}
+{"ja":"公園ですね。","kana":"こうえん です ね。","ru":"Вам в парк, верно?","romaji":"kōen desu ne.","transcription":"ко:эн дэс нэ.","key":"nx-a57610871c5bbc9ae707"}
+{"ja":"東口から出てください。","kana":"ひがしぐち から でて ください。","ru":"Выйдите через восточный выход.","romaji":"higashiguchi kara dete kudasai.","transcription":"хигасигути кара дэтэ кудасаи.","key":"nx-ff3c451374d0b7f93a51"}
+{"ja":"歩いて五分です。","kana":"あるいて ごふん です。","ru":"Пешком пять минут.","romaji":"aruite gofun desu.","transcription":"аруитэ гофун дэс.","key":"nx-d8746a2746e8ba1074d9"}
+{"ja":"りんごを三つください。","kana":"りんご [を] みっつ ください。","ru":"Три яблока, пожалуйста.","romaji":"ringo o mittsu kudasai.","transcription":"ринго о митцу кудасаи.","key":"nx-652c033cb46a06e9145b"}
+{"ja":"みかんも二つお願いします。","kana":"みかん も ふたつ おねがい します。","ru":"Ещё два мандарина, пожалуйста.","romaji":"mikan mo futatsu onegai shimasu.","transcription":"микан мо футацу онэгаи симас.","key":"nx-822bcc59dd8f5d2880f2"}
+{"ja":"全部で五百円ですね。","kana":"ぜんぶ で ごひゃくえん です ね。","ru":"Итого пятьсот иен, верно?","romaji":"zenbu de gohyakuen desu ne.","transcription":"дзэнбу дэ гохякуэн дэс нэ.","key":"nx-5645bc0a7e36fdf24b14"}
+{"ja":"袋は要りますか。","kana":"ふくろ [は] いります か。","ru":"Вам нужен пакет?","romaji":"fukuro wa irimasu ka.","transcription":"фукуро ва иримас ка.","key":"nx-57d37d8b6e5f7a0750d9"}
+{"ja":"はい、お願いします。","kana":"はい、おねがい します。","ru":"Да, пожалуйста.","romaji":"hai, onegai shimasu.","transcription":"хаи,онэгаи симас.","key":"nx-4782ed7d1eca9680c6b4"}
+{"ja":"六百八十円です。","kana":"ろっぴゃくはちじゅうえん です。","ru":"С вас 680 иен.","romaji":"roppyakuhachijūen desu.","transcription":"роппякухатидзю:эн дэс.","key":"nx-034cf18e6b1db187c883"}
+{"ja":"千円お預かりします。","kana":"せんえん おあずかり します。","ru":"Принимаю от вас тысячу иен.","romaji":"sen'en oazukari shimasu.","transcription":"сэнэн оадзукари симас.","key":"nx-fdc2cc0cff68e277a93b"}
+{"ja":"パンは一番下にあります。","kana":"パン [は] いちばんしたにあります。","ru":"Хлеб на самой нижней полке.","romaji":"pan wa ichibanshitaniarimasu.","transcription":"пан ва итибанситаниаримас.","key":"nx-09b138765fcc84b80da9"}
+{"ja":"いつもは二百円ですが、今日は百五十円です。","kana":"いつも [は] にひゃくえん です が、きょう [は] ひゃくごじゅうえん です。","ru":"Обычно 200 иен, а сегодня 150.","romaji":"itsumo wa nihyakuen desu ga, kyō wa hyakugojūen desu.","transcription":"ицумо ва нихякуэн дэс га,кё: ва хякугодзю:эн дэс.","key":"nx-e6ffbdfd6fe0fe1d7ee2"}
+{"ja":"二つですね。","kana":"ふたつ です ね。","ru":"Две, верно?","romaji":"futatsu desu ne.","transcription":"футацу дэс нэ.","key":"nx-0dfe58e1e8a44c363b37"}
+{"ja":"これは小さいですね。","kana":"これ [は] ちいさい です ね。","ru":"Эта мала, да?","romaji":"kore wa chiisai desu ne.","transcription":"корэ ва ти:саи дэс нэ.","key":"nx-04a9db79b739133393e5"}
+{"ja":"白と青と黒があります。","kana":"しろ と あお と くろ が あります。","ru":"Есть белый, синий и чёрный.","romaji":"shiro to ao to kuro ga arimasu.","transcription":"сиро то ао то куро га аримас.","key":"nx-9135c484d89bf9e0ad8e"}
+{"ja":"お支払いはどうしますか。","kana":"おしはらい [は] どう します か。","ru":"Как будете оплачивать?","romaji":"oshiharai wa dō shimasu ka.","transcription":"осихараи ва до: симас ка.","key":"nx-526fdde71a5844e08d64"}
+{"ja":"カードで払えますか。","kana":"カードではらえますか。","ru":"Можно оплатить картой?","romaji":"kādodeharaemasuka.","transcription":"ка:додэхараэмасука.","key":"nx-b4e885c4b9383c5cfd99"}
+{"ja":"お会計をお願いします。","kana":"おかいけい [を] おねがい します。","ru":"Счёт, пожалуйста.","romaji":"okaikei o onegai shimasu.","transcription":"окаикэй о онэгаи симас.","key":"nx-2e86e07f7c70e5a123d1"}
+{"ja":"お飲み物は何にしますか。","kana":"おのみもの [は] なに に します か。","ru":"Какой напиток выберете?","romaji":"onomimono wa nani ni shimasu ka.","transcription":"ономимоно ва нани ни симас ка.","key":"nx-b28851f33a18344211f2"}
+{"ja":"温かいお茶をください。","kana":"あたたかい おちゃ [を] ください。","ru":"Тёплый чай, пожалуйста.","romaji":"atatakai ocha o kudasai.","transcription":"ататакаи отя о кудасаи.","key":"nx-bbf2f1862923bfe930ac"}
+{"ja":"水をお願いします。","kana":"みず [を] おねがい します。","ru":"Воды, пожалуйста.","romaji":"mizu o onegai shimasu.","transcription":"мидзу о онэгаи симас.","key":"n5-grammar-24-2-2"}
+{"ja":"コーヒーをお願いします。","kana":"コーヒー [を] おねがいします。","ru":"Кофе, пожалуйста.","romaji":"kōhī o onegaishimasu.","transcription":"ко:хи: о онэгаисимас.","key":"nx-6daacfbc22576d80f18f"}
+{"ja":"砂糖は要りますか。","kana":"さとう [は] いります か。","ru":"Нужен сахар?","romaji":"satō wa irimasu ka.","transcription":"сато: ва иримас ка.","key":"nx-1dbe4b40c91e1015bd37"}
+{"ja":"メニューをお願いします。","kana":"メニュー [を] おねがいします。","ru":"Меню, пожалуйста.","romaji":"menyū o onegaishimasu.","transcription":"мэню: о онэгаисимас.","key":"nx-8b1b9aaf25636a053238"}
+{"ja":"ほかに何か。","kana":"ほか に なにか。","ru":"Что-нибудь ещё?","romaji":"hoka ni nanika.","transcription":"хока ни наника.","key":"nx-cc55b41d9168f39f7993"}
+{"ja":"何名様ですか。","kana":"なんめいさま です か。","ru":"На сколько человек?","romaji":"nanmeisama desu ka.","transcription":"нанмэйсама дэс ка.","key":"nx-f987fd48e73220005e21"}
+{"ja":"二人です。","kana":"ふたり です。","ru":"Нас двое.","romaji":"futari desu.","transcription":"футари дэс.","key":"nx-280b3b75f02f06d5e54d"}
+{"ja":"三つください。","kana":"みっつ ください。","ru":"Дайте три, пожалуйста.","romaji":"mittsu kudasai.","transcription":"митцу кудасаи.","key":"nx-10ff831541938b418df9"}
+{"ja":"二枚お願いします。","kana":"にまい おねがい します。","ru":"Два, пожалуйста.","romaji":"nimai onegai shimasu.","transcription":"нимаи онэгаи симас.","key":"nx-ef7a9b38a2a52719cc66"}
+{"ja":"こちらへどうぞ。","kana":"こちら [へ] どうぞ。","ru":"Сюда, пожалуйста.","romaji":"kochira e dōzo.","transcription":"котира э до:дзо.","key":"nx-6e00354352a197059157"}
+{"ja":"今日のランチは一つ八百円です。","kana":"きょう の ランチ [は] ひとつ はっぴゃくえん です。","ru":"Один комплексный обед сегодня стоит 800 иен.","romaji":"kyō no ranchi wa hitotsu happyakuen desu.","transcription":"кё: но ранти ва хитоцу хаппякуэн дэс.","key":"nx-edbaceeefee398d33fae"}
+{"ja":"ご注文は。","kana":"ごちゅうもん [は] 。","ru":"Что закажете?","romaji":"gochūmon wa .","transcription":"готю:мон ва .","key":"nx-960bb0345befdbc59319"}
+{"ja":"卵のアレルギーがあります。","kana":"たまごのアレルギーがあります。","ru":"У меня аллергия на яйца.","romaji":"tamagonoarerugīgaarimasu.","transcription":"тамагоноарэруги:гааримас.","key":"nx-d3add3e3987562982e9b"}
+{"ja":"このサンドイッチには卵が入っています。","kana":"このサンドイッチに [は] たまごがはいっています。","ru":"В этом сэндвиче есть яйца.","romaji":"konosandoitchini wa tamagogahaitteimasu.","transcription":"коносандоиттини ва тамагогахаиттэймас.","key":"nx-1ae638c94ab63769cb6b"}
+{"ja":"サンドイッチになさいますか。","kana":"サンドイッチになさいますか。","ru":"Будете сэндвич?","romaji":"sandoitchininasaimasuka.","transcription":"сандоиттининасаимасука.","key":"nx-32e0845e1209f81d5b2d"}
+{"ja":"何を飲みますか。","kana":"なに [を] のみます か。","ru":"Что будете пить?","romaji":"nani o nomimasu ka.","transcription":"нани о номимас ка.","key":"nx-5f37a627b6aecbc44fc4"}
+{"ja":"店内でお召し上がりですか。","kana":"てんない で おめしあがり です か。","ru":"Будете здесь?","romaji":"tennai de omeshiagari desu ka.","transcription":"тэннаи дэ омэсиагари дэс ка.","key":"nx-aeb9db590fd13ad486f9"}
+{"ja":"持ち帰りでお願いします。","kana":"もちかえり で おねがい します。","ru":"С собой, пожалуйста.","romaji":"mochikaeri de onegai shimasu.","transcription":"мотикаэри дэ онэгаи симас.","key":"nx-164398c5b9a6ef6e0264"}
+{"ja":"番号は十二番です。","kana":"ばんごう [は] じゅうにばん です。","ru":"Ваш номер 12.","romaji":"bangō wa jūniban desu.","transcription":"банго: ва дзю:нибан дэс.","key":"nx-bfd7e954cb7a3800ab19"}
+{"ja":"どちらまでですか。","kana":"どちら まで です か。","ru":"Куда вам ехать?","romaji":"dochira made desu ka.","transcription":"дотира мадэ дэс ка.","key":"nx-5d68a142387fb19650ec"}
+{"ja":"東京駅までお願いします。","kana":"とうきょうえき まで おねがい します。","ru":"До станции Токио, пожалуйста.","romaji":"tōkyōeki made onegai shimasu.","transcription":"то:кё:эки мадэ онэгаи симас.","key":"nx-1459e85444548609cc64"}
+{"ja":"このバスは駅へ行きますか。","kana":"このバス [は] えき [へ] いきますか。","ru":"Этот автобус идёт к станции?","romaji":"konobasu wa eki e ikimasuka.","transcription":"конобасу ва эки э икимасука.","key":"nx-2e5312a2b5649aa09e03"}
+{"ja":"一枚三百円です。","kana":"いちまい さんびゃくえん です。","ru":"Один билет стоит 300 иен.","romaji":"ichimai sanbyakuen desu.","transcription":"итимаи санбякуэн дэс.","key":"nx-932ce44a624d48101c70"}
+{"ja":"四番線です。","kana":"よんばんせん です。","ru":"Четвёртый путь.","romaji":"yonbansen desu.","transcription":"ёнбансэн дэс.","key":"nx-a28fc0ea8f53b155a989"}
+{"ja":"いいえ、空港へ行きます。","kana":"いいえ、くうこう [へ] いきます。","ru":"Нет, этот автобус идёт в аэропорт.","romaji":"iie, kūkō e ikimasu.","transcription":"и:э,ку:ко: э икимас.","key":"nx-1295c5a796efff0085fc"}
+{"ja":"こんにちは。","kana":"こんにち [は] 。","ru":"Здравствуйте.","romaji":"konnichi wa .","transcription":"коннити ва .","key":"nx-b1e29677ee2af2233bc8"}
+{"ja":"はい、駅まで行きます。","kana":"はい、えき まで いきます。","ru":"Да, до станции.","romaji":"hai, eki made ikimasu.","transcription":"хаи,эки мадэ икимас.","key":"nx-60486f083f7bd01eada9"}
+{"ja":"次の電車は午前十一時に出ます。","kana":"つぎ の でんしゃ [は] ごぜん じゅういちじ に でます。","ru":"Следующий поезд отправляется в 11 утра.","romaji":"tsugi no densha wa gozen jūichiji ni demasu.","transcription":"цуги но дэнся ва годзэн дзю:итидзи ни дэмас.","key":"nx-ea472e5ec54fa83459a3"}
+{"ja":"十一時四十分に着きます。","kana":"じゅういちじ よんじゅっぷん に つきます。","ru":"Прибудет в 11:40.","romaji":"jūichiji yonjuppun ni tsukimasu.","transcription":"дзю:итидзи ёндзюппун ни цукимас.","key":"nx-4efa30115052989aacda"}
+{"ja":"その次の電車は十一時五十五分に着きます。","kana":"その つぎ の でんしゃ [は] じゅういちじ ごじゅうごふん に つきます。","ru":"Следующий после него поезд прибывает в 11:55.","romaji":"sono tsugi no densha wa jūichiji gojūgofun ni tsukimasu.","transcription":"соно цуги но дэнся ва дзю:итидзи годзю:гофун ни цукимас.","key":"nx-9fe84ddf66a8e09c35b4"}
+{"ja":"ここは市役所前です。","kana":"ここ [は] しやくしょまえ です。","ru":"Сейчас остановка «Мэрия».","romaji":"koko wa shiyakushomae desu.","transcription":"коко ва сиякусёмаэ дэс.","key":"nx-e8562297da5c314eb20b"}
+{"ja":"次は病院前です。","kana":"つぎ [は] びょういんまえ です。","ru":"Следующая остановка у больницы.","romaji":"tsugi wa byōinmae desu.","transcription":"цуги ва бё:инмаэ дэс.","key":"nx-1d9b5042c5cf7b020087"}
+{"ja":"後ろのドアから降りてください。","kana":"うしろのドアからおりてください。","ru":"Выходите через заднюю дверь.","romaji":"ushironodoakaraoritekudasai.","transcription":"усиронодоакараоритэкудасаи.","key":"nx-6166678b8b2768e12ee5"}
+{"ja":"お名前をお願いします。","kana":"おなまえ [を] おねがい します。","ru":"Ваше имя, пожалуйста.","romaji":"onamae o onegai shimasu.","transcription":"онамаэ о онэгаи симас.","key":"nx-d67ef107ebf3e860f4c2"}
+{"ja":"二泊ですね。","kana":"にはく です ね。","ru":"Две ночи, верно?","romaji":"nihaku desu ne.","transcription":"нихаку дэс нэ.","key":"nx-dd7af1b8c6e8ea193d86"}
+{"ja":"お部屋は三〇五号室です。","kana":"おへや [は] さんまるごごうしつ です。","ru":"Ваш номер 305.","romaji":"oheya wa sanmarugogōshitsu desu.","transcription":"охэя ва санмаругого:сицу дэс.","key":"nx-03beb288975f6d1b6a11"}
+{"ja":"おはようございます。","kana":"おはようございます。","ru":"Доброе утро.","romaji":"ohayōgozaimasu.","transcription":"охаё:годзаимас.","key":"n5-local-d7d192bdd1e9c1c6ad11"}
+{"ja":"朝食は六時から九時までです。","kana":"ちょうしょく [は] ろくじ から くじ まで です。","ru":"Завтрак с шести до девяти.","romaji":"chōshoku wa rokuji kara kuji made desu.","transcription":"тё:сёку ва рокудзи кара кудзи мадэ дэс.","key":"nx-ca5811839a814384f329"}
+{"ja":"レストランは二階です。","kana":"レストラン [は] にかいです。","ru":"Ресторан на втором этаже.","romaji":"resutoran wa nikai desu.","transcription":"рэсуторан ва никаи дэс.","key":"nx-c535cd02aeefb46f3eea"}
+{"ja":"どうなさいましたか。","kana":"どう なさいました か。","ru":"Что случилось?","romaji":"dō nasaimashita ka.","transcription":"до: насаимасита ка.","key":"nx-5b207f7fae8f2cf80fc0"}
+{"ja":"タオルをお願いします。","kana":"タオル [を] おねがいします。","ru":"Полотенце, пожалуйста.","romaji":"taoru o onegaishimasu.","transcription":"таору о онэгаисимас.","key":"nx-80abe848ee65d2c3db77"}
+{"ja":"何枚ですか。","kana":"なんまい です か。","ru":"Сколько штук?","romaji":"nanmai desu ka.","transcription":"нанмаи дэс ка.","key":"nx-0bb9a6caa56236f3716e"}
+{"ja":"ペンを二本お願いします。","kana":"ペン [を] にほん おねがい します。","ru":"Две ручки, пожалуйста.","romaji":"pen o nihon onegai shimasu.","transcription":"пэн о нихон онэгаи симас.","key":"nx-0b76be5336ebf8ab6f02"}
+{"ja":"チェックアウトは午前十時までです。","kana":"チェックアウト [は] ごぜんじゅうじまでです。","ru":"Выезд до десяти утра.","romaji":"chekkuauto wa gozenjūjimade desu.","transcription":"тэккуауто ва годзэндзю:дзимадэ дэс.","key":"nx-4c6845f81650f636f3f6"}
+{"ja":"どうぞ、お入りください。","kana":"どうぞ、おはいりください。","ru":"Пожалуйста, входите.","romaji":"dōzo, ohairikudasai.","transcription":"до:дзо,охаирикудасаи.","key":"nx-ffa5892e840d51588591"}
+{"ja":"お先に失礼します。","kana":"おさき に しつれい します。","ru":"Я ухожу раньше вас, до свидания.","romaji":"osaki ni shitsurei shimasu.","transcription":"осаки ни сицурэй симас.","key":"nx-4278af87a1e762671980"}
+{"ja":"今、何をしていますか。","kana":"いま、なに [を] して います か。","ru":"Чем вы сейчас занимаетесь?","romaji":"ima, nani o shite imasu ka.","transcription":"има,нани о ситэ имас ка.","key":"nx-1fbdd86845b4537528be"}
+{"ja":"申し訳ありません。","kana":"もうしわけ ありません。","ru":"Прошу прощения.","romaji":"mōshiwake arimasen.","transcription":"мо:сивакэ аримасэн.","key":"nx-3479bdd2415fb9b1c429"}
+{"ja":"前はどんな仕事をしていましたか。","kana":"まえ [は] どんな しごと [を] して いました か。","ru":"Кем вы работали раньше?","romaji":"mae wa donna shigoto o shite imashita ka.","transcription":"маэ ва донна сигото о ситэ имасита ка.","key":"nx-2553a16f4c26394b8948"}
+{"ja":"店で働いていました。","kana":"みせ で はたらいて いました。","ru":"Я работал в магазине.","romaji":"mise de hataraite imashita.","transcription":"мисэ дэ хатараитэ имасита.","key":"nx-3097e15b9e514adc2597"}
+{"ja":"今、日本語を勉強しています。","kana":"いま、にほんご [を] べんきょう して います。","ru":"Сейчас я учу японский.","romaji":"ima, nihongo o benkyō shite imasu.","transcription":"има,нихонго о бэнкё: ситэ имас.","key":"nx-f0f67ab459202a22eb99"}
+{"ja":"どのくらい働きましたか。","kana":"どの くらい はたらきました か。","ru":"Сколько времени вы работали?","romaji":"dono kurai hatarakimashita ka.","transcription":"доно кураи хатаракимасита ка.","key":"nx-15dc2a37a307bc3e89c4"}
+{"ja":"二年です。","kana":"にねん です。","ru":"Два года.","romaji":"ninen desu.","transcription":"нинэн дэс.","key":"nx-b5d62306c1aabc0b2bff"}
+{"ja":"二か月です。","kana":"にかげつ です。","ru":"Два месяца.","romaji":"nikagetsu desu.","transcription":"никагэцу дэс.","key":"nx-d9f153f7c00e45617f80"}
+{"ja":"レジの仕事はできますか。","kana":"レジのしごと [は] できますか。","ru":"Вы умеете работать на кассе?","romaji":"rejinoshigoto wa dekimasuka.","transcription":"рэдзиносигото ва дэкимасука.","key":"nx-9f243ce1eb596e357984"}
+{"ja":"はい、できます。","kana":"はい、できます。","ru":"Да, умею.","romaji":"hai, dekimasu.","transcription":"хаи,дэкимас.","key":"nx-37841537b6781db98a8d"}
+{"ja":"日本語は少し話せます。","kana":"にほんご [は] すこし はなせます。","ru":"Немного говорю по-японски.","romaji":"nihongo wa sukoshi hanasemasu.","transcription":"нихонго ва сукоси ханасэмас.","key":"nx-7182d82d603db204666a"}
+{"ja":"日本語はどのくらい話せますか。","kana":"にほんご [は] どの くらい はなせます か。","ru":"Насколько хорошо вы говорите по-японски?","romaji":"nihongo wa dono kurai hanasemasu ka.","transcription":"нихонго ва доно кураи ханасэмас ка.","key":"nx-1003816e56853b9693da"}
+{"ja":"日本語は全然話せません。","kana":"にほんご [は] ぜんぜん はなせません。","ru":"Совсем не говорю по-японски.","romaji":"nihongo wa zenzen hanasemasen.","transcription":"нихонго ва дзэндзэн ханасэмасэн.","key":"nx-5c06517859d9dccd44e5"}
+{"ja":"電話で予約を受けたことがありますか。","kana":"でんわ で よやく [を] うけた こと が あります か。","ru":"Вы когда-нибудь принимали бронирования по телефону?","romaji":"denwa de yoyaku o uketa koto ga arimasu ka.","transcription":"дэнва дэ ёяку о укэта кото га аримас ка.","key":"nx-018f6330017752e31684"}
+{"ja":"もう少しゆっくり話していただけますか。","kana":"もう すこし ゆっくり はなして いただけます か。","ru":"Не могли бы вы говорить немного медленнее?","romaji":"mō sukoshi yukkuri hanashite itadakemasu ka.","transcription":"мо: сукоси юккури ханаситэ итадакэмас ка.","key":"nx-1f4cf5b75c816b3c6228"}
+{"ja":"すみません、よく分かりません。","kana":"すみません、よく わかりません。","ru":"Извините, не совсем понимаю.","romaji":"sumimasen, yoku wakarimasen.","transcription":"сумимасэн,ёку вакаримасэн.","key":"nx-35dad9c56cbe6625690c"}
+{"ja":"いいえ、ありません。","kana":"いいえ、ありません。","ru":"Нет, не приходилось.","romaji":"iie, arimasen.","transcription":"и:э,аримасэн.","key":"nx-53d39561873695994dc8"}
+{"ja":"はい、あります。","kana":"はい、あります。","ru":"Да, приходилось.","romaji":"hai, arimasu.","transcription":"хаи,аримас.","key":"nx-5dd868bafe85c85e5a4c"}
+{"ja":"土曜日は働けますか。","kana":"どようび [は] はたらけます か。","ru":"Вы можете работать по субботам?","romaji":"doyōbi wa hatarakemasu ka.","transcription":"доё:би ва хатаракэмас ка.","key":"nx-2b673553f59b6d162705"}
+{"ja":"はい、働けます。","kana":"はい、はたらけます。","ru":"Да, могу работать.","romaji":"hai, hatarakemasu.","transcription":"хаи,хатаракэмас.","key":"nx-b09ae5b3ffb77677b1dd"}
+{"ja":"いいえ、働けません。","kana":"いいえ、はたらけません。","ru":"Нет, не могу работать.","romaji":"iie, hatarakemasen.","transcription":"и:э,хатаракэмасэн.","key":"nx-772fe3d58711d5473521"}
+{"ja":"朝九時から午後四時までです。","kana":"あさ くじ から ごご よじ まで です。","ru":"С девяти утра до четырёх дня.","romaji":"asa kuji kara gogo yoji made desu.","transcription":"аса кудзи кара гого ёдзи мадэ дэс.","key":"nx-a4a0c933b20c474adc1a"}
+{"ja":"何か質問はありますか。","kana":"なにか しつもん [は] あります か。","ru":"Есть вопросы?","romaji":"nanika shitsumon wa arimasu ka.","transcription":"наника сицумон ва аримас ка.","key":"nx-46d068137cd530798a45"}
+{"ja":"勤務地はどちらですか。","kana":"きんむち [は] どちら です か。","ru":"Где находится место работы?","romaji":"kinmuchi wa dochira desu ka.","transcription":"кинмути ва дотира дэс ка.","key":"nx-c52e63962fd711b2d95e"}
+{"ja":"お仕事は何ですか。","kana":"おしごと [は] なん です か。","ru":"Кем вы работаете?","romaji":"oshigoto wa nan desu ka.","transcription":"осигото ва нан дэс ка.","key":"nx-7330033081990cc9f6fb"}
+{"ja":"駅前の店です。今日はこれで終わりです。","kana":"えきまえ の みせ です。 きょう [は] これ で おわり です。","ru":"Магазин у станции. На сегодня всё.","romaji":"ekimae no mise desu. kyō wa kore de owari desu.","transcription":"экимаэ но мисэ дэс. кё: ва корэ дэ овари дэс.","key":"nx-ea01c1336cc79031a3d6"}
+{"ja":"こちらが店長の佐藤さんです。","kana":"こちら が てんちょう の さとうさん です。","ru":"Это управляющий магазином Сато.","romaji":"kochira ga tenchō no satōsan desu.","transcription":"котира га тэнтё: но сато:сан дэс.","key":"nx-381483ed888407760f82"}
+{"ja":"あなたの机は窓の隣です。","kana":"あなた の つくえ [は] まど の となり です。","ru":"Ваш стол возле окна.","romaji":"anata no tsukue wa mado no tonari desu.","transcription":"аната но цукуэ ва мадо но тонари дэс.","key":"nx-b05a20e51795fb153905"}
+{"ja":"この箱をお願いします。","kana":"この はこ [を] おねがい します。","ru":"Займитесь этой коробкой, пожалуйста.","romaji":"kono hako o onegai shimasu.","transcription":"коно хако о онэгаи симас.","key":"nx-7ea50ed61b3d0fe2c454"}
+{"ja":"これはどこに置きますか。","kana":"これ [は] どこ に おきます か。","ru":"Куда это положить?","romaji":"kore wa doko ni okimasu ka.","transcription":"корэ ва доко ни окимас ка.","key":"nx-ac5cdf273a3374ef4dac"}
+{"ja":"はい、分かりました。","kana":"はい、わかりました。","ru":"Да, понятно.","romaji":"hai, wakarimashita.","transcription":"хаи,вакаримасита.","key":"nx-0b7845529e8c3c10962f"}
+{"ja":"終わりました。","kana":"おわりました。","ru":"Закончил.","romaji":"owarimashita.","transcription":"оваримасита.","key":"nx-fac5423a3086d855690c"}
+{"ja":"この箱を机の下に置いてください。","kana":"この はこ [を] つくえ の した に おいて ください。","ru":"Поставьте эту коробку под стол.","romaji":"kono hako o tsukue no shita ni oite kudasai.","transcription":"коно хако о цукуэ но сита ни оитэ кудасаи.","key":"nx-757ad6f19f2cfd564468"}
+{"ja":"次はこの大きい箱です。","kana":"つぎ [は] この おおきい はこ です。","ru":"Дальше вот эта большая коробка.","romaji":"tsugi wa kono ōkii hako desu.","transcription":"цуги ва коно о:ки: хако дэс.","key":"nx-5e6bb530d70fee61303d"}
+{"ja":"すみません、手伝っていただけますか。","kana":"すみません、てつだって いただけます か。","ru":"Извините, не могли бы вы помочь?","romaji":"sumimasen, tetsudatte itadakemasu ka.","transcription":"сумимасэн,тэцудаттэ итадакэмас ка.","key":"nx-691bb3097f02db529bfd"}
+{"ja":"紙を持ってきてください。","kana":"かみ [を] もって きて ください。","ru":"Принесите бумагу.","romaji":"kami o motte kite kudasai.","transcription":"ками о моттэ китэ кудасаи.","key":"nx-3ed172127060d91011fb"}
+{"ja":"会議は午後三時からです。","kana":"かいぎ [は] ごご さんじ から です。","ru":"Совещание с трёх часов дня.","romaji":"kaigi wa gogo sanji kara desu.","transcription":"каиги ва гого сандзи кара дэс.","key":"nx-4d58d0fa87f32fb91956"}
+{"ja":"準備は終わりましたか。","kana":"じゅんび [は] おわりました か。","ru":"Подготовка закончена?","romaji":"junbi wa owarimashita ka.","transcription":"дзюнби ва оваримасита ка.","key":"nx-1622571a8e7c00ebee51"}
+{"ja":"注文してもいいですか。","kana":"ちゅうもん しても いい です か。","ru":"Можно сделать заказ?","romaji":"chūmon shitemo ii desu ka.","transcription":"тю:мон ситэмо и: дэс ка.","key":"nx-4f4d8944b8e4a606d1a3"}
+{"ja":"はい、どうぞ。","kana":"はい、どうぞ。","ru":"Да, пожалуйста.","romaji":"hai, dōzo.","transcription":"хаи,до:дзо.","key":"nx-dc2cec837c67e422e23e"}
+{"ja":"すみません、お茶を頼みました。","kana":"すみません、おちゃ [を] たのみました。","ru":"Извините, я заказывал чай.","romaji":"sumimasen, ocha o tanomimashita.","transcription":"сумимасэн,отя о таномимасита.","key":"nx-10773e97178bd645dfc9"}
+{"ja":"まず、鉛筆を取ってください。","kana":"まず、えんぴつ [を] とって ください。","ru":"Сначала возьмите карандаш.","romaji":"mazu, enpitsu o totte kudasai.","transcription":"мадзу,энпицу о тоттэ кудасаи.","key":"nx-99d231322d71ef210d7e"}
+{"ja":"次に、ここに線を引いてください。","kana":"つぎ に、ここ に せん [を] ひいて ください。","ru":"Затем проведите здесь линию.","romaji":"tsugi ni, koko ni sen o hiite kudasai.","transcription":"цуги ни,коко ни сэн о хи:тэ кудасаи.","key":"nx-88672bb86957179f4b8a"}
+{"ja":"見本を見せていただけますか。","kana":"みほん [を] みせて いただけます か。","ru":"Не могли бы вы показать образец?","romaji":"mihon o misete itadakemasu ka.","transcription":"михон о мисэтэ итадакэмас ка.","key":"nx-a2ed538fe0e06a31ed86"}
+{"ja":"左から右に引きます。","kana":"ひだり から みぎ に ひきます。","ru":"Проводим слева направо.","romaji":"hidari kara migi ni hikimasu.","transcription":"хидари кара миги ни хикимас.","key":"nx-b90cc21a3e2c44d1ab7c"}
+{"ja":"少し休みましょう。","kana":"すこし やすみましょう。","ru":"Давайте немного отдохнём.","romaji":"sukoshi yasumimashō.","transcription":"сукоси ясумимасё:.","key":"nx-1febe2643eb1702180f9"}
+{"ja":"休憩は何時までですか。","kana":"きゅうけい [は] なんじ まで です か。","ru":"До которого часа перерыв?","romaji":"kyūkei wa nanji made desu ka.","transcription":"кю:кэй ва нандзи мадэ дэс ка.","key":"nx-e47ab5c823213e7d5a6f"}
+{"ja":"午後一時に戻ってください。","kana":"ごご いちじ に もどって ください。","ru":"Возвращайтесь в час дня.","romaji":"gogo ichiji ni modotte kudasai.","transcription":"гого итидзи ни модоттэ кудасаи.","key":"nx-294dd2ed1304473e2fd6"}
+{"ja":"今日はもう帰ってもいいですよ。","kana":"きょう [は] もう かえっても いい です よ。","ru":"Сегодня вы уже можете идти домой.","romaji":"kyō wa mō kaettemo ii desu yo.","transcription":"кё: ва мо: каэттэмо и: дэс ё.","key":"nx-2d5e11045269c7818df8"}
+{"ja":"薬局は銀行の左です。","kana":"やっきょく [は] ぎんこう の ひだり です。","ru":"Аптека слева от банка.","romaji":"yakkyoku wa ginkō no hidari desu.","transcription":"яккёку ва гинко: но хидари дэс.","key":"nx-561dcd5c0cdda58a9e4a"}
+{"ja":"今日はどうしましたか。","kana":"きょう [は] どう しました か。","ru":"Что вас беспокоит сегодня?","romaji":"kyō wa dō shimashita ka.","transcription":"кё: ва до: симасита ка.","key":"nx-e8b8564635cb5824c62f"}
+{"ja":"頭が痛いです。","kana":"あたま が いたい です。","ru":"Болит голова.","romaji":"atama ga itai desu.","transcription":"атама га итаи дэс.","key":"nx-8cbb0c43117c4b505cd4"}
+{"ja":"お腹が痛いです。","kana":"おなか が いたい です。","ru":"Болит живот.","romaji":"onaka ga itai desu.","transcription":"онака га итаи дэс.","key":"nx-1835c1f4f4ccaa2fa87e"}
+{"ja":"熱があります。","kana":"ねつ が あります。","ru":"У меня температура.","romaji":"netsu ga arimasu.","transcription":"нэцу га аримас.","key":"nx-9ba7be573b0a1b26f98b"}
+{"ja":"いつからですか。","kana":"いつ から です か。","ru":"С каких пор?","romaji":"itsu kara desu ka.","transcription":"ицу кара дэс ка.","key":"nx-6cba289b11e3a692e7ec"}
+{"ja":"昨日からです。","kana":"きのう から です。","ru":"Со вчерашнего дня.","romaji":"kinō kara desu.","transcription":"кино: кара дэс.","key":"nx-e68b3cc18e3b18197686"}
+{"ja":"今朝からです。","kana":"けさ から です。","ru":"С сегодняшнего утра.","romaji":"kesa kara desu.","transcription":"кэса кара дэс.","key":"nx-2b6df2e78781e25fa283"}
+{"ja":"あの青い椅子に座ってください。","kana":"あの あおい いす に すわって ください。","ru":"Сядьте на тот синий стул.","romaji":"ano aoi isu ni suwatte kudasai.","transcription":"ано аои ису ни суваттэ кудасаи.","key":"nx-49413afcdcb118dd8081"}
+{"ja":"電車にかばんを忘れました。","kana":"でんしゃ に かばん [を] わすれました。","ru":"Я забыл сумку в поезде.","romaji":"densha ni kaban o wasuremashita.","transcription":"дэнся ни кабан о васурэмасита.","key":"nx-f3c9df97d0ed3a70278d"}
+{"ja":"何色ですか。","kana":"なにいろ です か。","ru":"Какого цвета?","romaji":"naniiro desu ka.","transcription":"нани:ро дэс ка.","key":"nx-7b2d3f7ca4588335d3cb"}
+{"ja":"黒です。","kana":"くろ です。","ru":"Чёрная.","romaji":"kuro desu.","transcription":"куро дэс.","key":"nx-2ed40abe218f9b2b4943"}
+{"ja":"白です。","kana":"しろ です。","ru":"Белая.","romaji":"shiro desu.","transcription":"сиро дэс.","key":"nx-85664af8dc1f305da576"}
+{"ja":"青です。","kana":"あお です。","ru":"Синяя.","romaji":"ao desu.","transcription":"ао дэс.","key":"nx-e6e5258efd34f4ee307e"}
+{"ja":"二番の窓口に行ってください。","kana":"にばん の まどぐち に いって ください。","ru":"Пройдите к окну номер два.","romaji":"niban no madoguchi ni itte kudasai.","transcription":"нибан но мадогути ни иттэ кудасаи.","key":"nx-654b8fdeecbe9e7a8ecd"}
+{"ja":"ここで充電してもいいですか。","kana":"ここ で じゅうでん しても いい です か。","ru":"Здесь можно зарядить устройство?","romaji":"koko de jūden shitemo ii desu ka.","transcription":"коко дэ дзю:дэн ситэмо и: дэс ка.","key":"nx-35d5b0c8766c947b90f8"}
+{"ja":"入口から見て、右の壁にコンセントがあります。","kana":"いりぐちからみて、みぎのかべにコンセントがあります。","ru":"Если смотреть от входа, розетка на правой стене.","romaji":"iriguchikaramite, miginokabenikonsentogaarimasu.","transcription":"иригутикарамитэ,мигинокабэниконсэнтогааримас.","key":"nx-dd2ebe62705ec3f57ffb"}
+{"ja":"携帯電話だけお願いします。","kana":"けいたいでんわ だけ おねがい します。","ru":"Только мобильные телефоны, пожалуйста.","romaji":"keitaidenwa dake onegai shimasu.","transcription":"кэйтаидэнва дакэ онэгаи симас.","key":"nx-6db9063094e1df92965b"}
+{"ja":"大丈夫ですか。","kana":"だいじょうぶ です か。","ru":"С вами всё в порядке?","romaji":"daijōbu desu ka.","transcription":"даидзё:бу дэс ка.","key":"nx-b7bd96edc117a5f0fcaf"}
+{"ja":"助けてください。","kana":"たすけて ください。","ru":"Помогите, пожалуйста.","romaji":"tasukete kudasai.","transcription":"тасукэтэ кудасаи.","key":"nx-2aadd24bf5e0dc66b4f8"}
+{"ja":"はい、大丈夫です。","kana":"はい、だいじょうぶ です。","ru":"Да, всё в порядке.","romaji":"hai, daijōbu desu.","transcription":"хаи,даидзё:бу дэс.","key":"nx-1f6ee3d9314879282bcd"}
+{"ja":"携帯電話をなくしました。","kana":"けいたいでんわ [を] なくしました。","ru":"Я потерял телефон.","romaji":"keitaidenwa o nakushimashita.","transcription":"кэйтаидэнва о накусимасита.","key":"nx-8b9fc99f93a6e46669b6"}
+{"ja":"フロントで聞いてください。","kana":"フロントできいてください。","ru":"Спросите на стойке регистрации.","romaji":"furontodekiitekudasai.","transcription":"фуронтодэки:тэкудасаи.","key":"nx-a1e3a8bc55d64e7376ce"}
+{"ja":"日曜日はどうですか。","kana":"にちようび [は] どう です か。","ru":"Как насчёт воскресенья?","romaji":"nichiyōbi wa dō desu ka.","transcription":"нитиё:би ва до: дэс ка.","key":"nx-6efb0a00f69c8996d10d"}
+{"ja":"では、日曜日の午後二時に会いましょう。","kana":"で [は] 、にちようび の ごご にじ に あいましょう。","ru":"Тогда встретимся в воскресенье в два часа дня.","romaji":"de wa , nichiyōbi no gogo niji ni aimashō.","transcription":"дэ ва ,нитиё:би но гого нидзи ни аимасё:.","key":"nx-dc910816c75e531b1b8e"}
+{"ja":"駅の前でいいですか。","kana":"えき の まえ で いい です か。","ru":"У станции вас устроит?","romaji":"eki no mae de ii desu ka.","transcription":"эки но маэ дэ и: дэс ка.","key":"nx-64e1c15f4df6f0651828"}
+{"ja":"今、どこですか。","kana":"いま、どこ です か。","ru":"Где вы сейчас?","romaji":"ima, doko desu ka.","transcription":"има,доко дэс ка.","key":"nx-7cd008088f11dc690020"}
+{"ja":"すみません、十分遅れます。","kana":"すみません、じゅっぷん おくれます。","ru":"Извините, опоздаю на десять минут.","romaji":"sumimasen, juppun okuremasu.","transcription":"сумимасэн,дзюппун окурэмас.","key":"nx-88e74d62eecc05e3103d"}
+{"ja":"何時に着きますか。","kana":"なんじ に つきます か。","ru":"Во сколько приедете?","romaji":"nanji ni tsukimasu ka.","transcription":"нандзи ни цукимас ка.","key":"nx-b66771ab788244731cae"}
+{"ja":"着いたら連絡してください。","kana":"ついたら れんらく して ください。","ru":"Напишите или позвоните, когда прибудете.","romaji":"tsuitara renraku shite kudasai.","transcription":"цуитара рэнраку ситэ кудасаи.","key":"nx-98e21eeb460600b02433"}
+{"ja":"住所は青山一丁目ですか。","kana":"じゅうしょ [は] あおやま いっちょうめ です か。","ru":"Адрес — Аояма, первый квартал?","romaji":"jūsho wa aoyama itchōme desu ka.","transcription":"дзю:сё ва аояма иттё:мэ дэс ка.","key":"nx-6200f0a86ffbb22a4e31"}
+{"ja":"お部屋は二〇一号室です。","kana":"おへや [は] にまるいちごうしつ です。","ru":"Ваша квартира 201.","romaji":"oheya wa nimaruichigōshitsu desu.","transcription":"охэя ва нимаруитиго:сицу дэс.","key":"nx-d5758d29b83425d92bad"}
+{"ja":"荷物を届けました。","kana":"にもつ [を] とどけました。","ru":"Посылка доставлена.","romaji":"nimotsu o todokemashita.","transcription":"нимоцу о тодокэмасита.","key":"nx-f8fc9534baded4b7c306"}

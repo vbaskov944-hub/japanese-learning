@@ -8,10 +8,10 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
  const server=http.createServer((req,res)=>{
   const name=path.basename(req.url.split('?')[0])||'index.html';
   const file=name==='japanese-learning'?'index.html':name;
-  if(!fs.readdirSync('_site').includes(file))return res.writeHead(404).end();
+  if(!fs.readdirSync(dir).includes(file))return res.writeHead(404).end();
   res.setHeader('content-type',file.endsWith('.js')?'application/javascript':file.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream');
   res.setHeader('cache-control','no-store');
-  const src=path.join(dir,file);fs.createReadStream(fs.existsSync(src)?src:path.join('_site',file)).pipe(res);
+  fs.createReadStream(path.join(dir,file)).pipe(res);
  });
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -114,7 +114,9 @@ const approved=require('../src/n5-approved.json'),clips=require('../src/audio-cl
   }
   await p.evaluate(()=>location.hash='N5');
   await p.waitForFunction(()=>lastPage==='N5');
-  assert.equal(await p.locator('#n5-audio-credits a[lang=ja]').count(),Object.keys(approved).length);
+  const allLinks=await p.locator('#n5-audio-credits a[lang=ja]').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+  const sources=[...Object.values(approved),...Object.values(require('../src/n5-interactive-human.json'))];
+  assert.deepEqual(allLinks.sort(),sources.map(x=>x.url).sort());
   assert.deepEqual(errors,[]);console.log('PASS',installed.length,'bindings, 142 kana buttons, two rates, offline, credits, progress. Cache upgrade:',!!process.env.OLD_SITE);
  }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e.stack.slice(0,480));process.exitCode=1});

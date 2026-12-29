@@ -24,6 +24,13 @@ def prepare():
     refs[ja.rstrip('。'),katakana(kana)]=key
  for ja,(kana,key) in load('support')['readings'].items():
   refs.setdefault((ja.rstrip('。'),katakana(kana)),key)
+ for text,kana,key in [
+    ('行く','いく','n5-local-8aea6232afacc9ed4ef2'),('ケーキ','けーき','transfer-5'),
+    ('食べます','たべます','n5-word-たべます'),('飲みませんでした','のみませんでした','n5-word-のみませんでした'),
+    ('あいうえお','あいうえお','n5-local-3a3473d6d97f112d62de')]:
+  refs[text,katakana(kana)]=key
+ for text,a in load('interactive-human').items():
+  refs[text,katakana(a['kana'])]=a['key']
  items={};jobs={}
  for row,voice in inputs():
   ja,k,ru=[row[t] for t in ('ja','kana','ru')]
@@ -51,7 +58,8 @@ if __name__=='__main__':
   for line in proc.stdout:
    job=json.loads(line);audio[job['key']]=base64.b64encode(Path(job['path']).read_bytes()).decode()
   assert proc.wait()==0
- missing=set(jobs)-set(audio)
- path.write_text(json.dumps({k:audio[k] for k in jobs if k in audio},indent=1)+'\n')
+ keys=[*jobs,*(r['key'] for r in load('interactive-human').values())]
+ missing=set(keys)-set(audio)
+ path.write_text(json.dumps({k:audio[k] for k in keys if k in audio},indent=1)+'\n')
  (src/'n5-interactive-lines.json').write_text(json.dumps(items,ensure_ascii=False,indent=1)+'\n')
  if missing:sys.exit(str([ja for ja,a in items.items() if a[-1] in missing]))

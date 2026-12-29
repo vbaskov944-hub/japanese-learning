@@ -753,3 +753,27 @@
 Два дополнительных оригинала Lingua Libre · Fukujinzuke с Wikimedia Commons, лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [とき](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-とき.wav) и [しか](https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-しか.wav) применены к одноимённым фрагментам. Исходные SHA-1, усиление и ссылки указаны в src/n5-approved.json. Для пяти упражнений на перечисление отдельных знаков взяты уже указанные выше записи того же диктора. Порядок знаков приведён в docs/N5_FINAL_AUDIO.json. Отдельные WAV приведены к 24 кГц и записаны как MP3 с исходной скоростью и высотой.
 
 Остальные 60 замен используют локальный Kokoro jf_alpha. Для коротких записей использована вводная фраза 日本語を読みます。 с выделением целевого звука по паузе. Параметры и контрольные суммы записаны в docs/N5_FINAL_AUDIO.json. Атрибуция Mei относится к историческим материалам и вариантам на странице сравнения.
+
+## Интерактивная практика N5
+
+В [реестре интерактивов](docs/N5_INTERACTIVE_AUDIO.jsonl) указаны написание, контекстное чтение, перевод, ромадзи, русская подсказка и ключ. В 171 позиции используются файлы основного курса, в том числе 行く и ケーキ. Их атрибуция сохранена. Отдельно добавлены 397 синтезированных локально файлов Kokoro v1.0 (jf_alpha, jm_kumo, модель Apache 2.0) и 13 записей человека. Два текста с одинаковым звучанием могут ссылаться на один файл. Программные чтения с пометками [は], [へ], [を] указывают на роль частицы.
+
+### Lingua Libre · Fukujinzuke
+
+Запись и голос — [Fukujinzuke](https://commons.wikimedia.org/wiki/User:Fukujinzuke), Wikimedia Commons, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Проверены метаданные автора и лицензии, исходная контрольная сумма, целостность и длительность. Технические изменения — выравнивание громкости и преобразование WAV в MP3. Темп и высота оригинала сохранены. [Подробные метаданные](src/n5-interactive-human.json).
+
+| Оригинал на Commons | Чтение | Изменение уровня, дБ |
+|---|---|---:|
+| [パスポート](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%83%91%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88.wav>) | ぱすぽーと | +0.48 |
+| [品物](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%93%81%E7%89%A9.wav>) | しなもの | +1.22 |
+| [土](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%9C%9F.wav>) | つち | +0.26 |
+| [日](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%97%A5.wav>) | ひ | -0.34 |
+| [東京](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9D%B1%E4%BA%AC.wav>) | とうきょう | -0.80 |
+| [林](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9E%97.wav>) | はやし | +1.21 |
+| [森](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%A3%AE.wav>) | もり | -0.57 |
+| [武士](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%AD%A6%E5%A3%AB.wav>) | ぶし | +1.80 |
+| [歯ブラシ](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%AD%AF%E3%83%96%E3%83%A9%E3%82%B7.wav>) | はぶらし | +2.59 |
+| [火](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%81%AB.wav>) | ひ | -0.53 |
+| [牛](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%89%9B.wav>) | うし | -0.74 |
+| [鍵](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%8D%B5.wav>) | かぎ | +2.18 |
+| [間](<https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%96%93.wav>) | あいだ | -2.24 |

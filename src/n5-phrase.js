@@ -16,7 +16,7 @@ function layers(i=ixStart(),j=0,q=false){
  `<div class="card"><div class="between"><b>${q?label:'Состав предложения'}</b>${playBtn(s)}</div>
  <div class="tokens">${w.map((x,n)=>`<button lang="ja" style="--token:${ixPaint[parts[n][0]]||'#eee6d0'}" class="${q?'test':n===j?'sel':''}" onclick="token(${n})">${x}</button>`).join('')}</div>
  ${q?'':labels(t,r)+'<span class="cy">'+transcribeKana(syntaxKana(parts))+'</span>'}</div>`+
- (q?feedback:`<div class="pad pop"><div class="between"><b>${label}</b>${part.sound?playBtn(part.sound):''}</div><div class="large jp">${part.w} · ${part.reading}</div>
+ (q?feedback:`<div class="pad pop"><div class="between"><b>${label}</b>${part.sound?playBtn(part.sound):''}</div><div class="large jp">${part.w}${part.w===part.reading?'':' · '+part.reading}</div>
  <span class="tr">${n5Text(part.meaning||'')}</span>${part.pos?'<small>'+n5Text(part.pos)+'</small>':''}
  <p>${n5Text(part.rule||roleNotes[parts[j][0]]||label)}</p>${part.entry?'<p class="tip">В словаре · '+n5Text(part.entry[0])+'</p>':''}</div>`)+
  primary(q?'Показать разбор':'Найти по роли',q?'layers(st.i,st.j)':'layers(st.i,Math.floor(Math.random()*lines[st.i][1].length),true)')+

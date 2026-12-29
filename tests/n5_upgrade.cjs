@@ -42,6 +42,24 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
   assert.deepEqual(await p.evaluate(()=>snapshot().records[ixKey]),now.records[key]);
   await p.reload();await p.locator('#nx-body .choice').first().click();
   await p.locator('.ix-spoken button').click();await p.waitForFunction(()=>playing?.audio?.currentTime>0);
+  const records=require('../src/n5-interactive-lines.json');
+  const played=await p.evaluate(async keys=>{
+    let n=0;
+    for(const k of keys)for(const r of [1,.8]){
+      const api=n5Interactive;
+      api.say(k,null,null,r);
+      const a=playing?.audio;
+      if(!a||a.playbackRate!==r||!a.preservesPitch)throw Error(k);
+      await new Promise((ok,fail)=>{
+       const t=setTimeout(()=>fail(Error('offline '+k)),4000);
+       a.addEventListener('playing',()=>{clearTimeout(t);ok()},{once:true})
+      });
+      if(!Number.isFinite(a.duration)||a.duration<=0)throw Error(k);
+      n++
+    }
+    n5Interactive.stopSound();return n
+  },Object.keys(records));
+  assert.equal(played,2*Object.keys(records).length);console.log('offline starts',played);
   assert.deepEqual(errors,[]);console.log('PASS cache replacement, offline N5 progress, old and new backups, invalid data, scenario resume and audio')
  }finally{await b.close();server.close()}
 })().catch(e=>{console.error(e.stack.slice(0,600));process.exit(1)})
