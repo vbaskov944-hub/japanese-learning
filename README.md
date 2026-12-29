@@ -1,6 +1,6 @@
 # Japanese Learning · JLPT N5
 
-[Open the app](https://vbaskov944-hub.github.io/japanese-learning/)
+[Open the app](https://vbaskov944-hub.github.io/japanese-learning/) · [Download standalone HTML or ZIP](https://vbaskov944-hub.github.io/japanese-learning/download.html)
 
 A Russian-language, offline-first web app for beginners learning Japanese. A learner can start with the five vowels, practise handwriting, hear words in context and work towards a timed JLPT N5 mock exam. There is no account, analytics service or paid speech API.
 

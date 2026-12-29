@@ -1,5 +1,5 @@
 """Generate the public project-site artifact without publishing repository files."""
-from build import ROOT, make_html
+from build import ROOT, make_html, make_zip
 import hashlib
 import json
 import shutil
@@ -29,4 +29,9 @@ assert 'pages-' in worker and "'index.html'" in worker and 'kana-icon-192.png' i
 (site / 'kana-sw.js').write_text(worker)
 from compare.render import render
 (site/"audio-check.html").write_text(render())
-assert len(list(site.iterdir())) == 7 + len(packs)
+# Serve explicit downloads separately. Neither binary belongs in the PWA cache.
+offline = make_html(require_complete=True)
+(site / "kana-start.html").write_bytes(offline)
+(site / "kana-n5-web.zip").write_bytes(make_zip(offline))
+shutil.copyfile(ROOT / "src/n5-download.html", site / "download.html")
+assert len(list(site.iterdir())) == 10 + len(packs)
