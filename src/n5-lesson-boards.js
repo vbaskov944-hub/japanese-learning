@@ -103,3 +103,29 @@ function fixText(n){
  board('',task.prompt,'Введите всю фразу с исправлением.');
  lType($('ls-options'),v=>answerMatches(task,v),task.reason,()=>{$('ls-more').textContent=task.answers[0]})
 }
+function diary(){
+ const dates=['Вчера','Сегодня','Завтра'],cues=['昨日映画を見ました。',[17,2],[20,7]];
+ function date(i){
+ board('<div class="ls-days">'+dates.map((d,j)=>'<span class="'+(i===j?'ls-yes':'')+'">'+d+'</span>').join('')+'</div>'+lessonCue(cues[i]),['Какое событие запишем о вчерашнем дне?','Что происходит прямо сейчас?','О каком человеке идёт речь?'][i]);
+ chooseOne([['Читал книгу','Смотрел фильм','Не смотрел фильм'],['Читаю книгу','Пойду в кино','Уже прочёл'],['Ушёл вчера','Уже пришёл','Придёт завтра']][i],[1,0,2][i],['見ました — действие состоялось.','今 и ています указывают на процесс.','明日 уточняет время. 来る определяет 人.'][i],()=>act($('ls-more'),'Следующий день',()=>date((i+1)%3)))
+ }
+ date(0)
+}
+function outfit(){
+ const shirt=(c,s)=>g(0,0,s,path('M-16 -45L-58 -21L-44 6L-31 1V51H31V1L44 6L58 -21L16 -45Q0 -25 -16 -45',c)+path('M-16 -45Q0 -25 16 -45',cream,5));
+ const picture=svg(rect(0,0,400,168,'#f1dab9')+seq(3,i=>g(70+130*i,71,1,shirt(i===1?indigo:coral,i?.97:.66)+textAt(0,82,['S','M','M'][i],20))),168);
+ board(picture+lessonCue('これは小さいですね。'),'Красная S не подошла. Сохраните цвет и предложите другой размер.');
+ chooseOne(['S · красная','M · синяя','M · красная'],2,'小さい — маленький. Нужна красная рубашка побольше.')
+}
+function orderFood(i=0){
+ const cues=['魚を食べたいです。','温かいお茶をください。','このサンドイッチには卵が入っています。'];
+ board('<div id="ls-dish">'+svg(nxBackdrop('cafe')+figure(330,177,pine,-1),195)+'</div>'+lessonCue(cues[i]),['Что подать гостю?','Что приготовить к еде?','У гостя аллергия на яйцо. Что делать с сэндвичем?'][i]);
+ const prop=[['cake','fish','rice'],['tea','water','coffee'],['bread','egg',null]][i];
+ actRow([['Торт','Рыба','Рис'],['Чай','Вода','Кофе'],['Подать','Добавить яйцо','Уточнить замену']][i],j=>{
+ const good=[1,0,2][i]===j;
+ $('ls-dish').innerHTML=svg(nxBackdrop('cafe')+figure(330,177,pine,-1)+(prop[j]?g(173,164,1,nxProp(prop[j])):''),215);
+ msg(good,['魚 — рыба. たい выражает желание.','温かいお茶 — горячий чай.','卵が入っています означает, что в составе есть яйцо.'][i]);
+ $('ls-more').replaceChildren();if(good&&i<2)act($('ls-more'),'Следующий заказ',()=>orderFood(i+1),'choice')
+ })
+}
+function formFix(n){return stop('Редактор фразы','Найдите и исправьте ошибку',()=>fixText(n))}

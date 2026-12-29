@@ -27,14 +27,14 @@ function chart(rows,i=0){
  $('ls-kana').children[j].textContent=correct;say(correct);act($('ls-more'),'Другой пропуск',()=>chart(rows,(i+1)%rows.split(' ').length))
  })
 }
-function joinKana(i=0){
- const [a,b,x,y]=[['びょ','びよ','病院','美容院'],['きょ','きよ','今日','清い']][i];
- const pair=i?['きょう','きよい']:['びょういん','びよういん'];
- board('<div class="ls-row" id="ls-pair"></div><div id="ls-beats"></div>','Соедините первый знак с маленьким или обычным よ. Как получить '+(i?'«сегодня»':'«парикмахерская»')+'?');
+function joinKana(){
+ const [a,b,x,y]=['びょ','びよ','病院','美容院'];
+ const pair=['びょういん','びよういん'];
+ board('<div class="ls-row" id="ls-pair"></div><div id="ls-beats"></div>','Соедините первый знак с маленьким или обычным よ. Как получить «парикмахерская»?');
  actRow([a[0]+' ＋ ょ',b[0]+' ＋ よ'],j=>{
  const word=pair[j],pieces=[j?b[0]:a,...word.slice(j?1:2)];
  $('ls-beats').innerHTML=pieces.map(w=>'<span class="ls-chip">'+w+'</span>').join('');
- say([x,y][j]);msg(i?!j:!!j,word+' · '+pieces.length+' моры. Маленькая ょ входит в один такт с предыдущим знаком.')
+ say([x,y][j]);msg(!!j,word+' · Число мор — '+pieces.length+'. Маленькая ょ входит в один такт с предыдущим знаком.')
  },'ls-pair')
 }
 function lWrite(chars){
@@ -50,16 +50,16 @@ function lType(host,check,reason,pass,ready){
  },ready);return input
 }
 function lWord(n,i=0,type=false){
- const bank=n5Topics[n-1].words,[w,k,t]=bank[i],parts=[...k],tiles=shuffleIX(parts),given=[];
+ const bank=n5Topics[n-1].words,[w,k,t]=bank[i],script=n===6?w:k,parts=[...script],tiles=shuffleIX(parts),given=[];
  let heard=false;
- board('<div class="between"><span>Слово '+(i+1)+' / '+bank.length+'</span>'+playBtn(k,'слово')+'</div><div id="ls-built" lang="ja"></div>',type?'Послушайте и напечатайте слово.':'Соберите слово из знаков по записи.','Можно прослушать несколько раз.');
+ board('<div class="between"><span>Слово '+(i+1)+' / '+bank.length+'</span>'+playBtn(k,'слово')+'</div><div id="ls-built" lang="ja"></div>',type?(n===6?'Напечатайте слово катаканой.':'Послушайте и напечатайте слово.'):'Соберите слово из знаков по записи.','Можно прослушать несколько раз.');
  $('nx-body').querySelector('.sound').addEventListener('click',()=>heard=true);
  function win(){
- $('ls-built').textContent=w;const [ja,tr,note,key]=n5Content.wordExamples[n][w];
+ $('ls-built').textContent=w;const [raw,tr,note,clip]=n5Content.wordExamples[n][w],ja=n5KanaText(raw),key=clip||studyEntry(ja)?.[1];
  $('ls-more').innerHTML='<p lang="ja">'+ja+'</p><span class="tr">'+tr+'</span>'+(key?playBtn(key,'пример'):'');
- if(parts.every(c=>paths[c]))act($('ls-more'),'Написать от руки',()=>{$('msg')?.remove();$('ls-options').replaceChildren();$('ls-more').id='ix-ink';ixWrite(k)})
+ if(parts.every(c=>paths[c]))act($('ls-more'),'Написать от руки',()=>{$('msg')?.remove();$('ls-options').replaceChildren();$('ls-more').id='ix-ink';ixWrite(script)})
  }
- if(type)lType($('ls-options'),v=>[w,k].includes(v),'Проверьте знаки и длину звуков.',win,()=>heard);
+ if(type)lType($('ls-options'),v=>n===6?v===w:[w,k].includes(v),'Проверьте знаки и длину звуков.',win,()=>heard);
  else actRow(tiles,(j,b)=>{
  if(parts[given.length]!==tiles[j])return msg(false,'Прослушайте слово ещё раз. Нужен знак на позиции '+(given.length+1)+'.');
  given.push(tiles[j]);b.disabled=true;$('ls-built').textContent=given.join('');
@@ -82,10 +82,10 @@ function lRead(n,i=0,mode=0){
  }
  if(!mode){show();$('ls-line').addEventListener('click',e=>{if(e.target!==$('ls-line'))credit()})}
  if(mode===1){
- const order=shuffleIX(chunks);let made='';
+ const order=shuffleIX(chunks);let made='',position=0;
  function add(j,b){
- if(!goal.startsWith(made+order[j]))return msg(false,'Пока не совпадает с образцом. Проверьте порядок и частицу после слова.');
- b.disabled=true;made+=order[j];$('ls-text').textContent=made;$('msg').textContent='';
+ if(order[j]!==chunks[position])return msg(false,'Пока не совпадает с образцом. Проверьте порядок и частицу после слова.');
+ b.disabled=true;position++;made+=order[j];$('ls-text').textContent=made;$('msg').textContent='';
  if(made===goal){msg(true,'Порядок совпал с записью.');show()}
  }
  actRow(order,add);
@@ -93,7 +93,7 @@ function lRead(n,i=0,mode=0){
  all('#ls-options button').forEach((b,j)=>{b.draggable=true;b.ondragstart=e=>{st.drag=j;e.dataTransfer.setData('text/plain',j)}});
  dest.ondrop=e=>{e.preventDefault();const j=st.drag,b=$('ls-options').children[j];if(b&&!b.disabled)add(j,b);delete st.drag}
  }
- if(mode===2)lType($('ls-options'),v=>[ja,n5KanaText(k)].some(model=>syntaxNormalize(v)===syntaxNormalize(model)),'Сверьте слова, частицы и окончание с записью.',show,()=>heard);
+ if(mode===2)lType($('ls-options'),v=>answerMatches({kind:'dictate',answers:[ja,n5KanaText(k)]},v),'Сверьте слова, частицы и окончание с записью.',show,()=>heard);
  const nav=el($('nx-body'),'div','','ls-row');
  act(nav,'Назад',()=>lRead(n,(i+list.length-1)%list.length,mode));act(nav,'Другая фраза',()=>lRead(n,(i+1)%list.length,mode))
 }

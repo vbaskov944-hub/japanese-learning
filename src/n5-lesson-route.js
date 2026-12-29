@@ -34,3 +34,11 @@ lesson(11,'На улице · 2 мин. Спросите дорогу и про�
  onBoard('Дойдите до аптеки',()=>mapWalk()),activity('Садимся и выходим',2,5),stop('Билет на метро','Автомат и номер пути',()=>mapWalk(true)),phrases(11),stop('Исправьте маршрут','Замените неверную частицу',()=>fixText(11)),conversation('train-1'))
 lesson(12,'В библиотеке · 1 мин. Проверьте часы работы.',
  onBoard('Когда выходной?',()=>calendarDay(1)),activity('Отметьте тему',1,11),stop('Сверьте время встречи','Часы в офисе',()=>clockBoard(3)),phrases(12,2),conversation('train-3'),conversation('hotel-1'))
+lesson(13,'Вечером дома · 2 мин. Запишите события трёх дней.',
+ onBoard('Листайте дневник',diary),activity('Что было за обедом?',2,16),activity('Скажите в прошедшем',9,1,3),phrases(13,1),formFix(13),conversation('help-1'))
+lesson(14,'В примерочной · 1 мин. Помогите покупателю.',
+ onBoard('Подберите размер',outfit),activity('Дорого или недорого?',9,14,1),phrases(14),words(14),activity('Как описать номер',6,15,2),conversation('buy-4'))
+lesson(15,'В кафе · 2 мин. Выберите блюда для гостей.',
+ onBoard('За стойкой',orderFood),activity('Кому вручили подарок?',2,7),phrases(15,1),words(15),conversation('cafe-3'),conversation('cafe-4'))
+lesson(16,'В офисе · 2 мин. Выполните просьбу руководителя.',
+ onBoard('Куда поставить коробку?',()=>moveBox(true)),activity('Сформулируйте просьбу',9,8,5),formFix(16),phrases(16,2),conversation('work-1'),conversation('work-3'))

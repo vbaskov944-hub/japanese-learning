@@ -34,3 +34,4 @@
 .ls-week b{display:block}
 .ls-enter{animation:ls-enter .65s ease-out}
 @keyframes ls-enter{from{transform:translateX(-72px);opacity:.2}}
+.ls-days{display:flex;justify-content:center;gap:6px;margin-bottom:12px}.ls-days span{background:var(--sage);padding:10px 6px;border-radius:8px}
