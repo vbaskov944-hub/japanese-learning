@@ -36,7 +36,7 @@ function nxJP(ja){
  return '<span lang="ja">'+n5Text(ja)+'</span>'+(k?'<span class="reading">'+n5KanaText(k)+'</span>'+labels(t,romanizeN5(k))+'<span class="cy">'+transcribeKana(k)+'</span>':'')
 }
 function settings(k,v){
- ix[k]=v;if(k==='mode')Object.assign(ix,{tips:v===0,translation:false,latin:false,cyrillic:false,furigana:false,colors:v===0});
+ if(k)ix[k]=v;if(k==='mode')Object.assign(ix,{tips:v===0,translation:false,latin:false,cyrillic:false,furigana:false,colors:v===0});
  const locked=ix.mode===2;
  $('nx').className=locked?'independent':['translation','latin','cyrillic','tips','furigana','colors'].map((k,i)=>ix[k]?['ru','ro','cyon','tips','fu','color'][i]:'').join(' ');
  if(k)save();
@@ -63,7 +63,15 @@ function openPage(i){
  window.scrollTo(0,0)
 }
 function unitLinks(n){return '<div class="ix-unit" data-n5-own><strong>Попробуйте на практике</strong>'+nxHome[n].map(i=>'<a class="ink-link" href="#n5-do-'+i+'-'+n+'">'+nxNames[i]+' →</a>').join('')+'</div>'}
-function nxRun(i){[null,layers,motion,shadow,kana,room,memory,kanji,rhythm,verbForms,()=>life()][i]()}
+function nxRun(i){
+ const n=sourceUnit;
+ if(i===2)return motion(({9:10,11:5,13:16,16:17,17:18,18:17})[n]||0);
+ if(i===5)st.location=({8:'shop',14:'living'})[n]||'room';
+ if(i===9)return verbForms(...({13:[0,3],14:[14,0],16:[5,5],20:[12,6]}[n]||[0]));
+ if(i===4&&n===2)return kana(2);
+ if(i===8&&n===6)return rhythm(3);
+ [null,layers,motion,shadow,kana,room,memory,kanji,rhythm,verbForms,()=>life()][i]()
+}
 
 const icon=(d,fill='none')=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const speaker=icon('M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14'),next=icon('M9 6l6 6-6 6'),back=icon('M15 6l-6 6 6 6');

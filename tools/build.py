@@ -70,6 +70,10 @@ def make_html(require_complete=False, audio_folder=None):
             raise ValueError(f'Lab audio out of date: {key}')
         packed_support[key] = bank[key]['mp3']
         support['audioText'][key] = text
+    # Interactive speech shares the same offline and Pages packs.
+    nx_audio = ROOT/'src/n5-interactive-audio.json'
+    if nx_audio.exists():
+        packed_support.update(json.loads(nx_audio.read_text()))
     def packed(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").encode()
     # Reuse an existing clip when embedding another bank. The existing JS maps still return the same base64 strings.
@@ -116,11 +120,13 @@ def make_html(require_complete=False, audio_folder=None):
     credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]
     template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
     modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage','reader','ui'))
+    from interactive import interactive_script
+    modules += b'\n'+interactive_script(ROOT,packed)
     annotations = (ROOT / 'src/n5-annotations.js').read_bytes().replace(b'/*__CONTEXT_READER__*/null', packed(json.loads((ROOT / 'src/n5-context-reader.json').read_text())))
     modules = modules.replace(b'/*__ANNOTATIONS__*/', annotations)
     modules = modules.replace(b"/*__ART__*/", (ROOT / "src/fuji.svg").read_bytes())
     template = template.replace(b"/*__DAILY__*/", modules.replace(b"/*__LAB__*/",packed(lab())))
-    template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes() + (ROOT/'src/n5-ui.css').read_bytes())
+    template = template.replace(b"/*__DAILY_CSS__*/",(ROOT/'src/n5-daily.css').read_bytes() + (ROOT/'src/n5-ui.css').read_bytes() + (ROOT/'src/n5-interactive.css').read_bytes())
     return (template.replace(TOKEN, embedded).replace(speech_token, speech).replace(course_token, course_data)
             .replace(b"/*__N5_SUPPORT__*/", packed(support))
             .replace(b"/*__N5_SUPPORT_AUDIO__*/", pack_audio(packed_support))

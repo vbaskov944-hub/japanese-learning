@@ -3758,6 +3758,7 @@ function courseBack(page){
 }
 
 function route(){
+ n5Interactive.leave();
  clearInterval(examInterval);clearTimeout(strictTimer);stopSound();
  courseState=readCourse();
  const page=location.hash.slice(1)||'home',catalog=$('catalog'),inside=page==='lesson1';
@@ -3774,6 +3775,7 @@ function route(){
  else{
  let title='Японский с нуля',body='',parent='',back='';
  if(page==='home'){title='Сегодня';body=today()}
+ else if(/^n5-do-([1-9]|10)-([1-9]|1\d|2[0-4])$/.test(page)){title='Практика урока';parent='n5-practice';back='Практика';body='<article data-n5-own id="daily-content"></article>'}
  else if(Object.hasOwn(n5Pages,page)){title=n5Pages[page];parent='N5';back='Курс N5';body='<article data-n5-own id="daily-content"></article>'}
  else if(page==='levels'){title='Уровни';body=menu(levels.map(v=>[v,v]));parent='home';back='Главная'}
  else if(levels.includes(page)){
@@ -3854,6 +3856,7 @@ SOFTWARE.
  catalog.innerHTML=(parent?'<a href="#'+parent+'">‹ '+back+'</a>':'')+'<h1>'+title+'</h1>'+body+(isUnit?'<div class="links"><a href="#N5">‹ Все темы N5</a></div>':'');
  }
  if(isUnit){
+   $('unit-study').insertAdjacentHTML('beforeend',n5Interactive.unitLinks(unit));
    openWriting(unit);
    if(unit>=2){
      const link=document.createElement('a');
@@ -3893,13 +3896,13 @@ SOFTWARE.
    });
  }
  if(isUnit){
-   const links=catalog.querySelectorAll('a[href="#hiragana"],a[href="#katakana"],a[href="#lesson1"]');
+   const links=catalog.querySelectorAll('a[href="#hiragana"],a[href="#katakana"],a[href="#lesson1"],.ix-unit a');
    links.forEach(link=>link.addEventListener('click',()=>{
      openUnit.nodes=[...catalog.childNodes];openUnit.scroll=scrollY;
    }));
    if(openUnit.id===unit&&openUnit.nodes)openUnit.nodes=null;
  }
- if(usesN5Audio()&&page!=='n5-final'){
+ if(usesN5Audio()&&page!=='n5-final'&&!/^n5-(do-|interactive|life)/.test(page)){
    const host=inside?$('legacy-back'):$('catalog').querySelector('h1');
    if(!host.nextElementSibling?.matches('[data-audio-speed]'))
      host.insertAdjacentHTML('afterend','<div class="row" data-audio-speed>'+audioSpeedControl()+
@@ -3924,6 +3927,7 @@ SOFTWARE.
  const dest=$('daily-content');
  if(dest){
    if(page==='n5-writing')openNotebook(dest);
+   if(page==='n5-interactive'||page==='n5-life'||page.startsWith('n5-do-'))n5Interactive.mount(dest,page);
    if(page==='n5-practice')dest.innerHTML=practiceHub();
    if(page==='n5-queue'||page==='n5-errors')reviewQueue(dest,page==='n5-errors');
    if(page==='n5-guide')n5Guide(dest);

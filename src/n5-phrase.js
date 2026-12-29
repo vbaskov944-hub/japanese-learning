@@ -4,7 +4,7 @@ const lines=n5Practice.sentences.map(({parts,translation,unit})=>{
  w[w.length-1]+='。';
  return [s,w,romanizeN5(k),translation,n5KanaText(k),unit]
 });
-function ixStart(){const i=lines.findIndex(x=>x[5]===sourceUnit);return Math.max(0,i)}
+function ixStart(){return lines.reduce((best,l,i)=>Math.abs(l[5]-sourceUnit)<Math.abs(lines[best][5]-sourceUnit)?i:best,0)}
 function ixSentence(i,fn){
  return `<label class="ix-select">Фраза<select onchange="${fn}(+this.value)">${lines.map((l,n)=>'<option value="'+n+'" '+(n===i?'selected':'')+'>Урок '+l[5]+' · '+(n+1)+' / 30</option>').join('')}</select></label>`
 }

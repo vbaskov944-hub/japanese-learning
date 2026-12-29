@@ -105,6 +105,7 @@ function today(){
  return homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due})
 }
 const n5Pages={
+ 'n5-interactive':'Интерактивы','n5-life':'Японский в жизни',
  'n5-writing':'Тетрадь',
  'n5-settings':'Настройки',
  'n5-practice':'Практика','n5-queue':'Повторение','n5-errors':'Ошибки','n5-lab':'Разговоры и чтение',
@@ -116,7 +117,7 @@ function routeName(page){
 }
 function practiceHub(){
  const group=(title,rows)=>'<h2>'+title+'</h2><div class="practice-list">'+rows.map(uiLink).join('')+'</div>';
- return group('Тренажёры',[
+ return '<div class="ix-unit ix-launch"><a class="ink-link" href="#n5-interactive">Интерактивы →</a><a class="ink-link" href="#n5-life">Японский в жизни →</a></div>'+group('Тренажёры',[
   ['n5-syntax','Предложения и диктанты','practice'],['n5-writing','Тетрадь · слова и кандзи','pen'],
   ['n5-lab','Диалоги, аудирование и чтение','sound'],['n5-bridge','От звуков к конструкциям','grammar'],
   ['lesson1','Первые гласные · письмо','あ']

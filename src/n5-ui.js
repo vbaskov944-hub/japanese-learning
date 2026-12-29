@@ -231,7 +231,7 @@ function tidyPage(page,unit,restore){
  const root=page==='lesson1'?$('lesson'):$('catalog');
  if(['tables','hiragana','katakana'].includes(page))alphabetTools(root,page);
  const speed=root.querySelector('[data-audio-speed]');
- if(speed&&['N5','n5-practice','n5-backup','n5-history'].includes(page))speed.hidden=true;
+ if(speed&&['N5','n5-practice','n5-interactive','n5-life','n5-backup','n5-history'].includes(page))speed.hidden=true;
  if(speed&&page!=='n5-settings'&&!speed.querySelector('.reading-toggle')){
   const toggle=act(speed,'Текст',()=>{
    const open=speed.classList.toggle('expanded');
