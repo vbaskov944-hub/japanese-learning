@@ -8,7 +8,7 @@ const fs=require('node:fs'),path=require('node:path');
  await p.route('http://ix.test/**',r=>r.fulfill({path:path.join('_site',path.basename(new URL(r.request().url()).pathname)||'index.html')}));
  await p.goto('http://ix.test/index.html#n5-life');
  await p.locator('.ix-case').first().waitFor();
- const scenarios=require('../src/n5-life.json');
+ const scenarios=require('../src/n5-life.json').concat(require('../src/n5-additional-life.json'));
  const shots=process.env.IX_SHOTS;if(shots)fs.mkdirSync(shots,{recursive:true});
  const click=sel=>p.locator(sel).first().click();
  await click('.ix-case');await click('#nx-help summary');assert.equal(await p.locator('#ix-work .tr:visible').count(),0);

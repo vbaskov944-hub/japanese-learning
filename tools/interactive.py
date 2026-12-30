@@ -18,4 +18,4 @@ def interactive_script(root,packed):
     names+=['ixLines','st','say','playBtn','all','$','primary','labels','feedback','nxNames','sourceUnit','ix','paths','lines','pairs','link','record','tick','stopSound','page']
     export=','.join('get '+n+'(){return '+n+'}' for n in sorted(set(names)))
     js=re.sub(r'\b(on(?:click|input|change|keydown|pointerdown|pointerup|dragstart|drop|dragover|touchstart|touchend))="([^"]*)"',lambda m:m[1]+'="with(n5Interactive){'+m[2]+'}"',js)
-    return (b'\nconst n5Interactive=((nxHalt)=>{\nconst ixLines='+packed(lines)+b',ixStrokes='+packed(read('interactive-strokes',{}))+b',ixLife='+packed(read('life',[]))+b';\n'+js.encode()+b'\nreturn {'+export.encode()+b'};})(stopSound);\n')
+    return (b'\nconst n5Interactive=((nxHalt)=>{\nconst ixLines='+packed(lines)+b',ixStrokes='+packed(read('interactive-strokes',{}))+b',ixLife='+packed(read('life',[])+read('additional-life',[]))+b';\n'+js.encode()+b'\nreturn {'+export.encode()+b'};})(stopSound);\n')

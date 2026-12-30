@@ -27,8 +27,8 @@ assert.equal(Object.keys(rooms).length,12);
 for(const [k,obj] of Object.entries(rooms)){assert.equal(obj.length,4);for(const id of obj.slice(1)){const v=items[id];assert(keys[v[0]],v[0]);assert(keys[v[5].join('')],v[5])}}
 for(const pic of illustrations)assert(pic.includes('<svg')&&!/NaN|undefined/.test(pic));
 console.log(illustrations.length,'locations',Object.keys(items).length,'objects')
-const life=require('../src/n5-life.json'),art=['interactive-art','rooms','situations'];
-assert.equal(new Set(life.map(a=>a.id)).size,40);
+const life=require('../src/n5-life.json').concat(require('../src/n5-additional-life.json')),art=['interactive-art','rooms','situations'];
+assert.equal(new Set(life.map(a=>a.id)).size,70);
 const groups=new Map();
 for(const a of life){
  assert(a.steps.length>=3&&rooms[a.scene]&&a.unit<=24&&a.unit>0,a.id);
@@ -40,5 +40,5 @@ for(const a of life){
   for(const v of [s,...s.answers||[]])assert.deepEqual(keys[v.ja].slice(0,2),[v.kana,v.ru],v.ja);
  }
 }
-assert.deepEqual([...groups.values()],[3,4,4,4,4,3,4,6,2,3,3])
+assert.deepEqual([...groups.values()],[6,7,7,7,7,6,8,10,3,6,3])
 console.log(life.length,'situations',life.flatMap(a=>a.steps).length,'steps')
