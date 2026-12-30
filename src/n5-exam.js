@@ -69,7 +69,7 @@ function mockView(panel,e){
    add('p','Оценка приблизительная. Нужно набрать от 80 из 180, включая от 38 из 120 за письменную часть и от 19 из 60 за аудирование.').className='note';
    const opt=add('label',''),strict=add('input','',opt);strict.type='checkbox';
    opt.append(' Строгая тренировка аудирования');
-   add('p','Обычный режим позволяет заново запустить прерванную реплику. В строгом режиме треки идут по очереди, после каждого 12 секунд на ответ. Прерванный трек не повторяется. Записи занимают 6–7 минут, лимит раздела 30 минут. Паузы учебные, длительность очного экзамена не воспроизводится.').className='note';
+   add('p','Обычный режим позволяет заново запустить прерванную реплику. В строгом режиме треки идут по очереди, после каждого 12 секунд на ответ. Прерванный трек не повторяется. Лимит раздела 30 минут. При 1× записи и учебные паузы займут около 11 минут без задержек загрузки. Темп отличается от очного экзамена.').className='note';
    jump(panel,'n5-history','История экзаменов');
    mockForms.forEach((form,i)=>button('Вариант '+(i+1),()=>changeExam(null,{order:2,id:newAttemptId(),strict:strict.checked,form:i,section:0,cursor:0,answers:form.map(()=>null),deadline:null,heard:false,finished:false})));
    return;
@@ -82,8 +82,7 @@ function mockView(panel,e){
    add('p','Письменная часть — '+written+'/120 (от 38) · Аудирование — '+audio+'/60 (от 19) · Всего нужно 80.');
    add('p','Верных ответов по разделам — '+counts[0]+'/21, '+counts[1]+'/22, '+counts[2]+'/24.');
    add('p','Приблизительная оценка по доле верных ответов. JLPT использует шкалирование по сочетанию ответов. Официальный балл по этой тренировке вычислить нельзя.').className='note';
-   const topics=[...new Set(form.filter((_,j)=>!right[j]).map(item=>mockTopics[item.kind]))];
-   add('p',topics.length?'Повторить — '+topics.join(', '):'Все ответы верны.');
+   mockPlan(panel,e);
    button('К выбору варианта',()=>{stopSound();changeExam(e,null)});
    form.forEach((item,j)=>{
      const entry=add('details',''),selected=e.answers[j];
@@ -123,7 +122,7 @@ function mockView(panel,e){
  add('p','もんだい '+(q.kind-[0,4,10][s]+1)+'　'+mockDirections[q.kind]+' いちばん いい ものを ひとつ えらんで ください。');
  if(q.passage)mockText(add('p',''),q.passage);
  if(s!==2)mockText(add('h3',''),q.prompt);
- if(q.scene)add('div',q.scene).className='mock-scene';
+ if(q.scene)mockScene(panel,q);
  const strict=s===2&&e.strict;
  const startKey=e.id+'-'+i;
  if(strict&&e.started&&!e.heard&&strictLaunch!==startKey){
@@ -203,6 +202,53 @@ function keepResult(e){
  if(list.some(x=>x.id===e.id))return;
  persist(historyKey,[{...e,saved:Date.now()},...list].slice(0,60))
 }
+function mockScene(host,q){
+ const cues={
+  '🚪🏠':'あなた → ともだちの いえ','✏️🤲':'ともだち → あなた',
+  '🌙🛏️':'あなた → かぞく','🎂🎉':'ともだちの たんじょうび','🧍➡️🚉':'あなた → えき',
+  '👂❓':'せんせい → あなた','🏠🚶':'あなた → じぶんの いえ',
+  '🎬👥':'あなた と ともだち','🛍️💴':'あなた → みせの ひと','📖↩️':'あなた → せんせい',
+  '🍚🥢':'ごはんの まえ','🏫⏰':'あなた → きょうしつ','📷❓':'あなた → せんせい',
+  '📦🤲':'ともだちの にもつ','🌅🏫':'あなた → せんせい'
+ };
+ const card=el(host,'div',q.scene.replace('✏️','🖊️'));
+ card.className='mock-scene';card.lang='ja';
+ if(cues[q.scene])el(card,'div',cues[q.scene]).style.fontSize='1rem'
+}
+function mockPlan(host,e){
+ const {right,written,audio}=mockScores(e),form=mockForms[e.form];
+ const advice=[
+  'Прочитайте слово вслух и сверьте долготу звуков.',
+  'Запишите слово по чтению, затем сравните знаки.',
+  'Подставьте слово и проверьте сочетание с глаголом.',
+  'Сравните смысл фраз, включая отрицание.',
+  'Определите время и проверьте частицу перед формой.',
+  'Соберите всю фразу от сказуемого и найдите ★.',
+  'Прочитайте соседние предложения и найдите связь.',
+  'Уточните, кто пишет, кому и зачем.',
+  'Отметьте последовательность событий.',
+  'Сверьте день, время и исключения.',
+  'Прослушайте до конца и назовите первое действие.',
+  'Запишите нужную деталь и проверьте уточнения.',
+  'Определите роль говорящего и произнесите свою реплику.',
+  'Ответьте вслух до того, как услышите варианты.'
+ ];
+ const gaps=mockTopics.map((topic,k)=>{
+  const ids=form.flatMap((q,i)=>q.kind===k?[i]:[]),miss=ids.filter(i=>!right[i]);
+  return {topic,k,miss,n:ids.length,low:k<10?written<38:audio<19}
+ }).filter(g=>g.miss.length).sort((a,b)=>b.low-a.low||b.miss.length/b.n-a.miss.length/a.n||b.miss.length-a.miss.length);
+ if(!gaps.length){el(host,'p','Все ответы верны. Проверьте себя на другом варианте.');return}
+ const box=el(host,'div');
+ el(box,'h3','С чего начать повторение');
+ const skips=e.answers.filter(a=>a===null).length;
+ el(box,'p','Ошибок — '+(right.filter(v=>!v).length-skips)+' · пропусков — '+skips+'.'+(skips?' Пройдите пропуски без таймера.':''));
+ for(const {topic,k,miss,n} of gaps.slice(0,3)){
+  const row=el(box,'p');
+  el(row,'strong',topic+' · верно '+(n-miss.length)+' из '+n);
+  row.append(' — '+advice[k]+' № '+miss.map(i=>i+1).join(', ')+'. ');
+  examJump(row,e,miss[0])
+ }
+}
 function examDestination(e,j){
  if(e.order!==2)return [unitId(examQuestions(e)[j].unit),'Тема '+examQuestions(e)[j].unit];
  const item=mockForms[e.form][j];
@@ -250,12 +296,14 @@ function historyPanel(panel){
   if(long)el(details,'p','Письменная часть '+score.written+'/120 · аудирование '+score.audio+'/60 · приблизительно');
   el(details,'p','Ошибки и пропуски · '+errors.length);
   const topics=new Set(errors.map(j=>long?mockTopics[questions[j].kind]:examSections[Math.floor(j/8)]));
-  if(topics.size)el(details,'p',[...topics].join(' · '));
+  if(long)mockPlan(details,e);
+  else if(topics.size)el(details,'p',[...topics].join(' · '));
   for(const j of errors){
     const q=questions[j],d=el(details,'details');
     el(d,'summary',(j+1)+'. '+(long?mockTopics[q.kind]:q.prompt));
     if(q.passage)el(d,'p',q.passage);
     el(d,'p',q.prompt.replaceAll('_',''));
+    if(q.solution)el(d,'p',q.solution).lang='ja';
     if(q.sound)d.insertAdjacentHTML('beforeend',listenButton(q.sound,'Прослушать'));
     el(d,'p','Ваш ответ · '+(q.options[e.answers[j]]||'пропуск')+' · верно '+q.options[q.answer]);
     el(d,'p',q.reason);examJump(d,e,j)
@@ -268,7 +316,7 @@ function historyPanel(panel){
     if(q.passage)el(area,'p',q.passage);
     if(q.sound)area.insertAdjacentHTML('beforeend',listenButton(q.sound,'Прослушать'));
     if(!long||!q.sound)el(area,'p',q.prompt.replaceAll('_',''));
-    if(q.scene)el(area,'p',q.scene);
+    if(q.scene)mockScene(area,q);
     optionsIn(area,q.kind>=12?['1','2','3']:q.options,q.answer,ok=>{
      el(area,'p',(ok?'Верно. ':'Ответ · '+q.options[q.answer]+'. ')+q.reason);
      examJump(area,e,j);act(area,'Дальше',()=>{pos++;show()}).focus()
