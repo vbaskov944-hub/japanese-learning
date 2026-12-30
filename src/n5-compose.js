@@ -99,11 +99,18 @@ const spellingModels={
  'がっこうのほん。':'学校の本。','わたしのだいがく。':'私の大学。','わたしはかいしゃいんです。':'私は会社員です。','わたしのおかね。':'私のお金。'
 };
 // Bind changes to whole written units and the reading for this sentence.
-const compounds={電話番号:['電話','番号'],公衆電話:['公衆','電話'],目覚まし時計:['目覚まし','時計']};
-const unitReadings={...modelReadings,電話:'でんわ',番号:'ばんごう',公衆:'こうしゅう',銀行:'ぎんこう',今朝:'けさ',切手:'きって',会計:'かいけい',家族:'かぞく',大人:'おとな'};
+const compounds={
+ 電話番号:['電話','番号'],公衆電話:['公衆','電話'],
+ 午後三時半:['午後','三時','半'],午前九時五分:['午前','九時','五分'],毎朝七時:['毎朝','七時'],
+ 午後一時:['午後','一時'],朝六時半:['朝','六時','半'],午前九時:['午前','九時'],午後五時:['午後','五時'],明日十時:['明日','十時'],
+ 昨日本:['昨日','本'],昨日休:['昨日','休'],土曜日行:['土曜日','行']
+};
+const practiceReadings=new Map(n5Practice.sentences.map(({parts})=>[parts.map(p=>p[1]).join(''),parts]));
+const unitReadings={...modelReadings,電話:'でんわ',番号:'ばんごう',公衆:'こうしゅう',銀行:'ぎんこう',今朝:'けさ',切手:'きって',会計:'かいけい',家族:'かぞく',大人:'おとな',一時:'いちじ',六時:'ろくじ',朝:'あさ'};
 function spellings(model){
  const source=spellingModels[model]||model;
- const parts=richContexts.get(parseKey(source))?.parts||[];
+ const key=parseKey(source);
+ const parts=richContexts.get(key)?.parts||practiceReadings.get(key.replace(/、/g,''))||[];
  let values=[''],offset=0;
  function add(w,r){
   const next=values.map(v=>v+w);
@@ -115,6 +122,7 @@ function spellings(model){
    for(const v of compounds[w])add(v,unitReadings[v])
   }else if(r)add(w,r);
   else for(const t of w.match(/お母さん|お父さん|[一-龯々]+|./gu)||[]){
+   if(compounds[t]){for(const v of compounds[t])add(v,unitReadings[v]);continue}
    add(t,({'お母さん':'おかあさん','お父さん':'おとうさん'})[t]||unitReadings[t])
   }
  }
