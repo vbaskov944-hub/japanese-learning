@@ -97,7 +97,7 @@ function frame(page,unit,inExam){
  $('ui-more').setAttribute('aria-current',uiLinks.slice(4).some(l=>l[0]===active)?'page':'false');
  if($('ui-sheet').open)$('ui-sheet').close();
 }
-function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due}){
+function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due,recall={}}){
  const midnight=new Date().setHours(0,0,0,0);
  const reviewed=Object.values(daily).filter(card=>card.h?.some(([time])=>time>=midnight)).length;
  const done=courseState.done.length,lesson=/^n5-topic-(\d+)$/.exec(target);
@@ -105,6 +105,8 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  if(effort)plan=plan.replace('Начни с повторения.','Сначала карточки с ошибками ('+effort+'), затем остальные по сроку.');
  const heading=lesson?topicsById(+lesson[1]):target==='n5-final'?'Незавершённый экзамен':point;
  const step=lesson?'Урок '+lesson[1]+' из 24'+(point.match(/ · (?:задание \d+|результат)$/)?.[0]||''):'Продолжить';
+ const links=weak.map(n=>'<a href="#'+unitId(n)+'"><b>'+n+'</b>'+n5Text(topicsById(n))+icon('arrow')+'</a>');
+ const track=n5Topics.map((_,i)=>'<i class="'+(courseState.done.includes(i+1)?'complete':target===unitId(i+1)?'current':'')+'"></i>').join('');
  return `<section class="dashboard" data-n5-own>
  <div class="hero">/*__ART__*/<div class="hero-copy"><div class="eyebrow"><b>JLPT N5</b> ${n5Text(step)}</div>
  <h2>${n5Text(heading)}</h2><a class="daily-start" data-continue href="#${target}">${action}${icon('arrow')}</a>
@@ -114,13 +116,18 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  </nav>
  <article class="agenda"><h2>План на сегодня</h2>
  <div class="durations" role="group" aria-label="Время занятия">${sessions.map(m=>'<button data-minute="'+m+'" aria-pressed="'+(m===mins)+'">'+m+' мин</button>').join('')}</div>
- ${plan.replace(/ · (\d+ мин)<\/a>/g,"<small>$1</small></a>")}</article>
- <article class="summary"><h2><a href="#n5-backup"><span class="dial" style="--pct:${done/24*100}%" aria-hidden="true"><b>${Math.round(done/24*100)}%</b></span>
- <span>Прогресс N5<small>Уроки · ${done} из 24 &nbsp; Освоено · ${ready}</small></span>${icon('arrow')}</a></h2>
- ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
+ ${plan.replace(/ · (\d+ мин)<\/a>/g,"<small>$1</small></a>")}
+ ${recall.dueLeft?'<p class="note">Вне плана останется карточек · '+recall.dueLeft+'</p>':''}</article>
+ <article class="summary"><h2><a href="#N5">Прогресс N5 ${icon('arrow')}</a></h2>
+ <div class="course-track" aria-hidden="true">${track}</div>
+ <div class="course-totals"><span>Пройдено <b>${done} из 24</b></span><span>Освоено <b>${ready}</b></span></div>
  <a href="#n5-queue">${icon('repeat')}Повторить <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
- ${weak.length?'<p class="weak">Закрепить · '+weak.map(n=>'<a href="#'+unitId(n)+'">'+n5Text(topicsById(n))+'</a>').join(', ')+'</p>':''}
+ ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
+ ${recall.attempts?'<p class="note">Верно без подсказок в истории повторений · <b>'+recall.correct+' из '+recall.attempts+'</b></p>':''}
+ ${recall.hard?'<p class="note">Карточек с ошибками или подсказками минимум дважды за 5 попыток · <b>'+recall.hard+'</b></p>':''}
+ ${links.length?`<div class="weak"><strong>Трудные темы</strong>
+ ${links.slice(0,2).join('')}${links.length>2?'<details><summary>Остальные темы · '+(links.length-2)+'</summary>'+links.slice(2).join('')+'</details>':''}</div>`:''}
  </article>
  <div class="links"><a href="#levels">Все уровни</a><a href="#n5-backup">Перенос и резервная копия</a></div>
  </section>`

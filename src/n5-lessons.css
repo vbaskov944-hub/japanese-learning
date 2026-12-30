@@ -74,3 +74,17 @@
  .app #catalog.n5-size .ls-launch svg{grid-row:1;grid-column:2}
 }
 #ls-list .ls-focus{padding:10px 12px;line-height:1.55;border-inline-start:3px solid var(--accent)}
+#catalog .ls-bar{background:var(--tint);border-radius:13px;padding:5px}
+#catalog #ls-start{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--binding);color:#fff;border-radius:9px}
+#ls-start:after,#ls-list button:after{content:'';flex:none;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#ls-next{width:100%;padding:5px 12px 7px;font:500 14px/1.45 system-ui;color:var(--ink)}
+#ls-list:not([hidden])+#ls-next{display:none}
+#ls-list:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px;padding:6px}
+#catalog #ls-list button{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;background:var(--bg);border-radius:8px;color:var(--ink)}
+#ls-list button:after{margin-left:auto;color:var(--accent)}
+#ls-list button .ls-num{margin:0;color:var(--accent);width:25px;height:25px}
+#catalog #ls-list button:is(:hover,[aria-current]){background:var(--tint);color:var(--accent)}
+#ls-list button[aria-current] .ls-num{background:var(--accent);color:var(--paper)}
+#catalog #ls-list .ls-focus{grid-column:1/-1;margin:4px;padding:4px 10px;font-size:14px}
+@media(min-width:450px){#catalog #ls-start{min-width:34%}}
+@media(max-width:375px){#ls-start:after{display:none}}

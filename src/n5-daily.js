@@ -19,6 +19,7 @@ const topicsById=n=>n5Topics[n-1]?.title||'Практика';
 const dailyStates=['Не изучено','Изучается','Пройдено','Требует закрепления','Освоено','Пора повторить'];
 const sessions=[5,15,30,60];
 const intervals=[1,3,7,14,30,60];
+const challenging=a=>a.h.slice(-5).filter(([,ok,help])=>!ok||help).length>=2;
 function schedule(id,n,ok,help=false){
  const now=Date.now(),a=daily[id]??={n,h:[],step:0};
  if(ok===null){a.due??=now;saveDaily();return}
@@ -29,7 +30,8 @@ function schedule(id,n,ok,help=false){
  // An early unassisted rehearsal still belongs to the current interval.
  if(good&&a.step>0&&a.due>now){saveDaily();return}
  a.step=good?Math.min(intervals.length,a.step+1):0;
- a.due=now+(good?intervals[a.step-1]*day:a.fail>=2?day:0);
+ const days=good?intervals[a.step-1]:0;
+ a.due=now+(good?(days>3&&challenging(a)?Math.round(days*.7):days)*day:a.fail>=2?day:0);
  if(/^write:1:[0-4]$/.test(id)){state.due[id.slice(-1)]=a.due;save()}
  if(a.fail===2&&n>0&&!id.startsWith('transfer:')){
    // The separate transfer question cannot promote a lesson before the next day.
@@ -102,7 +104,12 @@ function today(){
  const plan= '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+repeat+' мин</a> ('+due.length+' на сегодня)</li>':'')+
  (learn?'<li><a href="#'+(next?unitId(next):'n5-lab')+'">'+(next?'Разобрать пример · '+n5Text(topicsById(next)):'Проверить понимание диалога')+' · '+Math.ceil(learn*.55)+' мин</a></li>'+(learn>1?'<li><a '+(learn<=15&&next?'data-plan-practice ':'')+'href="#'+(learn>15?'n5-lab':next?unitId(next):'n5-practice')+'">'+(learn>15?'Ответить за собеседника':'Повторить вслух и проверить себя')+' · '+Math.floor(learn*.45)+' мин</a></li>':''):'<li>Сегодня без нового материала. Начни с самых трудных карточек.</li>')+
  '</ol><p class="note">'+(due.length?'Начни с повторения.':isFinite(soon)?'Ближайшее повторение — '+new Date(soon).toLocaleString('ru-RU'):'Прочитай пример, послушай, закрой текст и повтори.')+'</p>';
- return homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due})
+ const recall={attempts:0,correct:0,hard:0,dueLeft:due.length-repeat};
+ for(const a of Object.values(daily)){
+  if(challenging(a))recall.hard++;
+  for(const [,ok,help] of a.h){recall.attempts++;if(ok&&!help)recall.correct++}
+ }
+ return homeScreen({recall,target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due})
 }
 const n5Pages={
  'n5-interactive':'Интерактивы','n5-life':'Японский в жизни',
