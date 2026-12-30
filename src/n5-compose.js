@@ -71,6 +71,7 @@ function composeBank(){
  return bank;
 }
    const translationOptions={
+     '土曜日に行きます。':['土曜日、行きます','土曜日行きます'],
      'このホテルは高くないです。':['このホテルは高くありません'],
      '日本に行きたいです。':['日本へ行きたいです'],
      '今は三時です。':['今三時です'],
@@ -97,16 +98,34 @@ const spellingModels={
  'あかいかさ。':'赤い傘。','あかいくつ。':'赤い靴。','いぬのみみ。':'犬の耳。','ねこのめ。':'猫の目。',
  'がっこうのほん。':'学校の本。','わたしのだいがく。':'私の大学。','わたしはかいしゃいんです。':'私は会社員です。','わたしのおかね。':'私のお金。'
 };
-const spellingTokens=new RegExp(Object.keys(modelReadings).sort((a,b)=>b.length-a.length).join('|'),'gu');
+// Bind changes to whole written units and the reading for this sentence.
+const compounds={電話番号:['電話','番号'],公衆電話:['公衆','電話'],目覚まし時計:['目覚まし','時計']};
+const unitReadings={...modelReadings,電話:'でんわ',番号:'ばんごう',公衆:'こうしゅう',銀行:'ぎんこう',今朝:'けさ',切手:'きって',会計:'かいけい',家族:'かぞく',大人:'おとな'};
 function spellings(model){
  const source=spellingModels[model]||model;
+ const parts=richContexts.get(parseKey(source))?.parts||[];
  let values=[''],offset=0;
- for(const match of source.matchAll(spellingTokens)){
-   const before=source.slice(offset,match.index),token=match[0];
-   values=values.flatMap(prefix=>[prefix+before+token,prefix+before+modelReadings[token]]);
-   offset=match.index+token.length;
+ function add(w,r){
+  const next=values.map(v=>v+w);
+  if(r&&w!==r&&values.length<2048)next.push(...values.map(v=>v+r));
+  values=next
  }
- return values.map(v=>v+source.slice(offset));
+ function segment(w,r){
+  if(compounds[w]&&compounds[w].map(v=>unitReadings[v]).join('')===r){
+   for(const v of compounds[w])add(v,unitReadings[v])
+  }else if(r)add(w,r);
+  else for(const t of w.match(/お母さん|お父さん|[一-龯々]+|./gu)||[]){
+   add(t,({'お母さん':'おかあさん','お父さん':'おとうさん'})[t]||unitReadings[t])
+  }
+ }
+ for(const [,w,k] of parts){
+  const i=source.indexOf(w,offset);if(i<0)break;
+  segment(source.slice(offset,i));
+  segment(w,n5KanaText(k).replace(/\s/g,''));
+  offset=i+w.length
+ }
+ segment(source.slice(offset));
+ return values
 }
 function answerMatches(item,value){
  const typed=syntaxNormalize(value);

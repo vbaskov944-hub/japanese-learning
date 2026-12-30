@@ -126,10 +126,16 @@ def make_html(require_complete=False, audio_folder=None):
         def mapped(items):
             return {key: data if key in 'あいうえお' and len(key)==1 else locations[data]
                     for key,data in items.items()}
-        embedded = packed(mapped(clips))
+        # Intern repeated pack names in Pages only. Restore the original pairs before use.
+        def compact(items):
+            names = list(dict.fromkeys(v[0] for v in items.values() if isinstance(v, list)))
+            data = {k: [names.index(v[0]), v[1]] if isinstance(v, list) else v for k,v in items.items()}
+            return (b"((o,p)=>{for(const v of Object.values(o))if(Array.isArray(v))v[0]=p[v[0]];return o})("
+                    + packed(data) + b"," + packed(names) + b")")
+        embedded = compact(mapped(clips))
         speech_bank = mapped(speech_bank)
         packed_support = mapped(packed_support)
-        pack_audio = packed
+        pack_audio = compact
     speech = pack_audio(speech_bank)
     credits = json.loads((ROOT / "src/n5-approved.json").read_text())
     interactive_credits = json.loads((ROOT / "src/n5-interactive-human.json").read_text())
