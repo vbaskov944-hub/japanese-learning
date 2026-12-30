@@ -32,7 +32,7 @@ function lessonOpen(n,j,auto=false){
  host.querySelector('button').setAttribute('aria-expanded','true');
  host.lastChild.innerHTML='<div id="nx"><div id="nx-body"></div><details id="nx-help"><summary>Настройки задания</summary><div id="nx-settings"></div></details><div id="nx-end" hidden></div></div>';
  if(!auto){ix.done['place-'+n]=j;lessonMenu(n);save()}
- settings();run();
+ settings();run();coursePrep(n,j);
  if(j+1<lessons[n].cards.length){
  const next=act($('nx-end'),'Дальше · '+lessons[n].cards[j+1][0],()=>lessonOpen(n,j+1),'choice');
  next.dataset.lessonNext=''
@@ -53,12 +53,17 @@ function lessonMenu(n){
  };
  $('ls-count').textContent=lessonCount(n);
  start.textContent=retry>=0?'К ошибке':pending<0?'Повторить':last!=null||pending>0?'Продолжить':'Начать';
+ const label=$('ls-next')||el(menu.parentNode,'div');
+ label.id='ls-next';label.textContent='Шаг '+(target+1)+' · '+plan.cards[target][0];
+ start.setAttribute('aria-describedby',label.id);
  start.onclick=()=>launch(target);
  menu.replaceChildren();
  if(ix.mode!==2&&ix.tips)el(menu,'p',lessonFocus[n-1],'ls-focus');
  plan.cards.forEach(([title],j)=>{
    const mark=done['retry-'+key(j)]?'↻':done[key(j)]?'✓':j+1;
-   act(menu,mark+' · '+title,()=>launch(j))
+   const option=act(menu,'',()=>launch(j));
+   el(option,'span',mark,'ls-num');option.append(title);
+   if(j===target)option.setAttribute('aria-current','step')
  });
 }
 function attachLessons(n){
@@ -86,6 +91,7 @@ function attachLessons(n){
  const area=el(host,'div','','ls-body');area.id='ls-body-'+j;
  (anchors[j]||anchors[5]).before(host)
  });
+ courseBridge(Number(n),grammar);
 
 }
 function lesson(n,intro,...cards){lessons[n]={intro,cards}}
@@ -121,7 +127,7 @@ function activity(title,kind,...args){
 }
 function conversation(id){
  const a=ixLife.find(v=>v.id===id);
- return stop(a.title,a.group+' · '+a.steps.length+' шага',()=>startLife(id,ix.done['case-'+id]||0),10)
+ return stop(a.title,(/^(job-|work-|intro-1$)/.test(id)?'N5+ · Дополнительно · ':'')+a.group+' · '+a.steps.length+' шага',()=>startLife(id,ix.done['case-'+id]||0),10)
 }
 function requireSound(){
  const buttons=all('#ls-options button'),sound=$('nx-body').querySelector('.sound');
@@ -164,3 +170,76 @@ const lessonFocus=[
 'В сообщении найдите последнее уточнение. Если за первым местом следует じゃなくて, собеседник исправляет его. Запишите итоговое место и время.',
 'Собеседование · N5+. Отличайте опыт от планов. Услышав 前はどんな仕事をしていましたか, расскажите о прошлом. Если вопрос непонятен, попросите повторить его медленнее.'
 ];
+
+function coursePrep(n,j){
+ const phrase={
+ '5-1':'В имени アンナ (あんな) используется катакана. Пока можно читать по хирагане.',
+ '7-1':'Дни недели оканчиваются на 曜日 (ようび). С понедельника по воскресенье первые знаки идут так — 月, 火, 水, 木, 金, 土, 日. После дня недели に отмечает время действия. 来ます (きます) — «придёт».',
+ '8-0':'ですが здесь соединяет две цены. После 今日は («сегодня») ищите цену по акции.',
+ '9-2':'置いてください (おいてください) — «поставьте». Частица に отмечает место назначения.',
+ '11-0':'行ってください (いってください) — «идите». Пока запомните просьбу целиком.',
+ '8-2':'右 (みぎ) — справа →, 左 (ひだり) — слева ←. の связывает сторону с 箱 (はこ, коробка). に указывает куда, 入れてください — «положите».',
+ '24-0':'N5+ · Если вопрос непонятен, попросите повторить или замедлиться. していました описывает прошлое занятие.'
+ }[n+'-'+j];
+ if(!phrase)return;
+ const box=document.createElement('details');
+ box.open=ix.mode!==2&&ix.tips;
+ el(box,'summary',n===24?'Перед интервью · N5+':'Перед заданием');
+ el(box,'p',phrase);
+ if(n===24)for(const i of [0,1]){
+  const hint=el(box,'details');
+  el(hint,'summary',i?'Как попросить говорить медленнее?':'Как попросить повторить?');
+  hint.insertAdjacentHTML('beforeend',lessonCue([24,i]))
+ }
+ $('nx-body').prepend(box)
+}
+const examBridges=[
+ [9,'しか и отрицание','りんごだけあります — есть только яблоки. りんごしかありません — кроме яблок, ничего нет. Ставьте しか после предмета и обязательно отрицайте глагол. С あります так нельзя.',
+ '水＿ありません。','Только вода. Вставьте частицу.','しか','本しか＿。','Только книги. Вставьте отрицание あります.','ありません'],
+ [11,'どこにも','学校に行きます — пойду в школу. どこにも行きません — никуда не пойду. К どこ («куда») добавьте に и も, затем отрицание. С 行きます отрицание потеряется.',
+ 'どこに＿行きません。','Никуда не пойду. Вставьте одну частицу.','も','今日は＿行きません。','Сегодня никуда не пойду. Впишите どこ с двумя частицами, используя に.','どこにも'],
+ [17,'前に и порядок действий','出かける前に、水を飲みます — перед выходом пью воду. Перед 前に (まえに) ставьте словарную форму (出かける, выходить), не 出かけます. Второе действие происходит раньше первого. С てから порядок обратный.',
+ '寝る＿、本を読みます。','Перед сном читаю книгу. Вставьте «перед» с частицей.','前に|まえに','＿前に、手を洗います。','Мою руки перед едой. Вставьте словарную форму 食べます.','食べる|たべる'],
+ [20,'たり…たりします','読んだり、書いたりします — среди прочего читаю и пишу. Форма на た или だ + り даёт примеры действий. В отличие от て, порядок не важен. Не забудьте финальное します, в прошлом — しました.',
+ '見たり、聞い＿します。','Смотрю, слушаю и так далее. Допишите окончание второго примера.','たり','本を＿、音楽を聞いたりします。','В числе прочего читаю книги и слушаю музыку. Преобразуйте 読む по образцу второго действия.','読んだり|よんだり'],
+ [23,'てもらいます','私は友達に写真を撮ってもらいます — друг фотографирует меня по моей просьбе. 私 — получатель помощи, 友達に — помощник. После формы て ставьте もらいます. С てあげます я сам помогаю.',
+ '友達＿本を読んでもらいます。','Друг читает мне книгу. Укажите помощника одной частицей.','に','兄に手伝って＿。','Старший брат помогает мне. Завершите фразу вежливой формой もらう в настоящем времени.','もらいます']
+];
+function bridgeTask(host,line,task,answers,why){
+ const box=el(host,'div');
+ el(box,'p',task);
+ el(box,'p',line,'jp-example').lang='ja';
+ const result=document.createElement('p');result.role='status';
+ const input=imeAnswer(box,v=>{
+  const ok=answers.split('|').includes(v);
+  result.textContent=ok?'Верно. '+line.replace('＿',v):'Сверьте форму и повторите. '+why;
+  result.className=ok?'answer-ok':'answer-review';
+  if(!ok){input.readOnly=false;box.querySelector('button').disabled=false}
+ });
+ input.setAttribute('aria-label',task);
+ box.append(result)
+}
+function courseBridge(n,grammar){
+ if(!grammar||n<2)return;
+ const host=document.createElement('div');host.dataset.n5Own='';
+ grammar.after(host);
+ const recap=el(host,'details');
+ el(recap,'summary','По памяти · урок '+(n-1));
+ el(recap,'p','Скажите по-японски, затем откройте образец для сверки.','note');
+ for(const card of n5Content.grammar[n-1]){
+  const [ja,y,ru,note,key]=card.examples[card.examples.length-1];
+  const d=el(recap,'details');
+  el(d,'summary',ru);
+  el(d,'p',ja,'jp-example').lang='ja';
+  if(n5KanaText(y)!==ja)el(d,'p',n5KanaText(y),'note').lang='ja';
+  d.insertAdjacentHTML('beforeend',hepburnLine(y)+transcriptionLine(y,true)+listenButton(key,'Прослушать пример'));
+  el(d,'p',card.title+'. '+note)
+ }
+ for(const [unit,name,why,q,t,a,q2,t2,a2] of examBridges){
+  if(n!==unit&&n!==24)continue;
+  const panel=el(host,'details');
+  el(panel,'summary',n===24?'Без вариантов · урок '+unit:'К экзамену · '+name);
+  if(n===24)bridgeTask(panel,q2,t2,a2,why);
+  else{el(panel,'p',why);bridgeTask(panel,q,t,a,why)}
+ }
+}

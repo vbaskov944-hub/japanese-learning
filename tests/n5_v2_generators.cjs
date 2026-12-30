@@ -30,7 +30,8 @@ try{
  const target=n===6?w:k;
  if(opts.join('')===target||new Set(opts).size<2)words.push(w);
  for(const ch of target){const idx=opts.indexOf(ch);if(idx<0)issues.push(['missing',w,ch]);else opts.splice(idx,1)}
- if(new Set(target).size>1&&opts.length)issues.push(['extra',w]);
+ if(target.length===2&&!opts.length)issues.push(['missing distractor',w]);
+ if(target.length>2&&new Set(target).size>1&&opts.length)issues.push(['extra',w]);
  }}
  const item=a.lessonTexts(9,true);
  for(let j=0;j<item.length;j++){a.lRead(9,j,1,true);if(a.all('#ls-options button').map(e=>e.textContent).join('')===item[j][4].map(x=>x[1]).join(''))issues.push(['ordered',j])}

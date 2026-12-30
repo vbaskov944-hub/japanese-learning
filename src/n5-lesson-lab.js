@@ -15,11 +15,17 @@ function mouth(row){
 }
 function chart(rows,i=0){
  const row=rows.split(' ')[i],j=Math.floor(Math.random()*row.length),correct=row[j];
- board('<div class="ls-row ls-kana" id="ls-kana"></div>','Восстановите пропуск по порядку звуков.','Нажимайте на знаки, чтобы слышать весь ряд по одному звуку.');
+ board('<div class="ls-row ls-kana" id="ls-kana"></div>','Восстановите пропуск по порядку звуков.','Выберите знак на месте «？». Точки скрывают соседние знаки. Открытые знаки можно слушать.');
  actRow([...row].map((c,k)=>k===j?'？':c),k=>say(row[k]),'ls-kana');
+ const cells=$('ls-kana').children;
+ cells[j].disabled=true;
+ const missing=[...row].filter(c=>c!==correct);
+ for(const c of shuffleIX(missing).slice(0,2)){
+  const cell=cells[row.indexOf(c)];cell.textContent='·';cell.disabled=true
+ }
  const items=shuffleIX([...row]);
  chooseOne(items,items.indexOf(correct),'Порядок гласных — a, i, u, e, o. В неполных рядах некоторые места пропущены.',()=>{
- $('ls-kana').children[j].textContent=correct;say(correct);act($('ls-more'),'Другой пропуск',()=>chart(rows,(i+1)%rows.split(' ').length))
+ [...cells].forEach((b,k)=>{b.textContent=row[k];b.disabled=false});say(correct);act($('ls-more'),'Другой пропуск',()=>chart(rows,(i+1)%rows.split(' ').length))
  })
 }
 function joinKana(){
@@ -54,8 +60,8 @@ function mixedTiles(parts){
 }
 function lWord(n,i=0,type=false){
  const bank=n5Topics[n-1].words,[w,k,t]=bank[i],script=n===6?w:k,parts=[...script],tiles=mixedTiles(parts),given=[];
- if(!type&&new Set(parts).size===1){
- const extras=[...new Set(bank.flatMap(([w,k])=>[...(n===6?w:k)]))].filter(c=>c!==parts[0]&&!/[ーっゃゅょャュョッ]/.test(c));
+ if(!type&&(parts.length<=2||new Set(parts).size===1)){
+ const extras=[...new Set(bank.flatMap(([w,k])=>[...(n===6?w:k)]))].filter(c=>!parts.includes(c)&&!/[ーっゃゅょャュョッ]/.test(c));
  tiles.splice(0,tiles.length,...shuffleIX(parts.concat(shuffleIX(extras).slice(0,2))))
  }
  let heard=false;
@@ -70,7 +76,7 @@ function lWord(n,i=0,type=false){
  else {actRow(tiles,(j,b)=>{
  if(parts[given.length]!==tiles[j])return msg(false,'Прослушайте слово ещё раз. Нужен знак на позиции '+(given.length+1)+'.');
  given.push(tiles[j]);b.disabled=true;$('ls-built').textContent=given.join('');
- if(given.length===parts.length){msg(true,'Слово собрано.');win()}else $('msg').textContent=''
+ if(given.length===parts.length){all('#ls-options button').forEach(b=>b.disabled=true);msg(true,'Слово собрано.');win()}else $('msg').textContent=''
  });requireSound()}
  const nav=el($('nx-body'),'div','','ls-row');
  act(nav,type?'Собрать':'Диктант',()=>lWord(n,i,!type));act(nav,'Другое слово',()=>lWord(n,(i+1)%bank.length,type));

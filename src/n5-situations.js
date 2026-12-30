@@ -34,6 +34,17 @@ function startLife(id,index=0,alt=false){
  if(id==='job-4'&&alt)a=alternateShift(a);
  st={a,filter:st.filter??-1,misses:[],running:true};lifeStep(index<a.steps.length?index:0)
 }
+function lifePrep(id,i){
+ const phrase={
+ 'intro-1':{0:'はじめまして — приветствие при первой встрече.',1:'から указывает, откуда приехали. 来ました — «приехал».'},
+ 'work-2':{2:'Глагол в форме て + いただけますか — вежливая просьба о помощи.'},
+ 'job-2':{0:'していました — чем занимались раньше, どんな — «какой».'},
+ 'job-3':{0:'話せます — «могу говорить». どのくらい уточняет степень.',1:'Форма た + ことがあります — опыт. Форма て + いただけますか — вежливая просьба.',2:'Отрицая такой опыт, замените あります на ありません.'},
+ 'job-4':{0:'働けます — «могу работать». か превращает фразу в вопрос.',2:'勤務地 — место работы. どちら — вежливое «где».'},
+ 'work-6':{2:'お先に失礼します — формула прощания с теми, кто остаётся на работе.'}
+ }[id]?.[i];
+ return phrase?'<details><summary>N5+ · Разбор реплики</summary><p>'+phrase+'</p></details>':''
+}
 function lifeStep(index){
  lessonTop();
  stopSound();const {a}=st,s=a.steps[index];
@@ -42,7 +53,7 @@ function lifeStep(index){
  const chat=a.id.startsWith('chat-'),isJob=a.id.startsWith('job-');
  const log=a.steps.slice(0,index).map(v=>`<p lang="ja">${v.ja}</p>${v.answers?'<p class="ix-sent" lang="ja">'+v.answers[v.correct].ja+'</p>':''}`).join('');
  render(`<div class="between"><button class="back" onclick="life(st.filter)">${back} Ситуации</button><span class="tag">${index+1} / ${a.steps.length}</span></div>
- <h2>${a.title}</h2><p class="desc">${a.goal}</p>${a.id==='job-4'&&!index?'<button class="back" onclick="switchShift()">Другой график · '+(a.alt?'суббота':'воскресенье')+'</button>':''}
+ <h2>${a.title}</h2><p class="desc">${a.goal}</p>${lifePrep(a.id,index)}${a.id==='job-4'&&!index?'<button class="back" onclick="switchShift()">Другой график · '+(a.alt?'суббота':'воскресенье')+'</button>':''}
  ${index&&log?'<details><summary>Предыдущие реплики</summary>'+log+'</details>':''}
  <div id="ix-picture"></div>
  <div class="ix-talk"><small>${chat?'Сообщение':isJob?'Интервьюер':a.group}${a.id==='train-3'&&index===2?' · Рейс B':''}</small>
@@ -115,7 +126,8 @@ function lifeTyped(){
 function lifeAnswer(j){
  if(st.solved)return;
  const {a,s,index}=st,ok=j===s.correct,said=s.answers?.[j];
- if(said)say(said.ja);
+ const again=ok&&a.id==='job-7'&&index===2;
+ if(said)say(said.ja,null,again?()=>{if(st.s===s&&st.solved&&active)lifeListen()}:undefined);
  if(j>=0&&(s.kind==='clock'||s.kind==='map'||a.id==='cafe-1'||a.id==='work-2'))lifeArt(j);
  const reply=$('ix-reply');
  if(!ok){
@@ -133,7 +145,7 @@ function lifeAnswer(j){
  }
  st.solved=true;
  $('ix-work').innerHTML=`<div class="ix-sent">${said?nxJP(said.ja)+playBtn(said.ja):n5Text(s.choices[j])}</div>`;
- reply.innerHTML=`<div class="result"><b>Верно!</b> ${s.why}</div>`+primary(index+1===a.steps.length?'К результату':'Дальше','lifeNext()');
+ reply.innerHTML=`<div class="result"><b>Верно!</b> ${s.why}</div>`+(again?'<div class="ix-talk"><small>Интервьюер повторяет</small><div class="ix-spoken">'+nxJP(s.ja)+playBtn(s.ja)+'</div></div>':'')+primary(index+1===a.steps.length?'К результату':'Дальше','lifeNext()');
  if(index+1<a.steps.length){if(studio)ix.done['case-'+a.id]=index+1;else ix.resume.index=index+1;save()}else{if(studio)delete ix.done['case-'+a.id];else delete ix.resume;credit(a.id)}
  reply.scrollIntoView({block:'nearest'})
 }
