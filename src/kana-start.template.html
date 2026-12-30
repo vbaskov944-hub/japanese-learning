@@ -3953,9 +3953,11 @@ SOFTWARE.
    }
  }
  const restorePosition=resumeNow||planPractice;
- finishRoute(page,unit,checkpoint);
+ const resumeY=finishRoute(page,unit,checkpoint);
  tidyPage(page,unit,restorePosition);
  if(isUnit)n5Interactive.attachLessons(unit);
+ // Scroll after insertion so browser scroll anchoring cannot add the lesson menu height.
+ if(resumeY!==undefined)scrollTo(0,resumeY);
  if(isUnit&&openCard?.[0]===unit){
    const card=document.querySelectorAll('#n5-grammar .n5-grammar-card')[openCard[1]];
    card.open=true;card.querySelector('summary').focus();card.scrollIntoView();openCard=null

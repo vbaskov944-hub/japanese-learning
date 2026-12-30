@@ -145,6 +145,7 @@ let rememberTimer;
 window.addEventListener('scroll',()=>{clearTimeout(rememberTimer);rememberTimer=setTimeout(rememberPoint,200)},{passive:true});
 window.addEventListener('pagehide',rememberPoint);
 function finishRoute(page,unit,checkpoint){
+ let resumeY;
  const inExam=page==='n5-final'&&courseState.exam&&!courseState.exam.finished;
  frame(page,unit,inExam);
  if(unit||checkpoint||/^(n5-syntax(-\d+)?|n5-lab|n5-bridge|lesson1)$/.test(page)){
@@ -156,11 +157,12 @@ function finishRoute(page,unit,checkpoint){
    if(sel&&old.writing>=0&&old.writing<sel.options.length){sel.selectedIndex=old.writing;sel.dispatchEvent(new Event('change'))}
    const r=courseState.lessons[unit||-checkpoint];
    if(r&&!old.y&&$('practice')){$('practice').scrollIntoView();focusHeading($('practice'))}
-   else scrollTo(0,old.y||0)
+   else resumeY=old.y||0
   }
  }
  if(planPractice&&unit&&$('practice')){$('practice').scrollIntoView();focusHeading($('practice'))}
  planPractice=resumeNow=false;
+ return resumeY
 }
 function el(parent,tag,text='',cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e
