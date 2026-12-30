@@ -15,21 +15,36 @@ function scene(title,loc,object,cue,prompt,choices,why){
  chooseOne(opts,opts.indexOf(choices.split('|')[0]),why,()=>{$('ls-picture').innerHTML=lScene(loc,object,1)})
  })
 }
+function shopLabel(){
+ const items=shuffleIX([['camera','Фотоаппарат'],['notebook','Тетрадь'],['pencil','Карандаш']]);
+ const shelf=svg(rect(0,0,400,130,'#f1dab9')+seq(3,i=>'<g data-item="'+items[i][0]+'">'+g(70+130*i,60,1,nxProp(items[i][0]))+textAt(70+130*i,118,i+1,19)+'</g>'),130);
+ board('<div id="ls-picture">'+shelf+'</div>'+lessonCue('これはカメラです。'),'Какой товар назван на табличке?');
+ chooseOne(items.map(([,label],i)=>(i+1)+' · '+label),items.findIndex(([id])=>id==='camera'),'Прочитайте три знака по порядку. カ・メ・ラ — фотоаппарат.')
+}
+function clubNumber(){
+ board(playBtn('n5-grammar-7-2-1','число'),'Послушайте и отметьте номер участника.');
+ const nums=shuffleIX(['32','23','13']);
+ chooseOne(nums,nums.indexOf('23'),'十 показывает десяток. 二十三 — два десятка и ещё три.');
+ const opts=all('#ls-options button');
+ opts.forEach(b=>b.disabled=true);
+ $('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>opts.forEach(b=>b.disabled=false),{once:true})
+}
 function clockBoard(i=0){
  const sets=[[[7,0],15,30,'Настройте часы к встрече.'],[[7,1],9,5,'Проверьте время начала.'],['七時に起きます。',7,0,'Поставьте будильник.'],['会議は午後三時からです。',15,0,'Успейте к началу совещания.']];
- const [cue,h,m,title]=sets[i];let hour=i===2?6:9,min=0;
+ const [cue,h,m,title]=sets[i];let minutes=(i===2?6:9)*60;
  board('<div id="ls-time"></div>'+lessonCue(cue),title,'Короткая стрелка показывает часы. 午後 — после полудня.');
  function draw(){
+ const hour=Math.floor(minutes/60),min=minutes%60;
  const hand=(v,r,w,c)=>path('M0 0L'+Math.sin(v*Math.PI*2)*r+' '+(-Math.cos(v*Math.PI*2)*r),c,w);
  const dial=disk(0,0,85,indigo)+disk(0,0,78,cream)+seq(12,j=>textAt(Math.sin(j*Math.PI/6)*63,6-Math.cos(j*Math.PI/6)*63,j||12,17))+hand(hour/12+min/720,38,7,ink)+hand(min/60,56,4,coral)+disk(0,0,5,ink);
  const num=x=>String(x).padStart(2,'0');
  $('ls-time').innerHTML=svg(rect(0,0,400,188,'#f2d6ae')+g(110,94,1,dial)+textAt(296,106,num(hour)+':'+num(min),43),188);
  $('msg').textContent=''
  }
- draw();actRow(['−1 ч','+1 ч','−5 мин','+5 мин'],j=>{if(j<2)hour=(hour+(j?1:23))%24;else min=(min+(j===2?55:5))%60;draw()});
+ draw();actRow(['−1 ч','+1 ч','−5 мин','+5 мин'],j=>{minutes=(minutes+[-60,60,-5,5][j]+1440)%1440;draw()});
  act($('ls-more'),'Проверить время',()=>{
- const ok=hour===h&&min===m;
- msg(ok,ok?'Время совпадает.':hour!==h?'Проверьте часы и часть суток.':'Проверьте минуты. 半 — половина часа.');
+ const ok=minutes===h*60+m;
+ msg(ok,ok?'Время совпадает.':Math.floor(minutes/60)!==h?'Проверьте часы и часть суток.':'Проверьте минуты. 半 — половина часа.');
  if(ok&&i<2)$('ls-more').replaceChildren(button('Другой циферблат',()=>clockBoard(1-i)))
  },'choice')
 }
@@ -49,7 +64,11 @@ function cart(change=false){
  (change?textAt(287,54,'¥1000',24,sun):seq(count,j=>g(224+j*52,49,.55,nxProp('bread')))),90)
  }
  draw();actRow(coins.map(x=>'¥'+x),j=>{total+=coins[j];draw()});$('ls-options').classList.add('ls-coins');
- if(!change)act($('ls-more'),'+ Булочка',()=>{count=Math.min(3,count+1);draw()});
+ if(!change){
+ const adjust=delta=>{count+=delta;plus.disabled=count>=3;minus.disabled=!count;counter.textContent=count+' / 3';draw()};
+ const plus=act($('ls-more'),'+ Булочка',()=>adjust(1)),minus=act($('ls-more'),'− Булочка',()=>adjust(-1));
+ const counter=el($('ls-more'),'span','0 / 3');counter.setAttribute('aria-live','polite');minus.disabled=true
+ }
  act($('ls-more'),'Сбросить',()=>cart(change));
  act($('ls-more'),change?'Выдать сдачу':'Оплатить',()=>{
  const ok=total===target&&(change||count===2);
@@ -91,13 +110,14 @@ function mapWalk(metro=false,step=0){
 }
 function apartment(){
  const rooms=['room','kitchen','bath','living','hotel','street'],names=['Татами','Кухня','Ванная','Гостиная','Спальня','Прихожая'];
- const items=['book','fish','soap','watch','bag','key'];
- board('<div id="ls-house"></div>'+lessonCue('魚を焼きます。'),'Пройдите туда, где обычно делают это.');
+ const items=['book',null,'soap','watch','bag','key'];
+ const chair=rect(-29,-54,8,90,brown)+rect(-24,-45,47,10,brown)+rect(-26,-6,57,10,brown)+rect(22,0,8,36,brown);
+ board('<div id="ls-house"></div>'+lessonCue('台所に椅子があります。'),'В какой комнате стоит стул?');
  function visit(j){
  const wall=j===5?rect(0,0,400,194,'#f3d9ac')+rect(132,12,136,182,brown,5)+disk(246,102,6,sun)+rect(0,194,400,32,'#c1caca'):nxBackdrop(rooms[j]);
- $('ls-house').innerHTML=svg(wall+g(188,174,1,nxProp(items[j])),226)
+ $('ls-house').innerHTML=svg(wall+g(188,174,1,j===1?chair:nxProp(items[j])),226)
  }
- visit(0);actRow(names,j=>{visit(j);msg(j===1,'焼きます — жарить или запекать. На кухне есть плита.')})
+ visit(0);actRow(names,(j,b)=>{visit(j);msg(j===1,j===1?'台所 — кухня. Частица に отмечает место, а が — предмет, который там находится.':'Найдите название места перед に. 椅子 — стул.');if(j===1)all('#ls-options button').forEach(x=>x.disabled=true)})
 }
 function fixText(n){
  const task=composeBank().find(t=>t.unit===n&&t.kind==='repair');
@@ -105,18 +125,23 @@ function fixText(n){
  lType($('ls-options'),v=>answerMatches(task,v),task.reason,()=>{$('ls-more').textContent=task.answers[0]})
 }
 function diary(){
- const dates=['Вчера','Сегодня','Завтра'],cues=['昨日映画を見ました。',[17,2],[20,7]];
+ const entries=[
+ ['昨日映画を見ました。',['Читал книгу','Смотрел фильм','Не смотрел фильм'],1,'見ました — смотрел. Окончание ました указывает на прошлое.'],
+ [[13,1],['Не смотрел фильм','Смотрел фильм','Не буду смотреть фильм'],0,'見ませんでした — действие в прошлом не состоялось. は выделяет фильм как тему.'],
+ [[13,3],['Вчера был выходной','Сегодня выходной','Вчера не было выходного'],2,'После существительного отрицание в прошлом выражает じゃありませんでした.']
+ ];
  function date(i){
- board('<div class="ls-days">'+dates.map((d,j)=>'<span class="'+(i===j?'ls-yes':'')+'">'+d+'</span>').join('')+'</div>'+lessonCue(cues[i]),['Какое событие запишем о вчерашнем дне?','Что происходит прямо сейчас?','О каком человеке идёт речь?'][i]);
- chooseOne([['Читал книгу','Смотрел фильм','Не смотрел фильм'],['Читаю книгу','Пойду в кино','Уже прочёл'],['Ушёл вчера','Уже пришёл','Придёт завтра']][i],[1,0,2][i],['見ました — действие состоялось.','今 и ています указывают на процесс.','明日 уточняет время. 来る определяет 人.'][i],()=>act($('ls-more'),'Следующий день',()=>date((i+1)%3)))
+ const [cue,choices,right,why]=entries[i];
+ board('<div class="ls-days">'+entries.map((_,j)=>'<span class="'+(i===j?'ls-yes':'')+'">Запись '+(j+1)+'</span>').join('')+'</div>'+lessonCue(cue),'Что написал автор дневника?');
+ chooseOne(choices,right,why,()=>act($('ls-more'),i<2?'Следующая запись':'Повторить записи',()=>date((i+1)%3)))
  }
  date(0)
 }
 function outfit(){
  const shirt=(c,s)=>g(0,0,s,path('M-16 -45L-58 -21L-44 6L-31 1V51H31V1L44 6L58 -21L16 -45Q0 -25 -16 -45',c)+path('M-16 -45Q0 -25 16 -45',cream,5));
- const picture=svg(rect(0,0,400,168,'#f1dab9')+seq(3,i=>g(70+130*i,71,1,shirt(i===1?indigo:coral,i?.97:.66)+textAt(0,82,['S','M','M'][i],20))),168);
- board(picture+lessonCue('これは小さいですね。'),'Красная S не подошла. Сохраните цвет и предложите другой размер.');
- chooseOne(['S · красная','M · синяя','M · красная'],2,'小さい — маленький. Нужна красная рубашка побольше.')
+ const picture=svg(rect(0,0,400,168,'#f1dab9')+seq(3,i=>g(70+130*i,71,1,shirt(i===1?indigo:coral,i?.97:.66)+textAt(0,82,['S','L','L'][i],20))),168);
+ board(picture+lessonCue('これは小さいですね。'),'Покупатель примеряет красную M. Какой размер того же цвета предложить по его отзыву?');
+ chooseOne(['S · красная','L · синяя','L · красная'],2,['小さい — маленький. S меньше, чем M.','Размер подходит, но проверьте цвет.','小さい — маленький. Красная L на размер больше.'])
 }
 function orderFood(i=0){
  const cues=['魚を食べたいです。','温かいお茶をください。','このサンドイッチには卵が入っています。'];
