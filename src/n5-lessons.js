@@ -1,7 +1,12 @@
 // One active studio per route. Other stops keep their own place in the reading flow.
 const lessons={},missions={};
 let studio=null;
-function lessonTop(){if(studio)studio.host.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
+function lessonTop(){if(studio){
+ const nav=document.querySelector('.n5-unit-nav');
+ const h=nav&&getComputedStyle(nav).position==='sticky'?nav.offsetHeight+(parseFloat(getComputedStyle(nav).top)||0):0;
+ studio.host.style.scrollMarginTop=(h+12)+'px';
+ studio.host.scrollIntoView({block:'start'})
+ }else window.scrollTo(0,0)}
 function lessonMark(ok){
  if(!studio)return;
  const {key,host,n,j}=studio;
@@ -93,10 +98,20 @@ function board(body,prompt,tip=''){
  render(body+'<p class="ls-ask">'+prompt+'</p><div class="ls-row" id="ls-options"></div>'+feedback+(tip?'<small class="tip">'+tip+'</small>':'')+'<div id="ls-more"></div>')
 }
 function chooseOne(list,right,why,win){
+ let misses=0;
  actRow(list,(i,b)=>{
  const ok=i===right;b.classList.toggle('ls-miss',!ok);
  if(ok){all('#ls-options button').forEach(a=>a.disabled=true);b.classList.add('ls-yes')}
- msg(ok,(ok?'Верно. ':'Ещё попытка. ')+(typeof why==='string'?why:why[i]));
+ const reason=typeof why==='string'?why:why[i];
+ if(!ok)misses++;
+ const guided=ix.mode!==2&&ix.tips;
+ if(!ok&&guided&&misses>=3){
+ msg(false,'Разбор без зачёта. Ответ — '+list[right]+'. '+reason);
+ all('#ls-options button').forEach(a=>a.disabled=true);
+ act($('ls-more'),'Повторить задание',()=>lessonOpen(studio.n,studio.j,true));
+ return
+ }
+ msg(ok,ok?'Верно. '+reason:!guided?'Попробуйте ещё раз.':misses===1&&typeof why==='string'?'Сверьте ключевое слово с вариантами ещё раз.':reason);
  if(ok&&win)win(i)
  })
 }

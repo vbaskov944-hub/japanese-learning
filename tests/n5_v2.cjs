@@ -17,6 +17,19 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  if(!JSON.stringify(n5Content.grammar[5]).includes('Танака не служащий компании'))failures.push('会社員');
  return failures;
  });assert.deepEqual(bad,[]);
+ const limits=await p.evaluate(()=>{
+ const a=n5Interactive,issues=[];
+ for(let n=9;n<=23;n++){
+ const base=a.lessonTexts(n),all=a.lessonTexts(n,true);
+ if(!base.length||base.length>10||all.length<355||base.some(v=>!v[3]))issues.push(n)
+ }
+ for(const m of [5,15,30,60])for(let i=1;i<=200;i++){
+ const count=reviewLimit(m,i),delta=count-reviewLimit(m,i-1);
+ if(delta<0||delta>1||count>m||count>i)issues.push([m,i,delta])
+ }
+ return issues;
+ });assert.deepEqual(limits,[]);
+
  const gates=await p.evaluate(()=>{
  const a=n5Interactive,out=[];
  document.querySelector('.ls-launch').click();

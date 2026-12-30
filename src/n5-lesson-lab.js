@@ -77,11 +77,11 @@ function lWord(n,i=0,type=false){
  $('ls-built').insertAdjacentHTML('beforebegin','<span class="tr">'+t+'</span>')
 }
 function words(n,type=false){return stop(type?'Печатный диктант':'Слово по звукам','Сборка, диктант и письмо',()=>lWord(n,0,type))}
-function lRead(n,i=0,mode=0){
- const list=lessonTexts(n),[ja,k,t,key,parts]=list[i],chunks=parts.map(p=>p[1]),goal=chunks.join('');
+function lRead(n,i=0,mode=0,extra=false){
+ const list=lessonTexts(n,extra),[ja,k,t,key,parts]=list[i],chunks=parts.map(p=>p[1]),goal=chunks.join('');
  const answer=`<div class="ls-sentence" lang="ja" id="ls-line">${ja}</div><span class="reading">${n5KanaText(k)}</span>${labels(t,romanizeN5(k))}<span class="cy">${transcribeKana(k)}</span>`;
- board('<div class="between"><span>Фраза '+(i+1)+' / '+list.length+'</span>'+playBtn(key,'фраза')+'</div>'+sw(['Разбор','Собрать','Ввести'],mode,'lSelect')+'<div id="ls-text"></div>', ['Коснитесь слова, чтобы разобрать его.','Соберите точную фразу по записи.','Запишите услышанное каной или с кандзи.'][mode]);
- st.select=m=>lRead(n,i,m);let heard=false;
+ board('<div class="between"><span>'+(extra?'Весь N5 · ':'Фраза ')+(i+1)+' / '+list.length+'</span>'+playBtn(key,'фраза')+'</div>'+sw(['Разбор','Собрать','Ввести'],mode,'lSelect')+'<div id="ls-text"></div>', ['Коснитесь слова, чтобы разобрать его.','Соберите точную фразу по записи.','Запишите услышанное каной или с кандзи.'][mode]);
+ st.select=m=>lRead(n,i,m,extra);let heard=false;
  $('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>heard=true);
  function show(){
  $('ls-text').innerHTML=answer;annotateLine($('ls-line'),null,t,n);
@@ -102,11 +102,20 @@ function lRead(n,i=0,mode=0){
  }
  if(mode===2)lType($('ls-options'),v=>answerMatches({kind:'dictate',answers:[ja,n5KanaText(k)]},v),'Сверьте слова, частицы и окончание с записью.',show,()=>heard);
  const nav=el($('nx-body'),'div','','ls-row');
- act(nav,'Назад',()=>lRead(n,(i+list.length-1)%list.length,mode));act(nav,'Другая фраза',()=>lRead(n,(i+1)%list.length,mode))
+ if(list.length>1){
+ act(nav,'Назад',()=>lRead(n,(i+list.length-1)%list.length,mode,extra));
+ act(nav,'Другая фраза',()=>lRead(n,(i+1)%list.length,mode,extra))
+ }
+ act(nav,extra?'К фразам урока':'Весь N5 · есть новые темы',()=>{
+ st[extra?'moreIndex':'unitIndex']=i;
+ lRead(n,st[extra?'unitIndex':'moreIndex']||0,mode,!extra)
+ })
 }
 function lSelect(m){st.select(m)}
 const textBank={};
-function lessonTexts(n){
+// Reviewed prerequisites. Keys are stable offline context audio IDs.
+const contextUnits={9:[5,9,10,13,51],10:[12,14,40],11:[6,34,47],12:[17,39,40],13:[11,26,31,42],14:[27,33,46],15:[49],16:[7,22,45],17:[18,24,41,43],18:[22,24,41],19:[17,34],20:[31,42],21:[19,37],22:[33,37,47],23:[39,40,47]};
+function lessonTexts(n,extra=false){
  if(!textBank[n]){
  const bank=[],words=n5Topics[n-1].words.map(a=>a[0]);
  lab.context.forEach(([ja,k,t,tags],i)=>{
@@ -116,6 +125,10 @@ function lessonTexts(n){
  const first=lines.flatMap(([ja,,r,t,k,unit],i)=>unit===n?[[ja,syntaxKana(n5Practice.sentences[i].parts),t,resolveAudio(ja),n5Practice.sentences[i].parts,-1]]:[]);
  textBank[n]=first.concat(bank.sort((a,b)=>a[5]-b[5]))
  }
- return textBank[n]
+ const allRows=textBank[n];
+ if(extra)return allRows;
+ const units=contextUnits[n]||[];
+ const list=allRows.filter(v=>v[5]===-1||units.includes(Number(v[3].slice(8))));
+ return list.length?list:allRows.filter(v=>v[5]===0)
 }
 function phrases(n,m=0){return stop(['Фраза под лупой','Соберите по записи','Диктант фраз'][m],'Разбор, сборка и ввод с клавиатуры',()=>lRead(n,0,m))}

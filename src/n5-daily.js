@@ -79,7 +79,7 @@ function nextLesson(){
  return n5Topics.findIndex((t,i)=>!courseState.done.includes(i+1))+1
 }
 function reviewLimit(mins,total){
- return Math.min(total,total>=mins||mins===5?mins:Math.ceil(mins*.4))
+ return Math.min(total,mins)
 }
 function today(){
  const mins=sessions.includes(prefs.minutes)?prefs.minutes:15;
