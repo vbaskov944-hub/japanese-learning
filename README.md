@@ -10,15 +10,15 @@ A Russian-language, offline-first web app for beginners learning Japanese. A lea
 
 ## Interactive Japanese
 
-[Explore nine activities](https://vbaskov944-hub.github.io/japanese-learning/#n5-interactive) or [practise a real-life conversation](https://vbaskov944-hub.github.io/japanese-learning/#n5-life). Follow directions, order tea, clarify a task at work or interview for a job. Each of the 40 situations has a goal, a sequence of decisions and feedback. Translations are opt-in. The app remembers the last unfinished step.
+[Explore nine activities](https://vbaskov944-hub.github.io/japanese-learning/#n5-interactive) or [practise a real-life conversation](https://vbaskov944-hub.github.io/japanese-learning/#n5-life). Follow directions, order tea, clarify a task at work or interview for a job. Each of the 70 situations has a goal, a sequence of decisions and feedback. Translations are opt-in. The app remembers the last unfinished step.
 
 | Animated grammar | Everyday conversation | Object practice |
 |:---:|:---:|:---:|
 | ![A direction of movement](docs/interactive/motion.jpg) | ![Ordering tea](docs/interactive/cafe.jpg) | ![Study items in a room](docs/interactive/room.jpg) |
 
-Optional practice links appear in all 24 lessons. Learners can compare similar characters, count morae, transform verbs, practise sentence roles and repeat a phrase with progressively fewer cues. Microphone access is optional. Recordings use MediaRecorder and stay in memory until discarded or the activity is closed. No microphone data is included in backups.
+Each of the 24 lessons offers six optional activities and a short study guide. Listening tasks unlock when playback starts. Exploring examples does not mark them as mastered. Learners can compare similar characters, count morae, transform verbs, practise sentence roles and repeat a phrase with progressively fewer cues. Microphone access is optional. Recordings use MediaRecorder and stay in memory until discarded or the activity is closed. No microphone data is included in backups.
 
-[Coverage](N5_INTERACTIVE_COVERAGE.md) · [Scenarios](REAL_LIFE_SCENARIOS.md) · [Release report](FINAL_RELEASE_REPORT.md) · [Audio credits](AUDIO_CREDITS.md)
+[Coverage](N5_INTERACTIVE_COVERAGE.md) · [Scenarios](REAL_LIFE_SCENARIOS.md) · [Release report](N5_V2_RELEASE_REPORT.md) · [Audio credits](AUDIO_CREDITS.md)
 
 ## Learning experience
 

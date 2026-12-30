@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=name=>fs.readFileSync('src/n5-'+name+'.js','utf8');
 const data=name=>JSON.parse(fs.readFileSync('src/n5-'+name+'.json','utf8'));
-const ixLife=data('life'),ixLines=data('interactive-lines'),audio=data('interactive-audio');
+const ixLife=data('life').concat(data('additional-life')),ixLines=data('interactive-lines'),audio=data('interactive-audio');
 const header=src('interactive').split('const paths=')[0];
 const topics=fs.readFileSync('src/kana-start.template.html','utf8').split('const n5Topics=')[1];
 const lessons=vm.runInNewContext(topics.slice(0,topics.indexOf('\n];')+2));
