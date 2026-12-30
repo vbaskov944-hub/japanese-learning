@@ -14,7 +14,13 @@ try{
  }
  for(let i=0;i<25;i++)for(let r=0;r<100;r++){a.kana(i,2);probe('search','.mid .jp',a.st.target)}
  for(let j=0;j<100;j++){
- a.chart('あいうえお');probe('chart','#ls-options button');
+ for(const row of ['あいうえお','やゆよ','ワヲン']){
+   a.chart(row);probe('chart','#ls-options button');
+   const cells=a.all('#ls-kana button'),gap=cells.findIndex(b=>b.textContent==='？');
+   if(!cells[gap]?.disabled||!cells.some(b=>!b.disabled)||!cells.some(b=>b.textContent==='·'))issues.push(['gap',row]);
+   a.all('#ls-options button').find(b=>b.textContent===row[gap]).click();
+   if(cells.some((b,i)=>b.disabled||b.textContent!==row[i]))issues.push(['reveal',row])
+ }
  a.mouth('しちつ');probe('listen','#ls-options button');
  a.motion(j%19,0,1);probe('filmOrder','button[onclick*=nxFilmAnswer]','');
  a.room(7);seen.add(a.st.target+'-'+a.st.box);

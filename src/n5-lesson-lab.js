@@ -20,7 +20,7 @@ function chart(rows,i=0){
  const cells=$('ls-kana').children;
  cells[j].disabled=true;
  const missing=[...row].filter(c=>c!==correct);
- for(const c of shuffleIX(missing).slice(0,2)){
+ for(const c of shuffleIX(missing).slice(0,Math.min(2,row.length-2))){
   const cell=cells[row.indexOf(c)];cell.textContent='·';cell.disabled=true
  }
  const items=shuffleIX([...row]);

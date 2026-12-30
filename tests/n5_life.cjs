@@ -40,7 +40,8 @@ const fs=require('node:fs'),path=require('node:path');
  api.lifeWork(1);ix('ix-entry').value='あいう';api.lifeTyped();check(!st.solved,'free text');api.lifeWork(0)
  }
  invoke(s.correct);check(st.solved,'answer');
- ix('ix-reply').querySelector('button').click();return st.index
+ if(st.a.id==='job-7'&&i===2)check(ix('ix-reply').querySelector('.ix-spoken .sound'),'interviewer replay');
+ ix('ix-reply').querySelector('button.choice').click();return st.index
  },{s,i});n++;branches+=3;
  }
  assert.equal(await p.locator('#nx-body details').count(),a.steps.length);

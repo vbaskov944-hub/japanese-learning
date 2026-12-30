@@ -54,7 +54,7 @@ function lessonMenu(n){
  $('ls-count').textContent=lessonCount(n);
  start.textContent=retry>=0?'К ошибке':pending<0?'Повторить':last!=null||pending>0?'Продолжить':'Начать';
  const label=$('ls-next')||el(menu.parentNode,'div');
- label.id='ls-next';label.textContent='Шаг '+(target+1)+' · '+plan.cards[target][0];
+ label.hidden=retry<0&&pending===0&&last==null;label.id='ls-next';label.textContent='Шаг '+(target+1)+' · '+plan.cards[target][0];
  start.setAttribute('aria-describedby',label.id);
  start.onclick=()=>launch(target);
  menu.replaceChildren();

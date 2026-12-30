@@ -124,7 +124,7 @@ const beats=[
 function rhythm(i=sourceUnit===1?11:0,m=0){
  stopSound();cancelAnimationFrame(tick);
  const [k,seg,help]=beats[i],ms=seg.split('|'),w=ms.join('');
- Object.assign(st,{i,m,ms,times:[],marks:[]});
+ Object.assign(st,{i,m,ms,beatDone:false,times:[],marks:[]});
  let body='';
  if(!m)body=`<div class="row center" style="margin:15px 0">${ms.map(c=>`<div class="slot jp">${c}</div>`).join('')}</div><p class="tip">${help}</p><button class="taps" id="drum" onclick="tap()">Коснитесь в ритме</button>${feedback}<div class="between"><button onclick="guide()">Показать ритм</button><button onclick="rhythm(st.i)">Сбросить</button></div><p class="small">Считаем моры и сравниваем интервалы. В живой речи длительность меняется.</p>`;
  if(m===1)body=promptLine('Сколько мор в слове?')+'<div class="mid">'+seq(5,j=>`<button onclick="checkBeat(${j+1})">${j+1}</button>`)+'</div>'+feedback;
@@ -137,8 +137,12 @@ function rhythm(i=sourceUnit===1?11:0,m=0){
 function beatWord(j){rhythm(j,st.m)}
 function beatMode(m){rhythm(st.i,m)}
 function splitBeat(j,b){st.marks[j]=!st.marks[j];b.textContent=st.ms.join('')[j]+(st.marks[j]?' |':'');b.classList.toggle('active',st.marks[j]);$('msg').replaceChildren()}
-function checkBeat(n){if(st.m===3&&!st.gate?.ready)return;const {m,ms,marks,which}=st;
+function checkBeat(n){if(st.beatDone||st.m===3&&!st.gate?.ready)return;const {m,ms,marks,which}=st;
  const ok=m===1?n===ms.length:m===3?n===which:[...ms.join('')].map((c,i)=>c+(marks[i]?'|':'')).join('')===ms.join('|');
+ if(ok){
+   st.beatDone=true;
+   for(const action of ['checkBeat','splitBeat'])all('button[onclick*='+action+']').forEach(b=>b.disabled=true)
+ }
  msg(ok,ok?'Верно! '+(m===3?beats[n][1].replaceAll('|','・'):ms.join('・')):'Попробуйте ещё раз. Прислушайтесь к длительности звуков.')}
 
 function guide(){st.times=[];$('msg').textContent='';$('drum').textContent='Ваш ход после показа';let els=all('.slot');els.forEach(e=>e.classList.remove('done'));animate(els.length*530,f=>els.forEach((e,i)=>e.classList.toggle('lit',Math.floor(f*els.length)===i)),()=>{$('drum').textContent='Теперь вы'})}

@@ -22,8 +22,9 @@ for(const n of [12,24]){
  assert.equal(result[n].before,result[n].after);
  await p.evaluate(()=>HTMLMediaElement.prototype.play=originalPlay);
  await box.locator('[data-sound="n5-listen-'+n+'"]').evaluate(b=>b.click());
+ if(n===24)await box.evaluate(e=>[...e.querySelectorAll('button')].find(b=>!b.dataset.sound&&b.textContent.trim()!=='Молоко'&&b.parentElement===[...e.querySelectorAll('button')].find(v=>v.textContent.trim()==='Молоко').parentElement)?.click());
  await box.getByText(n===12?'До шести вечера':'Молоко',{exact:true}).first().click({timeout:5000});
- assert.equal(await box.evaluate((e,n)=>daily['grammar:'+n+':'+e.dataset.grammarQuiz]?.step,n),1);
+ assert.equal(await box.evaluate((e,n)=>daily['grammar:'+n+':'+e.dataset.grammarQuiz]?.step,n),n===24?0:1);
  await p.evaluate(()=>{HTMLMediaElement.prototype.play=()=>Promise.reject(Error('blocked'));window.starts=0});
 }
 await p.evaluate(()=>location.hash='n5-topic-2');await p.waitForFunction(()=>lastPage==='n5-topic-2');
@@ -40,6 +41,17 @@ for(const t of ['rhythm','room']){
  return [before!==JSON.stringify(a.ix.done),window.starts,document.querySelector('#msg')?.innerText]},t);
  assert.equal(result[t][0],false);await resume(t==='room'?'[id^=nx-prop-]':'button[onclick*=checkBeat]')
 }
+assert.deepEqual(await p.evaluate(()=>{
+ const a=n5Interactive;
+ a.rhythm(0,1);a.checkBeat(a.st.ms.length);
+ const old=JSON.stringify(a.ix.done);a.checkBeat(a.st.ms.length);a.checkBeat(-1);
+ const id='lesson:1:0';delete daily[id];
+ for(const ok of [false,false,true,true,true]){
+   if(daily[id])daily[id].due=0;
+   schedule(id,1,ok);
+ }
+ return [old===JSON.stringify(a.ix.done),!!document.querySelector('#msg.good'),Math.round((daily[id].due-Date.now())/86400000)]
+}),[true,true,5]);
 async function resume(sel){
  assert.ok(await p.evaluate(sel=>n5Interactive.all(sel).length>0&&n5Interactive.all(sel).every(b=>b.disabled),sel),sel);
  await p.evaluate(()=>{HTMLMediaElement.prototype.play=originalPlay;document.querySelector('#nx-body .sound').click()});
