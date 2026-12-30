@@ -60,7 +60,7 @@ function verbForms(i=0,f=nxVBank[i].v?1:0){
  Object.assign(st,{vi:i,vf:f});
  render(nxVSelect(w)+
  `<div class="card center"><b class="tag">${nxVTypes[w.group-1]}</b><div class="large jp" style="margin:15px 0">${r.pre}<mark class="pop" style="display:inline-block;background:#ffdbb0;color:#66341e;border-radius:8px;padding:3px">${r.part}</mark></div><div class="mid">${playBtn(r.ja)}<span class="reading">${r.kana.replace(/[\[\]]/g,'')}</span></div>${labels(r.ru,romanizeN5(ixLines[r.ja][0]))}<span class="cy">${transcribeKana(ixLines[r.ja][0])}</span></div>`+
- `<div class="mid">${(w.v?nxVG:nxVN).map((tag,j)=>`<button class="${f===j?'active':''}" aria-pressed="${f===j}" onclick="verbForms(${i},${j});credit()">${tag}</button>`).join('')}</div>`+
+ `<div class="mid">${(w.v?nxVG:nxVN).map((tag,j)=>`<button class="${f===j?'active':''}" aria-pressed="${f===j}" onclick="verbForms(${i},${j});explore()">${tag}</button>`).join('')}</div>`+
  `<div class="pad">${nxVRule(w,f)}</div>`+
  `<div class="tiles">${['Выбрать часть','Ввести форму','Вся фраза','Найти ошибку'].map((m,j)=>`<button onclick="nxVQuiz(${i},${f},${j})">${m}</button>`).join('')}</div>`+primary('Вперемешку','nxVQuiz()'))
 }

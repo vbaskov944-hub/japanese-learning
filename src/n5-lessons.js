@@ -107,10 +107,17 @@ function conversation(id){
  const a=ixLife.find(v=>v.id===id);
  return stop(a.title,a.group+' · '+a.steps.length+' шага',()=>startLife(id,ix.done['case-'+id]||0),10)
 }
+function requireSound(){
+ const buttons=all('#ls-options button'),sound=$('nx-body').querySelector('.sound');
+ buttons.forEach(b=>b.disabled=true);
+ const note=el($('ls-options'),'small','Сначала включите запись.');
+ sound.addEventListener('clipstarted',()=>{note.remove();buttons.forEach(b=>b.disabled=false)},{once:true})
+}
 function listening(n){
  return stop('В новой ситуации','На слух · без текста',()=>{
  const [ja,k,q,a,b,c,why]=lab.transfer[n-1],items=shuffleIX([a,b,c]);
- board(playBtn('transfer-'+(n-1),'задание'),q);
- chooseOne(items,items.indexOf(a),why,()=>{$('ls-more').textContent=ja})
+ const prompts={1:'Какой звук идёт вторым?',2:'Выберите запись услышанного слова.',3:'Сколько мор в слове?',4:'Сколько мор в слове?',7:'Как произнесено время?',18:'Чем заканчивается запрет после で?',20:'Как звучит глагол в конце?',21:'Что связывает причину и действие?',22:'Какая частица отмечает основу сравнения?',23:'У какого выхода договорились встретиться?'};
+ board(playBtn('transfer-'+(n-1),'задание'),prompts[n]||q);
+ chooseOne(items,items.indexOf(a),why,()=>{$('ls-more').textContent=ja});requireSound()
  })
 }

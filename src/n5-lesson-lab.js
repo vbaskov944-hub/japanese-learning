@@ -29,7 +29,7 @@ function joinKana(){
  actRow([a[0]+' ＋ ょ',b[0]+' ＋ よ'],j=>{
  const word=pair[j],pieces=[j?b[0]:a,...word.slice(j?1:2)];
  $('ls-beats').innerHTML=pieces.map(w=>'<span class="ls-chip">'+w+'</span>').join('');
- say([x,y][j]);msg(!!j,word+' · Число мор — '+pieces.length+'. Маленькая ょ входит в один такт с предыдущим знаком.')
+ say([x,y][j]);msg(!!j,word+' · Число мор — '+pieces.length+'. Больница — びょ・う・い・ん (4), парикмахерская — び・よ・う・い・ん (5). Маленькая ょ объединяется с び.')
  },'ls-pair')
 }
 function lWrite(chars){
@@ -44,8 +44,20 @@ function lType(host,check,reason,pass,ready){
  if(!ok){input.readOnly=false;host.querySelector('button').disabled=false;input.focus()}else pass?.()
  },ready);return input
 }
+function mixedTiles(parts){
+ const tiles=shuffleIX(parts);
+ if(tiles.every((t,i)=>t===parts[i])){
+ const j=tiles.findIndex(t=>t!==tiles[0]);
+ if(j>0)[tiles[0],tiles[j]]=[tiles[j],tiles[0]]
+ }
+ return tiles
+}
 function lWord(n,i=0,type=false){
- const bank=n5Topics[n-1].words,[w,k,t]=bank[i],script=n===6?w:k,parts=[...script],tiles=shuffleIX(parts),given=[];
+ const bank=n5Topics[n-1].words,[w,k,t]=bank[i],script=n===6?w:k,parts=[...script],tiles=mixedTiles(parts),given=[];
+ if(!type&&new Set(parts).size===1){
+ const extras=[...new Set(bank.flatMap(([w,k])=>[...(n===6?w:k)]))].filter(c=>c!==parts[0]&&!/[ーっゃゅょャュョッ]/.test(c));
+ tiles.splice(0,tiles.length,...shuffleIX(parts.concat(shuffleIX(extras).slice(0,2))))
+ }
  let heard=false;
  board('<div class="between"><span>Слово '+(i+1)+' / '+bank.length+'</span>'+playBtn(k,'слово')+'</div><div id="ls-built" lang="ja"></div>',type?(n===6?'Напечатайте слово катаканой.':'Послушайте и напечатайте слово.'):'Соберите слово из знаков по записи.','Можно прослушать несколько раз.');
  $('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>heard=true);
@@ -55,11 +67,11 @@ function lWord(n,i=0,type=false){
  if(parts.every(c=>paths[c]))act($('ls-more'),'Написать от руки',()=>{$('msg')?.remove();$('ls-options').replaceChildren();$('ls-more').id='ix-ink';ixWrite(script)})
  }
  if(type)lType($('ls-options'),v=>n===6?v===w:[w,k].includes(v),'Проверьте знаки и длину звуков.',win,()=>heard);
- else actRow(tiles,(j,b)=>{
+ else {actRow(tiles,(j,b)=>{
  if(parts[given.length]!==tiles[j])return msg(false,'Прослушайте слово ещё раз. Нужен знак на позиции '+(given.length+1)+'.');
  given.push(tiles[j]);b.disabled=true;$('ls-built').textContent=given.join('');
  if(given.length===parts.length){msg(true,'Слово собрано.');win()}else $('msg').textContent=''
- });
+ });requireSound()}
  const nav=el($('nx-body'),'div','','ls-row');
  act(nav,type?'Собрать':'Диктант',()=>lWord(n,i,!type));act(nav,'Другое слово',()=>lWord(n,(i+1)%bank.length,type));
  $('ls-built').insertAdjacentHTML('beforebegin','<span class="tr">'+t+'</span>')
@@ -75,15 +87,15 @@ function lRead(n,i=0,mode=0){
  $('ls-text').innerHTML=answer;annotateLine($('ls-line'),null,t,n);
 
  }
- if(!mode){show();$('ls-line').addEventListener('click',e=>{if(e.target!==$('ls-line'))credit()})}
+ if(!mode){show();$('ls-line').addEventListener('click',e=>{if(e.target!==$('ls-line'))explore()})}
  if(mode===1){
- const order=shuffleIX(chunks);let made='',position=0;
+ const order=mixedTiles(chunks);let made='',position=0;
  function add(j,b){
  if(order[j]!==chunks[position])return msg(false,'Пока не совпадает с образцом. Проверьте порядок и частицу после слова.');
  b.disabled=true;position++;made+=order[j];$('ls-text').textContent=made;$('msg').textContent='';
  if(made===goal){msg(true,'Порядок совпал с записью.');show()}
  }
- actRow(order,add);
+ actRow(order,add);requireSound();
  const dest=$('ls-text');dest.ondragover=e=>e.preventDefault();
  all('#ls-options button').forEach((b,j)=>{b.draggable=true;b.ondragstart=e=>{st.drag=j;e.dataTransfer.setData('text/plain',j)}});
  dest.ondrop=e=>{e.preventDefault();const j=st.drag,b=$('ls-options').children[j];if(b&&!b.disabled)add(j,b);delete st.drag}

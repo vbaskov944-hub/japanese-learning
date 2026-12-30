@@ -42,7 +42,7 @@ function parseAnswer(k){
 }
 function token(j){
  const {q,i}=st,parts=n5Practice.sentences[i].parts;
- if(!q){layers(i,j);credit();return}
+ if(!q){layers(i,j);explore();return}
  if(syntaxDisplayRole(parts,j)!==syntaxDisplayRole(parts,st.j)){msg(false,'Здесь другая роль — '+syntaxRoles[syntaxDisplayRole(parts,j)].toLowerCase()+'.');return}
  layers(i,j);credit();$('nx-body').querySelector('.pad').insertAdjacentHTML('afterbegin','<b class="good">Верно!</b>')
 }

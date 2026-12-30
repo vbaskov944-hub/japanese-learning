@@ -104,7 +104,7 @@ function kanji(i=0,s=0){
  primary(s===2?'Следующий знак':s===1?'Повторить черты':'От рисунка к знаку',s===2?'kanji((st.i+1)%13)':s===1?'woodStep(1)':'ixMorph()'))
  if(s===2)ixWrite(w)
 }
-function woodStep(j){kanji(st.i,j);credit()}
+function woodStep(j){kanji(st.i,j);explore()}
 function ixMorph(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return woodStep(1);
  const el=$('forest');animate(1150,f=>el.style.opacity=1-f,()=>woodStep(1))}
 
@@ -158,10 +158,11 @@ function shadow(i=ixStart()){
  <div class="mid"><label><input type="checkbox" onchange="$('spoken').hidden=this.checked">Без текста</label><label><input type="checkbox" id="slow" ${n5PlaybackRate===.8?"checked":""}>0,8×</label></div>
  <button class="choice" id="orig" onclick="original()">${speaker} Слушать оригинал</button><small>Подсветка приблизительная. Ориентируйтесь на звук.</small></div>`+
  `<button class="choice rec" id="nx-record" onclick="capture()">Записать свой голос</button><div id="own"></div>${feedback}<small>До 15 секунд. Запись остаётся на устройстве до смены фразы. Для микрофона нужно разрешение браузера.</small>`)
+ if(studio)act($('nx-body'),'Проверить себя по памяти',()=>{cleanup();memory(i,4)},'choice')
 }
 function original(cb){
  const words=all('.listenline span'),wave=all('#wave rect'),ws=words.map(el=>el.textContent.replace('。','').length),total=ws.reduce((a,b)=>a+b,0);
- say(lines[st.i][0],$('orig'),()=>{words.forEach(w=>w.classList.remove('lit'));wave.forEach(el=>el.setAttribute('fill','#76a99b'));credit();if(cb)cb()},$('slow').checked?.8:1,f=>{
+ say(lines[st.i][0],$('orig'),()=>{words.forEach(w=>w.classList.remove('lit'));wave.forEach(el=>el.setAttribute('fill','#76a99b'));explore();if(cb)cb()},$('slow').checked?.8:1,f=>{
  wave.forEach((el,j)=>el.setAttribute('fill',j<wave.length*f?coral:'#76a99b'));
  let n=f*total;words.forEach((el,j)=>{el.classList.toggle('lit',n>=0&&n<ws[j]);n-=ws[j]})
  })
@@ -181,7 +182,7 @@ async function capture(){
  if(link)URL.revokeObjectURL(link);
  link=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||chunks[0].type}));
  $('own').innerHTML=`<div class="row"><button class="grow" onclick="say(link,this)">Мой голос</button><button class="grow" onclick="original(()=>say(link,this))">Оригинал → я</button></div><button class="back" onclick="shadow(st.i)">Удалить запись</button>`;
- msg(true,'Запись готова. Сравните ритм и длину звуков.')};
+ explore();$('msg').textContent='Запись готова. Сравните ритм и длину звуков.'};
  rec.start();$('own').replaceChildren();$('orig').disabled=true;b.textContent='Остановить запись';b.disabled=false;msg(false,'Идёт запись…');stopTimer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},15000)
  }catch(e){if(id!==epoch)return;if(stream)stream.getTracks().forEach(t=>t.stop());b.disabled=false;msg(false,'Нет доступа к микрофону. Откройте ссылку по HTTPS в Safari или Chrome и разрешите запись. Можно повторять вслух без записи.')}
 }

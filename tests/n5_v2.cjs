@@ -17,6 +17,23 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  if(!JSON.stringify(n5Content.grammar[5]).includes('Танака не служащий компании'))failures.push('会社員');
  return failures;
  });assert.deepEqual(bad,[]);
+ const gates=await p.evaluate(()=>{
+ const a=n5Interactive,out=[];
+ document.querySelector('.ls-launch').click();
+ for(const start of [()=>a.listening(1)[1](),()=>a.lWord(1,5),()=>a.lRead(9,0,1)]){
+ start();const bs=[...document.querySelectorAll('#ls-options button')];
+ out.push(bs.length>=2&&bs.every(b=>b.disabled));
+ }
+ a.lRead(9);document.querySelector('#ls-line button')?.click();
+ out.push(!a.ix.done['step-1-0']);
+ return out;
+ });assert.deepEqual(gates,[true,true,true,true]);
+ for(const task of ['word','phrase','ear']){
+ await p.evaluate(t=>{const a=n5Interactive;t==='word'?a.lWord(1,5):t==='ear'?a.listening(1)[1]():a.lRead(9,0,1)},task);
+ await p.locator('#nx-body .sound').first().click();
+ await p.waitForSelector('#ls-options button:enabled',{timeout:4500});
+ }
+
  assert.deepEqual(errors,[]);console.log('N5 v2 OK')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

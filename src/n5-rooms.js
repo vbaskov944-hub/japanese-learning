@@ -200,7 +200,7 @@ function nxRoomCard(n,listen=true){
 }
 function nxRoomChoice(n){
  const {mode,target}=st;
- if(mode===0){$('nx-illustration').innerHTML=nxLocation(st.location,n);nxRoomCard(n);credit();return}
+ if(mode===0){$('nx-illustration').innerHTML=nxLocation(st.location,n);nxRoomCard(n);explore();return}
  if(mode===7){
    st.grab=n;
    $('nx-illustration').innerHTML=nxLocation(st.location,n);
@@ -319,7 +319,7 @@ function room(i=0){
  if(i)$('nx-more').onclick=()=>room(i);
  if(i===0){$('nx-illustration').innerHTML=nxLocation(st.location,0);nxRoomCard(0,false)}
  if(i===2)say(w);
- if(i===3)$('nx-recall').onclick=()=>{nxRoomCard(target);credit()};
+ if(i===3)$('nx-recall').onclick=()=>{nxRoomCard(target);explore()};
  if(i===5){
   $('nx-line').parentElement.nextElementSibling.querySelectorAll('button').forEach(b=>b.onclick=()=>nxSentence(+b.dataset.nxPart,b));say(s.join(''))
  }

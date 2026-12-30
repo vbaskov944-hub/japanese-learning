@@ -10,6 +10,10 @@ const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll('#n
 let st={},page=0,tick=0,epoch=0,stopTimer,record,stream,link='',audio,sourceUnit=0,active=false;
 const initial=localValue(ixKey,{}),ix=validInteractive(initial)?initial:{done:{},tips:true,colors:true};
 const save=()=>persist(ixKey,ix);
+function explore(){
+ const key='view-'+(studio?studio.key:page);
+ if(!ix.done[key]){ix.done[key]=1;save()}
+}
 function credit(id='kind-'+page){ix.done[id]=(ix.done[id]||0)+1;if(studio)lessonMark(true);else save()}
 function stopSound(){nxHalt();if(audio){audio.pause();audio=null}all('.playing').forEach(e=>e.classList.remove('playing'));all('.listenline .lit').forEach(e=>e.classList.remove('lit'))}
 function resolveAudio(k){
