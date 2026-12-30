@@ -117,7 +117,10 @@ function routeName(page){
 }
 function practiceHub(){
  const group=(title,rows)=>'<h2>'+title+'</h2><div class="practice-list">'+rows.map(uiLink).join('')+'</div>';
- return '<div class="ix-unit ix-launch"><a class="ink-link" href="#n5-interactive">Интерактивы →</a><a class="ink-link" href="#n5-life">Японский в жизни →</a></div>'+group('Тренажёры',[
+ return `<div class="ix-launch">
+   <a href="#n5-interactive">${icon('target')}<span>Интерактивы</span>${icon('arrow')}</a>
+   <a href="#n5-life">${icon('talk')}<span>Японский в жизни</span>${icon('arrow')}</a>
+ </div>`+group('Тренажёры',[
   ['n5-syntax','Предложения и диктанты','practice'],['n5-writing','Тетрадь · слова и кандзи','pen'],
   ['n5-lab','Диалоги, аудирование и чтение','sound'],['n5-bridge','От звуков к конструкциям','grammar'],
   ['lesson1','Первые гласные · письмо','あ']

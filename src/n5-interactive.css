@@ -119,3 +119,17 @@
 #catalog .ix-unit .ink-link{margin:0;padding:6px 12px;min-height:44px;background:var(--tint);color:var(--accent);border-radius:10px;display:inline-flex;align-items:center}
 #catalog #nx .ix-board{font:600 19px/1.65 ui-monospace,monospace;text-align:center;padding:15px;background:#1f414b;color:#fff4d7;border-radius:14px}
 #catalog #nx button.pair-option{min-width:48px;min-height:54px;font-size:1.55rem;padding:6px}
+
+/* Practice destinations keep native link navigation and keyboard support. */
+.app #catalog .ix-launch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin:14px 0 20px}
+.app #catalog .ix-launch a{
+ display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;
+ border:1px solid var(--accent);border-radius:12px;background:var(--paper);color:var(--accent);
+ font-weight:650;font-size:1em;line-height:1.35;text-decoration:none;
+}
+.app #catalog .ix-launch a:first-child{background:var(--accent);color:var(--paper)}
+.app #catalog .ix-launch .ui-icon{flex:none;width:22px;height:22px}
+.app #catalog .ix-launch .ui-icon:last-child{margin-inline-start:auto;width:18px}
+.app #catalog .ix-launch a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(hover:hover){.app #catalog .ix-launch a:hover{box-shadow:inset 0 0 0 2px currentColor}}
+.app #catalog .ix-launch a:active{filter:brightness(.91)}

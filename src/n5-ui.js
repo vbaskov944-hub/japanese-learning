@@ -1,5 +1,6 @@
 // Presentation only. Study state and audio still belong to the existing modules.
 const uiIcons={
+ talk:'M3 4h14v11H9l-5 4v-4H3zM7 8h6m-6 3h4m9-3h1v11h-2v3l-4-3h-4',
  pen:'M4 20h16M6 17l1-5L17 2l4 4L11 16zM14 5l4 4',
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
