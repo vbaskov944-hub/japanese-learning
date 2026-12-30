@@ -43,7 +43,7 @@ function kana(i=sourceUnit===6?9:0,m=0){
  m===3?'<div class="mid">'+chars.map(c=>`<button class="jp large" onclick="ixWrite('${c}')">${c}</button>`).join('')+'</div><div id="ix-ink"></div>':
  (m===1?`<div class="mid">${playBtn(sounds[t],'Повторить')}</div>${promptLine(words?'Какой знак входит в услышанное слово?':'Выберите услышанный знак.')}`:question?promptLine(question):`<p>Найдите знак <b class="large jp">${chars[t]}</b></p>`)+
  '<div class="mid">'+shuffleIX(m===1||question?chars:searchChoices(i,chars)).map(c=>`<button class="jp large pair-option" onclick="pairAnswer('${c}',this)">${c}</button>`).join('')+'</div>'+feedback+primary('Другое задание','pairMode(st.m)')));
- if(m===1)say(st.sound);if(m===3)ixWrite(chars[0])
+ if(m===1)listenFirst(st.sound,'.pair-option');if(m===3)ixWrite(chars[0])
 }
 function searchChoices(i,chars){
  const pool=i<9?pairs.slice(0,9):i<18?pairs.slice(9,18):pairs.slice(18);
@@ -52,7 +52,7 @@ function searchChoices(i,chars){
 }
 function pairMode(m){kana(st.i,m)}
 function pairAnswer(c,b){
- if(st.answered)return;
+ if(st.answered||st.m===1&&!st.gate?.ready)return;
  const ok=c===st.target;
  const note=pairs[st.i][1];
  msg(ok,ok?'Верно! '+st.sound+'. '+note:'Попробуйте ещё раз. '+note);
@@ -132,12 +132,12 @@ function rhythm(i=sourceUnit===1?11:0,m=0){
  if(m===3){const p=shuffleIX([[5,6],[7,8],[9,10]])[0];st.which=shuffleIX(p)[0];body=promptLine('Какое слово вы услышали?')+playBtn(beats[st.which][0],'Повторить')+shuffleIX(p).map(n=>`<button class="choice" onclick="checkBeat(${n})">${beats[n][1].replaceAll('|','')}</button>`).join('')+feedback}
  render(promptLine('Мора — единица ритма. В отличие от русского слога, отдельный такт получают и ん, и っ, и продолжение долгой гласной.')+sw(['Ритм','Счёт','Деление','На слух'],m,'beatMode')+
  (m!==3?ixSelect('Слово',beats.map(x=>x[0]),i,'beatWord')+`<div class="between card"><div class="large jp">${nxJP(k)}</div>${playBtn(k)}</div>`:'')+body+primary('Другой пример','beatWord((st.i+1)%12)'));
- if(m===3)say(beats[st.which][0])
+ if(m===3)listenFirst(beats[st.which][0],'button[onclick*=checkBeat]')
 }
 function beatWord(j){rhythm(j,st.m)}
 function beatMode(m){rhythm(st.i,m)}
 function splitBeat(j,b){st.marks[j]=!st.marks[j];b.textContent=st.ms.join('')[j]+(st.marks[j]?' |':'');b.classList.toggle('active',st.marks[j]);$('msg').replaceChildren()}
-function checkBeat(n){const {m,ms,marks,which}=st;
+function checkBeat(n){if(st.m===3&&!st.gate?.ready)return;const {m,ms,marks,which}=st;
  const ok=m===1?n===ms.length:m===3?n===which:[...ms.join('')].map((c,i)=>c+(marks[i]?'|':'')).join('')===ms.join('|');
  msg(ok,ok?'Верно! '+(m===3?beats[n][1].replaceAll('|','・'):ms.join('・')):'Попробуйте ещё раз. Прислушайтесь к длительности звуков.')}
 

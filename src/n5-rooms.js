@@ -200,6 +200,7 @@ function nxRoomCard(n,listen=true){
 }
 function nxRoomChoice(n){
  const {mode,target}=st;
+ if(mode===2&&!st.gate?.ready)return;
  if(mode===0){$('nx-illustration').innerHTML=nxLocation(st.location,n);nxRoomCard(n);explore();return}
  if(mode===7){
    st.grab=n;
@@ -260,6 +261,8 @@ function nxBindDrag(b,index){
 function nxSentence(index,b){
  const s=nxObjects[st.props[st.target]][5];
  if(st.solved)return;
+ if(!st.gate?.ready)return;
+ if(index===s.length)return msg(false,'Это часть другой фразы. Сравните с записью ещё раз.');
  if(st.parts!==index){msg(false,'Проверьте порядок частей в образце. Сказуемое завершает фразу.');return}
  b.disabled=true;st.parts++;
  $('nx-line').textContent=s.slice(0,st.parts).join('');
@@ -301,9 +304,10 @@ function room(i=0){
  let work='';
  if(i===3)work='<button id="nx-recall" class="choice">Сверить с образцом</button>';
  if(i===5){
-  const indices=s.map((_,j)=>j).reverse();
-  if(s.length===3&&Math.random()<.5)indices.unshift(indices.pop());
-  work='<div class="between"><span lang="ja" id="nx-line">＿＿＿</span>'+playBtn(s.join(''))+'</div><div class="row">'+indices.map(j=>'<button data-nx-part="'+j+'" lang="ja">'+s[j]+'</button>').join('')+'</div>'
+  const other=shuffleIX(props.filter(id=>id!==props[target]).flatMap(id=>nxObjects[id][5])).find(x=>!s.includes(x));
+  const options=other?[...s,other]:s;
+  const indices=shuffleIX(options.map((_,j)=>j));
+  work='<div class="between"><span lang="ja" id="nx-line">＿＿＿</span>'+playBtn(s.join(''))+'</div><div class="row">'+indices.map(j=>'<button data-nx-part="'+j+'" lang="ja">'+options[j]+'</button>').join('')+'</div>'
  }
  if(i===6)work='<div class="row"><input type="text" class="field" id="nx-kb" placeholder="日本語" lang="ja" aria-label="Название предмета" autocomplete="off"><button id="nx-answer">Проверить</button>'+playBtn(w)+'</div>';
  if(i===7)work='<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0">'+seq(3,j=>'<button id="nx-box-'+j+'" aria-label="Коробка '+(j+1)+'" data-nx-box="'+j+'" style="border:2px solid #965c37;border-top:6px solid #915334;background:#edb879;color:#603820;padding:0;min-height:60px">箱 '+(j+1)+'</button>')+'</div><small aria-live="polite" id="nx-move"></small>';
@@ -318,10 +322,10 @@ function room(i=0){
  if(touch)props.forEach((v,j)=>{const b=$('nx-prop-'+j);if(i===7)nxBindDrag(b,j);else b.onclick=()=>nxRoomChoice(j)});
  if(i)$('nx-more').onclick=()=>room(i);
  if(i===0){$('nx-illustration').innerHTML=nxLocation(st.location,0);nxRoomCard(0,false)}
- if(i===2)say(w);
+ if(i===2)listenFirst(w,'[id^=nx-prop-]');
  if(i===3)$('nx-recall').onclick=()=>{nxRoomCard(target);explore()};
  if(i===5){
-  $('nx-line').parentElement.nextElementSibling.querySelectorAll('button').forEach(b=>b.onclick=()=>nxSentence(+b.dataset.nxPart,b));say(s.join(''))
+  $('nx-line').parentElement.nextElementSibling.querySelectorAll('button').forEach(b=>b.onclick=()=>nxSentence(+b.dataset.nxPart,b));listenFirst(s.join(''),'[data-nx-part]')
  }
  if(i===6){$('nx-answer').onclick=nxRoomAnswer;$('nx-kb').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)nxRoomAnswer()}}
  if(i===7)for(let j=0;j<3;j++)$('nx-box-'+j).onclick=()=>nxRoomDrop(j)

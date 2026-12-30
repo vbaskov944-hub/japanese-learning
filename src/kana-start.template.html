@@ -3532,6 +3532,12 @@ function openGrammarPractice(n){
      play.className='row';
      play.innerHTML=listenButton(quiz.sound,'Прослушать задание');
      panel.insertBefore(play,options);
+     options.inert=true;
+     feedback.textContent='Сначала прослушайте задание.';
+     play.querySelector('[data-sound]').addEventListener('clipstarted',()=>{
+       options.inert=false;feedback.textContent='';
+       for(const b of options.children)b.disabled=false
+     },{once:true});
    }
    function explain(correct){
      schedule('grammar:'+n+':'+panel.dataset.grammarQuiz,n,correct);
@@ -3549,6 +3555,7 @@ function openGrammarPractice(n){
    if(quiz.kind!=='order'){
      for(const i of order){
        const choice=button('',()=>{
+         if(options.inert)return;
          choice.classList.add(i===0?'right-choice':'wrong-choice');
          explain(i===0);
          if(i===0){
@@ -3556,6 +3563,7 @@ function openGrammarPractice(n){
            feedback.tabIndex=-1;feedback.focus({preventScroll:true});
          }
        });
+       choice.disabled=options.inert;
        formatJapanese(choice,quiz.choices[i]);
        options.append(choice);
      }

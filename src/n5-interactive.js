@@ -70,6 +70,18 @@ function mount(dest,route){
  dest.innerHTML='<div id="nx"><div id="nx-top"></div><details id="nx-help"><summary>Перевод, подсказки и скорость</summary><div id="nx-settings"></div></details><div id="nx-body"></div><div id="nx-end"></div></div>';
  settings();openPage(m?+m[1]:route==='n5-life'?10:0)
 }
+// A new clip must start on this exact control before it can count.
+function listenFirst(key,selector){
+ const sound=$('nx-body').querySelector('.sound'),buttons=all(selector);
+ const gate=st.gate={ready:false};
+ buttons.forEach(b=>b.disabled=true);
+ const note=el($('nx-body'),'small','Если звук не начался, нажмите кнопку динамика.');
+ sound.addEventListener('clipstarted',()=>{
+  if(!sound.isConnected||st.gate!==gate)return;
+  gate.ready=true;note.remove();buttons.forEach(b=>b.disabled=false)
+ },{once:true});
+ say(key,sound)
+}
 function render(html){$('nx-body').innerHTML=html}
 function openPage(i){
  if(studio){if(!i){lessonClose();return}cleanup();st={};page=i;nxRun(i);lessonTop();return}

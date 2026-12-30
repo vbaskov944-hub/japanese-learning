@@ -54,7 +54,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  await click('#nx-record');await p.waitForSelector('#nx .bad');assert(await p.locator('#orig').isEnabled());
  console.log('both rates, denied permission'+(apple?'':', virtual mic and replay'));
  await p.setViewportSize({width:375,height:720});
- await p.evaluate(()=>{
+ await p.evaluate(async()=>{
   const a=n5Interactive,check=(ok,m)=>{if(!ok)throw new Error(m)};
   const good=()=>document.querySelector('#nx .good');
   a.openPage(1);
@@ -86,7 +86,14 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     for(let m of [0,1,3,4,5,6]){
      a.room(m);const t=a.st.target;
      if(m===3)a.$('nx-recall').click();
-     else if(m===5)a.all('[data-nx-part]').sort((x,y)=>x.dataset.nxPart-y.dataset.nxPart).forEach(b=>b.click());
+     else if(m===5){
+       check(a.all('[data-nx-part]').every(b=>b.disabled),'premature answer');
+       await new Promise((ok,fail)=>{
+         const timeout=setTimeout(()=>fail(Error('no room playback')),7000);
+         a.$('nx-body').querySelector('.sound').addEventListener('clipstarted',()=>{clearTimeout(timeout);ok()},{once:true})
+       });
+       a.all('[data-nx-part]').sort((x,y)=>x.dataset.nxPart-y.dataset.nxPart).forEach(b=>b.click());
+     }
      else if(m===6){a.$('nx-kb').value='違う';a.nxRoomAnswer();check(!a.st.solved,'wrong object')}
      else a.$('nx-prop-'+t).click();
      if([1,4,5].includes(m))check(a.st.solved,'room '+m+' '+opt.value)
