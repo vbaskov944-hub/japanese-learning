@@ -59,3 +59,18 @@
 #catalog #ls-list button{display:block;width:100%;font-weight:500}
 #catalog #ls-list button:hover{background:var(--bg)}
 @media(max-width:375px){#catalog .ls-bar button{font-size:14px;padding:8px}#catalog #ls-toggle{gap:6px}}
+@media (max-height:500px){
+ .app #catalog .n5-unit-nav{position:static}
+}
+#ls-options small{flex-basis:100%;text-align:center}
+#nx .ls-row button{min-height:44px;overflow-wrap:anywhere}
+@media (max-width:620px){
+ .app #catalog.n5-size .n5-unit-nav{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5em),1fr));gap:4px}
+ .app #catalog.n5-size .n5-unit-nav button:before{display:none}
+ .app #catalog.n5-size .n5-unit-nav button{font-size:.875em;word-break:normal;overflow-wrap:normal}
+ .app #catalog.n5-size .ls-launch{display:grid;grid-template-columns:1fr auto}
+ .app #catalog.n5-size .ls-launch .ls-num{grid-column:1}
+ .app #catalog.n5-size .ls-launch span:nth-child(2){grid-row:2;grid-column:1/-1}
+ .app #catalog.n5-size .ls-launch svg{grid-row:1;grid-column:2}
+}
+#ls-list .ls-focus{padding:10px 12px;line-height:1.55;border-inline-start:3px solid var(--accent)}
