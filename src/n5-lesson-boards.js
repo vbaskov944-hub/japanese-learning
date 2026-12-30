@@ -12,14 +12,14 @@ function scene(title,loc,object,cue,prompt,choices,why){
  return onBoard(title,()=>{
  const opts=shuffleIX(choices.split('|'));
  board('<div id="ls-picture">'+lScene(loc,object)+'</div>'+lessonCue(cue),prompt);
- chooseOne(opts,opts.indexOf(choices.split('|')[0]),why,()=>{$('ls-picture').innerHTML=lScene(loc,object,1)})
+ chooseOne(opts,opts.indexOf(choices.split('|')[0]),why,()=>{$('ls-picture').innerHTML=lScene(loc,object,1);transferButton(studio?.n)})
  })
 }
 function shopLabel(){
  const items=shuffleIX([['camera','Фотоаппарат'],['notebook','Тетрадь'],['pencil','Карандаш']]);
  const shelf=svg(rect(0,0,400,130,'#f1dab9')+seq(3,i=>'<g data-item="'+items[i][0]+'">'+g(70+130*i,60,1,nxProp(items[i][0]))+textAt(70+130*i,118,i+1,19)+'</g>'),130);
  board('<div id="ls-picture">'+shelf+'</div>'+lessonCue('これはカメラです。'),'Какой товар назван на табличке?');
- chooseOne(items.map(([,label],i)=>(i+1)+' · '+label),items.findIndex(([id])=>id==='camera'),'Прочитайте три знака по порядку. カ・メ・ラ — фотоаппарат.')
+ chooseOne(items.map(([,label],i)=>(i+1)+' · '+label),items.findIndex(([id])=>id==='camera'),'Прочитайте три знака по порядку. カ・メ・ラ — фотоаппарат.',()=>transferButton(6))
 }
 function clubNumber(){
  board(playBtn('n5-grammar-7-2-1','число'),'Послушайте и отметьте номер участника.');
@@ -155,3 +155,21 @@ function orderFood(i=0){
  })
 }
 function formFix(n){return stop('Редактор фразы','Найдите и исправьте ошибку',()=>fixText(n))}
+// Short transfer checks use whole recordings from the existing approved bank.
+const extraTasks={
+ 6:['ケーキ','Сверьте заказ по звуку. Какая запись передаёт долгий гласный?',['ケーキ','ケキ','ケッキ'],'Черта ー добавляет такт к ケ. Маленькая ッ задержала бы согласный.'],
+ 20:['泳ぎませんでした','Что написали бы в дневнике без вежливого окончания?',['泳がなかった','泳がない','泳いだ'],'ませんでした отрицает действие в прошлом. В простой форме ない меняется на なかった.'],
+ 24:['前はどんな仕事をしていましたか。','Вы работали в магазине. Ответьте о прошлом опыте.',['店で働いていました。','はい、働けます。','はい、できます。'],'前は отсылает к прошлому. で обозначает место работы, 働いていました — чем вы тогда занимались.']
+};
+function transferButton(n){
+ if(!extraTasks[n])return;
+ act($('ls-more'),'Закрепить на слух',()=>transferTask(n))
+}
+function transferTask(n){
+ const [key,prompt,choices,why]=extraTasks[n],opts=shuffleIX(choices);
+ board(playBtn(key,'задание'),prompt);
+ chooseOne(opts,opts.indexOf(choices[0]),why,()=>{
+ $('ls-more').innerHTML=lessonCue(n===24?choices[0]:key)
+ });
+ requireSound()
+}

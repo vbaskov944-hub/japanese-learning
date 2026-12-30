@@ -47,6 +47,22 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  await p.waitForSelector('#ls-options button:enabled',{timeout:4500});
  }
 
+ // Transfer from reading to listening and view-only regression
+ for(const [unit,answer] of [[6,'ケーキ'],[20,'泳がなかった'],[24,'店で働いていました。']]){
+ await p.evaluate(n=>location.hash='n5-topic-'+n,unit);
+ await p.waitForFunction(n=>lastPage==='n5-topic-'+n,unit);
+ await p.locator('.ls-launch').first().click();
+ await p.locator('#ls-options button').filter({hasText:unit===6?'Фотоаппарат':unit===20?'Плавать сегодня':'О прошлом опыте'}).click();
+ await p.getByText('Закрепить на слух',{exact:true}).click();
+ assert.equal(await p.locator('#ls-options button:enabled').count(),0);
+ await p.locator('#nx-body .sound').first().click();
+ await p.locator('#ls-options').getByText(answer,{exact:true}).click();
+ await p.waitForSelector('#msg.good');
+ }
+ await p.evaluate(()=>location.hash='n5-topic-9');await p.waitForFunction(()=>lastPage==='n5-topic-9');
+ await p.locator('.ls-launch').nth(1).click();
+ await p.locator('#nx button[lang=ja][onclick*=motion].active').first().click();
+ assert.equal(await p.evaluate(()=>n5Interactive.ix.done['step-9-1']||0),0);
  assert.deepEqual(errors,[]);console.log('N5 v2 OK')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
