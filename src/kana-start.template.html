@@ -3097,7 +3097,7 @@ function openLexicon(){
    count.textContent=matches.length?'Найдено: '+matches.length:'Ничего не найдено. Проверьте написание или сбросьте фильтр.';
    panel.querySelector('table').hidden=!matches.length;
    $('lex-reset').hidden=!query&&!theme.value;append();
-   if(matches.length===1)list.querySelector('.lex-example').open=true;
+   if(matches.length===1&&!panel.classList.contains('recall-only'))list.querySelector('.lex-example').open=true;
  }
  search.value=prefs.query||'';theme.value=prefs.theme||'';if(theme.selectedIndex<0)theme.value='';
  $('lex-reset').onclick=()=>{theme.value='';search.value='';filter();search.focus()};
@@ -3309,7 +3309,7 @@ function wordLine(word,reading,meaning,sound,ru){
 }
 function readingPanel(cards){
  if(!cards)return '';
- return '<article><h2>Учимся читать кандзи</h2><p>Прочитай слово с подсказкой. Закрой чтение рукой и попробуй ещё раз.</p>'+
+ return '<article class="kanji-reading"><h2>Учимся читать кандзи</h2><p>Нажмите на слово, чтобы сравнить чтения. «По памяти» скроет подсказки до нажатия.</p>'+
  cards.map(([w,r,m])=>wordLine(w,r,m,clips[r]?listenButton(r):'')).join('')+'</article>';
 }
 

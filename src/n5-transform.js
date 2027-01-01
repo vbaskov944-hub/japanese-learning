@@ -105,3 +105,62 @@ function nxVAnswer(ans){
  if(ok)$('msg').insertAdjacentHTML('beforeend',playBtn(pre?pre+r.ja+'。':r.ja,pre?'Вся фраза':'Форма'))
 }
 
+
+// Practice with the same four polite forms and recordings as the main trainer.
+function timeLens(host,word,reading){
+ const w=nxVBank.find(a=>a.v&&a.base===word&&(!reading||a.rows[0].kana===reading));
+ if(!w)return;
+ const box=el(host,'details','','time-lens');box.dataset.n5Own='';
+ el(box,'summary','Время и отрицание');
+ const names=['Настоящее или будущее','Прошедшее','Утверждение','Отрицание'];
+ const hint=['ます — обычное действие или план на будущее.','ません — действие отрицается.','ました — действие произошло.','ませんでした — действие не произошло.'];
+ let tense=0,negative=0,prev=-1;
+ const panel=el(box,'div');
+ const index=()=>2*tense+negative;
+ function compare(){
+   panel.replaceChildren();
+   const groups=[];
+   for(let j=0;j<2;j++){
+    const row=el(panel,'div','','lens-buttons');groups.push(row);
+    row.role='group';row.setAttribute('aria-label',j?'Утверждение или отрицание':'Время');
+    for(let k=0;k<2;k++)act(row,names[2*j+k],()=>{if(j)negative=k;else tense=k;paint()})
+   }
+   const out=el(panel,'div','','lens-result');out.setAttribute('aria-live','polite');
+   function paint(){
+     groups.forEach((g,j)=>[...g.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===(j?negative:tense))));
+     const r=w.rows[index()+1];out.replaceChildren();
+     const line=el(out,'div','','near-word');
+     line.innerHTML=studyPlay(resolveAudio(r.ja),r.ja);
+     const text=el(line,'span');
+     const jp=el(text,'strong',r.pre);jp.lang='ja';el(jp,'mark',r.part);
+     if(r.ja!==r.kana)el(text,'small',r.kana).lang='ja';
+     el(out,'p',hint[index()]);
+     el(out,'small',r.ru,'meaning')
+   }
+   paint();act(panel,'Проверить себя',quiz,'lens-main')
+ }
+ function quiz(){
+   panel.replaceChildren();
+   const picks=shuffleIX([0,1,2,3]),target=picks.find(i=>i!==prev);prev=target;
+   const question=el(panel,'p',names[target>>1]+' · '+names[2+(target%2)].toLowerCase());question.tabIndex=-1;
+   const answers=el(panel,'div','','lens-options'),result=el(panel,'div');result.role='status';
+   for(const i of shuffleIX([0,1,2,3]))act(answers,w.rows[i+1].ja,e=>{
+     const ok=i===target;
+     result.replaceChildren();
+     if(!ok){
+       e.currentTarget.disabled=true;
+       el(result,'p',hint[i]+' '+((i>>1)!==(target>>1)?'Проверьте время.':'Проверьте отрицание.'),'answer-review');return
+     }
+     tense=i>>1;negative=i%2;
+     for(const b of answers.children)b.disabled=true;
+     e.currentTarget.classList.add('lens-hit');
+     el(result,'p','Верно. '+hint[i],'answer-ok');
+     const ja=w.rows[i+1].ja;
+     result.insertAdjacentHTML('beforeend',studyPlay(resolveAudio(ja),ja));
+     act(result,'Ещё пример',quiz)
+   }).lang='ja';
+   act(panel,'Вернуться к формам',()=>{compare();panel.querySelector('button').focus()});
+   question.focus({preventScroll:true})
+ }
+ box.addEventListener('toggle',()=>{if(box.open&&!panel.children.length)compare()})
+}

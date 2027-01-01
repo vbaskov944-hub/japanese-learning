@@ -235,6 +235,7 @@ function alphabetTools(root,page){
  row.onchange=()=>table.classList.toggle('recall-table',row.querySelector('input').checked)
 }
 function tidyPage(page,unit,restore){
+ if(page==='kanji'||unit)document.querySelectorAll('#catalog .first-kanji,#catalog .kanji-reading').forEach(readingTools);
  if(!document.body.classList.contains('app')){returning=false;return}
  const root=page==='lesson1'?$('lesson'):$('catalog');
  if(['tables','hiragana','katakana'].includes(page))alphabetTools(root,page);
@@ -290,7 +291,12 @@ function tidyPage(page,unit,restore){
   if(words){
    const heading=words.querySelector('h2');
    el(heading,'small',String(words.querySelectorAll('.n5-word').length),'word-count');
-   el(heading,'small','Нажми для примера','word-tip')
+   recallSwitch(words,heading);
+   words.querySelectorAll('.word-fold').forEach(d=>{
+    const w=d.querySelector('.word-title b').textContent;
+    memoryLink(d,w);
+    n5Interactive.timeLens(d,w)
+   })
   }
  }
  if(page==='N5'){
@@ -322,7 +328,7 @@ function tidyPage(page,unit,restore){
   $('lex-reset').title='Очистить запрос и сбросить тему';
   const lex=$('n5-lex');
   const list=lex.querySelector('tbody');
-  el($('lex-reset').parentElement,'span','Нажми на слово для примера','word-tip');
+  recallSwitch(lex,$('lex-reset').parentElement);
   lex.querySelector('details summary').textContent='По кандзи';
   lex.querySelector('details summary').setAttribute('aria-label','Посмотреть слова с кандзи');
   list.addEventListener('toggle',e=>{

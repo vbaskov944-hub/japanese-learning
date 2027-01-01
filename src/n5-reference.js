@@ -100,6 +100,8 @@ function lexExtras(cell,row,copy){
   jump(d,unitId(16),'Как образовать форму て')
  }
 
+ memoryLink(fold,row[0]);
+ n5Interactive.timeLens(fold,row[0],row[1]);
  const glyphs=[...row[0]].filter(ch=>/\p{Script=Han}/u.test(ch));
  if(glyphs.length||unit){
    const links=el(fold,'details');links.dataset.n5Own='';el(links,'summary','Связи');
@@ -229,4 +231,63 @@ function skillProgress(){
   return '<div><span>'+name+'</span><b>'+hits+' / '+cards.length+'</b><progress max="'+(cards.length||1)+'" value="'+hits+'" aria-label="'+name+'"></progress></div>'
  });
  return '<section class="skill-stats"><h2>По навыкам</h2><p class="note">Последний ответ без ошибки и подсказки из всех проверенных карточек каждого вида.</p><div>'+tiles.join('')+'</div></section>'
+}
+
+// A local reading exercise. Revealing a card never advances its SRS interval.
+function recallSwitch(host,parent){
+ const label=el(parent,'label','','recall-switch');
+ const check=el(label,'input');check.type='checkbox';
+ label.append('По памяти');
+ check.onchange=()=>{
+   host.classList.toggle('recall-only',check.checked);
+   if(check.checked)host.querySelectorAll('.word-fold[open]').forEach(d=>d.open=false)
+ };
+ return label
+}
+function memoryLink(fold,word,full=false){
+ const chars=[...new Set(word.match(/\p{Script=Han}/gu)||[])];
+ if(!chars.length)return;
+ const pictures=chars.map(c=>[c,n5Interactive.memoryPicture(c)]).filter(a=>a[1]);
+ if(!full&&!pictures.length)return;
+ const box=full?fold:el(fold,'details','','memory-fold');
+ if(!full)el(box,'summary','Как запомнить '+pictures.map(([c])=>c).join(' · '));
+ box.dataset.n5Own='';
+ box.addEventListener('toggle',function draw(){
+   if(!box.open)return;
+   box.removeEventListener('toggle',draw);
+   const area=el(box,'div','','memory-body');
+   for(const [ch,[svg,note]] of pictures){
+     const tile=el(area,'div','','memory-tile');
+     const image=el(tile,'div');image.setAttribute('aria-hidden','true');image.innerHTML=svg;
+     const caption=el(tile,'p');
+     if(word!==ch)el(caption,'b',ch+' · ').lang='ja';
+     caption.append(note)
+   }
+   const seen=new Set([word]),rows=[];
+   for(const c of chars){
+    const row=visibleWords.filter(([w,r])=>w.includes(c)&&!seen.has(w)&&n5Support.words[lexiconKey([w,r])])
+     .sort((a,b)=>a[0].length-b[0].length)[0];
+    if(row){rows.push(row);seen.add(row[0])}
+    if(rows.length===2)break
+   }
+   if(rows.length)el(area,'small',chars.length===1?'Этот знак в другом слове':'Сравните чтения');
+   for(const [w,r,m] of rows){
+     const line=el(area,'div','','near-word');
+     line.innerHTML=studyPlay(n5Support.words[lexiconKey([w,r])],w);
+     const txt=el(line,'span');el(txt,'b',w).lang='ja';txt.append('　'+n5KanaText(r));el(txt,'small',m,'meaning')
+   }
+   if(!area.children.length)el(area,'small','Попробуйте прочитать ещё раз без подсказки.')
+ })
+}
+function readingTools(host){
+ const bar=el(host,'div','','memory-bar');
+ host.prepend(bar);const title=host.querySelector('h2');if(title)bar.append(title);
+ else el(bar,'strong','Прочитайте знак');
+ recallSwitch(host,bar);
+ for(const entry of host.querySelectorAll('.word-entry')){
+   const copy=entry.querySelector('.word-copy');
+   const d=el(entry,'details','','word-fold');
+   const summary=el(d,'summary');summary.append(copy);el(summary,'span','Разбор','word-more');
+   memoryLink(d,copy.querySelector('b').textContent,true)
+ }
 }

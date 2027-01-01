@@ -1262,3 +1262,30 @@ html:has(.reader-sheet[open]){overflow:hidden}
 .app #catalog .dashboard .agenda li:first-child:before{color:var(--paper);background:var(--accent)}
 .app #catalog .dashboard :is(.agenda li,.weak) a:hover{text-decoration:underline;text-underline-offset:3px}
 .app #catalog .dashboard .agenda li:before{font:600 14px system-ui;width:26px;height:26px;border-radius:8px}
+
+/* In-place reading practice */
+.app #catalog .memory-bar{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.app #catalog .memory-bar>*{margin:0}
+.app #catalog label.recall-switch{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:550 .92rem/1.3 system-ui;cursor:pointer;margin:0 0 0 auto;color:var(--ink)}
+.app #catalog .recall-switch input{width:19px;height:19px;min-height:0;margin:0;accent-color:var(--accent)}
+.app #catalog .recall-only .word-fold:not([open]) .word-copy :is(.word-caption,.kana-reading){display:none!important}
+.app #catalog .word-entry>.word-fold{margin:0;padding:0;border:0;background:none;font-size:1em}
+.app #catalog .word-entry>.word-fold>summary{display:block;position:relative;padding:10px 38px 10px var(--inset);min-height:66px;font-weight:400}
+.app #catalog .word-entry>.word-fold>summary::marker{content:''}
+.app #catalog .memory-body{padding:10px;background:var(--surface);border-radius:8px;margin:6px;line-height:1.45}
+.app #catalog .memory-tile{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.app #catalog .memory-tile>div{flex:1 0 96px;max-width:180px}
+.app #catalog .memory-tile svg.art{display:block;width:100%;height:auto;border-radius:8px}
+.app #catalog .memory-tile p{flex:2 1 144px;font-size:.95em;margin:0}
+.app #catalog .near-word{display:flex;align-items:center;gap:10px;padding-block:6px;overflow-wrap:anywhere}
+.app #catalog .near-word small{display:block;color:var(--sub)}
+.app #catalog .near-word :is(b,strong){font:600 1.28em/1.5 var(--mincho)}
+.app #catalog #n5-words :is(.memory-fold,.time-lens){background:none;border:0;border-top:1px solid var(--line);margin:0 12px;padding:0}
+.app #catalog .time-lens>div{padding-block:4px 12px}
+.app #catalog :is(.lens-buttons,.lens-options){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.6em),1fr));gap:5px;margin-bottom:6px}
+.app #catalog .time-lens button{min-height:44px;padding:6px 8px;white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+.app #catalog .lens-buttons button{font-size:.92em}
+.app #catalog .time-lens :is(.lens-hit,button[aria-pressed=true]){background:var(--ink);color:var(--paper);opacity:1}
+.app #catalog .lens-result{padding:8px 10px;margin:10px 0;background:var(--surface);border-radius:8px}
+.app #catalog .lens-result mark{color:var(--red);background:none;border-bottom:2px solid currentColor}
+.app #catalog .lens-main{width:100%}
