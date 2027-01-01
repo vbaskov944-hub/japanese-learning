@@ -120,7 +120,7 @@ const fieldCases=[
   [0,'前','Договоритесь встретиться перед станцией.','Нужен ориентир перед зданием, снаружи.','中右上','まえ'],
   [2,'中','Планы поменялись. Перенесите встречу внутрь станции.','Первый вариант отвергнут с помощью じゃなくて.','前外左','なか']],
  ['office','tea','Переспросите собеседника',
-  [0,'もう一度','Попросите повторить ещё раз.','После もう добавьте «один раз».','は二か','もういちど|もう一ど'],
+  [0,'もう一度','Попросите повторить ещё раз.','После もう добавьте «один раз».','は二か','もういちど|もう一ど|もう一回|もういっかい|もう1回'],
   [1,'ゆっくり','Вам всё ещё трудно понять. Попросите говорить медленно.','Между ゆ и く выдержите паузу в одну мору.','つよい']]
 ];
 function fieldPractice(n,bar){
@@ -130,15 +130,25 @@ function fieldPractice(n,bar){
  const title=el(box,'summary');el(title,'small','В жизни');el(title,'span',goal);
  const body=el(box,'div','','field-box');bar.after(box);
  const early=n<5,independent=new Set();
+ const read=()=>prefs.fieldRounds?.[n];
+ function store(patch){
+   setPref('fieldRounds',{...prefs.fieldRounds,[n]:{...read(),...patch}})
+ }
+ function restart(){
+   independent.clear();store({resume:null});step(0)
+ }
 
- function step(i,repeat=false){
+ function step(i,repeat=false,resume=null){
+   function checkpoint(){
+     store({resume:{i,repeat,helped,misses,done:[...independent]}})
+   }
    body.replaceChildren();
    const [idx,part,task,clue,extra,also='']=tasks[i];
    const [ja,y,ru,note,key]=examples[idx];
    const answer=early&&also?also:part;
    const accepted=new Set([answer,...(!early&&also?also.split('|'):[])]);
    const locked=n5Interactive.ix.mode===2;
-   let heard=!early,helped=false,misses=0,solved=false;
+   let heard=!early,helped=!!resume?.helped,misses=resume?.misses||0,solved=false;
    const head=el(body,'div','','field-head');
    const img=el(head,'div');img.setAttribute('aria-hidden','true');
    img.innerHTML=n5Interactive.fieldArt(n,i,place,object);
@@ -164,18 +174,27 @@ function fieldPractice(n,bar){
      el(parts,'p',n5KanaText(y)).lang='ja';
      el(parts,'p',ru);
    }
-   function finish(reveal){
+   function finish(reveal,alternative=false){
      solved=true;area.replaceChildren();foot.replaceChildren();
      gap.textContent=part;line.classList.add('field-hit');
      if(!helped&&!misses&&!reveal)independent.add(i);
-     showNote((reveal?'Образец. ':'Верно. ')+note,reveal?'answer-review':'answer-ok');
+     const clean=!helped&&!misses&&!reveal;
+     const history=read()?.history||[];
+     store({history:[...history,[Date.now(),i,clean,typing]].slice(-20),resume:null});
+     showNote((alternative?'Верно. もう一回 тоже подходит. В образце звучит もう一度. ':reveal?'Образец. ':'Верно. ')+note,reveal?'answer-review':'answer-ok');
      solutions();
      const needs=tasks.findIndex((_,j)=>!independent.has(j));
-     if(!i&&!repeat)act(foot,'Дальше',()=>step(1),'primary');
-     else if(needs>=0)act(foot,'Закрепить без помощи',()=>step(needs,true),'primary');
+     if(!i&&!repeat){
+       store({resume:{i:1,repeat:false,done:[...independent]}});
+       act(foot,'Дальше',()=>step(1),'primary')
+     }
+     else if(needs>=0){
+       store({resume:{i:needs,repeat:true,done:[...independent]}});
+       act(foot,'Закрепить без помощи',()=>step(needs,true),'primary')
+     }
      else {
        el(foot,'strong','Оба ответа без помощи');
-       act(foot,'Пройти снова',()=>{independent.clear();step(0)})
+       act(foot,'Пройти снова',restart)
      }
      act(foot,'К материалу',()=>{box.open=false;title.focus()});
      feedback.tabIndex=-1;feedback.focus({preventScroll:true})
@@ -183,10 +202,12 @@ function fieldPractice(n,bar){
    function submit(value){
      if(!heard||solved)return;
      const v=value.normalize('NFKC').replace(/\s/g,'').replace(/[。.!?]$/,'');
-     if(accepted.has(v)||[...accepted].some(s=>pre+s+post.replace(/。$/,'')===v)||(!early&&n!==6&&n5KanaText(y).replace(/[・ 。]/g,'')===v))return finish(false);
-     misses++;
+     if(accepted.has(v)||[...accepted].some(s=>pre+s+post.replace(/。$/,'')===v)||(!early&&n!==6&&n5KanaText(y).replace(/[・ 。]/g,'')===v))return finish(false,n===24&&i===0&&/^もう(一回|1回|いっかい)/.test(v));
+     misses++;checkpoint();
      let j=0;while(j<v.length&&v[j]===answer[j])j++;
-     const special=n===6&&normalizeKana(v)===normalizeKana(answer)?'Слово узнано. Нужна катакана.':contrastNote(v,answer,j);
+     const special=n===11&&!i&&v==='バスで'?'バス уже написано. Введите только частицу.':
+       n===11&&!i&&v==='へ'?'駅へ указывает, куда вы едете. После バス нужна частица, которая показывает, на чём вы едете.':
+       n===6&&normalizeKana(v)===normalizeKana(answer)?'Слово узнано. Нужна катакана.':contrastNote(v,answer,j);
      showNote((locked?'Пока не совпадает.':special||clue)+' Попробуйте ещё раз.','answer-review');
      if(typing){entry.readOnly=false;area.querySelector('button').disabled=false;entry.select()}
      else{draft='';gap.textContent='…';area.querySelector('.field-check').disabled=true}
@@ -210,15 +231,24 @@ function fieldPractice(n,bar){
      toggle.textContent=typing?'Собрать из знаков':'Клавиатура';
    }
    const toggle=act(foot,'',()=>controls(!typing));
-   if(!locked)act(foot,'Подсказка',()=>{helped=true;showNote(clue)});
+   if(!locked)act(foot,'Подсказка',()=>{helped=true;checkpoint();showNote(clue)});
    if(early){
      foot.hidden=true;showNote('Сначала послушайте слово.');
      sound.addEventListener('clipstarted',()=>{heard=true;foot.hidden=false;showNote('');controls(false)},{once:true})
    }else{
-     sound.addEventListener('clipstarted',()=>{if(!solved)helped=true});
+     sound.addEventListener('clipstarted',()=>{if(!solved){helped=true;checkpoint()}});
      controls(locked||repeat||i===1&&n>=10)
+   }
+   if(resume){
+     act(foot,'С начала',restart);
+     if(misses>=2&&!locked)act(foot,'Показать ответ',()=>finish(true))
    }
    if(i||repeat)title.scrollIntoView({block:'start'})
  }
- box.addEventListener('toggle',()=>{if(box.open&&!body.children.length)step(0)})
+ box.addEventListener('toggle',()=>{if(box.open&&!body.children.length){
+   const r=read()?.resume;
+   if(r&&[0,1].includes(r.i)&&Array.isArray(r.done)){
+     r.done.forEach(j=>independent.add(j));step(r.i,r.repeat,r)
+   }else step(0)
+ }})
 }

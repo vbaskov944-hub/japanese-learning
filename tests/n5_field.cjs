@@ -53,6 +53,7 @@ for(let n=1;n<=24;n++){
 await go('n5-topic-11');
 const task=p.locator('.field-practice');
 await task.locator(':scope > summary').click();
+await task.getByText('С начала',{exact:true}).click();
 await task.getByText('Подсказка',{exact:true}).click();
 await task.locator('.field-keys button').getByText('で',{exact:true}).click();
 await task.locator('.field-check').click();
