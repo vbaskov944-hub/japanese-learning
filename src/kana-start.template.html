@@ -3540,11 +3540,12 @@ function openGrammarPractice(n){
      },{once:true});
    }
    let assisted=false;
-   function explain(correct){
+   function explain(correct,index){
      schedule('grammar:'+n+':'+panel.dataset.grammarQuiz,n,correct,assisted);
      assisted=true;
      const listening=quiz.kind==='listen';
-     const reason=!correct&&listening?quiz.retry:quiz.reason;
+     const detail=choiceNotes[n+'.'+panel.dataset.grammarQuiz]?.[index-1];
+     const reason=correct?quiz.reason:listening?quiz.retry:detail||quiz.reason;
      if(correct)feedback.dataset.n5Reveal='';
      feedback.className=correct?'answer-ok':'answer-review';
      formatJapanese(feedback,(correct?'Верно. ':'Попробуй ещё раз. ')+reason);
@@ -3559,7 +3560,7 @@ function openGrammarPractice(n){
        const choice=button('',()=>{
          if(options.inert)return;
          choice.classList.add(i===0?'right-choice':'wrong-choice');
-         explain(i===0);
+         explain(i===0,i);
          if(i===0){
            for(const child of options.children)child.disabled=true;
            feedback.tabIndex=-1;feedback.focus({preventScroll:true});

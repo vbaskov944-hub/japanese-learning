@@ -141,8 +141,13 @@ def make_html(require_complete=False, audio_folder=None):
     interactive_credits = json.loads((ROOT / "src/n5-interactive-human.json").read_text())
     credits.update({rec['key']: dict(rec,jp=jp) for jp,rec in interactive_credits.items()})
     credits = [{k:rec[k] for k in ('jp','url')} for rec in credits.values()]
-    template = template.replace(b"/*__N5_CREDITS__*/", packed(credits))
-    modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage','reader','ui'))
+    # Store the recurring Commons source prefix once, keeping the complete attribution in the UI.
+    prefix='https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-'
+    pairs=[[r['jp'],r['url'][len(prefix):] if r['url'].startswith(prefix) else None,r['url']] for r in credits]
+    pairs=[[jp,tail] if tail is not None else [jp,None,url] for jp,tail,url in pairs]
+    credit_js=packed(pairs)+b'.map(([jp,tail,url])=>({jp,url:tail===null?url:'+packed(prefix)+b'+tail}))'
+    template = template.replace(b"/*__N5_CREDITS__*/",credit_js)
+    modules = b"\n".join((ROOT / f'src/n5-{name}.js').read_bytes() for name in ('daily','reference','storage','reader','ui','coach'))
     from interactive import interactive_script
     modules += b'\n'+interactive_script(ROOT,packed)
     annotations = (ROOT / 'src/n5-annotations.js').read_bytes().replace(b'/*__CONTEXT_READER__*/null', packed(json.loads((ROOT / 'src/n5-context-reader.json').read_text())))
