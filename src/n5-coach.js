@@ -47,3 +47,178 @@ const choiceNotes={
  '23.0':['Перед станцией — 駅の前. Здесь после の стоит 中.','Северный выход — 北口. В реплике упомянуто 中.'],
  '24.0':['Вы заказали чай. Нужно попросить повторить.','Это просьба сделать фотографию. Ищите «ещё раз».']
 };
+
+// Two short decisions per situation. Indices point to complete, already voiced examples.
+const fieldCases=[
+ ['class','pencil','Запишите два слова на слух',
+  [0,'いえ','Подпишите дом.','Первый звук — い. Оба гласных звучат отдельно.','あおう'],
+  [1,'あお','Подпишите синий цвет.','Начните с あ. В конце звучит お.','いえう']],
+ ['street','bag','Верните потерянные вещи',
+  [0,'くつ','Вы нашли обувь. Запишите слово на бирке.','Финальный слог начинается со смычки.','すちか'],
+  [1,'かさ','Теперь подпишите зонт.','Слышны два разных слога с гласным あ.','くしつ']],
+ ['shop','book','Разберите заказ в киоске',
+  [0,'水','На первой этикетке вода. Запишите чтение.','У второго знака две черточки звонкости.','すぬそ','みず'],
+  [1,'本','На второй этикетке книга. Запишите чтение.','Носовой звук в конце занимает отдельный такт.','はろの','ほん']],
+ ['street','letter','Отправьте открытку сегодня',
+  [0,'切手','Попросите марку одним словом. Напишите хираганой.','Перед て выдержите один такт тишины.','ついと','きって'],
+  [1,'今日','Когда отправить? Запишите «сегодня» хираганой.','き и маленькая ょ образуют один такт. Дальше долгий гласный.','よおゆ','きょう']],
+ ['class','notebook','Представьтесь соседу по парте',
+  [0,'は','Представьтесь как студент. Вставьте частицу темы.','Здесь слышится «ва», но пишется знак ряда は.','わがも'],
+  [3,'か','Уточните, преподаватель ли собеседник.','Завершите вежливый вопрос частицей.','ねもは']],
+ ['shop','camera','Прочитайте вывески у вокзала',
+  [0,'コーヒー','В кафе написано «кофе». Наберите слово катаканой.','После обоих слогов есть знак долготы.','ニイソ'],
+  [1,'タクシー','Найдите надпись «такси» у выхода.','Отличите シ от ツ. Удлиняется только последний звук.','ツソケ']],
+ ['office','watch','Сверьте время двух встреч',
+  [0,'午後','Встреча в 15:30. Уточните половину дня.','Три часа дня — после полудня.','前夜朝','ごご'],
+  [1,'五分','Завтра встреча в 09:05. Добавьте минуты.','Пять минут читается с ふ, без кружка.','三十半','ごふん']],
+ ['shop','bread','Узнайте цену и оформите покупку',
+  [3,'いくら','Узнайте цену хлеба одним вопросительным словом.','Нужно вопросительное слово о стоимости.','つなに'],
+  [2,'二冊','В книжном попросите два экземпляра этой книги.','У книг свой счётчик. Для двух он читается さつ.','枚本三','にさつ']],
+ ['room','book','Найдите кошку и стул',
+  [0,'います','Сообщите, что в комнате есть кошка.','Для живого существа выбирайте глагол с い.','あるせ'],
+  [3,'あります','Покажите, где стоит стул.','Для предмета используйте глагол с あ.','いれん']],
+ ['kitchen','water','Расскажите о своём утре',
+  [2,'に','Подъём в семь. Отметьте точное время.','Момент действия отличается от места действия.','でをと'],
+  [0,'を','Скажите, что пьёте воду. Отметьте объект действия.','Частица объекта звучит как お, но пишется иначе.','おでに']],
+ ['station','map','Объясните дорогу до станции',
+  [0,'で','Вы едете на автобусе. Укажите способ передвижения.','へ отмечает цель, а после транспорта нужна частица способа.','へにを'],
+  [2,'まで','Вы идёте пешком от дома до станции. Используйте пару «от … до». Вставьте два знака.','Начало уже отмечено частицей から.','からに']],
+ ['class','book','Проверьте расписание библиотеки',
+  [0,'から','Библиотека работает с 09:00 до 17:00. Укажите начало.','Сначала идёт начальная точка, потом конечная.','までに'],
+  [1,'日曜日','По воскресеньям закрыто. Впишите день недели.','Первый и последний 日 здесь читаются по-разному.','月火木','にちようび']],
+ ['living','book','Сделайте запись о вчерашнем дне',
+  [0,'ました','Книгу вы прочитали. Добавьте вежливое окончание.','Действие произошло в прошлом. Отрицания нет.','せんす'],
+  [1,'ませんでした','Фильм вы не смотрели. Сохраните вежливый стиль.','Сначала отрицание на ません, затем показатель прошлого.','すかる']],
+ ['hotel','key','Выберите гостиницу и номер',
+  [1,'くない','Отель недорогой. Допишите простое отрицание перед です.','У い-прилагательного замените последнюю い на く и добавьте отрицание.','りさで'],
+  [2,'な','Вам нужна тихая комната. Свяжите признак с существительным.','静か относится к группе な.','いにく']],
+ ['cafe','coffee','Объясните свои предпочтения',
+  [0,'が','Выделите музыку как то, что вам нравится, по модели с 好き.','В модели с 好き перед признаком отметьте то, что нравится.','をにで'],
+  [3,'たくない','Откажитесь от мяса. Вы не хотите его есть.','У たい отрицание образуется так же, как у い-прилагательного.','ってほ']],
+ ['office','paper','Попросите посетителя заполнить бланк',
+  [0,'いて','Попросите написать имя. Измените 書く перед ください.','У 書く замените く на сочетание с い.','きっで'],
+  [2,'って','Попросите подождать здесь. Измените 待つ.','У глаголов на つ перед て появляется маленькая っ.','ついで']],
+ ['kitchen','rice','Установите порядок действий',
+  [0,'って','Соедините «мою руки» и «ем». Измените 洗う.','У глаголов на う перед て есть пауза.','ういて'],
+  [1,'から','Ложитесь спать только после домашней работы. Подчеркните «после».','После формы て добавьте два знака со значением «после того как».','までに']],
+ ['class','camera','Уточните правила фотосъёмки',
+  [0,'もいい','Спросите, можно ли сделать снимок. Вставьте часть после て.','В разрешении после て идут частица も и слово «хорошо».','はけな'],
+  [3,'はいけません','В этом зале снимать нельзя. Закончите запрет после て.','В запрете слышится «ва». В конце — вежливое отрицание.','わもす']],
+ ['street','map','Договоритесь о прогулке',
+  [0,'ませんか','Пригласите друга на прогулку через вежливый отрицательный вопрос.','Соедините отрицание ません с вопросительной частицей.','すしょ'],
+  [1,'ましょう','Согласитесь на предложенный план. Завершите форму совместного действия.','После し нужна маленькая ょ и долгота.','すよか']],
+ ['pool','towel','Расскажите о тренировке',
+  [4,'ぐ','Расскажите, что умеете плавать. Закончите глагол перед こと.','Нужна словарная форма 泳ぐ.','ぎいだ'],
+  [3,'らなかった','Вчера вы не бегали. Закончите простое отрицание в прошлом от 走る.','Начните с 走らない. Замените последнюю い на かった.','りつせ']],
+ ['street','bag','Решите, выходить ли в дождь',
+  [2,'が','Идёт дождь, но вы всё же пойдёте. Покажите контраст одной частицей.','Вторая часть противоречит ожиданию.','でをに'],
+  [4,'ったら','В другой день вы останетесь дома, если пойдёт дождь. Измените 降る.','Сначала простое прошлое 降った, затем ら.','るつて']],
+ ['station','ticket','Сравните цены на проезд',
+  [2,'どちら','Спросите, какой из двух видов транспорта дешевле.','Нужен вопрос для выбора из двух.','れこな'],
+  [0,'より','Автобус дешевле поезда. Укажите, с чем сравниваете.','Частица стоит сразу после второго вида транспорта.','からで']],
+ ['station','watch','Уточните место встречи',
+  [0,'前','Договоритесь встретиться перед станцией.','Нужен ориентир перед зданием, снаружи.','中右上','まえ'],
+  [2,'中','Планы поменялись. Перенесите встречу внутрь станции.','Первый вариант отвергнут с помощью じゃなくて.','前外左','なか']],
+ ['office','tea','Переспросите собеседника',
+  [0,'もう一度','Попросите повторить ещё раз.','После もう добавьте «один раз».','は二か','もういちど|もう一ど'],
+  [1,'ゆっくり','Вам всё ещё трудно понять. Попросите говорить медленно.','Между ゆ и く выдержите паузу в одну мору.','つよい']]
+];
+function fieldPractice(n,bar){
+ const [place,object,goal,...tasks]=fieldCases[n-1];
+ const examples=n5Content.grammar[n].flatMap(c=>c.examples);
+ const box=document.createElement('details');box.className='field-practice';box.dataset.n5Own='';
+ const title=el(box,'summary');el(title,'small','В жизни');el(title,'span',goal);
+ const body=el(box,'div','','field-box');bar.after(box);
+ const early=n<5,independent=new Set();
+
+ function step(i,repeat=false){
+   body.replaceChildren();
+   const [idx,part,task,clue,extra,also='']=tasks[i];
+   const [ja,y,ru,note,key]=examples[idx];
+   const answer=early&&also?also:part;
+   const accepted=new Set([answer,...(!early&&also?also.split('|'):[])]);
+   const locked=n5Interactive.ix.mode===2;
+   let heard=!early,helped=false,misses=0,solved=false;
+   const head=el(body,'div','','field-head');
+   const img=el(head,'div');img.setAttribute('aria-hidden','true');
+   img.innerHTML=n5Interactive.fieldArt(n,i,place,object);
+   const desc=el(head,'div');
+   el(desc,'small',repeat?'Ещё раз без подсказки':'Шаг '+(i+1)+' из 2');
+   el(desc,'p',task);
+   const line=el(body,'div','','field-line');
+   const sentence=el(line,'span');sentence.lang='ja';
+   const cut=ja.indexOf(part);
+   const pre=ja.slice(0,cut),post=ja.slice(cut+part.length);
+   sentence.append(pre);const gap=el(sentence,'mark','…');sentence.append(post);
+   line.insertAdjacentHTML('beforeend',listenButton(key,'','Прослушать образец'));
+   const sound=line.querySelector('button');
+   const area=el(body,'div'),feedback=el(body,'div','','field-feedback');
+   feedback.role='status';
+   const foot=el(body,'div','','field-foot');
+   let draft='',typing=false,entry;
+   function showNote(s,cls=''){
+     feedback.className='field-feedback '+cls;feedback.textContent=s
+   }
+   function solutions(){
+     const parts=el(body,'details','','field-key');el(parts,'summary','Чтение и перевод');
+     el(parts,'p',n5KanaText(y)).lang='ja';
+     el(parts,'p',ru);
+   }
+   function finish(reveal){
+     solved=true;area.replaceChildren();foot.replaceChildren();
+     gap.textContent=part;line.classList.add('field-hit');
+     if(!helped&&!misses&&!reveal)independent.add(i);
+     showNote((reveal?'Образец. ':'Верно. ')+note,reveal?'answer-review':'answer-ok');
+     solutions();
+     const needs=tasks.findIndex((_,j)=>!independent.has(j));
+     if(!i&&!repeat)act(foot,'Дальше',()=>step(1),'primary');
+     else if(needs>=0)act(foot,'Закрепить без помощи',()=>step(needs,true),'primary');
+     else {
+       el(foot,'strong','Оба ответа без помощи');
+       act(foot,'Пройти снова',()=>{independent.clear();step(0)})
+     }
+     act(foot,'К материалу',()=>{box.open=false;title.focus()});
+     feedback.tabIndex=-1;feedback.focus({preventScroll:true})
+   }
+   function submit(value){
+     if(!heard||solved)return;
+     const v=value.normalize('NFKC').replace(/\s/g,'').replace(/[。.!?]$/,'');
+     if(accepted.has(v)||[...accepted].some(s=>pre+s+post.replace(/。$/,'')===v)||(!early&&n!==6&&n5KanaText(y).replace(/[・ 。]/g,'')===v))return finish(false);
+     misses++;
+     let j=0;while(j<v.length&&v[j]===answer[j])j++;
+     const special=n===6&&normalizeKana(v)===normalizeKana(answer)?'Слово узнано. Нужна катакана.':contrastNote(v,answer,j);
+     showNote((locked?'Пока не совпадает.':special||clue)+' Попробуйте ещё раз.','answer-review');
+     if(typing){entry.readOnly=false;area.querySelector('button').disabled=false;entry.select()}
+     else{draft='';gap.textContent='…';area.querySelector('.field-check').disabled=true}
+     if(misses===2&&!locked)act(foot,'Показать ответ',()=>finish(true))
+   }
+   function controls(useKeyboard){
+     typing=useKeyboard;area.replaceChildren();draft='';gap.textContent='…';
+     if(typing){
+       entry=imeAnswer(area,submit);
+       entry.rows=1;entry.placeholder='Введите пропуск';entry.setAttribute('aria-label','Пропуск по-японски')
+     }else{
+       const keys=el(area,'div','','field-keys');
+       function update(){gap.textContent=draft||'…';check.disabled=!draft}
+       for(const c of n5Interactive.shuffleIX([...new Set(answer+extra)])){
+         act(keys,c,()=>{if(draft.length<16){draft+=c;update()}}).lang='ja'
+       }
+       const row=el(area,'div','','field-foot');
+       act(row,'Стереть',()=>{draft=draft.slice(0,-1);update()});
+       const check=act(row,'Проверить',()=>submit(draft),'primary field-check');update()
+     }
+     toggle.textContent=typing?'Собрать из знаков':'Клавиатура';
+   }
+   const toggle=act(foot,'',()=>controls(!typing));
+   if(!locked)act(foot,'Подсказка',()=>{helped=true;showNote(clue)});
+   if(early){
+     foot.hidden=true;showNote('Сначала послушайте слово.');
+     sound.addEventListener('clipstarted',()=>{heard=true;foot.hidden=false;showNote('');controls(false)},{once:true})
+   }else{
+     sound.addEventListener('clipstarted',()=>{if(!solved)helped=true});
+     controls(locked||repeat||i===1&&n>=10)
+   }
+   if(i||repeat)title.scrollIntoView({block:'start'})
+ }
+ box.addEventListener('toggle',()=>{if(box.open&&!body.children.length)step(0)})
+}

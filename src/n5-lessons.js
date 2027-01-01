@@ -91,7 +91,7 @@ function attachLessons(n){
  const area=el(host,'div','','ls-body');area.id='ls-body-'+j;
  (anchors[j]||anchors[5]).before(host)
  });
- courseBridge(Number(n),grammar);
+ courseBridge(Number(n),grammar);fieldPractice(Number(n),bar);
 
 }
 function lesson(n,intro,...cards){lessons[n]={intro,cards}}

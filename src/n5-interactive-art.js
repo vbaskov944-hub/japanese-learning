@@ -40,3 +40,38 @@ function tileArt(i){
  }
  return svg(art,i===5?255:220,'')
 }
+
+// Miniature objects the learner has to interpret. Written information is also in each prompt.
+function fieldArt(n,i,place,item){
+ const R=rect,D=disk,P=path,T=textAt;
+ const sheet=(body,bg='#f6ead0')=>svg(R(0,0,400,220,bg)+body);
+ const prop=(what,x=200,y=111,size=2)=>g(x,y,size,nxProp(what));
+ const card=(top,bottom,color=indigo)=>sheet(R(28,20,344,180,cream,12)+R(28,20,344,64,color,10)+T(200,66,top,37,cream)+T(200,164,bottom,56));
+ const memo=c=>memoryPicture(c)[0];
+ const bus=R(0,0,134,67,sun,12)+seq(3,j=>R(9+j*41,8,34,32,indigo,3))+D(25,65,13,ink)+D(108,65,13,ink);
+ const home=P('M10 60L59 16 108 60Z',coral)+R(23,60,74,62,pine)+R(50,81,20,41,cream);
+ const station=R(294,51,96,72,indigo,5)+R(284,43,116,14,ink)+T(342,103,'駅',43,cream);
+ const arrow=P('M123 110H267m-20-20 20 20-20 20',coral,8);
+ switch(n){
+  case 1:return i?sheet(D(200,110,72,'#285ba6')):memo('家');
+  case 2:return sheet(i?P('M90 105Q200-69 310 105Z',coral)+P('M200 25V166q0 52 35 15',ink,9):P('M98 57H168Q178 123 295 130L312 157H98Z',indigo)+R(93,155,226,16,coral,8)+P('M187 85l-14 15m36 2-14 15',cream,8));
+  case 3:return sheet(prop(i?'book':'water'));
+  case 4:return i?card('今日','○',pine):sheet(R(96,16,208,188,coral)+R(107,27,186,166,cream)+g(200,152,.72,tree(0,0,1))+T(200,183,'〒',30));
+  case 6:return i?sheet(R(61,95,278,70,sun,13)+R(115,50,157,72,sun,13)+R(130,61,57,38,indigo)+R(200,61,57,38,indigo)+D(114,164,23,ink)+D(287,164,23,ink)+T(193,146,'TAXI',33)):sheet(prop('coffee'));
+  case 7:return card(i?'明日':'今日',i?'09:05':'15:30',i?pine:indigo);
+  case 8:return sheet(i?prop('book',151)+prop('book',249):prop('bread',118)+R(213,52,153,110,cream,9)+T(289,125,'¥ ?',54));
+  case 9:return sheet(R(122,110,150,18,brown,4)+R(124,32,16,145,brown)+R(254,117,16,60,brown)+(i?'':D(199,162,28,indigo)+P('M171 158V123L193 145M227 158V123L206 145',indigo)+D(188,161,3,cream)+D(210,161,3,cream)));
+  case 10:return i?sheet(prop('water')):card('毎朝','07:00');
+  case 11:return sheet(home+station+arrow+(i?figure(191,97,indigo):g(147,19,.78,bus))+T(59,178,'家',35));
+  case 12:return i?card('ВОСКРЕСЕНЬЕ','休み',coral):card('図書館','9:00 – 17:00',pine);
+  case 13:return i?card('昨日','映画 ×',coral):sheet(prop('book')+T(70,50,'昨日',32));
+  case 15:return i?card('肉','×',coral):sheet(seq(2,j=>D(135+110*j,146,26,indigo))+P('M156 146V60L266 39V146',indigo,14));
+  case 16:return i?card('受付','ここ'):sheet(R(51,33,298,152,cream,9)+T(115,89,'名前',34)+P('M79 140H313',indigo,4)+prop('pencil',294,98,1.8));
+  case 17:return i?sheet(prop('notebook',75,110,1.4)+arrow+T(332,125,'夜',49)):sheet(prop('soap',77,110,1.35)+arrow+prop('rice',330,110,1.45));
+  case 18:return sheet(prop('camera')+(i?'<circle cx="200" cy="110" r="95" fill="none" stroke="#be3825" stroke-width="14"/>'+P('M129 43L271 177','#be3825',14):T(328,116,'?',69)));
+  case 21:return memo('雨');
+  case 22:return sheet(g(33,38,1,bus)+R(243,28,100,81,indigo,14)+R(252,43,82,36,cream,6)+P('M265 99L250 122M321 99L336 122',indigo,9)+T(99,180,'¥180',42)+T(296,180,'¥240',42));
+  case 23:return sheet(R(112,29,176,101,indigo,6)+R(101,16,198,20,ink)+T(199,60,'駅',25,cream)+P('M90 133H310',pine,5)+D(198,i?94:163,14,coral)+T(198,209,i?'Изменение':'10:00',26));
+  default:return lScene(place,item,i?1:0)
+ }
+}

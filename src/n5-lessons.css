@@ -88,3 +88,40 @@
 #catalog #ls-list .ls-focus{grid-column:1/-1;margin:4px;padding:4px 10px;font-size:14px}
 @media(min-width:450px){#catalog #ls-start{min-width:34%}}
 @media(max-width:375px){#ls-start:after{display:none}}
+
+/* Each practical situation opens in place and has a single active prompt. */
+.app #catalog .field-practice{margin:8px 0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.app #catalog .field-practice>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:48px;line-height:1.35;scroll-margin-top:95px;list-style:none}
+.app #catalog .field-practice>summary::before{display:none}
+.field-practice>summary::-webkit-details-marker{display:none}
+.field-practice>summary small{white-space:nowrap;color:var(--red);font-weight:700}
+.field-practice>summary:after{content:'';margin-left:auto;flex:none;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s}
+.field-practice[open]>summary:after{transform:rotate(225deg)}
+.field-box{padding:0 12px 12px;max-width:660px;margin:auto}
+.field-head,.field-line,.field-foot,.field-keys{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.field-head{border-top:1px solid var(--line);padding:10px 0;gap:12px}
+.field-head>div:first-child{flex:1 1 140px;max-width:220px}
+.field-head>div+div{flex:2 1 155px}
+.field-head svg.art{width:100%;height:auto;display:block;border-radius:10px}
+.app #catalog .field-head p{margin:0;line-height:1.45}
+.field-head small{color:var(--sub)}
+.field-line{padding:12px;background:var(--tint);border-radius:10px;justify-content:space-between}
+.field-line>span{flex:1;font-size:calc(1.33em * var(--jp));line-height:1.8;min-width:0;overflow-wrap:anywhere}
+.field-line mark{display:inline;padding:0 .2em;background:var(--paper);color:var(--red);border-bottom:2px solid currentColor}
+.field-hit mark{color:var(--matcha)}
+.field-foot,.field-keys,.field-box .ime-box{margin-block:10px}
+.app #catalog .field-box button{min-width:44px;min-height:44px}
+.app #catalog .field-keys button{font-size:1.22em;padding:5px 10px}
+.field-practice .field-foot[hidden]{display:none}
+.field-foot .primary{flex:1}
+.field-foot:has(+.field-key){margin-bottom:4px}
+.field-feedback:empty{display:none}
+.field-feedback{margin-top:10px;scroll-margin-top:92px}
+.app #catalog .field-key{margin:0;background:none;border:none;padding:0}
+@media (prefers-reduced-motion:no-preference){.field-practice[open] .field-head{animation:field-in .23s ease-out}}
+@keyframes field-in{from{opacity:.3;transform:translateY(4px)}}
+@media(max-width:480px){
+ .field-head>div:first-child{max-width:100%;flex-basis:100%}
+ .field-head svg.art{max-height:150px}
+ .field-head{gap:4px}
+}
