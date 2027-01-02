@@ -68,6 +68,7 @@ function validRound(v){
 }
 function validPrefs(v){
  if(!v||typeof v!=='object'||Array.isArray(v))return false;
+ if(v.microPlace!==undefined&&(!plainRecord(v.microPlace)||!Object.values(v.microPlace).every(i=>Number.isSafeInteger(i)&&i>=0&&i<32)))return false;
  if(v.fieldRounds!==undefined&&(!plainRecord(v.fieldRounds)||!Object.entries(v.fieldRounds).every(([n,a])=>/^([1-9]|1[0-9]|2[0-4])$/.test(n)&&validRound(a))))return false;
  if(v.knownReadings!==undefined&&(!plainRecord(v.knownReadings)||!Object.values(v.knownReadings).every(x=>typeof x==='boolean')))return false;
  if(v.reviewTimes!==undefined&&(!Array.isArray(v.reviewTimes)||v.reviewTimes.length>15||!v.reviewTimes.every(t=>Number.isFinite(t)&&t>=2&&t<=180)))return false;

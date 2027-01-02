@@ -31,13 +31,13 @@ await go('home');await p.locator('.skill-map summary').click();
 await p.locator('.skill-map').evaluate(t=>t.scrollIntoView({block:'center'}));await snap('skills');
 await p.locator('[data-method=input]').click();
 await task.locator('textarea').waitFor();
-await go('n5-topic-7');const token=p.locator('.jp-example [data-yomi]').first();
+await go('n5-topic-7');await p.locator('#reference-toggle').click();const token=p.locator('#n5-grammar .jp-example [data-yomi]').first();
 const w=await token.innerText();await token.click();
 await p.getByText('Знаю чтение · скрыть',{exact:true}).click();
 await p.reload();
-assert.equal(await p.locator('.jp-example .reader-token').first().getAttribute('data-yomi'),null);
-await p.locator('.jp-example .reader-token').first().click();
-await p.getByText('Вернуть чтение над словом').click();await p.reload();
+assert.equal(await p.locator('#n5-grammar .jp-example .reader-token').first().getAttribute('data-yomi'),null);
+await p.locator('#reference-toggle').click();await p.locator('#n5-grammar .jp-example .reader-token').first().click();
+await p.getByText('Вернуть чтение над словом').click();await p.reload();await p.locator('#reference-toggle').click();
 assert.equal(await token.innerText(),w);
 assert(await p.evaluate(()=>!!validateBackup(snapshot())));
 for(let i=1;i<=24;i++){

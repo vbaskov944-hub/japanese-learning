@@ -18,7 +18,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  await p.goto('http://127.0.0.1:'+site.address().port+'/#n5-practice');
  await click('.ix-launch a[href="#n5-interactive"]');await p.locator('#nx .tile').first().waitFor();
  for(let n=1;n<=24;n++){
-  await go('n5-topic-'+n);const links=await p.locator('.ix-unit a').evaluateAll(as=>as.map(a=>a.hash));
+  await go('n5-topic-'+n);await p.locator('#reference-toggle').click();const links=await p.locator('.ix-unit a').evaluateAll(as=>as.map(a=>a.hash));
   assert(links.length,'lesson '+n);
   for(const h of links){
    await go(h.slice(1));assert.equal(await p.evaluate(()=>n5Interactive.sourceUnit),n);

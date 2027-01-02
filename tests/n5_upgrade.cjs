@@ -27,7 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
   assert(fs.readFileSync('_site/kana-sw.js','utf8').includes(current[0].split(':').pop()));
   await c.setOffline(true);await p.reload();
   assert.equal(await p.evaluate(()=>typeof n5Interactive),'object');
-  await p.locator('[data-jump=unit-study]').click();await p.locator('.ix-unit a').first().waitFor();
+  await p.locator('[data-jump=unit-study]').click();await p.locator('#reference-toggle').click();await p.locator('.ix-unit a').first().waitFor();
   assert(await p.locator('#practice .menu button').first().isDisabled());
   await p.evaluate(data=>{validateBackup(data);restoreBackup(data)},old.data);
   assert.deepEqual(await p.evaluate(()=>snapshot().records),old.data.records);

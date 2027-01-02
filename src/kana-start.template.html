@@ -745,7 +745,7 @@ function showQuestion(questions, shortTest=false, unit=0, mistakes=[], attempt=n
         add('p','Чтобы закрепить тему, вернись к ней через день и выполни задание без подсказки. Оно появится в плане на вкладке «Сегодня».');
      if(unit<0){const back=add("a","Вернуться к курсу");back.href="#N5"}else if(checkpoints.includes(unit)){const review=add('a','Повторить темы '+(unit-5)+'–'+unit);review.href='#n5-review-'+unit;review.className='next-review'}
      if(unit>0){
-        if(mistakes.length){const revisit=add('a','Вернуться к правилу');revisit.href='#'+unitId(unit);revisit.onclick=ev=>{ev.preventDefault();$('n5-grammar').scrollIntoView();$('n5-grammar').querySelector('summary')?.focus({preventScroll:true})}}
+        if(mistakes.length){const revisit=add('a','Вернуться к правилу');revisit.href='#'+unitId(unit);revisit.onclick=ev=>{ev.preventDefault();n5Interactive.lessonPane('unit-study');n5Interactive.referenceMode(true);$('n5-grammar').scrollIntoView();$('n5-grammar').querySelector('summary')?.focus({preventScroll:true})}}
         if(!mistakes.length){const next=add('a',unit===24?'К итоговому экзамену':'Следующая тема →');next.href='#'+(unit===24?'n5-final':unitId(unit+1));next.className='next-topic'}}
    }
    if(mistakes.length){
@@ -1056,7 +1056,7 @@ const n5Topics=[
    "Марка. Сегодня. В первом слове задержись перед て, во втором протяни «о»."
   ],
   "check": [
-   "Как записать «школа» (гакко̄)?",
+   "Как записать «школа» (гаккоо)?",
    [
     "がこう",
     "がっこ",
@@ -3267,7 +3267,7 @@ const openingDrills={
  2:[
   ['Какой знак читается «кэ»?',['こ','け','き'],1,'Ряд: か・き・く・け・こ. Четвёртый знак — け.'],
   ['Как записать «и-кэ»?',['いけ','いき','けい'],0,'い и け дают いけ — «пруд».'],
-  ['С какого знака начинается японское слово «стол» (цукуэ)?',['す','ち','つ'],2,'Стол — つくえ. Для «цу» нужен つ. У す нет начальной смычки, а ち заканчивается на «и».']
+  ['Как записать услышанное слово?',['すくえ','ちくえ','つくえ'],2,'Стол — つくえ. Для «цу» нужен つ. У す нет начальной смычки, а ち заканчивается на «и».']
  ],
  3:[
   ['Закончи слово «книга» (хон) — ほ＿.',['の','ん','に'],1,'Книга — ほん. В конце нужен носовой ん.'],
@@ -3289,12 +3289,12 @@ function kanaStrip(n){
    const keys='<div class="kana-grid">'+[...chars].map((ch,i)=>ch==='・'?'':kanaTile(glyph(ch),ch,sounds[i])).join('')+'</div>';
    if(n===1)return keys;
    const active=[...chars].filter(ch=>ch!=='・');
-   const pair=[active.at(-1),active[0]];
+   const pair=[active.at(-1),active[0]].slice(0,Math.min(2,active.length));
    const challenge=pair.map(glyph).join('・');
    const reading=pair.map(ch=>sounds[chars.indexOf(ch)]).join(' · ');
    const preview=active.map(glyph).join(' ');
    return '<details class="kana-group"'+(index===0?' open':'')+'><summary aria-label="Ряд '+preview+'"><span lang="ja">'+preview+'</span><span>Свернуть ряд</span></summary>'+
-    keys+'<div class="recall"><p>Прочитай по памяти: <b lang="ja">'+challenge+'</b></p><details><summary>Проверить чтение</summary><p>'+reading+'</p></details></div></details>';
+    keys+'<details class="recall"><summary>Проверить себя</summary><p>Прочитайте <b lang="ja">'+challenge+'</b></p><details><summary>Проверить чтение</summary><p>'+reading+'</p></details></details></details>';
  });
  return '<article class="kana-strip" data-n5-own><h2>Прочитай, затем послушай</h2><label class="recall-switch"><input type="checkbox"> Скрыть чтения для самопроверки</label>'+(n===1?'':'<p>За один подход возьми один ряд. Прочитай его, послушай знаки и проверь себя внизу ряда.</p>')+groups.join('')+'</article>';
 }
@@ -3646,7 +3646,7 @@ function lessonQuestions(n){
  const check=[...topic.check,null,checkReadings[n-1]];
  if(openingDrills[n]){
    const drillReadings=[['い','あお','いえ'],['け','いけ','つ'],['ほん','やま','ず'],['きって','きゃ','あ']][n-1];
-   return [...openingDrills[n].map((q,i)=>[...q,null,drillReadings[i]]),check];
+   return [...openingDrills[n].map((q,i)=>[...q,n===2&&i===2?'つくえ':null,drillReadings[i]]),check];
  }
  const words=topic.words.map(([written,reading,meaning])=>[/[一-龯]/.test(written)?reading:written,reading,meaning]);
  const cards=words.map(([word,reading,meaning],i)=>{
@@ -3900,6 +3900,7 @@ SOFTWARE.
    catalog.querySelectorAll('[data-n5-prose]').forEach(text=>formatJapanese(text,text.textContent));
    openGrammarPractice(unit);
    catalog.querySelectorAll('[data-jump]').forEach(control=>control.onclick=()=>{
+     n5Interactive.lessonPane(control.dataset.jump);
      const section=$(control.dataset.jump);
      const target=control.dataset.jump==='unit-study'?section:(section.querySelector('h2')||section);
      target.tabIndex=-1;
@@ -3963,10 +3964,17 @@ SOFTWARE.
      heading.focus({preventScroll:true});
    }
  }
+ const targetPane=planPractice?'practice':resumeNow&&prefs.last?.page===page?prefs.last.pane:null;
+ const targetFull=resumeNow&&prefs.last?.page===page&&prefs.last.full;
  const restorePosition=resumeNow||planPractice;
  const resumeY=finishRoute(page,unit,checkpoint);
  tidyPage(page,unit,restorePosition);
- if(isUnit)n5Interactive.attachLessons(unit);
+ if(isUnit){
+   n5Interactive.attachLessons(unit);
+   if(targetPane)n5Interactive.lessonPane(targetPane);
+   if(targetFull||openCard?.[0]===unit)n5Interactive.referenceMode(true);
+   if(targetPane==='practice'&&!resumeY){$('practice').scrollIntoView();focusHeading($('practice'))}
+ }
  // Scroll after insertion so browser scroll anchoring cannot add the lesson menu height.
  if(resumeY!==undefined)scrollTo(0,resumeY);
  if(isUnit&&openCard?.[0]===unit){

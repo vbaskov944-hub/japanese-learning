@@ -140,7 +140,9 @@ function openSkill(n){
  const scene=goal.area==='scene';
  const host=scene?document.querySelector('.field-practice'):$(goal.area);
  if(!host)return;
- $('unit-study').classList.remove('one-stop');
+ n5Interactive.compactLesson(false);
+ n5Interactive.lessonPane(['unit-writing','practice'].includes(goal.area)?goal.area:'unit-study');
+ n5Interactive.referenceMode(!scene);
  if(scene){host.dataset.method=goal.method;host.open=true}
  requestAnimationFrame(()=>{
    if(!host.isConnected)return;
@@ -231,6 +233,7 @@ function lessonSteps(){
 }
 function updateStep(){
  const bar=document.querySelector('.n5-unit-nav');if(!bar)return;
+ if($('unit-study')?.dataset.pane)return;
  const edge=bar.offsetHeight+125;
  const i=$('practice').getBoundingClientRect().top<=edge||scrollY+innerHeight>=document.documentElement.scrollHeight-2?2:
          $('unit-writing').getBoundingClientRect().top<=edge?1:0;

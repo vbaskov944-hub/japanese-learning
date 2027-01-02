@@ -15,10 +15,10 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
  for(const m of [5,30,60,15]){
    await press(m+' мин');assert.match(await p.locator('.plan').evaluate(e=>e.previousElementSibling.innerText),new RegExp(m+' минут'))
  }
- await hero.click();await p.waitForURL(/topic-1$/);
+ await hero.click();await p.waitForURL(/topic-1$/);await p.locator('[data-jump=practice]').click();
  await p.locator('#practice .menu button').first().click();await p.locator('#practice>button').last().click();
- await p.locator('#unit-writing select').selectOption({index:2});
- await p.evaluate(()=>{scrollTo(0,510);rememberPoint()});
+ await p.locator('[data-jump=unit-writing]').click();await p.locator('#unit-writing select').selectOption({index:2});
+ await p.locator('[data-jump=unit-study]').click();await p.locator('#reference-toggle').click();await p.evaluate(()=>{scrollTo(0,510);rememberPoint()});
  await go('home');await hero.click();await p.waitForURL(/topic-1$/);
  assert.match(await p.locator('#practice').innerText(),/2 из 4/);
  assert.equal(await p.locator('#unit-writing select').evaluate(s=>s.selectedIndex),2);
@@ -77,7 +77,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),path
     panel.querySelector(':scope > button:last-child').click()
    }
  },correct);
- await go('n5-topic-1');await answer(false);await press('Повторить ошибки · 4');await answer(true);await p.reload();
+ await go('n5-topic-1');await p.locator('[data-jump=practice]').click();await answer(false);await press('Повторить ошибки · 4');await answer(true);await p.reload();
  assert.match(await p.locator('#practice').innerText(),/4 из 4/);
  assert.equal(await p.evaluate(()=>pendingErrors(courseState.lessons[1],lessonQuestions(1)).length),0);
  await go('home');assert.equal(await hero.getAttribute('href'),'#n5-topic-2');

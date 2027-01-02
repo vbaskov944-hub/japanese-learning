@@ -149,7 +149,7 @@ let resumeNow=false,planPractice=false;
 function rememberPoint(){
  if(!prefs.last||prefs.last.page!==lastPage||location.hash!=='#'+lastPage)return;
  const root=$('catalog');
- setPref('last',{page:lastPage,y:scrollY,open:[...root.querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[]),writing:root.querySelector('#unit-writing select')?.selectedIndex})
+ setPref('last',{page:lastPage,pane:$('unit-study')?.dataset.pane,full:!!$('unit-study')&&!$('unit-study').classList.contains('brief'),y:scrollY,open:[...root.querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[]),writing:root.querySelector('#unit-writing select')?.selectedIndex})
 }
 document.addEventListener('click',ev=>{
  if(ev.target.closest('[data-continue]'))resumeNow=true;
@@ -234,9 +234,9 @@ function replyBox(host,answers,done){
 }
 // The second question uses the other spoken example from the lesson's first rule.
 const listeningChecks=[
- ['Какой звук идёт после あ?','お','い','え'],
- ['Какой знак завершает слово?','さ','し','そ'],
- ['Как заканчивается услышанное слово?','ん','む','の'],
+ ['Какое слово вы слышите?','あお','あい','いえ'],
+ ['Как записать услышанное слово?','かさ','かし','かそ'],
+ ['Как записать услышанное слово?','ほん','ほむ','ほの'],
  ['Как записать услышанное слово?','きょう','きよう','きょ'],
  ['Кем работает Танака?','Учителем','Врачом','Продавцом'],
  ['Как записать название транспорта?','タクシー','タクシ','タクス'],

@@ -18,7 +18,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
   p.on('pageerror',err=>errors.push(err.message));
   assert(fs.statSync('_site/index.html').size<2500000);
   await p.goto(url+'start.html#n5-topic-1');
-  await p.locator('#practice .menu button').first().waitFor();
+  await p.locator('[data-jump=practice]').click();await p.locator('#practice .menu button').first().waitFor();await p.locator('[data-jump=unit-study]').click();
   await p.locator('button[data-sound="あ"]:visible').first().click();
   await p.waitForFunction(()=>playing?.audio.currentTime>0);
   await p.goto(url);await p.waitForFunction(()=>navigator.serviceWorker.controller!==null);
@@ -35,7 +35,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
    }
   }
   await c.setOffline(true);
-  await go('n5-topic-1');await p.locator('#practice .menu button').first().click();await p.reload();
+  await go('n5-topic-1');await p.locator('[data-jump=practice]').click();await p.locator('#practice .menu button').first().click();await p.reload();
   assert(await p.locator('#practice .menu button').first().isDisabled());
   await p.locator('button[data-sound="あ"]:visible').first().click();await p.waitForFunction(()=>playing?.audio.currentTime>0);
   await p.evaluate(()=>speak('mock-39'));

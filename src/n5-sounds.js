@@ -129,7 +129,7 @@ function rhythm(i=sourceUnit===1?11:0){
   ['おばさん','おばあさん'],['おばあさん','おばさん'],['おじさん','おじいさん'],
   ['おじいさん','おじさん'],['びょういん','びよういん'],['びよういん','びょういん'],['いえ','あお']
  ];
- const [key,,help]=beats[i],family=i>=5&&i<=10;
+ const family=i>=5&&i<=10;
  const which=family?shuffleIX([i,i%2?i+1:i-1])[0]:i;
  const target=i===11?shuffleIX(pairs[i])[0]:beats[which][0];
  const correct=i===11?target:pairs[which][0],choices=shuffleIX([...pairs[i]]);
@@ -140,7 +140,7 @@ function rhythm(i=sourceUnit===1?11:0){
   const ok=choices[k]===correct;
   b.classList.add(ok?'ls-yes':'ls-miss');
   if(ok)all('#ls-options button').forEach(x=>x.disabled=true);
-  msg(ok,ok?'Верно. '+note:'Послушайте ещё раз. '+(ix.tips&&ix.mode!==2?help:''));
+  msg(ok,ok?'Верно. '+note:'Послушайте ещё раз. '+(ix.tips&&ix.mode!==2?note:''));
   if(ok)act($('ls-more'),'Другой пример',()=>rhythm(studio?i:(i+1)%pairs.length))
  });
  requireSound()

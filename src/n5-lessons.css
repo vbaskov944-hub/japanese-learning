@@ -144,3 +144,36 @@
 .no-furigana .app #catalog .jp-example [data-yomi]::before{display:none}
 #catalog #n5-grammar .jp-example.inline-complete + .note[lang=ja],
 #catalog .one-stop #ls-next{display:none!important}
+
+#catalog #unit-study:not([data-pane="unit-study"])[data-pane],
+#unit-study[data-pane]:not([data-pane="unit-writing"])~#unit-writing,
+#unit-study[data-pane]:not([data-pane="practice"])~:is(#practice,.ink-link),
+#unit-study.brief:not(.one-stop):not(.testing-rule)>:not(.micro,.ls-bar,.field-practice),
+#unit-study.brief.testing-rule:not(.one-stop)>:not(#n5-grammar,.micro-nav),
+#unit-study.brief.testing-rule #n5-grammar>:not(.quiz-only),
+#unit-study.brief.testing-rule .quiz-only>:not(.n5-grammar-quiz),
+#unit-study:not(.brief)>.micro,
+#unit-study:not(.testing-rule)>.micro-nav,
+#unit-study.one-stop #reference-toggle{display:none!important}
+.app #catalog .micro{padding:clamp(14px,3vw,26px);border-radius:16px;margin:10px 0}
+.app #catalog .micro h2{font:650 1.18em/1.35 system-ui;margin:6px 0 16px}
+.micro-index{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
+.micro-sample,.micro-actions,.micro-nav,.micro-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.micro-sample{background:var(--tint);padding:12px;border-radius:12px;flex-wrap:nowrap}
+.app #catalog .micro-sample .jp-example{flex:1;min-width:0;margin:0;font-size:1.38em;line-height:1.6;overflow-wrap:anywhere}
+.app #catalog .micro :is(button,summary),.app #catalog .micro-nav button{min-height:44px}
+.micro-actions,.micro-nav,.micro-pick{margin-top:16px}
+.micro-actions button,.micro-nav button,.micro-pick button{flex:auto}
+.app #catalog .micro-pick button{padding:8px;font-size:1.35em}
+.app #catalog .micro-body details{border:none;padding:0;margin:10px 0;background:transparent}
+.app #catalog .micro .micro-play{width:100%;background:var(--tint);color:var(--accent);font-weight:650}
+.app #catalog .micro .kana-grid{margin:0}
+#catalog #reference-toggle{width:100%;background:var(--paper)}
+#catalog .micro .right-choice{opacity:1;background:var(--accent);color:var(--paper)}
+.micro-word{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:4px 10px;background:var(--tint);border-radius:11px}
+.micro-word b{font-size:1.3em;font-weight:500}
+.micro-word button{margin-left:auto}
+.app #catalog .micro-sample .jp-example{font-size:clamp(20px,5.6vw,1.34em);line-break:strict}
+.app #catalog .brief:not(.one-stop) #ls-start{background:var(--paper);color:var(--accent);border:1px solid var(--line)}
+#catalog .kana-group:has(>.recall[open])>.kana-grid{display:none!important}
+.app #catalog .micro-end{white-space:nowrap}

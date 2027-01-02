@@ -33,9 +33,10 @@ function lessonClose(){
 }
 function lessonOpen(n,j,auto=false){
  const host=$('stop-'+j),same=studio?.host===host;
+ $('unit-study').classList.remove('testing-rule');
  const guided=$('unit-study').classList.contains('one-stop');
  lessonClose();if(same&&!auto)return;
- if(guided)compactLesson(true);
+ if(guided||$('unit-study').classList.contains('brief'))compactLesson(true);
  const [name,run,kind=11]=lessons[n].cards[j],key='step-'+n+'-'+j;
  studio={host,key,n,j};active=true;page=kind;sourceUnit=n;st={};
  host.querySelector('button').setAttribute('aria-expanded','true');
@@ -92,7 +93,7 @@ function attachLessons(n){
  bar.innerHTML='<button id="ls-toggle" aria-controls="ls-list" aria-expanded="false">Интерактивы <span id="ls-count"></span></button><button id="ls-start"></button><div id="ls-list" hidden></div>';
  root.prepend(bar);
  const back=act(bar,'Весь материал',()=>{
-   compactLesson(false);
+   compactLesson(false);referenceMode(true);
    if(studio)studio.host.firstChild.focus({preventScroll:true});
    lessonTop()
  });
@@ -112,7 +113,7 @@ function attachLessons(n){
  const area=el(host,'div','','ls-body');area.id='ls-body-'+j;
  (anchors[j]||anchors[5]).before(host)
  });
- courseBridge(Number(n),grammar);fieldPractice(Number(n),bar);openSkill(n);
+ courseBridge(Number(n),grammar);fieldPractice(Number(n),bar);shortLesson(Number(n));openSkill(n);
 
 }
 function lesson(n,intro,...cards){lessons[n]={intro,cards}}
@@ -263,4 +264,156 @@ function courseBridge(n,grammar){
   if(n===24)bridgeTask(panel,q2,t2,a2,why);
   else{el(panel,'p',why);bridgeTask(panel,q,t,a,why)}
  }
+}
+
+// Keep the existing lesson, writing canvas and answers mounted across tabs.
+function lessonPane(id){
+ const root=$('unit-study');
+ if(!root||!['unit-study','unit-writing','practice'].includes(id))return;
+ root.dataset.pane=id;
+ document.querySelectorAll('.n5-unit-nav [data-jump]').forEach(b=>b.setAttribute('aria-current',b.dataset.jump===id?'step':'false'))
+}
+function referenceMode(full){
+ const root=$('unit-study');
+ if(!root)return;
+ root.classList.toggle('brief',!full);
+ root.classList.remove('testing-rule');
+ const b=$('reference-toggle');
+ if(b){b.textContent=full?'К короткому уроку':'Весь материал';b.setAttribute('aria-expanded',String(full))}
+}
+function shortLesson(n){
+ const root=$('unit-study'),bar=root.querySelector('.ls-bar');
+ const deck=el(root,'article','','micro');deck.dataset.n5Own='';root.prepend(deck);
+ const reference=act(bar,'',()=>{referenceMode(root.classList.contains('brief'));root.scrollIntoView({block:'start'})});
+ reference.id='reference-toggle';
+ const roles=[
+ 'Прочитайте своё первое слово','Узнайте начало слова','Различите は, ば и ぱ','Как сказать «сегодня»?',
+ 'Представьтесь соседу','Прочитайте меню','Уточните время встречи','Укажите на книгу',
+ 'Скажите, где кошка','Расскажите о своём утре','На чём вы едете?','Узнайте часы работы',
+ 'Расскажите о вчерашнем дне','Опишите номер в гостинице','Скажите, что вам нравится','Попросите заполнить бланк',
+ 'Объясните порядок действий','Спросите разрешения на фото','Предложите прогулку','Расскажите о планах',
+ 'Объясните, почему остались дома','Сравните цены на проезд','Договоритесь о встрече','Если не расслышали собеседника'
+ ];
+ const cards=n5Content.grammar[n],grids=[...root.querySelectorAll('.kana-strip .kana-grid')];
+ const count=grids.length+cards.length;
+ const previous=prefs.microPlace?.[n];
+ let i=Number.isInteger(previous)&&previous>=0&&previous<count?previous:0;
+ const grammar=[...root.querySelectorAll('.n5-grammar-card')];
+ const jumpTo=j=>{
+   i=j;setPref('microPlace',{...prefs.microPlace,[n]:j});draw();
+   root.scrollIntoView({block:'start'});deck.focus({preventScroll:true})
+ };
+ deck.tabIndex=-1;
+ const controls=el(root,'div','','micro-nav');$('n5-grammar').after(controls);
+ function moveButtons(host){
+   if(i)act(host,'Назад',()=>jumpTo(i-1));
+   if(i+1<count)act(host,'Дальше',()=>jumpTo(i+1),'primary');
+   else act(host,'К практике',()=>$('ls-start').click(),'primary')
+ }
+ function draw(){
+   root.classList.remove('testing-rule');deck.replaceChildren();
+   const j=i-grids.length,card=cards[j];
+   el(deck,'small','Урок '+n+'  /  '+(i+1)+' из '+count,'micro-index');
+   el(deck,'h2',j<0?'Прочитайте ряд и послушайте':j===0?roles[n-1]:card.title);
+   const actions=el(deck,'div','','micro-actions');
+   const body=el(deck,'div','','micro-body');actions.before(body);
+   if(j<0){
+     const grid=grids[i].cloneNode(true);
+     grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+     body.append(grid);
+     const items=[...grid.querySelectorAll('button')];
+     const examples={
+       あ:['いえ','дом'],か:['かさ','зонт'],さ:['すし','суши','transfer-1'],た:['つくえ','стол'],
+       な:['いぬ','собака'],は:['はな','цветок'],ま:['みみ','ухо'],や:['やま','гора'],ら:['そら','небо'],
+       わ:['わたし','я'],ん:['ほん','книга'],が:['がくせい','студент'],ざ:['みず','вода'],だ:['でんわ','телефон'],
+       ば:['かばん','сумка'],ぱ:['ぱん','хлеб, обычно пишется パン']
+     };
+     const example=examples[items[0].querySelector('span').textContent];
+     if(example){
+       const [word,meaning,key=resolveAudio(word)]=example;
+       const sample=el(body,'div','','micro-word');
+       el(sample,'b',word).lang='ja';el(sample,'span',meaning);
+       if(audioPayload(key))sample.insertAdjacentHTML('beforeend',listenButton(key,'','Послушать слово'))
+     }
+     const remaining=shuffleIX(items);
+     function check(){
+       body.replaceChildren();actions.replaceChildren();
+       const item=remaining.pop(),glyph=item.querySelector('span').textContent;
+       deck.querySelector('h2').textContent='Какой знак прозвучал?';
+       const play=act(body,'Послушать',()=>speak(item.dataset.sound,play),'micro-play');
+       const options=el(body,'div','','micro-pick');
+       const result=el(body,'p');result.role='status';
+       const pool=items.length>1?items:[item,...grids[i-1].querySelectorAll('button')];
+       for(const entry of shuffleIX(pool)){
+         const symbol=entry.querySelector('span').textContent;
+         const b=act(options,symbol,()=>{
+           if(entry!==item){
+             result.textContent='Вы выбрали '+symbol+'. Послушайте его и сравните с заданием.';
+             speak(entry.dataset.sound,b);
+             b.disabled=true;return
+           }
+           for(const b of options.children)b.disabled=true;
+           b.classList.add('right-choice');
+           result.textContent='Верно. '+glyph+' — '+romanizeN5(item.dataset.sound)+'.';
+           if(remaining.length)act(actions,'Ещё звук',check);
+           moveButtons(actions)
+         });
+         b.lang='ja';b.disabled=true
+       }
+       play.addEventListener('clipstarted',()=>{for(const b of options.children)b.disabled=false},{once:true});
+       act(actions,'К знакам',draw);
+       play.click()
+     }
+     act(actions,'Проверить слух',check,'primary');
+     if(i)act(actions,'Назад',()=>jumpTo(i-1));
+     act(actions,'Дальше',()=>jumpTo(i+1))
+   }else{
+     const [text,k,ru,note,key]=card.examples[n===4?1:0];
+     const shown=n<=4?k.replaceAll('・',''):text;
+     const sample=el(body,'div','','micro-sample');
+     const line=el(sample,'p',shown,'jp-example');line.lang='ja';
+     if(n>=5){
+       annotateLine(line,k,ru,n);
+       line.querySelectorAll('.reader-token').forEach(t=>inlineReading(t,tokenParts.get(t)));
+       if(line.lastChild?.nodeType===3&&/^[。、]+$/.test(line.lastChild.data))line.lastChild.insertData(0,'\u2060');
+     }
+     sample.insertAdjacentHTML('beforeend',listenButton(key,'','Послушать пример'));
+     const reveal=el(body,'details');
+     el(reveal,'summary','Чтение и перевод');
+     if(shown!==text&&/[一-龯]/.test(text))el(reveal,'p',text).lang='ja';
+     else if(n5KanaText(k)!==shown)el(reveal,'p',n5KanaText(k)).lang='ja';
+     reveal.insertAdjacentHTML('beforeend',hepburnLine(k)+transcriptionLine(k,true));
+     el(reveal,'p',ru);
+     const point={
+       1:'В いえ слышно い, затем え. Попробуйте сказать «и-э» без «й» между гласными.',
+       2:'В конце くつ слышно つ. Сравните с す, где в начале нет короткой остановки.',
+       3:'В みず две чёрточки меняют す на ず. Сравните ещё три знака. У ば две чёрточки, а у ぱ кружок.',
+       4:'Маленькая ょ читается вместе с き. В きょう знак う продлевает «о».',
+       11:'へ показывает, куда едем. で показывает, на чём. Попробуйте заменить バス на 電車 («поезд»).'
+     };
+     el(body,'p',j===0&&point[n]||note);
+     if(n===3||n===4){
+       const row=el(body,'div','','micro-pick');
+       for(const w of (n===3?['は','ば','ぱ']:['きて','きって'])){
+         const key=n===3?w:resolveAudio(w);
+         const button=act(row,w,()=>speak(key,button));button.lang='ja';
+         button.setAttribute('aria-label','Послушать '+w)
+       }
+       if(n===4)el(body,'small','Сравните «приди» и «марка». В きって задержитесь перед て.')
+     }else if(n>=5){
+       const help=el(body,'details');el(help,'summary','Как это работает');
+       el(help,'p',card.use);el(help,'p',card.formula)
+     }
+     act(actions,'Проверить себя',()=>{
+       grammar.forEach((g,index)=>g.classList.toggle('quiz-only',j===index));
+       grammar[j].open=true;root.classList.add('testing-rule');
+       controls.replaceChildren();act(controls,'К примеру',()=>jumpTo(i));moveButtons(controls);
+       const quiz=grammar[j].querySelector('[data-grammar-quiz]');
+       quiz.tabIndex=-1;quiz.focus({preventScroll:true});root.scrollIntoView({block:'start'})
+     },'primary');
+     if(i)act(actions,'Назад',()=>jumpTo(i-1));
+     if(i+1<count)act(actions,'Дальше',()=>jumpTo(i+1))
+   }
+ }
+ draw();referenceMode(false);lessonPane('unit-study')
 }

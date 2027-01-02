@@ -275,7 +275,7 @@ function showPart(part,context,source){
   if(w!==reading)el(line,'span',reading,'kana-reading').lang='ja';
   line.insertAdjacentHTML('beforeend',hepburnLine(reading)+transcriptionLine(reading));
   const selected=tokens[at];
-  if(selected?.closest('#n5-grammar .jp-example')&&displayPrefs.furigana!==false&&
+  if(selected?.closest('#n5-grammar .jp-example,.micro-sample .jp-example')&&displayPrefs.furigana!==false&&
      !['manual','full'].includes(prefs.readingHelp)){
     const key=inlineReading(selected,part);
     if(key){
@@ -343,7 +343,7 @@ function inlineReading(span,part){
  return key
 }
 function refreshReadings(){
- for(const token of document.querySelectorAll('#n5-grammar .jp-example .reader-token')){
+ for(const token of document.querySelectorAll('#n5-grammar .jp-example .reader-token,.micro-sample .reader-token')){
    const part=tokenParts.get(token);
    if(part)token.classList.toggle('has-reading',!!inlineReading(token,part))
  }
