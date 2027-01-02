@@ -229,19 +229,19 @@ function speakSystem(reading,control){
 
 function moraGuide(){
  const rows=[
-  ['き や','два отдельных звука'],['きゃ','один слитный звук'],
+  ['き や','раздельно'],['きゃ','слитно'],
   ['き て','приди'],['き っ て','почтовая марка'],
   ['お ば さ ん','тётя'],['お ば あ さ ん','бабушка'],
   ['きょ','короткое «о»'],['きょ う','сегодня'],
   ['ね こ','кошка'],['が っ こ う','школа']
  ];
- return '<div class="beats" data-n5-own><h3>Одна клетка — один хлопок</h3>'+
+ return '<div class="beats" data-n5-own><h3>Сравните звучание</h3>'+
  '<p lang="ja"><span>や → ゃ</span><span>ゆ → ゅ</span><span>よ → ょ</span><span>つ → っ</span></p>'+
  rows.map(([pattern,meaning])=>{
    const units=pattern.split(' '),word=units.join('');
    const key=audioPayload(word)?word:studyEntry(word)?.[1];
    const sound=key&&audioPayload(key)&&!isMoraAudio(key)?listenButton(key,undefined,'Послушать '+word):'';
-   return '<div class="beat"><div><b lang="ja" aria-label="'+word+'">'+units.map(x=>'<span>'+x+'</span>').join('・')+'</b>'+
-     '<span class="readings">'+hepburnLine(word)+transcriptionLine(word)+'</span><small>'+units.length+' '+(['','мора','моры','моры','моры','мор'][units.length])+' · '+meaning+'</small></div>'+sound+'</div>'
+   return '<div class="beat"><div><b lang="ja" aria-label="'+word+'">'+word+'</b>'+
+     '<span class="readings">'+hepburnLine(word)+transcriptionLine(word)+'</span><small>'+meaning+'</small></div>'+sound+'</div>'
  }).join('')+'</div>';
 }

@@ -12,7 +12,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   p.setDefaultTimeout(25000);
   assert(await p.evaluate(()=>[
     ['学校へいきます','学校へいきました','прошедшее'],
-    ['がこう','がっこう','мору'],
+    ['がこう','がっこう','пауза'],
     ['きよう','きょう','Маленькие'],
     ['おばさん','おばあさん','долготу'],
     ['駅へバスに行きます','駅へバスで行きます','транспорт']

@@ -199,9 +199,9 @@ function contrastNote(a,b,i){
  let endA=a.length,endB=b.length;
  while(endA>i&&endB>i&&a[endA-1]===b[endB-1]){endA--;endB--}
  const actual=a.slice(i,endA),target=b.slice(i,endB);
- if(target==='っ'&&!actual||actual==='っ'&&!target)return 'Маленькая っ занимает одну мору. Перед следующей согласной нужна пауза только там, где есть っ.';
- if(/^[ゃゅょやゆよ]$/.test(target)&&(!actual||/^[ゃゅょやゆよ]$/.test(actual)))return 'Маленькие ゃ, ゅ и ょ читаются слитно с предыдущим знаком. Большие や, ゆ и よ занимают отдельную мору.';
- if((!target||!actual)&&/^[ーういおあえ]$/.test(actual+target)&&i>0&&/[ぁ-ゖ]/.test(b[i-1]))return 'Сверь долготу гласной и число мор. Долгая гласная занимает два счёта.';
+ if(target==='っ'&&!actual||actual==='っ'&&!target)return 'Перед следующей согласной нужна пауза только там, где есть っ.';
+ if(/^[ゃゅょやゆよ]$/.test(target)&&(!actual||/^[ゃゅょやゆよ]$/.test(actual)))return 'Маленькие ゃ, ゅ и ょ читаются слитно с предыдущим знаком. Большие や, ゆ и よ произносятся отдельно.';
+ if((!target||!actual)&&/^[ーういおあえ]$/.test(actual+target)&&i>0&&/[ぁ-ゖ]/.test(b[i-1]))return 'Сверь долготу гласной. Сравни おばさん («тётя») и おばあさん («бабушка»).';
  const endings={'ました':'вежливое прошедшее','ます':'вежливое непрошедшее','ませんでした':'вежливое отрицание в прошлом','ません':'вежливое отрицание','でした':'прошедшее время','です':'вежливое завершение','ましょう':'приглашение','ませんか':'вежливое предложение или вопрос'};
  const suffix=x=>Object.keys(endings).find(k=>x.endsWith(k));
  const left=suffix(a),right=suffix(b);

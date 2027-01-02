@@ -105,8 +105,12 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   });
   a.openPage(7);for(let i=0;i<13;i++){a.kanji(i,1);a.woodStep(2);check(a.$('ix-ink').querySelector('svg'),'kanji '+i)}
   a.openPage(8);for(let i=0;i<12;i++){
-   a.rhythm(i,1);a.checkBeat(a.st.ms.length);check(good(),'beats '+i);
-   a.rhythm(i,2);let j=-1;for(let s of a.st.ms.slice(0,-1)){j+=s.length;a.st.marks[j]=true}a.checkBeat();check(good(),'split '+i)
+   a.rhythm(i);
+   const options=[...a.$('ls-options').querySelectorAll('button')];
+   check(options.every(x=>x.disabled)&&options.length>=2,'listen first '+i);
+   a.$('nx-body').querySelector('.sound').dispatchEvent(new Event('clipstarted'));
+   options.find(x=>x.textContent!==a.st.target).click();check(!good(),'reject wrong '+i);
+   options.find(x=>x.textContent===a.st.target).click();check(good(),'listen '+i)
   }
   a.openPage(9);
   for(let i=0;i<20;i++)for(let f=0;f<(i<14?8:4);f++){
@@ -125,7 +129,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   if(drag)await p.dragAndDrop(s,t);else{await p.tap(s);await p.tap(t)}
   assert(await p.evaluate(()=>n5Interactive.st.solved),'move '+drag)
  }
- console.log('roles, film pairs, glyphs, handwriting, locations, tap/drag, memory, IME, morae, forms');
+ console.log('roles, film pairs, glyphs, handwriting, locations, tap/drag, memory, IME, listening contrasts, forms');
  assert.deepEqual(errors,[]);
  }finally{await b.close();site.close()}
 })().catch(e=>{console.error(e.stack.slice(0,800));process.exit(1)})

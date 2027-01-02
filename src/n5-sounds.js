@@ -111,47 +111,39 @@ function ixMorph(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)ret
 const beats=[
  ['がっこう','が|っ|こ|う','На っ задержите смычку перед к. う продлевает о.'],
  ['切手','き|っ|て','На っ задержите т без дополнительного гласного.'],
- ['今日','きょ|う','きょ — одна мора. う продлевает о.'],
- ['東京','と|う|きょ|う','Два долгих о, четыре моры.'],
- ['写真','しゃ|し|ん','Маленькая ゃ входит в しゃ. Для ん нужен отдельный такт.'],
+ ['今日','きょ|う','きょ читается слитно. う продлевает «о».'],
+ ['東京','と|う|きょ|う','Оба «о» долгие.'],
+ ['写真','しゃ|し|ん','Маленькая ゃ входит в しゃ. В конце слышно ん.'],
  ['おばさん','お|ば|さ|ん','Короткое а после б.'],
- ['おばあさん','お|ば|あ|さ|ん','После ば ещё один такт а.'],
+ ['おばあさん','お|ば|あ|さ|ん','Продлите «а» после ば.'],
  ['おじさん','お|じ|さ|ん','После じ сразу идёт さ.'],
- ['おじいさん','お|じ|い|さ|ん','Удерживайте и два такта.'],
+ ['おじいさん','お|じ|い|さ|ん','Продлите «и» после じ.'],
  ['病院','びょ|う|い|ん','Маленькая ょ образует сочетание びょ.'],
- ['美容院','び|よ|う|い|ん','Большая よ даёт отдельный такт.'],
- ['あいうえお','あ|い|う|え|お','У каждого гласного свой такт.']];
-function rhythm(i=sourceUnit===1?11:0,m=0){
- stopSound();cancelAnimationFrame(tick);
- const [k,seg,help]=beats[i],ms=seg.split('|'),w=ms.join('');
- Object.assign(st,{i,m,ms,beatDone:false,times:[],marks:[]});
- let body='';
- if(!m)body=`<div class="row center" style="margin:15px 0">${ms.map(c=>`<div class="slot jp">${c}</div>`).join('')}</div><p class="tip">${help}</p><button class="taps" id="drum" onclick="tap()">Коснитесь в ритме</button>${feedback}<div class="between"><button onclick="guide()">Показать ритм</button><button onclick="rhythm(st.i)">Сбросить</button></div><p class="small">Считаем моры и сравниваем интервалы. В живой речи длительность меняется.</p>`;
- if(m===1)body=promptLine('Сколько мор в слове?')+'<div class="mid">'+seq(5,j=>`<button onclick="checkBeat(${j+1})">${j+1}</button>`)+'</div>'+feedback;
- if(m===2)body=promptLine('Нажмите после каждой моры, кроме последней. Повторное нажатие убирает границу.')+'<div class="mid">'+[...w].map((c,j)=>j===w.length-1?c:`<button lang="ja" onclick="splitBeat(${j},this)">${c}</button>`).join('')+'</div>'+primary('Проверить деление','checkBeat(0)')+feedback;
- if(m===3){const p=shuffleIX([[5,6],[7,8],[9,10]])[0];st.which=shuffleIX(p)[0];body=promptLine('Какое слово вы услышали?')+playBtn(beats[st.which][0],'Повторить')+shuffleIX(p).map(n=>`<button class="choice" onclick="checkBeat(${n})">${beats[n][1].replaceAll('|','')}</button>`).join('')+feedback}
- render(promptLine('Мора — единица ритма. В отличие от русского слога, отдельный такт получают и ん, и っ, и продолжение долгой гласной.')+sw(['Ритм','Счёт','Деление','На слух'],m,'beatMode')+
- (m!==3?ixSelect('Слово',beats.map(x=>x[0]),i,'beatWord')+`<div class="between card"><div class="large jp">${nxJP(k)}</div>${playBtn(k)}</div>`:'')+body+primary('Другой пример','beatWord((st.i+1)%12)'));
- if(m===3)listenFirst(beats[st.which][0],'button[onclick*=checkBeat]')
-}
-function beatWord(j){rhythm(j,st.m)}
-function beatMode(m){rhythm(st.i,m)}
-function splitBeat(j,b){st.marks[j]=!st.marks[j];b.textContent=st.ms.join('')[j]+(st.marks[j]?' |':'');b.classList.toggle('active',st.marks[j]);$('msg').replaceChildren()}
-function checkBeat(n){if(st.beatDone||st.m===3&&!st.gate?.ready)return;const {m,ms,marks,which}=st;
- const ok=m===1?n===ms.length:m===3?n===which:[...ms.join('')].map((c,i)=>c+(marks[i]?'|':'')).join('')===ms.join('|');
- if(ok){
-   st.beatDone=true;
-   for(const action of ['checkBeat','splitBeat'])all('button[onclick*='+action+']').forEach(b=>b.disabled=true)
- }
- msg(ok,ok?'Верно! '+(m===3?beats[n][1].replaceAll('|','・'):ms.join('・')):'Попробуйте ещё раз. Прислушайтесь к длительности звуков.')}
-
-function guide(){st.times=[];$('msg').textContent='';$('drum').textContent='Ваш ход после показа';let els=all('.slot');els.forEach(e=>e.classList.remove('done'));animate(els.length*530,f=>els.forEach((e,i)=>e.classList.toggle('lit',Math.floor(f*els.length)===i)),()=>{$('drum').textContent='Теперь вы'})}
-function tap(){
- cancelAnimationFrame(tick);let els=all('.slot'),n=els.length,time=performance.now(),a=st.times;
- if(a.length>=n||time-a[a.length-1]>2200){a=st.times=[];$('msg').textContent=''}
- a.push(time);els.forEach((e,j)=>{e.classList.remove('lit');e.classList.toggle('done',j<a.length)});
- $('drum').textContent=a.length+' / '+n;
- if(a.length===n){let ints=a.slice(1).map((v,i)=>v-a[i]),mean=(time-a[0])/(n-1),ok=mean>=110&&ints.every(v=>Math.abs(v-mean)/mean<=.38);msg(ok,ok?'Ровно! '+n+(n===5?' мор':' моры')+' · '+Math.round(mean)+' мс между касаниями.':'Число верное. Попробуйте сделать интервалы ровнее.');$('drum').textContent='Начать ещё раз'}
+ ['美容院','び|よ|う|い|ん','Большая よ звучит отдельно.'],
+ ['あいうえお','あ|い|う|え|お','Сравните начальные い и あ.']];
+function rhythm(i=sourceUnit===1?11:0){
+ stopSound();
+ const pairs=[
+  ['がっこう','がこう','がっこ'],['きって','きて','きつて'],['きょう','きよう','きょ'],
+  ['とうきょう','ときょう','とうきょ'],['しゃしん','しやしん','しゃじん'],
+  ['おばさん','おばあさん'],['おばあさん','おばさん'],['おじさん','おじいさん'],
+  ['おじいさん','おじさん'],['びょういん','びよういん'],['びよういん','びょういん'],['いえ','あお']
+ ];
+ const [key,,help]=beats[i],family=i>=5&&i<=10;
+ const which=family?shuffleIX([i,i%2?i+1:i-1])[0]:i;
+ const target=i===11?shuffleIX(pairs[i])[0]:beats[which][0];
+ const correct=i===11?target:pairs[which][0],choices=shuffleIX([...pairs[i]]);
+ st.i=i;st.target=correct;
+ board(playBtn(target,'Слушать'),'Как записать услышанное слово?');
+ const note=i===11?(target==='いえ'?'いえ — дом.':'あお — синий цвет.'):beats[which][2];
+ actRow(choices,(k,b)=>{
+  const ok=choices[k]===correct;
+  b.classList.add(ok?'ls-yes':'ls-miss');
+  if(ok)all('#ls-options button').forEach(x=>x.disabled=true);
+  msg(ok,ok?'Верно. '+note:'Послушайте ещё раз. '+(ix.tips&&ix.mode!==2?help:''));
+  if(ok)act($('ls-more'),'Другой пример',()=>rhythm(studio?i:(i+1)%pairs.length))
+ });
+ requireSound()
 }
 function shadow(i=ixStart()){
  cleanup();st.i=i;

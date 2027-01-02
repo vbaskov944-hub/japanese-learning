@@ -1,7 +1,7 @@
 function mouth(row){
  const letters=[...row],notes={
  あ:'Свободно откройте рот. Не смягчайте начало.',い:'Слегка растяните губы. Передняя часть языка высоко.',う:'Слегка сблизьте губы, не вытягивайте их трубочкой.',え:'Рот открыт немного больше, чем для い. Начните без «й».',お:'Слегка округлите губы. Сохраняйте один ровный звук.',
- し:'Мягкая струя воздуха, затем い. Сравните с русским «щи».',ち:'Сначала короткая смычка, затем мягкий шум и い.',つ:'Короткая смычка переходит в свист. Гласная похожа на う.',ふ:'Выдох между губами. Верхние зубы не касаются нижней губы.',ん:'Носовой звук длится одну мору. Положение языка зависит от следующего звука.'};
+ し:'Мягкая струя воздуха, затем い. Сравните с русским «щи».',ち:'Сначала короткая смычка, затем мягкий шум и い.',つ:'Короткая смычка переходит в свист. Гласная похожа на う.',ふ:'Выдох между губами. Верхние зубы не касаются нижней губы.',ん:'Не добавляйте гласную после ん. Положение языка зависит от следующего звука.'};
  const target=shuffleIX(letters)[0];
  board(playBtn(target,'Послушать'),'Какой знак прозвучал?');
  let heard=false;
@@ -14,19 +14,13 @@ function mouth(row){
  })
 }
 function chart(rows,i=0){
- const row=rows.split(' ')[i],j=Math.floor(Math.random()*row.length),correct=row[j];
- board('<div class="ls-row ls-kana" id="ls-kana"></div>','Восстановите пропуск по порядку звуков.','Выберите знак на месте «？». Точки скрывают соседние знаки. Открытые знаки можно слушать.');
- actRow([...row].map((c,k)=>k===j?'？':c),k=>say(row[k]),'ls-kana');
- const cells=$('ls-kana').children;
- cells[j].disabled=true;
- const missing=[...row].filter(c=>c!==correct);
- for(const c of shuffleIX(missing).slice(0,Math.min(2,row.length-2))){
-  const cell=cells[row.indexOf(c)];cell.textContent='·';cell.disabled=true
- }
- const items=shuffleIX([...row]);
- chooseOne(items,items.indexOf(correct),'Порядок гласных — a, i, u, e, o. В неполных рядах некоторые места пропущены.',()=>{
- [...cells].forEach((b,k)=>{b.textContent=row[k];b.disabled=false});say(correct);act($('ls-more'),'Другой пропуск',()=>chart(rows,(i+1)%rows.split(' ').length))
- })
+ const groups=rows.split(' '),items=shuffleIX([...groups[i]]),target=items[0];
+ const options=shuffleIX(items);
+ board(playBtn(target,'Послушать'),'Какой знак вы слышите?');
+ chooseOne(options,options.indexOf(target),'В записи звучит '+target+'.',()=>{
+   act($('ls-more'),'Следующий ряд',()=>chart(rows,(i+1)%groups.length))
+ });
+ requireSound()
 }
 function joinKana(){
  const [a,b,x,y]=['びょ','びよ','病院','美容院'];
@@ -35,7 +29,7 @@ function joinKana(){
  actRow([a[0]+' ＋ ょ',b[0]+' ＋ よ'],j=>{
  const word=pair[j],pieces=[j?b[0]:a,...word.slice(j?1:2)];
  $('ls-beats').innerHTML=pieces.map(w=>'<span class="ls-chip">'+w+'</span>').join('');
- say([x,y][j]);msg(!!j,word+' · Число мор — '+pieces.length+'. Больница — びょ・う・い・ん (4), парикмахерская — び・よ・う・い・ん (5). Маленькая ょ объединяется с び.')
+ say([x,y][j]);msg(!!j,word+' · '+(j?'В названии салона び и よ звучат раздельно.':'С маленькой ょ получается «больница». Для салона нужен большой знак よ.'))
  },'ls-pair')
 }
 function lWrite(chars){
