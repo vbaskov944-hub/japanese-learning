@@ -80,8 +80,14 @@ function progressOverview(){
 function nextLesson(){
  return n5Topics.findIndex((t,i)=>!courseState.done.includes(i+1))+1
 }
+function reviewSeconds(){
+ const times=prefs.reviewTimes||[];
+ if(times.length<5)return 60;
+ // Include time to read feedback. Keep the existing maximum of one card per minute.
+ return Math.max(60,[...times].sort((a,b)=>a-b)[Math.floor(times.length/2)]+10)
+}
 function reviewLimit(mins,total){
- return Math.min(total,mins)
+ return Math.min(total,Math.max(1,Math.floor(mins*60/reviewSeconds())))
 }
 function today(){
  const mins=sessions.includes(prefs.minutes)?prefs.minutes:15;
@@ -96,12 +102,13 @@ function today(){
  const target=courseState.exam&&!courseState.exam.finished?'n5-final':first?unitId(1):finished?following:current;
  const action=first?'Начать с нуля — N5':'Продолжить обучение';
  const repeat=reviewLimit(mins,due.length);
- const learn=mins-repeat;
+ const reviewMinutes=repeat<due.length?mins:Math.min(mins,Math.ceil(repeat*reviewSeconds()/60));
+ const learn=mins-reviewMinutes;
  const ready=n5Topics.filter((_,i)=>lessonStatus(i+1)===4).length;
  const soon=Math.min(...Object.values(daily).map(x=>x.due).filter(d=>d>Date.now()));
  const number=Number(current.split('topic-')[1]),check=Number(current.split('review-')[1]),a=courseState.lessons[number||-check],r=a?.retries?.at(-1)||a;
  const point=finished?(target==='n5-queue'?'Повторение · '+repeat+' из '+due.length:next?'Тема '+next+' · '+topicsById(next):routeName(target)):(number?'Тема '+number+' · '+topicsById(number):routeName(current))+(r?' · '+(r.index===(r.indices||practiceBank(number||-check)).length?'результат':'задание '+(r.index+1)):'');
- const plan= '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+repeat+' мин</a> ('+due.length+' на сегодня)</li>':'')+
+ const plan= '<h3>План на '+mins+' минут</h3><ol class="plan">'+(repeat?'<li><a href="#n5-queue">Вспомнить без подсказок · '+reviewMinutes+' мин</a> ('+due.length+' на сегодня)</li>':'')+
  (learn?'<li><a href="#'+(next?unitId(next):'n5-lab')+'">'+(next?(number&&number!==next&&!finished?'По порядку курса':'Разобрать пример')+' · '+n5Text(topicsById(next)):'Проверить понимание диалога')+' · '+Math.ceil(learn*.55)+' мин</a></li>'+(learn>1?'<li><a '+(learn<=15&&next?'data-plan-practice ':'')+'href="#'+(learn>15?'n5-lab':next?unitId(next):'n5-practice')+'">'+(learn>15?'Ответить за собеседника':'Повторить вслух и проверить себя')+' · '+Math.floor(learn*.45)+' мин</a></li>':''):'<li>Сегодня без нового материала. Начни с самых трудных карточек.</li>')+
  '</ol><p class="note">'+(due.length?'Начни с повторения.':isFinite(soon)?'Ближайшее повторение — '+new Date(soon).toLocaleString('ru-RU'):'Прочитай пример, послушай, закрой текст и повтори.')+'</p>';
  const recall={attempts:0,correct:0,hard:0,dueLeft:due.length-repeat};
@@ -347,7 +354,10 @@ function reviewQueue(panel,errors){
   el(where,'p',card.prompt,'review-prompt');
   if(card.sound)where.insertAdjacentHTML('beforeend',listenButton(card.sound,'Прослушать'));
   const box=el(where,'div');let assisted=false;
+  const started=performance.now();
   function result(ok,selected){
+   const seconds=Math.round((performance.now()-started)/1000);
+   if(seconds>=2&&seconds<=180&&!document.hidden)setPref('reviewTimes',[...(prefs.reviewTimes||[]),seconds].slice(-15));
    schedule(id,a.n,ok,assisted);
    if(a!==daily[id])Object.assign(a,daily[id]);
    const [kind,x,y]=id.split(':');

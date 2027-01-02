@@ -274,6 +274,19 @@ function showPart(part,context,source){
   const line=el(sheet,'div','','reader-sound');
   if(w!==reading)el(line,'span',reading,'kana-reading').lang='ja';
   line.insertAdjacentHTML('beforeend',hepburnLine(reading)+transcriptionLine(reading));
+  const selected=tokens[at];
+  if(selected?.closest('#n5-grammar .jp-example')&&displayPrefs.furigana!==false&&
+     !['manual','full'].includes(prefs.readingHelp)){
+    const key=inlineReading(selected,part);
+    if(key){
+      const toggle=act(sheet,'',()=>{
+        setPref('knownReadings',{...prefs.knownReadings,[key]:!!selected.dataset.yomi});
+        refreshReadings();label()
+      });
+      function label(){toggle.textContent=selected.dataset.yomi?'Знаю чтение · скрыть':'Вернуть чтение над словом'}
+      label()
+    }
+  }
   const labels=[...new Set([name==='h'||name==='v'||name==='j'?'':pos,readerRoles[name]].filter(Boolean))];
   if(labels.length)el(sheet,'b',labels.join(' · '),'role-name '+name);
   if(meaning)el(sheet,'h3',meaning,'gloss');
@@ -313,6 +326,32 @@ function showPart(part,context,source){
   }
   show(part)
  })
+}
+// Keep the exact sentence intact for copying, lookup and playback.
+function inlineReading(span,part){
+ const {w,reading}=part;
+ if(!/[一-龯々]/.test(w)||!reading||!/^([ぁ-んァ-ヶー]+)$/.test(reading)||span.textContent!==w)return;
+ const key=w+'|'+reading;
+ const row=part.entry;
+ const exact=row&&w===row[0]&&n5KanaText(row[1])===reading;
+ const index=exact?courseLexicon.findIndex(r=>lexiconKey(r)===lexiconKey(row)):-1;
+ const h=daily['word:'+index]?.h;
+ const known=h?.length>=2&&h.slice(-2).every(([,ok,help])=>ok&&!help);
+ const hide=prefs.readingHelp==='manual'||prefs.readingHelp!=='full'&&(prefs.knownReadings?.[key]??known);
+ if(hide)delete span.dataset.yomi;
+ else span.dataset.yomi=reading;
+ return key
+}
+function refreshReadings(){
+ for(const token of document.querySelectorAll('#n5-grammar .jp-example .reader-token')){
+   const part=tokenParts.get(token);
+   if(part)token.classList.toggle('has-reading',!!inlineReading(token,part))
+ }
+ for(const line of document.querySelectorAll('#n5-grammar .jp-example[data-reader]')){
+   const complete=line.querySelector('.has-reading')&&[...line.childNodes].every(node=>
+     !/[一-龯々]/.test(node.textContent)||node.classList?.contains('has-reading'));
+   line.classList.toggle('inline-complete',!!complete)
+ }
 }
 function makeInteractive(span,part,context){
  span.classList.add('reader-token');
@@ -399,6 +438,7 @@ function annotateLesson(unit){
    el(h,'small','Нажми на выделенную часть','reader-tip')
   }
  });
+ refreshReadings();
  document.querySelectorAll('#n5-words .n5-word').forEach((cell,i)=>{
   const row=n5Topics[unit-1].words[i],[w]=row;
   const [kana,context]=n5Content.wordExamples[unit][w];

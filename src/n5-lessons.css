@@ -125,3 +125,22 @@
  .field-head svg.art{max-height:150px}
  .field-head{gap:4px}
 }
+
+/* A guided launch keeps the original study material mounted. */
+#unit-study.one-stop>:not(.ls-bar):not(.ls-stop:has(.ls-launch[aria-expanded=true])),
+#catalog #view-all[hidden]{display:none!important}
+#unit-study.one-stop .ls-stop{scroll-margin-top:155px!important}
+#catalog #view-all{width:100%;background:var(--paper)}
+.app #catalog .skill-map{grid-column:1/-1;margin:10px 0 0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.app #catalog .skill-map summary{padding:12px 0;font-weight:650}
+.app #catalog .skill-map a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.skill-map small{display:block;color:var(--sub);font-weight:400}
+.skill-map b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.field-story{border-inline-start:3px solid var(--accent);padding-inline-start:12px;margin:6px 0 14px}
+.field-story small{color:var(--accent);font-weight:650}
+#catalog .field-story p{margin:3px 0;font-size:.94em}
+#catalog .field-foot a{display:flex;align-items:center;width:100%;padding:10px 0;min-height:44px}
+.app #catalog .jp-example [data-yomi]::before{content:attr(data-yomi);display:block;text-align:center;font:500 max(.58em,13px)/1.4 system-ui;color:var(--accent);text-decoration:none}
+.no-furigana .app #catalog .jp-example [data-yomi]::before{display:none}
+#catalog #n5-grammar .jp-example.inline-complete + .note[lang=ja],
+#catalog .one-stop #ls-next{display:none!important}

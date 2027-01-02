@@ -18,7 +18,14 @@ function lessonMark(ok){
  save()
 }
 function lessonCount(n){return lessons[n].cards.filter((_,i)=>ix.done['step-'+n+'-'+i]).length+' / '+lessons[n].cards.length}
+function compactLesson(enabled){
+ const root=$('unit-study');if(!root)return;
+ root.classList.toggle('one-stop',enabled);
+ const toggle=$('view-all');
+ if(toggle)toggle.hidden=!enabled
+}
 function lessonClose(){
+ compactLesson(false);
  if(!studio)return;
  cleanup();active=false;
  const {host}=studio;studio=null;
@@ -26,7 +33,9 @@ function lessonClose(){
 }
 function lessonOpen(n,j,auto=false){
  const host=$('stop-'+j),same=studio?.host===host;
+ const guided=$('unit-study').classList.contains('one-stop');
  lessonClose();if(same&&!auto)return;
+ if(guided)compactLesson(true);
  const [name,run,kind=11]=lessons[n].cards[j],key='step-'+n+'-'+j;
  studio={host,key,n,j};active=true;page=kind;sourceUnit=n;st={};
  host.querySelector('button').setAttribute('aria-expanded','true');
@@ -36,7 +45,13 @@ function lessonOpen(n,j,auto=false){
  if(j+1<lessons[n].cards.length){
  const next=act($('nx-end'),'Дальше · '+lessons[n].cards[j+1][0],()=>lessonOpen(n,j+1),'choice');
  next.dataset.lessonNext=''
- }else act($('nx-end'),'К письму',()=>document.querySelector('[data-jump="unit-writing"]').click(),'choice');
+ }else {
+ act($('nx-end'),'В жизни',()=>{
+   lessonClose();
+   const box=document.querySelector('.field-practice');
+   box.open=true;box.firstChild.focus({preventScroll:true});box.scrollIntoView({block:'start'})
+ },'choice');
+ act($('nx-end'),'К письму',()=>document.querySelector('[data-jump="unit-writing"]').click(),'choice')}
  if(!auto){if(document.activeElement!==host.firstChild&&document.activeElement?.matches(':focus-visible'))host.firstChild.focus({preventScroll:true});lessonTop()}
 }
 function lessonMenu(n){
@@ -56,7 +71,7 @@ function lessonMenu(n){
  const label=$('ls-next')||el(menu.parentNode,'div');
  label.hidden=retry<0&&pending===0&&last==null;label.id='ls-next';label.textContent='Шаг '+(target+1)+' · '+plan.cards[target][0];
  start.setAttribute('aria-describedby',label.id);
- start.onclick=()=>launch(target);
+ start.onclick=()=>{compactLesson(true);launch(target);lessonTop()};
  menu.replaceChildren();
  if(ix.mode!==2&&ix.tips)el(menu,'p',lessonFocus[n-1],'ls-focus');
  plan.cards.forEach(([title],j)=>{
@@ -68,7 +83,7 @@ function lessonMenu(n){
 }
 function attachLessons(n){
  const plan=lessons[n],root=$('unit-study');if(!plan||!root)return;
- if(root.querySelector('.ls-stop')){return}
+ if(root.querySelector('.ls-stop')){refreshReadings();openSkill(n);return}
  const grammar=$('n5-grammar'),words=$('n5-words');
  const links=root.querySelector('.ix-unit');
  const extra=links;links.querySelector('strong').textContent='Отдельные тренажёры';
@@ -76,6 +91,12 @@ function attachLessons(n){
  const bar=document.createElement('div');bar.className='ls-bar';bar.dataset.n5Own='';
  bar.innerHTML='<button id="ls-toggle" aria-controls="ls-list" aria-expanded="false">Интерактивы <span id="ls-count"></span></button><button id="ls-start"></button><div id="ls-list" hidden></div>';
  root.prepend(bar);
+ const back=act(bar,'Весь материал',()=>{
+   compactLesson(false);
+   if(studio)studio.host.firstChild.focus({preventScroll:true});
+   lessonTop()
+ });
+ back.id='view-all';back.hidden=true;
  $('ls-toggle').onclick=()=>{
    const list=$('ls-list');list.hidden=!list.hidden;
    $('ls-toggle').setAttribute('aria-expanded',String(!list.hidden))
@@ -91,7 +112,7 @@ function attachLessons(n){
  const area=el(host,'div','','ls-body');area.id='ls-body-'+j;
  (anchors[j]||anchors[5]).before(host)
  });
- courseBridge(Number(n),grammar);fieldPractice(Number(n),bar);
+ courseBridge(Number(n),grammar);fieldPractice(Number(n),bar);openSkill(n);
 
 }
 function lesson(n,intro,...cards){lessons[n]={intro,cards}}

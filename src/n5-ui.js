@@ -97,6 +97,58 @@ function frame(page,unit,inExam){
  $('ui-more').setAttribute('aria-current',uiLinks.slice(4).some(l=>l[0]===active)?'page':'false');
  if($('ui-sheet').open)$('ui-sheet').close();
 }
+// Only count evidence from the exercise itself. A covered topic is not a score.
+function skillMap(){
+ const groups={lesson:'Задания урока',write:'Письмо',word:'Слова',grammar:'Грамматика',dictation:'Диктант',ear:'Слова на слух',tiles:'Сборка реплик',input:'Ввод реплик'};
+ const results=Object.fromEntries(Object.keys(groups).map(k=>[k,[]]));
+ for(const [id,a] of Object.entries(daily)){
+   const kind=id.split(':')[0];
+   if(!Object.hasOwn(results,kind))continue;
+   for(const [time,ok,help] of a.h)results[kind].push({time,ok:ok&&!help,n:a.n})
+ }
+ for(let n=1;n<=24;n++){
+   for(const [time,i,ok,typed] of prefs.fieldRounds?.[n]?.history||[]){
+     results[n<5?'ear':typed?'input':'tiles'].push({time,ok,n})
+   }
+ }
+ const rows=[];
+ for(const [kind,events] of Object.entries(results)){
+   const recent=events.sort((a,b)=>b.time-a.time).slice(0,10);
+   if(!recent.length)continue;
+   const good=recent.filter(e=>e.ok).length;
+   const focus=recent.find((e,i)=>!e.ok&&!recent.slice(0,i).some(r=>r.n===e.n))||recent[0];
+   const field=['ear','tiles','input'].includes(kind);
+   const area=field?'scene':kind==='write'?'unit-writing':kind==='word'?'n5-words':kind==='grammar'?'n5-grammar':kind==='lesson'?'practice':'';
+   const page=kind==='dictation'?'n5-lab':area&&focus.n>0&&focus.n<=24?unitId(focus.n):'n5-queue';
+   const label=page==='n5-lab'?'Диалоги':page==='n5-queue'?'Повторение':'Урок '+focus.n;
+   rows.push({risk:focus.ok?0:1+(recent.length-good)/recent.length,html:
+     '<a href="#'+page+'" data-skill="'+area+'" data-method="'+kind+'"><span>'+groups[kind]+'<small>'+label+' →</small></span><b>'+good+' из '+recent.length+'</b></a>'})
+ }
+ if(!rows.length)return '';
+ rows.sort((a,b)=>b.risk-a.risk);
+ return '<details class="skill-map"><summary>Карта навыков</summary><p class="note">Сколько раз вы справились без помощи за последние 10 попыток. Нажмите на навык, чтобы потренироваться.</p>'+rows.map(r=>r.html).join('')+'</details>'
+}
+let skillJump;
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[data-skill]');
+ if(link&&link.hash.startsWith('#n5-topic-')&&!event.ctrlKey&&!event.metaKey)
+   skillJump={page:link.hash.slice(1),area:link.dataset.skill,method:link.dataset.method}
+},true);
+function openSkill(n){
+ const goal=skillJump;skillJump=null;
+ if(!goal||goal.page!==unitId(n))return;
+ const scene=goal.area==='scene';
+ const host=scene?document.querySelector('.field-practice'):$(goal.area);
+ if(!host)return;
+ $('unit-study').classList.remove('one-stop');
+ if(scene){host.dataset.method=goal.method;host.open=true}
+ requestAnimationFrame(()=>{
+   if(!host.isConnected)return;
+   const target=scene?host.firstElementChild:host;
+   if(!scene)target.tabIndex=-1;
+   target.focus({preventScroll:true});host.scrollIntoView({block:'start'})
+ })
+}
 function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,ready,weak,mistakes,due,recall={}}){
  const midnight=new Date().setHours(0,0,0,0);
  const reviewed=Object.values(daily).filter(card=>card.h?.some(([time])=>time>=midnight)).length;
@@ -123,6 +175,7 @@ function homeScreen({target,point,action,finished,current,lastUnit,mins,plan,rea
  <div class="course-totals"><span>Пройдено <b>${done} из 24</b></span><span>Освоено <b>${ready}</b></span></div>
  <a href="#n5-queue">${icon('repeat')}Повторить <b>${due.length}</b></a>
  <a href="#n5-errors">${icon('target')}Ошибки <b>${mistakes}</b></a>
+ ${skillMap()}
  ${reviewed?'<p class="note">Карточек проверено сегодня · '+reviewed+'</p>':''}
  ${recall.attempts?'<p class="note">Верно без подсказок в истории повторений · <b>'+recall.correct+' из '+recall.attempts+'</b></p>':''}
  ${recall.hard?'<p class="note">Карточек с ошибками или подсказками минимум дважды за 5 попыток · <b>'+recall.hard+'</b></p>':''}

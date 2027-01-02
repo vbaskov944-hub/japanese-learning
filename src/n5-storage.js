@@ -55,8 +55,22 @@ function validCard(id,a){
  }
  return y===undefined&&(type==='word'?!!courseLexicon[n]:type==='transfer'?n===a.n&&n>=1&&n<=24:['bridge','stories'].includes(type)&&!!lab[type][n])
 }
+function validRound(v){
+ if(!plainRecord(v))return false;
+ const r=v.resume,h=v.history;
+ const step=i=>i===0||i===1;
+ return (r==null||plainRecord(r)&&step(r.i)&&typeof r.repeat==='boolean'&&
+   Array.isArray(r.done)&&r.done.length<=2&&r.done.every(step)&&
+   (r.misses===undefined||Number.isSafeInteger(r.misses)&&r.misses>=0)&&
+   (r.helped===undefined||typeof r.helped==='boolean'))&&
+   (h===undefined||Array.isArray(h)&&h.length<=20&&h.every(a=>Array.isArray(a)&&a.length===4&&
+   Number.isFinite(a[0])&&step(a[1])&&typeof a[2]==='boolean'&&typeof a[3]==='boolean'))
+}
 function validPrefs(v){
  if(!v||typeof v!=='object'||Array.isArray(v))return false;
+ if(v.fieldRounds!==undefined&&(!plainRecord(v.fieldRounds)||!Object.entries(v.fieldRounds).every(([n,a])=>/^([1-9]|1[0-9]|2[0-4])$/.test(n)&&validRound(a))))return false;
+ if(v.knownReadings!==undefined&&(!plainRecord(v.knownReadings)||!Object.values(v.knownReadings).every(x=>typeof x==='boolean')))return false;
+ if(v.reviewTimes!==undefined&&(!Array.isArray(v.reviewTimes)||v.reviewTimes.length>15||!v.reviewTimes.every(t=>Number.isFinite(t)&&t>=2&&t<=180)))return false;
  const page=v.last?.page;
  return (!v.last||typeof page==='string'&&/^(lesson1|n5-(?:topic-(?:[1-9]|1\d|2[0-4])|review-(?:6|12|18|24)|lab|bridge|syntax(?:-\d{1,2})?))$/.test(page)&&
   (!v.last.open||Array.isArray(v.last.open)&&v.last.open.every(Number.isInteger))&&(!v.last.y||Number.isFinite(v.last.y)))&&

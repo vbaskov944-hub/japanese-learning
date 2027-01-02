@@ -123,6 +123,32 @@ const fieldCases=[
   [0,'もう一度','Попросите повторить ещё раз.','После もう добавьте «один раз».','は二か','もういちど|もう一ど|もう一回|もういっかい|もう1回'],
   [1,'ゆっくり','Вам всё ещё трудно понять. Попросите говорить медленно.','Между ゆ и く выдержите паузу в одну мору.','つよい']]
 ];
+const fieldStory=[
+ 'Первый день в языковой школе. На вводном занятии вы слушаете диктовку.',
+ 'После занятия у входа остались чужие вещи. Помогите найти владельцев.',
+ 'По пути домой вы заходите в киоск. Вокруг шумно, важен каждый звук.',
+ 'Хочется рассказать близким о первых днях в Японии. Вы идёте на почту.',
+ 'В классе новый сосед. Начните знакомство.',
+ 'После уроков вы вместе идёте к вокзалу. Пора разобраться в вывесках.',
+ 'У вас две встречи. Сверьте часы, чтобы не опоздать.',
+ 'До встречи есть время зайти за покупками.',
+ 'Дома вас ждёт кошка. Друг спрашивает, где она.',
+ 'На занятии сосед просит рассказать, как начинается ваш день.',
+ 'После занятий друг хочет добраться до станции. Подскажите, как ехать.',
+ 'По пути вы заметили библиотеку. Проверьте, когда получится зайти.',
+ 'Вечером вы открываете дневник. Что было вчера?',
+ 'На выходных группа собирается в поездку. Вам поручили найти жильё.',
+ 'В кафе с группой заходит разговор о том, что кому нравится.',
+ 'На встрече клуба вы помогаете с регистрацией гостей.',
+ 'Клуб устраивает кулинарный вечер. Объясните, что делать сначала.',
+ 'После встречи хочется сделать фото. Сначала узнайте, можно ли.',
+ 'В выходной друг предлагает встретиться. Обсудите прогулку.',
+ 'В бассейне вас спрашивают о тренировке.',
+ 'После тренировки небо затянуло тучами. Решите, что делать дальше.',
+ 'До места встречи можно доехать разными способами. Сравните стоимость.',
+ 'Вы приехали на станцию, но друга не видно. Уточните место встречи.',
+ 'Наконец вы встретились. Вокруг шумно, слова трудно разобрать.'
+];
 function fieldPractice(n,bar){
  const [place,object,goal,...tasks]=fieldCases[n-1];
  const examples=n5Content.grammar[n].flatMap(c=>c.examples);
@@ -143,6 +169,10 @@ function fieldPractice(n,bar){
      store({resume:{i,repeat,helped,misses,done:[...independent]}})
    }
    body.replaceChildren();
+   const chapter=['Первые дни','Знакомство','Будни','Поездка','В клубе','Встреча'][Math.floor((n-1)/4)];
+   const story=el(body,'div','','field-story');
+   el(story,'small',chapter+' · '+((n-1)%4+1)+' из 4');
+   el(story,'p',fieldStory[n-1]);
    const [idx,part,task,clue,extra,also='']=tasks[i];
    const [ja,y,ru,note,key]=examples[idx];
    const answer=early&&also?also:part;
@@ -194,7 +224,11 @@ function fieldPractice(n,bar){
      }
      else {
        el(foot,'strong','Оба ответа без помощи');
-       act(foot,'Пройти снова',restart)
+       act(foot,'Пройти снова',restart);
+       if(n<24){
+         const link=jump(foot,unitId(n+1),'Дальше · '+fieldCases[n][2]);
+         link.dataset.skill='scene'
+       }
      }
      act(foot,'К материалу',()=>{box.open=false;title.focus()});
      feedback.tabIndex=-1;feedback.focus({preventScroll:true})
@@ -237,7 +271,9 @@ function fieldPractice(n,bar){
      sound.addEventListener('clipstarted',()=>{heard=true;foot.hidden=false;showNote('');controls(false)},{once:true})
    }else{
      sound.addEventListener('clipstarted',()=>{if(!solved){helped=true;checkpoint()}});
-     controls(locked||repeat||i===1&&n>=10)
+     const wins=(read()?.history||[]).filter(row=>row[1]===i).slice(-2);
+     const trained=wins.length===2&&wins.every(row=>row[2]);
+     controls(locked||repeat||box.dataset.method==='input'||box.dataset.method!=='tiles'&&(trained||i===1&&n>=10))
    }
    if(resume){
      act(foot,'С начала',restart);
